@@ -81,7 +81,7 @@ describe('ハンターの動きの組（v0.57.0。D-150）', () => {
     }
     expect(solved).toBeGreaterThan(50);
     expect(keyed).toBeGreaterThan(10);
-    expect(added).toBe(36);
+    expect(added).toBe(37); // v0.83.0: 銃槍の上方砲撃を足した
     for (const family of EXTRA) expect(Object.keys(HELD.WEAPON_STANCES)).not.toContain(family);
   });
 

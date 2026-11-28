@@ -80,7 +80,8 @@ export function resolveExtra(s: ExtraWeaponState | null | undefined, id: string)
     if (map[key]) return to(map[key]!);
   }
   if (s.family === 'gunlance') {
-    if (key === 'shell' && s.loaded === 0) return to('reload');
+    // 砲弾が空なら、砲撃も上方砲撃（v0.83.0）も装填になる
+    if ((key === 'shell' || key === 'shell_up') && s.loaded === 0) return to('reload');
     if (key === 'wyvern_fire' && s.cooldown > 0) return to('guard');
   }
   if (isBowgun(s) && (key === 'fire' || key === 'rapid_fire')) {
@@ -113,7 +114,7 @@ export function tickExtra(s: ExtraWeaponState, drawn: boolean, mode: string): vo
 
 /** 砲撃か（武器の刃・属性・会心を使わない、決まった力の命中） */
 export function shellAction(id: string): boolean {
-  return id === 'player.gunlance.shell' || id === 'player.gunlance.wyvern_fire';
+  return id === 'player.gunlance.shell' || id === 'player.gunlance.shell_up' || id === 'player.gunlance.wyvern_fire';
 }
 
 /**
@@ -157,7 +158,7 @@ export function extraEvent(s: ExtraWeaponState | null | undefined, run: ActionRu
     return;
   }
   if (s.family === 'gunlance') {
-    if (key === 'shell') {
+    if (key === 'shell' || key === 'shell_up') {
       run.extraAllowed = s.loaded > 0;
       if (run.extraAllowed) s.loaded--;
     } else if (key === 'wyvern_fire') {

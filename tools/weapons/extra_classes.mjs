@@ -76,27 +76,79 @@ export function extraWeapons() {
   }
   reuse(horn,'draw','draw',44,{sound:'hb_draw_01'});
   reuse(horn,'sheathe','sheathe',46,{sound:'hb_sheathe_01'});
+  // ---- 銃槍（v0.83.0。D-183。2G のガンランスを手本に、砲撃・上方砲撃・斬り上げ・装填・大砲撃の動きを作り直した。docs/spec.md の 33.8）----
+  // 突き 3 段・構え突き・跳び・抜刀納刀は、長尖槍（v0.59.0 に 2G を手本に作り直した動き）の時間を変えて使う（2G でも、槍と銃槍の突きと足さばきは近い）。
+  // 砲撃は、反動で後ろへ滑る（移動曲線が負 = 向いている方の逆へ。足は、低く浮かせて一緒に下げる = 滑る）。
   const gl=kit('gunlance','long_lance',{from:.9,to:2.36,radius:.10,maxTurn:900});
   reuse(gl,'thrust','thrust1',45,{coefs:[.42],into:['xw_gl_thrust2','xw_gl_shell','xw_gl_upper','roll'],sound:'hb_swing_02'});
   reuse(gl,'thrust2','thrust2',45,{coefs:[.46],into:['xw_gl_thrust3','xw_gl_shell','xw_gl_upper','roll'],sound:'hb_swing_02'});
   reuse(gl,'thrust3','thrust3',53,{coefs:[.6],into:['xw_gl_shell','roll'],sound:'hb_swing_02'});
-  reuse(gl,'uppercut','high1',53,{coefs:[.58],into:['xw_gl_thrust','xw_gl_shell','roll'],sound:'hb_swing_02'});
   reuse(gl,'guard_thrust','guard_thrust',50,{coefs:[.34],guard:true,sound:'hb_swing_02'});
-  const g=gl.fam.stances.idle.ctl;
+  const GE=[0,-1,0]; // 銃槍に刃の向きは無いので、下に固定する（長尖槍と同じ）
+  const glF=gl.fam.stances.idle.feet, footL=[glF.L[0],glF.L[2],glF.L[3]], footR=[glF.R[0],glF.R[2],glF.R[3]];
+  /** 反動で滑る足（両足を低く浮かせたまま、体と一緒に下がる） */
+  const skid=(from,to,h=.015)=>({R:[[from,to,footR[0],footR[1],footR[2],h]],L:[[from+1,to+1,footL[0],footL[1],footL[2],h]]});
+  // 斬り上げ（主と副の同時押し）: 穂先を下げて引き → 左足を踏み込みながら、下から頭の上まで振り上げる → 上で止める → 下ろす
+  curve('xw_gunlance_uppercut',[[0,0],[6,0.01],[16,0.2],[22,0.22],[56,0.22]]);
+  gesture(gl,'uppercut',56,[
+    {t:6,hip:[0,-.14,-.03],hipR:[6,-42,0],spine:[8,-6,0],chest:[4,-8,0],gripA:[-.34,.94,-.02],dirA:[.06,-.3,.95],edgeA:GE},
+    {t:12,hip:[0,-.12,.02],hipR:[5,-30,0],spine:[6,-3,0],chest:[2,-2,0],gripA:[-.3,1.02,.16],dirA:[.04,-.1,.99],edgeA:GE},
+    {t:17,hip:[0,-.08,.05],hipR:[3,-18,0],spine:[2,0,0],chest:[-2,4,0],gripA:[-.26,1.22,.3],dirA:[.02,.45,.89],edgeA:GE},
+    {t:22,hip:[0,-.05,.04],hipR:[1,-14,0],spine:[-3,2,0],chest:[-6,6,0],gripA:[-.24,1.4,.26],dirA:[0,.88,.47],edgeA:GE},
+    {t:30,hip:[0,-.05,.03],hipR:[1,-16,0],spine:[-3,2,0],chest:[-6,5,0],gripA:[-.25,1.38,.24],dirA:[0,.84,.54],edgeA:GE},
+    {t:43,hip:[0,-.08,.01],hipR:[4,-30,0],spine:[4,-3,0],chest:[1,-3,0],gripA:[-.3,1.16,.14],dirA:[.04,.38,.92],edgeA:GE},
+  ],{root:'xw_gunlance_uppercut',feet:{L:[[5,13,footL[0],footL[1]+.035,footL[2],.04]],R:[[26,34,footR[0],footR[1],footR[2],.04]]},
+    active:[13,22],hit:{coef:.58,type:'cut'},sound:[13,'hb_swing_02'],into:['xw_gl_thrust','xw_gl_shell_up','roll']});
+  // 砲撃（副）: 腰を落として銃口を正面へ突き出す → 撃つ → 反動で腕が跳ね、体が後ろへ 0.28m 滑る
+  curve('xw_gunlance_shell',[[0,0],[17,0],[19,-.06],[26,-.24],[32,-.28],[58,-.28]]);
+  gesture(gl,'shell',58,[
+    {t:8,hip:[0,-.13,-.02],hipR:[6,-38,0],spine:[6,-5,0],chest:[3,-6,0],gripA:[-.3,1.08,.02],dirA:[.02,0,1],edgeA:GE},
+    {t:16,hip:[0,-.14,.03],hipR:[7,-26,0],spine:[7,-2,0],chest:[3,0,0],gripA:[-.24,1.12,.34],dirA:[.01,0,1],edgeA:GE},
+    {t:18,hip:[0,-.14,.03],hipR:[7,-26,0],spine:[7,-2,0],chest:[3,0,0],gripA:[-.24,1.12,.36],dirA:[.01,0,1],edgeA:GE},
+    {t:23,hip:[0,-.12,-.05],hipR:[3,-34,0],spine:[2,-5,0],chest:[-3,-6,0],gripA:[-.29,1.16,.08],dirA:[.03,.14,.99],edgeA:GE},
+    {t:36,hip:[0,-.12,-.03],hipR:[4,-34,0],spine:[4,-4,0],chest:[1,-4,0],gripA:[-.3,1.08,.08],dirA:[.05,.06,1],edgeA:GE},
+  ],{root:'xw_gunlance_shell',feet:skid(18,31),active:[18,22],hit:{coef:.37,type:'shot',shape:{from:1.82,to:2.85,radius:.36},shell:true,stop:4},sound:[18,'xw_shell'],into:['xw_gl_thrust','xw_gl_shell','roll']});
+  // 上方砲撃（斬り上げの後の副）: 銃口を斜め上へ上げて撃つ。反動は下へ（腰が沈む）
+  gesture(gl,'shell_up',60,[
+    {t:8,hip:[0,-.1,-.02],hipR:[4,-36,0],spine:[3,-5,0],chest:[-2,-6,0],gripA:[-.3,1.12,.04],dirA:[.03,.45,.89],edgeA:GE},
+    {t:16,hip:[0,-.09,0],hipR:[3,-30,0],spine:[1,-3,0],chest:[-4,-3,0],gripA:[-.26,1.2,.16],dirA:[.02,.72,.69],edgeA:GE},
+    {t:20,hip:[0,-.09,0],hipR:[3,-30,0],spine:[1,-3,0],chest:[-4,-3,0],gripA:[-.26,1.21,.17],dirA:[.02,.72,.69],edgeA:GE},
+    {t:25,hip:[0,-.16,-.03],hipR:[5,-34,0],spine:[8,-4,0],chest:[2,-5,0],gripA:[-.28,1.1,.06],dirA:[.03,.8,.6],edgeA:GE},
+    {t:40,hip:[0,-.11,-.01],hipR:[4,-34,0],spine:[5,-4,0],chest:[2,-4,0],gripA:[-.3,1.06,.08],dirA:[.05,.3,.95],edgeA:GE},
+  ],{active:[20,24],hit:{coef:.37,type:'shot',shape:{from:1.82,to:2.85,radius:.36},shell:true,stop:4},sound:[20,'xw_shell'],into:['xw_gl_thrust','xw_gl_shell_up','roll']});
+  // 大砲撃（防御を構えたまま、主と副の同時押し）: 足を開いて腰を深く落とし、銃口を正面に据えて溜める（〜85）→ 撃つ → 反動で 1.1m 滑る → 銃口を下げて熱を抜く
+  curve('xw_gunlance_wyvern_fire',[[0,0],[85,0],[90,-.2],[98,-.62],[106,-.98],[112,-1.08],[118,-1.1],[174,-1.1]]);
+  gesture(gl,'wyvern_fire',174,[
+    {t:12,hip:[0,-.2,-.04],hipR:[8,-40,0],spine:[10,-5,0],chest:[5,-6,0],gripA:[-.32,.98,-.04],dirA:[.02,.02,1],edgeA:GE},
+    {t:30,hip:[0,-.22,0],hipR:[8,-32,0],spine:[10,-3,0],chest:[5,-2,0],gripA:[-.27,1.0,.22],dirA:[.01,0,1],edgeA:GE},
+    {t:58,hip:[0,-.23,0],hipR:[8,-32,0],spine:[11,-3,0],chest:[5,-2,0],gripA:[-.27,1.01,.24],dirA:[.01,0,1],edgeA:GE},
+    {t:86,hip:[0,-.22,0],hipR:[8,-32,0],spine:[10,-3,0],chest:[5,-2,0],gripA:[-.27,1.0,.22],dirA:[.01,0,1],edgeA:GE},
+    {t:93,hip:[0,-.17,-.01],hipR:[2,-36,0],spine:[1,-6,0],chest:[-6,-8,0],gripA:[-.31,1.12,-.02],dirA:[.03,.3,.95],edgeA:GE},
+    {t:114,hip:[0,-.2,-.03],hipR:[6,-36,0],spine:[7,-5,0],chest:[2,-6,0],gripA:[-.3,1.04,.02],dirA:[.04,.1,.99],edgeA:GE},
+    {t:138,hip:[0,-.16,-.02],hipR:[6,-34,0],spine:[8,-4,0],chest:[6,-4,0],gripA:[-.3,.98,.1],dirA:[.06,-.22,.97],edgeA:GE},
+    {t:160,hip:[0,-.1,0],hipR:[4,-34,0],spine:[5,-4,0],chest:[2,-4,0],gripA:[-.3,1.0,.1],dirA:[.06,-.05,1],edgeA:GE},
+  ],{root:'xw_gunlance_wyvern_fire',feet:{R:[[3,11,footR[0]-.02,footR[1]-.08,footR[2]-3,.05],[86,112,footR[0]-.02,footR[1]-.08,footR[2]-3,.02],[146,156,footR[0],footR[1],footR[2],.04]],L:[[86,113,footL[0],footL[1]+.02,footL[2],.02],[158,166,footL[0],footL[1],footL[2],.04]]},
+    active:[86,103],hit:{coef:2.5,type:'shot',shape:{from:1.85,to:3.6,radius:.62},shell:true,stop:8},sound:[86,'xw_shell_heavy']});
+  // 装填（防御を構えたまま、副。砲弾が空の時の副）: 穂先を斜め上へ立てて、砲身を引いて（40）押し込む（53 で込め終わる）
+  gesture(gl,'reload',91,[
+    {t:14,hip:[0,-.1,0],hipR:[4,-36,0],spine:[4,-5,0],chest:[0,-8,0],gripA:[-.3,1.06,.1],dirA:[.1,.5,.86],edgeA:GE},
+    {t:26,hip:[0,-.1,0],hipR:[4,-38,0],spine:[3,-6,0],chest:[-1,-10,0],gripA:[-.27,1.12,.14],dirA:[.16,.86,.48],edgeA:GE},
+    {t:40,hip:[0,-.12,0],hipR:[4,-38,0],spine:[5,-6,0],chest:[1,-10,0],gripA:[-.27,1.06,.14],dirA:[.16,.86,.48],edgeA:GE},
+    {t:53,hip:[0,-.09,0],hipR:[4,-38,0],spine:[2,-6,0],chest:[-2,-10,0],gripA:[-.27,1.15,.14],dirA:[.16,.86,.48],edgeA:GE},
+    {t:68,hip:[0,-.1,0],hipR:[4,-36,0],spine:[4,-5,0],chest:[0,-8,0],gripA:[-.29,1.08,.12],dirA:[.1,.5,.86],edgeA:GE},
+  ],{active:[53,54],sound:[53,'xw_reload']});
+  gesture(gl,'guard',36,[{t:9,...gl.fam.stances.guard.ctl},{t:28,...gl.fam.stances.guard.ctl}],{guard:true});
+  reuse(gl,'hop','hop',30,{dodge:true});
+  reuse(gl,'backstep','backstep',38,{dodge:true});
+  reuse(gl,'draw','draw',42,{sound:'hb_draw_01'});
+  reuse(gl,'sheathe','sheathe',46,{sound:'hb_sheathe_01'});
+  // 軽弩・重弩の、撃つ時の身振り（その場で、握りが少し引かれて戻る。#39 の候補のまま）
   const gunKeys=(ctl,dur,at,force=1)=>[
     {t:Math.max(1,at-8),hip:shift(ctl,.7),grip:[ctl.grip[0],ctl.grip[1],ctl.grip[2]+.02]},
     {t:at,hip:shift(ctl,1),grip:[ctl.grip[0],ctl.grip[1],ctl.grip[2]-.025*force]},
     {t:at+Math.min(7,Math.floor((dur-at)/2)),hip:shift(ctl,1),grip:[ctl.grip[0],ctl.grip[1]+.015*force,ctl.grip[2]-.06*force]},
     {t:Math.min(dur-1,Math.floor(dur*.82)),hip:shift(ctl,.3)}
   ];
-  gesture(gl,'shell',58,gunKeys(g,58,18),{active:[18,22],hit:{coef:.37,type:'shot',shape:{from:1.82,to:2.85,radius:.36},shell:true,stop:4},sound:[18,'xw_shell'],into:['xw_gl_thrust','xw_gl_shell','roll']});
-  gesture(gl,'wyvern_fire',174,gunKeys(g,174,86,1.25),{active:[86,103],hit:{coef:2.5,type:'shot',shape:{from:1.85,to:3.6,radius:.62},shell:true,stop:8},sound:[86,'xw_shell_heavy']});
-  gesture(gl,'reload',91,[{t:24,hip:shift(g,1),grip:[g.grip[0],g.grip[1]+.06,g.grip[2]-.05]}, {t:53,hip:shift(g,1),grip:[g.grip[0],g.grip[1]+.045,g.grip[2]-.07]}, {t:73,hip:shift(g,.5)}],{active:[53,54],sound:[53,'xw_reload']});
-  gesture(gl,'guard',36,[{t:9,...gl.fam.stances.guard.ctl},{t:28,...gl.fam.stances.guard.ctl}],{guard:true});
-  reuse(gl,'hop','hop',30,{dodge:true});
-  reuse(gl,'backstep','backstep',38,{dodge:true});
-  reuse(gl,'draw','draw',42,{sound:'hb_draw_01'});
-  reuse(gl,'sheathe','sheathe',46,{sound:'hb_sheathe_01'});
   for(const heavy of [false,true]){
     const id=heavy?'heavy_bowgun':'light_bowgun', len=heavy?1.05:.78;
     const k=kit(id,'long_lance',{from:.20,to:len,radius:.065,maxTurn:900},{primary:'R',second:'along',along:.28,wrist:[0,155]});

@@ -218,6 +218,78 @@ describe('simulation を通した動き', () => {
     expect(s.player.extraWeapon!.loaded).toBe(3);
   });
 
+  it('銃槍（v0.83.0。D-183）: 砲撃の反動で、向きを変えずに後ろへ 0.28m 滑る。大砲撃は 1.1m 滑る', () => {
+    const s = sim('gunlance', 1.6);
+    const gap = (): number => s.monsters[0]!.pos.z - s.player.pos.z;
+    const g0 = gap(), x0 = s.player.pos.x;
+    run(s, 1, () => press(Btn.Sub));
+    // 撃つ tick（18）までは動かない
+    run(s, 16);
+    expect(gap()).toBeCloseTo(g0, 5);
+    settle(s);
+    expect(gap() - g0).toBeCloseTo(0.28, 2);
+    expect(s.player.pos.x).toBeCloseTo(x0, 5);
+    expect(s.player.yaw).toBe(0);
+    const g1 = gap();
+    const guard = (n: number, pressed = 0): SimEvent[] => run(s, n, (i) => frame({ held: Btn.Special, pressed: i === 0 ? pressed : 0 }));
+    const evs = [...guard(12), ...guard(1, Btn.Combo), ...guard(200)];
+    expect(started(evs)).toEqual(['wyvern_fire']);
+    expect(gap() - g1).toBeCloseTo(1.1, 2);
+    // 下がった分だけ離れても、大砲撃（届く所 1.85〜3.6m）は当たっている
+    expect(hits(evs)).toHaveLength(1);
+  });
+
+  it('銃槍（v0.83.0）: 斬り上げ（同時押し）の後の副は、上方砲撃。砲弾を 1 つ使う決まった力の命中で、空なら装填になる。続けて副で、もう 1 度上へ撃てる', () => {
+    const fam = content.families.get('gunlance')!;
+    expect(fam.cancelNames?.xw_gl_shell_up).toBe('player.gunlance.shell_up');
+    expect(fam.cancelButtons?.xw_gl_shell_up).toBe('sub');
+    const up = content.actions.get('player.gunlance.uppercut')!, shellUp = content.actions.get('player.gunlance.shell_up')!;
+    expect(up.cancelWindows.flatMap((w) => w.into)).toEqual(['xw_gl_thrust', 'xw_gl_shell_up', 'roll']);
+    expect(shellUp.cancelWindows.flatMap((w) => w.into)).toContain('xw_gl_shell_up');
+    const s = sim('gunlance', 1.5);
+    const cancelAt = up.cancelWindows[0]!.from;
+    const evs = [...run(s, 1, () => press(Btn.Combo)), ...run(s, cancelAt), ...run(s, 1, () => press(Btn.Sub)), ...settle(s)];
+    expect(started(evs)).toEqual(['uppercut', 'shell_up']);
+    expect(s.player.extraWeapon!.loaded).toBe(2);
+    expect(sounds(evs)).toContain('xw_shell');
+    // 状態の決まり: 上方砲撃も砲弾を使い、空なら装填
+    const st = makeExtraWeapon('gunlance')!;
+    commit(st, 'shell_up');
+    expect(st.loaded).toBe(2);
+    st.loaded = 0;
+    expect(resolveExtra(st, 'player.gunlance.shell_up')).toBe('player.gunlance.reload');
+  });
+
+  it('銃槍（v0.83.0）の動き: 斬り上げは穂先を下から頭の上まで振り上げる。上方砲撃は斜め上へ、砲撃は正面へ撃ち、撃った後に銃口が跳ねる。装填は穂先を立てる。大砲撃は腰を深く落として溜める', () => {
+    const track = (id: string) => content.tracks.get(content.actions.get(`player.gunlance.${id}`)!.weaponTrack!)!;
+    const dirY = (id: string, t: number): number => track(id).keys.find((k) => k.t === t)!.dir[1];
+    const up = content.actions.get('player.gunlance.uppercut')!;
+    // 斬り上げ: 引いた時は穂先が下（6）、当たりの終わり（22）には、ほぼ真上
+    expect(dirY('uppercut', 6)).toBeLessThan(-0.2);
+    expect(dirY('uppercut', 22)).toBeGreaterThan(0.8);
+    expect(up.hitWindows[0]!.damageType).toBe('cut');
+    expect([up.hitWindows[0]!.from, up.hitWindows[0]!.to]).toEqual([13, 22]);
+    // 砲撃: 撃つ時（18）は水平、反動（23）で上へ跳ねる。上方砲撃: 撃つ時（20）は 40〜55° 上
+    expect(Math.abs(dirY('shell', 18))).toBeLessThan(0.05);
+    expect(dirY('shell', 23)).toBeGreaterThan(0.1);
+    const upAngle = (Math.asin(dirY('shell_up', 20)) * 180) / Math.PI;
+    expect(upAngle).toBeGreaterThan(40);
+    expect(upAngle).toBeLessThan(55);
+    // 装填: 込める時（53）は、穂先が 55° より上
+    expect(dirY('reload', 53)).toBeGreaterThan(0.8);
+    // 大砲撃: 溜めの間（30〜86）、腰は構えより 0.12m 以上低く、銃口は水平
+    const wf = WEAPON_MOTIONS.xw_gunlance_wyvern_fire!, idleHip = WEAPON_STANCES.gunlance!.idle!.ctl.hip![1]!;
+    const hipKeys = wf.ch.hip!.filter((k) => k[0]! >= 30 && k[0]! <= 86);
+    expect(hipKeys.length).toBeGreaterThanOrEqual(3);
+    for (const k of hipKeys) expect(k[2]!).toBeLessThanOrEqual(idleHip - 0.12);
+    expect(Math.abs(dirY('wyvern_fire', 86))).toBeLessThan(0.05);
+    // 反動で滑る曲線は、負（向いている方の逆）。撃つ tick までは 0
+    const curve = (id: string) => content.curves.get(id)!.keys;
+    expect(curve('xw_gunlance_shell').at(-1)![1]).toBeCloseTo(-0.28, 5);
+    expect(curve('xw_gunlance_shell').filter((k) => k[0]! <= 17).every((k) => k[1] === 0)).toBe(true);
+    expect(curve('xw_gunlance_wyvern_fire').at(-1)![1]).toBeCloseTo(-1.1, 5);
+  });
+
   it('軽弩: 主で 1 発射つと、弾（round）が銃口から出て標的に当たり、込めた弾が 1 つ減る。空になると主は装填になる', () => {
     const s = sim('light_bowgun', 6);
     const n = s.player.extraWeapon!.loaded;
