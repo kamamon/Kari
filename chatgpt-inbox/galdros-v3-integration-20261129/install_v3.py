@@ -42,8 +42,8 @@ if bad:
     raise SystemExit("action clip duration mismatch: " + repr(bad))
 
 def replace(s, old, new):
-    if s.count(old) == 1: return s.replace(old, new, 1)
     if s.count(new) == 1: return s
+    if s.count(old) == 1: return s.replace(old, new, 1)
     raise SystemExit("source anchor changed; review manually: " + old[:150])
 view = root/"src/render/view.ts"
 app = root/"src/app.ts"
