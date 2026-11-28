@@ -1,7 +1,7 @@
-name: Borgam preview only (not a release)
+name: Borgam V2 preview only (not a release)
 on:
   push:
-    branches: ['chatgpt/borgam-screen-20261129']
+    branches: ['chatgpt/borgam-v2-screen-20261129']
 permissions:
   contents: read
 jobs:
@@ -15,17 +15,17 @@ jobs:
           node-version-file: '.nvmrc'
           cache: npm
       - run: npm ci
-      - name: Rebuild actual V1 GLBs
+      - name: Rebuild actual V2 GLBs
         run: |
           python3 -m venv /tmp/borgam-preview-venv
           /tmp/borgam-preview-venv/bin/pip install -r tools/frostald/requirements.txt
           mkdir -p public/assets/models/monsters/borgam_preview
-          OPENBLAS_NUM_THREADS=1 /tmp/borgam-preview-venv/bin/python chatgpt-inbox/borgam-screen-20261129/source/build_borgam.py --quality game --out public/assets/models/monsters/borgam_preview
-          OPENBLAS_NUM_THREADS=1 /tmp/borgam-preview-venv/bin/python chatgpt-inbox/borgam-screen-20261129/source/build_borgam.py --quality master --out public/assets/models/monsters/borgam_preview
+          OPENBLAS_NUM_THREADS=1 /tmp/borgam-preview-venv/bin/python chatgpt-inbox/borgam-v2-screen-20261129/source/build_borgam.py --quality game --out public/assets/models/monsters/borgam_preview
+          OPENBLAS_NUM_THREADS=1 /tmp/borgam-preview-venv/bin/python chatgpt-inbox/borgam-v2-screen-20261129/source/build_borgam.py --quality master --out public/assets/models/monsters/borgam_preview
       - name: Capture actual Kari forest renderer
-        run: node chatgpt-inbox/borgam-screen-20261129/capture.mjs
+        run: node chatgpt-inbox/borgam-v2-screen-20261129/capture.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: borgam-v1-game-screen
-          path: tools/out/borgam-screen/
+          name: borgam-v2-game-screen
+          path: tools/out/borgam-v2-screen/

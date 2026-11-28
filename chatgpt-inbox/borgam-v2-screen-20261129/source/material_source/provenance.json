@@ -1,0 +1,371 @@
+{
+  "fur_dark": {
+    "file": "fur_dark.webp",
+    "source": "雷晶を帯びた巨獣ボルガム.png",
+    "source_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087",
+    "source_boxes": [
+      [
+        1150,
+        590,
+        1260,
+        755
+      ],
+      [
+        310,
+        495,
+        391,
+        590
+      ],
+      [
+        1190,
+        555,
+        1280,
+        645
+      ],
+      [
+        1155,
+        639,
+        1233,
+        722
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      512,
+      512
+    ],
+    "layout": "2x2 individual directional fur patches",
+    "sha256": "e08ac7e016e73a7c31a382b50509d4f08693eef682ad2a482ebc7c7ccadcff13"
+  },
+  "fur_mane": {
+    "file": "fur_mane.webp",
+    "source": "雷晶を帯びた巨獣ボルガム.png",
+    "source_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087",
+    "source_boxes": [
+      [
+        603,
+        171,
+        750,
+        249
+      ],
+      [
+        507,
+        278,
+        592,
+        337
+      ],
+      [
+        604,
+        590,
+        691,
+        657
+      ],
+      [
+        583,
+        140,
+        646,
+        202
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      512,
+      512
+    ],
+    "layout": "2x2 individual directional fur patches",
+    "sha256": "726daed70fdad355f0896376acf31979ededf21bfddb3b0a371f3778eb9b1931"
+  },
+  "rock": {
+    "file": "rock.webp",
+    "source": "雷晶を帯びた巨獣ボルガム.png",
+    "source_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087",
+    "source_boxes": [
+      [
+        1095,
+        347,
+        1160,
+        403
+      ],
+      [
+        1013,
+        636,
+        1045,
+        677
+      ],
+      [
+        1207,
+        427,
+        1246,
+        469
+      ],
+      [
+        1116,
+        335,
+        1153,
+        370
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      512,
+      512
+    ],
+    "layout": "mineral crust",
+    "sha256": "8b992ec08defca5f1bb862cb918298a3eb2177492e88cece1040e11f1a559b88"
+  },
+  "crystal": {
+    "file": "crystal.webp",
+    "source": "雷晶を帯びた巨獣ボルガム.png",
+    "source_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087",
+    "source_boxes": [
+      [
+        896,
+        52,
+        932,
+        117
+      ],
+      [
+        872,
+        478,
+        923,
+        532
+      ],
+      [
+        1021,
+        384,
+        1051,
+        428
+      ],
+      [
+        770,
+        78,
+        797,
+        108
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      512,
+      512
+    ],
+    "layout": "amber facet patches, blue arcs removed",
+    "sha256": "e314991ecadcd46a5fa9209c87d09ed448699ff783d3b947c0f16d394652e245"
+  },
+  "skin": {
+    "file": "skin.webp",
+    "source": "雷晶を纏う咆哮の魔獣ボルガム.png",
+    "source_sha256": "a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "source_boxes": [
+      [
+        440,
+        308,
+        478,
+        334
+      ],
+      [
+        428,
+        389,
+        483,
+        449
+      ],
+      [
+        478,
+        398,
+        526,
+        452
+      ],
+      [
+        395,
+        752,
+        443,
+        777
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      512,
+      512
+    ],
+    "layout": "2x2 brow / muzzle / cheek / chin",
+    "sha256": "657eeeb3c72ccfa1484416e9ad9e2dd7dea5cf21d6072c866180933c145139ba"
+  },
+  "arm_skin": {
+    "file": "arm_skin.webp",
+    "source": "雷晶を帯びた巨獣ボルガム.png",
+    "source_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087",
+    "source_boxes": [
+      [
+        488,
+        815,
+        543,
+        861
+      ],
+      [
+        565,
+        814,
+        620,
+        862
+      ],
+      [
+        679,
+        826,
+        738,
+        870
+      ],
+      [
+        722,
+        866,
+        776,
+        904
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      512,
+      512
+    ],
+    "layout": "knuckle scales",
+    "sha256": "4f22a66b1698cd45d15017b98111e7b226890afd05c31109d20724e27fae6e4f"
+  },
+  "claw": {
+    "file": "claw.webp",
+    "source": "雷晶を帯びた巨獣ボルガム.png",
+    "source_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087",
+    "source_boxes": [
+      [
+        466,
+        905,
+        489,
+        945
+      ],
+      [
+        705,
+        907,
+        727,
+        950
+      ],
+      [
+        423,
+        915,
+        437,
+        945
+      ],
+      [
+        1222,
+        845,
+        1239,
+        868
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      384,
+      384
+    ],
+    "layout": "four ivory-brown claw patches",
+    "sha256": "be908992cfa762234e13030717eedcb236d00957c313ff4d41c0f6546d6962fd"
+  },
+  "ivory": {
+    "file": "ivory.webp",
+    "source": "雷晶を纏う咆哮の魔獣ボルガム.png",
+    "source_sha256": "a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "source_boxes": [
+      [
+        333,
+        609,
+        356,
+        680
+      ],
+      [
+        346,
+        680,
+        366,
+        733
+      ],
+      [
+        516,
+        620,
+        540,
+        680
+      ],
+      [
+        533,
+        706,
+        549,
+        756
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      384,
+      384
+    ],
+    "layout": "four real longitudinal saber ivory patches",
+    "sha256": "5d4d46ed1512362b3ffb6d3606775af7515d42aae607b82ee5bb4206f2180036"
+  },
+  "mouth": {
+    "file": "mouth.webp",
+    "source": "雷晶を纏う咆哮の魔獣ボルガム.png",
+    "source_sha256": "a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "source_boxes": [
+      [
+        456,
+        593,
+        490,
+        641
+      ],
+      [
+        442,
+        638,
+        478,
+        681
+      ],
+      [
+        441,
+        584,
+        470,
+        613
+      ],
+      [
+        450,
+        657,
+        473,
+        681
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      384,
+      384
+    ],
+    "layout": "wet tongue and gum",
+    "sha256": "78b71621e950df88d991e41bfa038643a0c02bbd884268b11ba43f60c9fc5a8b"
+  }
+}
