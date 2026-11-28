@@ -38,7 +38,8 @@ import { DummyRig, type MonsterRig } from './monsterRig';
 import { MOTION_STYLE, blendPose, climbPose, clipPose, deadPose, dropPose, emptyPose, guardPose, hurtPose, landPose, locomotionPose, vaultPose, type BodyPose } from './poses';
 import { TOOL_TRACKS, fishLineAt, toolHoldAt } from './toolMotion';
 import { gatheringCatalog } from '../data/fieldGathering';
-import { HunterAnimator, applySolved, canSolve, playerContactFrame, playerRenderTick, stowOffhand, type AnimState } from './hunterAnim';
+import { HunterAnimator, applySolved, canSolve, playerContactFrame, playerRenderTick, stowOffhand, type AnimState, type HoldStance } from './hunterAnim';
+import { isBowgun } from '../game/extraWeapons';
 import type { Solved } from './bodySolve';
 import { GroundedLocomotion, freeStride } from './contactLocomotion';
 import { groundedHeavyAttack } from './heavyBodyMotion';
@@ -775,6 +776,13 @@ export class GameView {
       if (p.drawn) {
         weapon = ready;
         st = { kind: 'idle' };
+        // 構えたままの姿（v0.85.0）: 響笛の演奏の構え、重弩の据え構え、軽弩・重弩の狙い
+        const x = p.extraWeapon;
+        const hold: HoldStance | null = x?.recital ? 'recital' : x?.brace ? 'brace' : isBowgun(x) && p.aim ? 'aim' : null;
+        if (hold && WEAPON_STANCES[fam.id]?.[hold]) {
+          st = { kind: 'hold', stance: hold };
+          key = `hold:${hold}`;
+        }
       }
     }
     // 拠点の採集は既存狩場クリップを描画専用で再生。戦闘判定・道具消費には触らない。

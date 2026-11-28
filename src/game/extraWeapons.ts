@@ -12,7 +12,12 @@ export type ExtraFamily = (typeof EXTRA_FAMILIES)[number];
 export const AMMO_NAMES = ['通常弾', '貫通弾', '散弾'] as const;
 /** 1 度に込められる数（種類ごと）と、出発の時に持っている数（込めた分を含む） */
 const AMMO_CAPACITY: Record<'light_bowgun' | 'heavy_bowgun', readonly number[]> = { light_bowgun: [6, 3, 4], heavy_bowgun: [5, 4, 3] };
-const AMMO_STOCK: Record<'light_bowgun' | 'heavy_bowgun', readonly number[]> = { light_bowgun: [60, 30, 24], heavy_bowgun: [48, 30, 20] };
+const AMMO_STOCK: Record<'light_bowgun' | 'heavy_bowgun', readonly number[]> = { light_bowgun: [0, 30, 24], heavy_bowgun: [0, 30, 20] };
+/**
+ * 予備の数に限りの無い弾（v0.85.0。D-186）: 通常弾は、何度でも込められる（2G の Lv1 通常弾と同じ）。
+ * 狩りの通しの検査で、軽弩の通常弾 66 発では、初級のガルドロス（体力 1800）を狩り切れないことが分かった
+ */
+export const AMMO_UNLIMITED: readonly boolean[] = [true, false, false];
 /** 銃槍の砲弾の数と、大砲撃の後の冷却（tick） */
 export const SHELL_CAPACITY = 3;
 export const BIG_SHELL_COOLDOWN_TICKS = 60 * 75;
@@ -52,7 +57,7 @@ export function makeExtraWeapon(id: string): ExtraWeaponState | null {
   const family = id as ExtraFamily;
   const s: ExtraWeaponState = { family, loaded: 0, ammo: 0, loadedKind: 0, reserve: [0, 0, 0], cooldown: 0, recital: false, notes: [], buff: 0, buffKind: 'none', brace: false };
   s.loaded = capacity(s);
-  if (family === 'light_bowgun' || family === 'heavy_bowgun') s.reserve = AMMO_STOCK[family].map((n, i) => (i === 0 ? n - s.loaded : n));
+  if (family === 'light_bowgun' || family === 'heavy_bowgun') s.reserve = AMMO_STOCK[family].slice();
   return s;
 }
 
@@ -87,6 +92,8 @@ export function resolveExtra(s: ExtraWeaponState | null | undefined, id: string)
   if (isBowgun(s) && (key === 'fire' || key === 'rapid_fire')) {
     if (s.loaded === 0 || s.loadedKind !== s.ammo) return to('reload');
     if (key === 'rapid_fire' && s.ammo !== 0) return to('fire');
+    // 据え構えからの射撃（v0.85.0。重弩）: 低い姿のまま射つ動きへ替える（弾・威力の決まりは同じ）
+    if (key === 'fire' && s.brace && s.family === 'heavy_bowgun') return to('fire_braced');
   }
   return id;
 }
@@ -171,14 +178,15 @@ export function extraEvent(s: ExtraWeaponState | null | undefined, run: ActionRu
   else if (key === 'reload') {
     // 選び直していたら、込めてあった弾を予備へ戻してから込める（弾は増えも減りもしない）
     if (s.loadedKind !== s.ammo) {
-      s.reserve[s.loadedKind] = (s.reserve[s.loadedKind] ?? 0) + s.loaded;
+      if (!AMMO_UNLIMITED[s.loadedKind]) s.reserve[s.loadedKind] = (s.reserve[s.loadedKind] ?? 0) + s.loaded;
       s.loaded = 0;
       s.loadedKind = s.ammo;
     }
-    const take = Math.max(0, Math.min(capacity(s) - s.loaded, s.reserve[s.ammo] ?? 0));
+    const room = capacity(s) - s.loaded;
+    const take = AMMO_UNLIMITED[s.ammo] ? room : Math.max(0, Math.min(room, s.reserve[s.ammo] ?? 0));
     s.loaded += take;
-    s.reserve[s.ammo] = (s.reserve[s.ammo] ?? 0) - take;
-  } else if (key === 'fire' || key === 'rapid_fire') {
+    if (!AMMO_UNLIMITED[s.ammo]) s.reserve[s.ammo] = (s.reserve[s.ammo] ?? 0) - take;
+  } else if (key === 'fire' || key === 'fire_braced' || key === 'rapid_fire') {
     // 速射は 3 つ射って、弾は 1 つ
     run.extraAllowed = s.loaded > 0 && s.loadedKind === s.ammo;
     if (run.extraAllowed) {
@@ -197,5 +205,5 @@ export function extraText(s: ExtraWeaponState): string {
     return (s.recital ? `演奏 ${s.notes.join('・') || '―'}` : '演奏待ち') + buff;
   }
   if (s.family === 'gunlance') return `砲弾 ${s.loaded}/${capacity(s)} / ${s.cooldown ? `冷却 ${Math.ceil(s.cooldown / 60)}秒` : '大砲撃可'}`;
-  return `${AMMO_NAMES[s.ammo]} ${s.loadedKind === s.ammo ? s.loaded : 0}/${capacity(s)} / 予備 ${s.reserve[s.ammo] ?? 0}${s.brace ? ' / 据え構え' : ''}`;
+  return `${AMMO_NAMES[s.ammo]} ${s.loadedKind === s.ammo ? s.loaded : 0}/${capacity(s)} / 予備 ${AMMO_UNLIMITED[s.ammo] ? '∞' : s.reserve[s.ammo] ?? 0}${s.brace ? ' / 据え構え' : ''}`;
 }

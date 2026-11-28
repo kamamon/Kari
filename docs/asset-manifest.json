@@ -132,6 +132,7 @@
         "xw_light_bowgun_sheathe",
         "xw_light_bowgun_draw",
         "xw_heavy_bowgun_fire",
+        "xw_heavy_bowgun_fire_braced",
         "xw_heavy_bowgun_charge_stance",
         "xw_heavy_bowgun_reload",
         "xw_heavy_bowgun_dodge",

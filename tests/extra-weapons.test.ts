@@ -6,6 +6,7 @@ import { newRun } from '../src/game/action';
 import type { SimEvent } from '../src/game/events';
 import { BIG_SHELL_COOLDOWN_TICKS, BRACE_SHOT_SCALE, EXTRA_FAMILIES, HORN_ATTACK_SCALE, HORN_BUFF_TICKS, changeAmmo, extraEvent, extraText, makeExtraWeapon, resolveExtra, tickExtra, type ExtraWeaponState } from '../src/game/extraWeapons';
 import { Simulation, roundDistanceScale } from '../src/game/sim';
+import { canSolve } from '../src/render/hunterAnim';
 import { useMotionSet } from '../src/render/motionSet';
 import { WEAPON_MOTIONS, WEAPON_STANCES } from '../src/render/weaponClipSpecs';
 import { Btn, baseOptions, frame, loadContent, placeInFrontOfHead, press, run } from './helpers';
@@ -125,14 +126,27 @@ describe('状態の決まり（src/game/extraWeapons.ts）', () => {
     expect(s.loaded).toBe(n - 1);
     extraEvent(s, r, t);
     expect(s.loaded).toBe(n - 1);
-    const total = s.loaded + s.reserve.reduce((a, b) => a + b, 0);
+    // v0.85.0（D-186）: 通常弾は、予備の数に限りが無い（2G の Lv1 通常弾と同じ）。貫通弾・散弾は、数が決まっている
+    expect(extraText(s)).toBe('通常弾 5/6 / 予備 ∞');
+    expect(s.reserve).toEqual([0, 30, 24]);
     changeAmmo(s, 1);
     expect(resolveExtra(s, 'player.light_bowgun.fire')).toBe('player.light_bowgun.reload');
     commit(s, 'reload');
     expect(s.loadedKind).toBe(1);
-    expect(s.loaded + s.reserve.reduce((a, b) => a + b, 0)).toBe(total);
+    // 込めてあった通常弾は、予備へ戻さない（数えていない）。貫通弾は、込めた分だけ予備が減る
+    expect([s.loaded, s.reserve]).toEqual([3, [0, 27, 24]]);
     expect(resolveExtra(s, 'player.light_bowgun.rapid_fire')).toBe('player.light_bowgun.fire');
     expect(extraText(s)).toBe('貫通弾 3/3 / 予備 27');
+    // 通常弾へ戻すと、込めてあった貫通弾は予備へ戻り、通常弾は何度でも込められる
+    changeAmmo(s, -1);
+    commit(s, 'reload');
+    expect([s.loadedKind, s.loaded, s.reserve]).toEqual([0, 6, [0, 30, 24]]);
+    for (let i = 0; i < 40; i++) {
+      commit(s, 'fire');
+      if (s.loaded === 0) commit(s, 'reload');
+    }
+    expect(s.loaded).toBeGreaterThan(0);
+    expect(s.reserve).toEqual([0, 30, 24]);
   });
 
   it('演奏の構えで音を 1・2・3 と並べると攻撃、2・3・1 で持久。納刀で構えが解け、力尽きると効き目も消える', () => {
@@ -168,6 +182,7 @@ describe('状態の決まり（src/game/extraWeapons.ts）', () => {
 describe('simulation を通した動き', () => {
   it('響笛: 主の左振りが当たり、主をもう 1 度で右振り（打ち下ろし）へつながる。旋律「攻撃」の間は、同じ技の威力が 1.12 倍', () => {
     const s = sim('hunting_horn', 0.9);
+    const edge0 = s.player.edge;
     const first = [...run(s, 1, () => press(Btn.Main)), ...run(s, 44), ...run(s, 1, () => press(Btn.Main)), ...settle(s)];
     expect(started(first)).toEqual(['swing_left', 'swing_right']);
     const plain = hits(first).find((h) => h.actionId.endsWith('swing_left'))!;
@@ -180,9 +195,14 @@ describe('simulation を通した動き', () => {
     expect(hits(play)).toEqual([]);
     expect(s.player.extraWeapon).toMatchObject({ recital: true, buffKind: 'attack', notes: [] });
     // 構えを解いて、もう 1 度振る
-    const again = [...run(s, 1, () => press(Btn.Special)), ...settle(s), ...run(s, 1, () => press(Btn.Main)), ...settle(s)];
+    const exit = [...run(s, 1, () => press(Btn.Special)), ...settle(s)];
+    // ぶん回しは踏み込む（v0.85.0）ので、1 度目と同じ所・同じ打面の状態へ戻してから、もう 1 度振る（同じ部位に当てて比べる）
+    placeInFrontOfHead(s, 0.9);
+    s.player.edge = edge0;
+    const again = [...exit, ...run(s, 1, () => press(Btn.Main)), ...settle(s)];
     expect(started(again)).toEqual(['recital_exit', 'swing_left']);
     const buffed = hits(again).find((h) => h.actionId.endsWith('swing_left'))!;
+    expect(buffed.partId).toBe(plain.partId);
     expect(buffed.damage / plain.damage).toBeCloseTo(HORN_ATTACK_SCALE, 1);
   });
 
@@ -381,6 +401,109 @@ describe('simulation を通した動き', () => {
     };
     expect(walk(true) / walk(false)).toBeCloseTo(0.55, 1);
     expect([roundDistanceScale(3), roundDistanceScale(12), roundDistanceScale(24), roundDistanceScale(60)]).toEqual([1, 1, 0.5, 0.35]);
+  });
+
+  it('響笛（v0.85.0。D-185）の動き: ぶん回しは、頭の上へ担ぎ上げてから振り下ろし、左は左下・右は右下へ抜ける。踏み込む。柄の突きは前へ', () => {
+    const track = (id: string) => content.tracks.get(content.actions.get(`player.hunting_horn.${id}`)!.weaponTrack!)!;
+    const dirAt = (id: string, t: number) => track(id).keys.find((k) => k.t === t)!.dir;
+    // 担ぎ上げた所（左 13・右 16）は、笛がほぼ真上〜後ろ。振り抜いた所（左 31・右 35）は、下を向く
+    expect(dirAt('swing_left', 13)[1]).toBeGreaterThan(0.7);
+    expect(dirAt('swing_right', 16)[1]).toBeGreaterThan(0.7);
+    expect(dirAt('swing_left', 31)[1]).toBeLessThan(-0.2);
+    expect(dirAt('swing_right', 35)[1]).toBeLessThan(-0.2);
+    // 左ぶん回しは左（+X）へ、右ぶん回しは右（-X）へ抜ける
+    expect(dirAt('swing_left', 31)[0]).toBeGreaterThan(0.3);
+    expect(dirAt('swing_right', 35)[0]).toBeLessThan(-0.3);
+    // 踏み込み: 左 0.32m・右 0.26m 進む
+    const curve = (id: string) => content.curves.get(id)!.keys.at(-1)![1];
+    expect(curve('xw_hunting_horn_swing_left')).toBeCloseTo(0.32, 5);
+    expect(curve('xw_hunting_horn_swing_right')).toBeCloseTo(0.26, 5);
+    // 当たり・係数・連係は、これまでと同じ
+    const left = content.actions.get('player.hunting_horn.swing_left')!, right = content.actions.get('player.hunting_horn.swing_right')!;
+    expect([left.durationTicks, left.hitWindows[0]!.damageCoefficient, left.hitWindows[0]!.damageType]).toEqual([56, 0.32, 'blunt']);
+    expect([right.durationTicks, right.hitWindows[0]!.damageCoefficient]).toEqual([64, 0.34]);
+    expect(left.cancelWindows.flatMap((w) => w.into)).toEqual(['xw_hh_right', 'xw_hh_slam', 'roll']);
+    // 柄の突き: 突き出した所（17）で、笛は前（+Z）を向く
+    expect(dirAt('poke', 14)[2]).toBeGreaterThan(0.8);
+  });
+
+  it('演奏の構え・狙い・据え構え（v0.85.0）: 構えたままの姿（hold）を、その系統だけが持つ。音の動きは、演奏の構えから始まって構えへ戻る', () => {
+    const ST = WEAPON_STANCES;
+    expect(ST.hunting_horn!.recital).toBeDefined();
+    expect([ST.light_bowgun!.aim, ST.heavy_bowgun!.aim, ST.heavy_bowgun!.brace].every(Boolean)).toBe(true);
+    expect([ST.light_bowgun!.brace, ST.gunlance!.aim, ST.gunlance!.recital, ST.hunting_horn!.aim].every((x) => x === undefined)).toBe(true);
+    expect(canSolve('hunting_horn', { kind: 'hold', stance: 'recital' })).toBe(true);
+    expect(canSolve('heavy_bowgun', { kind: 'hold', stance: 'brace' })).toBe(true);
+    expect(canSolve('light_bowgun', { kind: 'hold', stance: 'aim' })).toBe(true);
+    expect(canSolve('light_bowgun', { kind: 'hold', stance: 'brace' })).toBe(false);
+    expect(canSolve('gunlance', { kind: 'hold', stance: 'aim' })).toBe(false);
+    // 演奏の構え: 笛は、ほぼ真上を向く（胸の座標）。立ちの構えより立っている
+    const rec = ST.hunting_horn!.recital!.ctl, idle = ST.hunting_horn!.idle.ctl;
+    expect(rec.dir![1]!).toBeGreaterThan(0.9);
+    expect(rec.dir![1]!).toBeGreaterThan(idle.dir![1]! + 0.1);
+    for (const n of [1, 2, 3]) {
+      const m = WEAPON_MOTIONS[`xw_hunting_horn_play_note${n}`]!;
+      expect(m.base.grip, `音 ${n} の始まり`).toEqual(rec.grip);
+      expect(m.ch.grip!.at(-1)!.slice(1), `音 ${n} の終わり`).toEqual(rec.grip);
+    }
+    // 構えに入る動きは構えで終わり、解く動きは構えから始まる
+    expect(WEAPON_MOTIONS.xw_hunting_horn_recital_enter!.ch.grip!.at(-1)!.slice(1)).toEqual(rec.grip);
+    expect(WEAPON_MOTIONS.xw_hunting_horn_recital_exit!.base.grip).toEqual(rec.grip);
+    // 音 1 は左へ・音 2 は右へ傾け、音 3 は持ち上げる（3 つの音の姿が違う）
+    const peak = (n: number, t: number) => WEAPON_MOTIONS[`xw_hunting_horn_play_note${n}`]!.ch;
+    const dx = (n: number, t: number): number => peak(n, t).dir!.find((k) => k[0] === t)![1]!;
+    expect(dx(1, 28)).toBeGreaterThan(rec.dir![0]! + 0.2);
+    expect(dx(2, 30)).toBeLessThan(rec.dir![0]! - 0.2);
+    expect(peak(3, 32).grip!.find((k) => k[0] === 32)![2]!).toBeGreaterThan(rec.grip![1]! + 0.08);
+    // 据え構え: 腰が、立ちより 0.15m 以上低い
+    expect(ST.heavy_bowgun!.brace!.ctl.hip![1]!).toBeLessThan(ST.heavy_bowgun!.idle.ctl.hip![1]! - 0.15);
+  });
+
+  it('軽弩・重弩（v0.85.0。D-186）の動き: 射つと銃口が跳ねる（重弩のほうが大きい）。重弩は反動で 0.12m 滑り、軽弩は滑らない。速射は 1 発ごとに銃口が上がる', () => {
+    const dirY = (fam: string, id: string, t: number): number => content.tracks.get(content.actions.get(`player.${fam}.${id}`)!.weaponTrack!)!.keys.find((k) => k.t === t)!.dir[1];
+    const lightKick = dirY('light_bowgun', 'fire', 17) - dirY('light_bowgun', 'fire', 13);
+    const heavyKick = dirY('heavy_bowgun', 'fire', 28) - dirY('heavy_bowgun', 'fire', 23);
+    expect(lightKick).toBeGreaterThan(0.1);
+    expect(heavyKick).toBeGreaterThan(lightKick);
+    expect(dirY('light_bowgun', 'rapid_fire', 45)).toBeGreaterThan(dirY('light_bowgun', 'rapid_fire', 31));
+    expect(dirY('light_bowgun', 'rapid_fire', 31)).toBeGreaterThan(dirY('light_bowgun', 'rapid_fire', 17));
+    expect(content.curves.get('xw_heavy_bowgun_fire')!.keys.at(-1)![1]).toBeCloseTo(-0.12, 5);
+    expect(content.actions.get('player.light_bowgun.fire')!.rootMotion.mode).toBe('none');
+    // 装填: 軽弩は銃口を上へ立て、重弩は下げる
+    expect(dirY('light_bowgun', 'reload', 40)).toBeGreaterThan(0.5);
+    expect(dirY('heavy_bowgun', 'reload', 62)).toBeLessThan(-0.3);
+    // simulation: 重弩の射撃で、向きを変えずに後ろへ 0.12m
+    const s = sim('heavy_bowgun', 8);
+    const z0 = s.player.pos.z;
+    const evs = [...run(s, 1, () => press(Btn.Main)), ...settle(s)];
+    expect(started(evs)).toEqual(['fire']);
+    expect(z0 - s.player.pos.z).toBeCloseTo(0.12, 2);
+    expect(s.player.yaw).toBe(0);
+  });
+
+  it('重弩（v0.85.0）: 据え構えの次の射撃は、低い姿のまま射つ動き（fire_braced）で、1.12 倍。滑らない。向きを入れた回避は、ほかの武器と同じ前転（短い身かわしは、入力なしの回避）', () => {
+    const fam = content.families.get('heavy_bowgun')!;
+    expect(fam.actions.dodge).toBeUndefined();
+    expect(fam.actions.dodgeIdle).toBe('player.heavy_bowgun.dodge');
+    const s = sim('heavy_bowgun', 8);
+    const plain = hits([...run(s, 1, () => press(Btn.Main)), ...settle(s)])[0]!;
+    placeInFrontOfHead(s, 8);
+    const z0 = s.player.pos.z;
+    const evs = [...run(s, 1, () => press(Btn.Combo)), ...settle(s), ...run(s, 1, () => press(Btn.Main)), ...settle(s)];
+    expect(started(evs)).toEqual(['charge_stance', 'fire_braced']);
+    expect(hits(evs)[0]!.damage / plain.damage).toBeCloseTo(BRACE_SHOT_SCALE, 1);
+    expect(s.player.extraWeapon!.brace).toBe(false);
+    expect(s.player.pos.z).toBeCloseTo(z0, 5);
+    // 向きを入れた回避は前転、入れなければ短い身かわし
+    const roll = [...run(s, 1, () => frame({ pressed: Btn.Dodge, held: Btn.Dodge, moveX: 1 })), ...settle(s)];
+    expect(started(roll)).toEqual(['roll']);
+    const hop = [...run(s, 1, () => press(Btn.Dodge)), ...settle(s)];
+    expect(started(hop)).toEqual(['dodge']);
+    // 状態の決まり: 据え構えの間だけ、射撃が fire_braced へ替わる（軽弩は替わらない）
+    const st = makeExtraWeapon('heavy_bowgun')!;
+    expect(resolveExtra(st, 'player.heavy_bowgun.fire')).toBe('player.heavy_bowgun.fire');
+    st.brace = true;
+    expect(resolveExtra(st, 'player.heavy_bowgun.fire')).toBe('player.heavy_bowgun.fire_braced');
   });
 
   it('同じ入力なら、4 系統とも同じ結果になる（状態は入力と tick だけで決まる）', () => {

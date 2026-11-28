@@ -27,7 +27,10 @@ export type AnimState =
   /** 抜刀して構えている（立ち・歩き） */
   | { kind: 'idle' }
   /** 防御。blend 0 = 構え、1 = 防御姿勢。shake は受けた直後の揺れ（0〜1） */
-  | { kind: 'guard'; blend: number; shake: number };
+  | { kind: 'guard'; blend: number; shake: number }
+  /** 構えたままの姿（v0.85.0。響笛の演奏の構え・弩の狙い・重弩の据え構え）。立ちとの切り替わりは、状態の鍵が替わった時の混ぜで滑らかにする */
+  | { kind: 'hold'; stance: HoldStance };
+export type HoldStance = 'recital' | 'aim' | 'brace';
 
 /** この武器系統・この状態を、ここで解けるか */
 export function canSolve(familyId: string, st: AnimState): boolean {
@@ -35,6 +38,7 @@ export function canSolve(familyId: string, st: AnimState): boolean {
   if (!S) return false;
   if (st.kind === 'action') return WEAPON_MOTIONS[st.clip]?.family === familyId;
   if (st.kind === 'guard') return !!S.guard;
+  if (st.kind === 'hold') return !!S[st.stance];
   return true;
 }
 
@@ -147,6 +151,12 @@ export class HunterAnimator {
       f.ctl.hip = [f.ctl.hip[0]!, f.ctl.hip[1]! - 0.02 * st.shake, f.ctl.hip[2]! - 0.04 * st.shake];
       // 構え歩き（v0.59.0。2G のランス）: 構えたまま歩く時は、防御の足の置き方から足を運ぶ
       if (st.blend >= 1) walk = smooth((moveSpeed - 0.1) / 0.5);
+    } else if (st.kind === 'hold') {
+      // 構えたままの姿: 立ちと同じに、息と歩きを足す
+      const g = S[st.stance]!;
+      f = { ctl: mixCtl(g.ctl, g.ctl, 0), fL: g.feet.L.slice() as Foot, fR: g.feet.R.slice() as Foot };
+      f.ctl.chest = [f.ctl.chest[0]! + Math.sin(time * 1.7) * 0.8, f.ctl.chest[1]!, f.ctl.chest[2]!];
+      walk = smooth((moveSpeed - 0.1) / 0.5);
     } else {
       f = { ctl: mixCtl(idle.ctl, idle.ctl, 0), fL: idle.feet.L.slice() as Foot, fR: idle.feet.R.slice() as Foot };
       const breathe = Math.sin(time * 1.7);
@@ -158,7 +168,7 @@ export class HunterAnimator {
     if (walk > 0) {
       const stride = strideOf(moveSpeed);
       this.phase += (moveSpeed * dt * Math.PI * 2) / stride;
-      const base = st.kind === 'guard' && S.guard ? S.guard.feet : idle.feet;
+      const base = st.kind === 'guard' && S.guard ? S.guard.feet : st.kind === 'hold' ? S[st.stance]!.feet : idle.feet;
       const g = gaitFeet(this.phase, stride, base.L, base.R);
       f.fL = mixFoot(f.fL, g.L, walk);
       f.fR = mixFoot(f.fR, g.R, walk);
@@ -169,7 +179,7 @@ export class HunterAnimator {
       // 抜刀中の歩き（v0.71.0。D-169）: 左足が前へ着く所を位相 0 とする（gaitFeet と同じ）。防御のまま歩く時は半分。保留の組 v056 は動かさない
       if (MOTION_STYLE.style !== 'v056') {
         const C = WALK_CARRY[familyId] ?? WALK_CARRY_DEFAULT;
-        const k = walk * (st.kind === 'guard' ? 0.5 : 1);
+        const k = walk * (st.kind === 'guard' || st.kind === 'hold' ? 0.5 : 1);
         const c1 = Math.cos(this.phase);
         const c = f.ctl;
         c.hip = [c.hip[0]! + C.shift * c1 * k, c.hip[1]!, c.hip[2]!];

@@ -150,7 +150,7 @@ const state = {
   bones: true,
   shapes: true,
   /** 技を選んでいない時に見せる立ち姿: none = 納刀の歩き / idle = 構え / walk = 構えたまま歩く / guard = 防御（確認用。URL の stance= と family= で決める） */
-  stance: 'none' as 'none' | 'idle' | 'walk' | 'guard',
+  stance: 'none' as 'none' | 'idle' | 'walk' | 'guard' | 'recital' | 'aim' | 'brace',
   stanceFamily: 'guard_blade',
   camYaw: Math.PI * 0.75,
   camPitch: 0.18,
@@ -409,7 +409,7 @@ function frame(ts: number): void {
     hunter.setFamily(fam.id, fam.offhand, held(fam.id));
     let missing = false;
     let showTool = '';
-    const st: AnimState | null = a ? { kind: 'action', clip: a.clip, t, dirAngle: 0, chargeTicks: 0, freeMove: false } : state.stance !== 'none' ? (state.stance === 'guard' ? { kind: 'guard', blend: 1, shake: 0 } : { kind: 'idle' }) : null;
+    const st: AnimState | null = a ? { kind: 'action', clip: a.clip, t, dirAngle: 0, chargeTicks: 0, freeMove: false } : state.stance !== 'none' ? (state.stance === 'guard' ? { kind: 'guard', blend: 1, shake: 0 } : state.stance === 'recital' || state.stance === 'aim' || state.stance === 'brace' ? { kind: 'hold', stance: state.stance } : { kind: 'idle' }) : null;
     const stFam = a ? fam : content.families.get(state.stanceFamily) ?? fam;
     if (climbPreview && !a) {
       // 登攀・乗り越え（納刀したまま。ゲームと同じ climbPose / vaultPose。再生中は climb の高さを上へ動かす）
@@ -633,7 +633,8 @@ async function main(): Promise<void> {
   if (q.has('tx')) state.lookX = Number(q.get('tx'));
   if (q.has('move')) state.move = Number(q.get('move'));
   const stance = q.get('stance');
-  if (stance === 'idle' || stance === 'walk' || stance === 'guard') state.stance = stance;
+  // recital・aim・brace: 構えたままの姿（v0.85.0。?family= と一緒に）
+  if (stance === 'idle' || stance === 'walk' || stance === 'guard' || stance === 'recital' || stance === 'aim' || stance === 'brace') state.stance = stance;
   if (q.get('family')) state.stanceFamily = q.get('family')!;
   const pw=q.get('previewWeapon'),pa=q.get('previewArmor');
   if(pw&&content.weapons.has(pw)){previewWeaponId=pw;state.stanceFamily=content.weapons.get(pw)!.family;state.stance='idle';state.bones=false;state.shapes=false;}

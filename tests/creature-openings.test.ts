@@ -147,7 +147,7 @@ describe('後隙の反撃（v0.73.0。D-171）', () => {
     expect(bad).toEqual([]);
   });
 
-  it('高さの決まり（1.6m）の根拠: 近接の 8 系統のどれにも、判定の上の端が 1.7m 以上に届く攻撃がある（7 系統は主か副。響笛は同時押しか連係の技）', () => {
+  it('高さの決まり（1.6m）の根拠: 近接の 8 系統のどれにも、主か副に、判定の上の端が 1.7m 以上に届く攻撃がある', () => {
     // 射る系統（環弓・軽弩・重弩）は、狙って当てるので数えない
     const melee = [...content.families.values()].filter((f) => !['ring_bow', 'light_bowgun', 'heavy_bowgun'].includes(f.id));
     expect(melee.map((f) => f.id).sort()).toEqual(['guard_blade', 'gunlance', 'heavy_blade', 'hunting_horn', 'long_blade', 'long_lance', 'twin_blades', 'war_maul']);
@@ -164,18 +164,10 @@ describe('後隙の反撃（v0.73.0。D-171）', () => {
       }
       return top;
     };
-    // v0.80.0 で足した系統のうち、響笛（#39 の案の動き）は、主と副だけでは届かない: 主の 2 段目（打ち下ろし）と同時押しの叩きつけで届く。
-    // 銃槍は、v0.83.0 の作り直しで、副の砲撃（反動で銃口が跳ねる）が届くようになったので、ここから外した
-    const WIDER = ['hunting_horn'];
+    // v0.80.0 で足した響笛・銃槍（#39 の案の動き）は、主と副だけでは届かなかった。v0.83.0 の銃槍（副の砲撃）と、v0.85.0 の響笛（主のぶん回し）の作り直しで、どちらも届く
     for (const f of melee) {
       const basic = topOf([f.actions.main, f.actions.sub]);
-      if (!WIDER.includes(f.id)) {
-        expect(basic, `${f.id}: 主・副の判定の上の端 ${basic.toFixed(2)} m`).toBeGreaterThanOrEqual(LOW_Y + 0.1);
-        continue;
-      }
-      expect(basic, `${f.id}: 主・副で届くようになったら、WIDER から外す`).toBeLessThan(LOW_Y + 0.1);
-      const wide = topOf([f.actions.combo, ...Object.values(f.cancelNames)]);
-      expect(wide, `${f.id}: 同時押し・連係の判定の上の端 ${wide.toFixed(2)} m`).toBeGreaterThanOrEqual(LOW_Y + 0.1);
+      expect(basic, `${f.id}: 主・副の判定の上の端 ${basic.toFixed(2)} m`).toBeGreaterThanOrEqual(LOW_Y + 0.1);
     }
   });
 

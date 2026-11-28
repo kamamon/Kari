@@ -1335,7 +1335,7 @@ const startTraining = async (page, tap = false) => {
       // 響笛・銃槍・軽弩・重弩は、HUD に状態の 1 行（演奏・砲弾・弾）が出る。ほかの系統は、ビンの欄のまま
       extra: window.__vh.sim.player.extraWeapon ? document.querySelector('.hud-blade .coat').textContent : null,
     }));
-    const extraOk = { hunting_horn: /^演奏待ち/, gunlance: /^砲弾 3\/3 \/ 大砲撃可$/, light_bowgun: /^通常弾 5\/6 \/ 予備 54$/, heavy_bowgun: /^通常弾 4\/5 \/ 予備 43$/ }[fam];
+    const extraOk = { hunting_horn: /^演奏待ち/, gunlance: /^砲弾 3\/3 \/ 大砲撃可$/, light_bowgun: /^通常弾 5\/6 \/ 予備 ∞$/, heavy_bowgun: /^通常弾 4\/5 \/ 予備 ∞$/ }[fam]; // v0.85.0: 通常弾は、予備に限りが無い
     check(`${name}: 拠点で持ち替えて、訓練場で主攻撃が当たる`, picked === `weapon.${fam}.001` && hit && info.fam === fam && info.art && info.missing.length === 0 && (extraOk ? extraOk.test(info.extra ?? '') : info.extra === null), `命中 ${info.hits} / 形 ${info.fam} / 絵 ${info.art} / 欠落 clip ${info.missing.join(',') || 'なし'}${info.extra ? ` / ${info.extra}` : ''}`);
     await page.evaluate(() => window.__vh.toBase());
     await until(page, () => !document.getElementById('base').hidden);
@@ -2524,7 +2524,7 @@ const startTraining = async (page, tap = false) => {
   const aimOff = await until(page, () => !window.__vh.aim && !window.__vh.sim.player.aim, 6000);
   const labels = await page.evaluate(() => ['main', 'sub', 'special', 'combo'].map((n) => document.querySelector(`.tbtn-${n}`)?.textContent ?? null));
   check('軽弩（v0.80.0）: 固有（C）を押している間は手で狙い、射っている間も狙いが続く。頭を狙うと弾が当たり、込めた弾が 1 つ減る。Q で散弾を選ぶと主は装填になり、予備から 4 つ込める',
-    aimOn && fired && aimKept && headHit && oneLess === '通常弾 5/6 / 予備 54' && picked && spreadHud === '散弾 0/4 / 予備 24' && loads && loadedHud === '散弾 4/4 / 予備 20' && aimOff && labels.join() === '射つ,装填,狙う,速射',
+    aimOn && fired && aimKept && headHit && oneLess === '通常弾 5/6 / 予備 ∞' && picked && spreadHud === '散弾 0/4 / 予備 24' && loads && loadedHud === '散弾 4/4 / 予備 20' && aimOff && labels.join() === '射つ,装填,狙う,速射',
     JSON.stringify({ aimOn, fired, aimKept, headHit, oneLess, picked, spreadHud, loads, loadedHud, aimOff, labels }));
   await back();
 
@@ -2533,12 +2533,13 @@ const startTraining = async (page, tap = false) => {
   const braced = await act(key('KeyV'), 'player.heavy_bowgun.charge_stance');
   const braceHud = await coat();
   const w0 = await page.evaluate(() => window.__vh.sim.hitCount);
-  const heavyShot = await act(mouse('left'), 'player.heavy_bowgun.fire');
+  // v0.85.0: 据え構えの次の射撃は、低い姿のまま射つ動き（fire_braced）
+  const heavyShot = await act(mouse('left'), 'player.heavy_bowgun.fire_braced');
   const heavyHit = await until(page, (h) => window.__vh.sim.hitCount > h, 8000, w0);
   const afterHud = await coat();
   await page.screenshot({ path: `${OUT}87d_heavy_bowgun.png` });
   check('重弩（v0.80.0）: 同時押しで据え構え（HUD に出る）。次の 1 発が当たると、構えは解ける',
-    braced && braceHud === '通常弾 5/5 / 予備 43 / 据え構え' && heavyShot && heavyHit && afterHud === '通常弾 4/5 / 予備 43', JSON.stringify({ braced, braceHud, heavyShot, heavyHit, afterHud }));
+    braced && braceHud === '通常弾 5/5 / 予備 ∞ / 据え構え' && heavyShot && heavyHit && afterHud === '通常弾 4/5 / 予備 ∞', JSON.stringify({ braced, braceHud, heavyShot, heavyHit, afterHud }));
   await ctx.close();
   // タッチ: 軽弩の「狙う」も、押すたびに切り替える。抜いている間は、道具の ◀ ▶ で弾を選ぶ（道具の欄は動かない）
   {
