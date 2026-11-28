@@ -1,0 +1,250 @@
+{
+  "fur_dark": {
+    "file": "fur_dark.webp",
+    "source": "雷腕獣ボルガム_素材設計書.png",
+    "source_sha256": "182f26c6100d858240ca2b25e545eb553d43872924be31ed99af17b0540db62e",
+    "source_boxes": [
+      [
+        1099,
+        360,
+        1263,
+        447
+      ],
+      [
+        1154,
+        369,
+        1260,
+        446
+      ]
+    ],
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "3f17a3462ec0e2ba6137bab13560dee0d292bc28443d6cebb418658ca6087a23"
+  },
+  "fur_mane": {
+    "file": "fur_mane.webp",
+    "source": "雷腕獣ボルガム_素材設計書.png",
+    "source_sha256": "182f26c6100d858240ca2b25e545eb553d43872924be31ed99af17b0540db62e",
+    "source_boxes": [
+      [
+        1276,
+        355,
+        1432,
+        448
+      ],
+      [
+        1278,
+        377,
+        1429,
+        446
+      ]
+    ],
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "800451dc829d3f9e4c11e1c798b4e5f6f5fe0eedeabe14a2e440119f6a03cc8e"
+  },
+  "rock": {
+    "file": "rock.webp",
+    "source": "雷腕獣ボルガム_素材設計書.png",
+    "source_sha256": "182f26c6100d858240ca2b25e545eb553d43872924be31ed99af17b0540db62e",
+    "source_boxes": [
+      [
+        929,
+        357,
+        1089,
+        448
+      ],
+      [
+        894,
+        544,
+        1018,
+        637
+      ]
+    ],
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "f5ada5a0e2f5dd77128a5c31eecf86432840a116abb0c57a5cad4bf32acf3a33"
+  },
+  "crystal": {
+    "file": "crystal.webp",
+    "source": "雷腕獣ボルガム_素材設計書.png",
+    "source_sha256": "182f26c6100d858240ca2b25e545eb553d43872924be31ed99af17b0540db62e",
+    "source_boxes": [
+      [
+        840,
+        369,
+        911,
+        444
+      ],
+      [
+        874,
+        360,
+        912,
+        421
+      ]
+    ],
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "c86cf2507c1f0a96064ecfa4e3b9eaa12db2c153efbf12b72a05b090b185c009"
+  },
+  "skin": {
+    "file": "skin.webp",
+    "source": "雷腕獣ボルガム_設定資料集.png",
+    "source_sha256": "55b6f2b61895b2a57acfc02c4acaae3cdcd9a253b58c6e9369fef4e0792b303c",
+    "source_boxes": {
+      "face": [
+        98,
+        505,
+        259,
+        621
+      ],
+      "eye_masks": [
+        [
+          111,
+          545,
+          133,
+          567
+        ],
+        [
+          208,
+          537,
+          236,
+          560
+        ]
+      ],
+      "nostril_masks": [
+        [
+          119,
+          568,
+          143,
+          590
+        ],
+        [
+          148,
+          564,
+          176,
+          587
+        ]
+      ],
+      "jaw": [
+        156,
+        742,
+        203,
+        758
+      ]
+    },
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      1024,
+      512
+    ],
+    "sha256": "5b1e12a0ebfe140e56630fbe978cc185d627e51ce78b26f59f319b68d10d9f56",
+    "layout": "2x1 face/jaw"
+  },
+  "arm_skin": {
+    "file": "arm_skin.webp",
+    "source": "雷腕獣ボルガム_設定資料集.png",
+    "source_sha256": "55b6f2b61895b2a57acfc02c4acaae3cdcd9a253b58c6e9369fef4e0792b303c",
+    "source_boxes": [
+      [
+        617,
+        648,
+        641,
+        674
+      ],
+      [
+        658,
+        640,
+        682,
+        666
+      ],
+      [
+        707,
+        638,
+        733,
+        663
+      ],
+      [
+        752,
+        644,
+        777,
+        668
+      ]
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ],
+    "working_size": [
+      512,
+      512
+    ],
+    "sha256": "7ee3de5d6641edb895b59f6b44030be975744fb1b513bffd3232564b8b48517f",
+    "layout": "actual knuckle scute patchwork"
+  },
+  "claw": {
+    "file": "claw.webp",
+    "source": "雷腕獣ボルガム_素材設計書.png",
+    "source_sha256": "182f26c6100d858240ca2b25e545eb553d43872924be31ed99af17b0540db62e",
+    "source_boxes": [
+      [
+        1070,
+        574,
+        1121,
+        621
+      ]
+    ],
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "634749525b225ff4899da46b8f08a4e4dfed93f675a5dd65d40b0185fefbb2e0"
+  },
+  "ivory": {
+    "file": "ivory.webp",
+    "source": "雷腕獣ボルガム_素材設計書.png",
+    "source_sha256": "182f26c6100d858240ca2b25e545eb553d43872924be31ed99af17b0540db62e",
+    "source_boxes": [
+      [
+        1218,
+        574,
+        1252,
+        626
+      ]
+    ],
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "5019624dff8c8c6a0f31f1f7c536a3b827bd8b5482c4f277198a690fa81d60d8"
+  },
+  "mouth": {
+    "file": "mouth.webp",
+    "source": "雷腕獣ボルガム_素材設計書.png",
+    "source_sha256": "182f26c6100d858240ca2b25e545eb553d43872924be31ed99af17b0540db62e",
+    "source_boxes": [
+      [
+        1310,
+        544,
+        1429,
+        636
+      ]
+    ],
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "382fe60d09786a6f63ded6245e3e46137f56087e4f6e1124c625750016c2c845"
+  }
+}

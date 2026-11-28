@@ -1,0 +1,53 @@
+name: Borgam V2 Blender model review
+on:
+  push:
+    branches: ['chatgpt/borgam-v2-blender-20261129']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install Blender and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+          python3 -m venv /tmp/borgam-v2-env
+          /tmp/borgam-v2-env/bin/pip install -r tools/frostald/requirements.txt
+      - name: Sculpt mineral geometry in Blender and update anatomy and reference textures
+        run: |
+          SRC=chatgpt-inbox/borgam-v2-blender-20261129/source
+          /tmp/borgam-v2-env/bin/python "$SRC/patch_v2.py" "$SRC"
+          /tmp/borgam-v2-env/bin/python "$SRC/prepare_reference.py"
+          blender -b --python-exit-code 1 --python "$SRC/blender_sculpt.py" -- "$SRC/blender_crystal.json"
+      - name: Generate actual skinned game GLB
+        run: |
+          SRC=chatgpt-inbox/borgam-v2-blender-20261129/source
+          /tmp/borgam-v2-env/bin/python "$SRC/build_borgam.py" --quality game --out borgam-v2-models
+          /tmp/borgam-v2-env/bin/python "$SRC/validate.py" borgam-v2-models
+      - name: Render actual GLB in Blender
+        run: blender -b -t 4 --python-exit-code 1 --python chatgpt-inbox/borgam-v2-blender-20261129/source/blender_preview.py -- borgam-v2-models/borgam_game.glb borgam-v2-preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: borgam-v2-preview
+          path: |
+            borgam-v2-preview/*.png
+            borgam-v2-preview/*report.json
+            borgam-v2-models/validation.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: borgam-v2-model
+          path: |
+            borgam-v2-preview/*.blend
+            borgam-v2-models/*.glb
+            borgam-v2-models/manifest*.json
+            borgam-v2-models/validation.json
+            chatgpt-inbox/borgam-v2-blender-20261129/source/

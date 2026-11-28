@@ -1,0 +1,3 @@
+# Borgam V2 visual review
+
+Recovered approved full/head art. Reference crops with source hashes, wider shoulder and forearm anatomy, deeper eyes, longer tusks, alpha-cut curved fur cards, seven genuinely Blender-bevelled crystal prototypes. Build, structural validate, load actual skinned GLB in Blender, save .blend, render full and face. This is a preview branch only; do not merge or deploy. Hidden surfaces and reflectance are approximations; gameplay collision is not updated.

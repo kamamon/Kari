@@ -1,0 +1,172 @@
+{
+  "dark_fur": {
+    "cell": 0,
+    "reference": "full",
+    "box": [
+      1192,
+      583,
+      1260,
+      709
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "mane": {
+    "cell": 1,
+    "reference": "head",
+    "box": [
+      605,
+      180,
+      764,
+      270
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "cheek": {
+    "cell": 2,
+    "reference": "head",
+    "box": [
+      562,
+      423,
+      673,
+      531
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "brow": {
+    "cell": 3,
+    "reference": "head",
+    "box": [
+      350,
+      295,
+      472,
+      346
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "muzzle": {
+    "cell": 4,
+    "reference": "head",
+    "box": [
+      380,
+      425,
+      479,
+      466
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "nose": {
+    "cell": 5,
+    "reference": "head",
+    "box": [
+      322,
+      391,
+      360,
+      417
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "knuckle": {
+    "cell": 6,
+    "reference": "full",
+    "box": [
+      563,
+      845,
+      627,
+      882
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "rock": {
+    "cell": 7,
+    "reference": "head",
+    "box": [
+      1002,
+      390,
+      1120,
+      439
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "crystal": {
+    "cell": 8,
+    "reference": "head",
+    "box": [
+      986,
+      681,
+      1077,
+      762
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "claw": {
+    "cell": 9,
+    "reference": "full",
+    "box": [
+      713,
+      923,
+      737,
+      963
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "ivory": {
+    "cell": 10,
+    "reference": "head",
+    "box": [
+      514,
+      625,
+      540,
+      736
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "mouth": {
+    "cell": 11,
+    "reference": "head",
+    "box": [
+      437,
+      604,
+      479,
+      660
+    ],
+    "reference_viewport": [
+      1408,
+      1056
+    ]
+  },
+  "full_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087",
+  "head_sha256": "a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156"
+}
