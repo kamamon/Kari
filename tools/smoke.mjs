@@ -436,6 +436,10 @@ const startTraining = async (page, tap = false) => {
   check('ガルドロス戦の描画量が目標内（100 draw calls / 20万 tri）', hstats.calls <= 100 && hstats.triangles <= 200000, `calls ${hstats.calls} tris ${hstats.triangles}`);
   // ---- 道具（M2 後半）: 回復液を E キーで飲む ----
   check('依頼では道具ボタンが出て、支給品を持っている', await page.evaluate(() => !document.querySelector('.tbtn-item').hidden && window.__vh.sim.player.items.length === 4 && /回復液 ×5/.test(document.querySelector('.hud-item').textContent)));
+  check('HUD の道具と、タッチの道具ボタンの絵は、種類の絵文字（回復液 = 薬の絵。v0.84.0）', await page.evaluate(() => {
+    const p = document.querySelector('.hud-item .picto');
+    return p?.dataset.picto === 'item:potion' && !!p.querySelector('svg path') && !document.querySelector('.hud-item img') && document.querySelector('.tbtn-item').dataset.icon.startsWith('data:image/svg+xml,');
+  }), await page.evaluate(() => `${document.querySelector('.hud-item').innerHTML.slice(0, 80)} ${document.querySelector('.tbtn-item').dataset.icon.slice(0, 40)}`));
   await page.evaluate(() => {
     const v = window.__vh;
     v.sim.monsters[0].aiEnabled = false;
@@ -547,6 +551,10 @@ const startTraining = async (page, tap = false) => {
   await page.waitForTimeout(1200);
   await page.screenshot({ path: `${OUT}60_hunt_capture.png` });
   check('捕獲の結果画面に、捕獲の素材が出る', await until(page, () => !document.getElementById('result').hidden && /捕獲に成功/.test(document.getElementById('result').textContent) && /素材 5 個/.test(document.getElementById('result').textContent), 20000));
+  check('結果画面の素材の絵は、種類の絵文字（v0.84.0）', await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('#result .result-loot li')];
+    return rows.length > 0 && rows.every((li) => /^item:/.test(li.querySelector('.picto')?.dataset.picto ?? '') && !li.querySelector('img'));
+  }), await page.evaluate(() => document.querySelector('#result .result-loot')?.innerHTML.slice(0, 160) ?? ''));
   await page.screenshot({ path: `${OUT}61_hunt_capture_result.png` });
   check('保存に失敗した時は、結果の画面に「保存できませんでした」と出て、持ち物は増えていない', await until(page, () => {
     const e = document.querySelector('.result-save');
@@ -818,7 +826,14 @@ const startTraining = async (page, tap = false) => {
     };
   });
   check('工房: どの行も、先の装備の「種類の絵文字」（武器は系統・防具は部位）が名前の前に出る。素材も絵文字で、小さな原画は出さない', forge.rows > 100 && forge.up === 16 && forge.bad.length === 0 && forge.size >= 22 && forge.costPicto && forge.imgs === 0 && / → /.test(forge.text), JSON.stringify(forge).slice(0, 300));
-  check('工房: 絵の色は段（里鍛ち → 岩殻の強化は、どれも同じ 2 段目の紫）', forge.upColors === '#b58ce6', forge.upColors);
+  check('工房: 絵の色は希少度（里鍛ち → 岩殻の強化は、どれも希少度 2 の紫）', forge.upColors === '#b58ce6', forge.upColors);
+  check('工房: 行に希少度の札が出る（岩殻 = 2。スパインゲイルの初級 = 3 で黄、採集の初級 = 2。色は絵文字と同じ）', await page.evaluate(() => {
+    const tag = (q) => document.querySelector(`${q} .forge-rarity`);
+    const rows = [...document.querySelectorAll('.forge-recipe[data-recipe]')];
+    const up = tag('.forge-recipe[data-recipe="recipe.heavy_blade.002"]'), sp = tag('.forge-recipe[data-recipe="recipe.craft.weapon.spinegale.heavy_blade.r1"]'), ore = tag('.forge-recipe[data-recipe^="recipe.craft.weapon.ore_only.heavy_blade"]');
+    return rows.every((r) => /^希少度 \d+$/.test(r.querySelector('.forge-rarity')?.textContent ?? '') && r.querySelector('.forge-rarity').style.color !== '')
+      && up?.textContent === '希少度 2' && sp?.textContent === '希少度 3' && sp.closest('.forge-recipe').querySelector('b > .picto').dataset.color === '#e8d24a' && (!ore || ore.textContent === '希少度 2');
+  }), await page.evaluate(() => [...document.querySelectorAll('.forge-recipe[data-recipe]')].slice(0, 3).map((r) => `${r.dataset.recipe}:${r.querySelector('.forge-rarity')?.textContent}`).join(' ')));
   check('工房: 種類で絞るボタンが 17（すべて・武器 11・防具 5）', forge.filters === 17, String(forge.filters));
   await page.tap('.forge-filter-btn[data-filter="weapon:gunlance"]');
   const gun = await page.evaluate(() => {
@@ -890,7 +905,7 @@ const startTraining = async (page, tap = false) => {
     const i = document.querySelector('.classic-gear .classic-box-info');
     return { name: i.querySelector('h4').textContent, kind: i.querySelector('.classic-info-kind').textContent, stat: i.querySelector('.classic-info-summary').textContent, note: i.querySelector('.classic-info-note')?.textContent ?? '' };
   });
-  check('装備ボックス: 銃槍を選ぶと、名前・武器（銃槍）・性能・系統の説明が出る', ginfo && ginfo.name === '里鍛ちの銃槍' && /武器（銃槍）/.test(ginfo.kind) && /攻撃力 \d+/.test(ginfo.stat) && ginfo.note.length > 10, JSON.stringify(ginfo).slice(0, 300));
+  check('装備ボックス: 銃槍を選ぶと、名前・武器（銃槍）と希少度・性能・系統の説明が出る', ginfo && ginfo.name === '里鍛ちの銃槍' && /武器（銃槍）/.test(ginfo.kind) && /希少度 1/.test(ginfo.kind) && /攻撃力 \d+/.test(ginfo.stat) && ginfo.note.length > 10, JSON.stringify(ginfo).slice(0, 300));
   await page.screenshot({ path: `${OUT}82c_gear_box.png` });
   await ctx.close();
 }
@@ -1025,9 +1040,9 @@ const startTraining = async (page, tap = false) => {
   });
   await touch('touchStart', [{ x: 120, y: 215, id: 1 }, { x: 592, y: 180, id: 2 }, { x: main.x, y: main.y, id: 3 }]);
   check('タッチ: 移動+視点+攻撃の同時操作', await until(page, () => window.__vh.sim.player.action?.def.actionId === 'player.heavy_blade.draw_slash', 5000), `移動中 z ${z1.toFixed(1)}`);
-  // v0.23.0: 道具のボタンに、道具の絵（ChatGPT の追加原画のアイコン）が出る。訓練場は研磨石
+  // v0.84.0: 道具のボタンの絵は、種類の絵文字（SVG を画像の URL にしたもの。v0.23.0 からの原画は、倉庫の説明に出す）。訓練場は研磨石 = 砥石の絵（黄）
   const itemBtn = await page.evaluate(() => { const b = document.querySelector('.tbtn-item'); return { icon: b.classList.contains('has-icon'), bg: b.style.backgroundImage, text: b.textContent }; });
-  check('タッチ: 道具のボタンに、いま選んでいる道具の絵が出る（訓練場は研磨石）', itemBtn.icon && /icon_item_whetstone_v1\.webp/.test(itemBtn.bg) && /研磨石/.test(itemBtn.text), JSON.stringify(itemBtn));
+  check('タッチ: 道具のボタンに、いま選んでいる道具の絵が出る（訓練場は研磨石）', itemBtn.icon && /^url\("data:image\/svg\+xml,/.test(itemBtn.bg) && /%23e8d24a/.test(itemBtn.bg) && /研磨石/.test(itemBtn.text), JSON.stringify(itemBtn).slice(0, 200));
   await page.screenshot({ path: `${OUT}21_touch_three_fingers.png` });
   // 押しっぱなしのまま touchcancel（通知・ジェスチャー等で指が奪われた状況）→ 入力が解除されること
   await touch('touchCancel', []);
@@ -2888,8 +2903,9 @@ const startTraining = async (page, tap = false) => {
   const bought = await until(page, () => window.__vh.save.doc.money === 940 && window.__vh.save.doc.items['item.heal_tonic'] === 1 && /回復液を 1 個買いました/.test(document.querySelector('.base-message').textContent), 8000);
   check('里: 回復液を 1 個買うと、通貨が 60 減って道具が増える（保存が完了してから表示が変わる）', bought && await page.evaluate(() => /通貨 940/.test(document.querySelector('.shop-money').textContent) && /持っている数 1/.test(document.querySelector('.shop-row[data-item="item.heal_tonic"]').textContent) && /道具: 回復液 ×1/.test(document.querySelector('.base-inv').textContent)), JSON.stringify(await hubState()));
   // v0.23.0: 商店の行と持ち物に、道具・素材の絵（アイコン。256 四方）が出る。文字はこれまでどおり
-  const icons = await until(page, () => ['.shop-row[data-item="item.heal_tonic"] img.ico', '.shop-row[data-item="mat.galdros.shell_shard"] img.ico'].every((q) => document.querySelector(q)?.naturalWidth === 256), 8000);
-  check('アイコン: 商店の行（回復液・岩殻片）に、道具と素材の絵が出る', icons, await page.evaluate(() => [...document.querySelectorAll('#base-shop img.ico')].map((i) => `${i.dataset.icon}:${i.naturalWidth}`).join(' ')));
+  // v0.84.0: 商店の行の絵は、種類の絵文字（倉庫・工房と同じ。v0.23.0 からの 256 四方の原画は、倉庫の説明に大きく出す）
+  const icons = await until(page, () => document.querySelector('.shop-row[data-item="item.heal_tonic"] b > .picto')?.dataset.picto === 'item:potion' && document.querySelector('.shop-row[data-item="mat.galdros.shell_shard"] b > .picto')?.dataset.picto === 'item:shell', 8000);
+  check('絵文字: 商店の行（回復液・岩殻片）に、道具と素材の種類の絵が出る（原画の img は出ない）', icons && await page.evaluate(() => document.querySelectorAll('#base-shop img.ico').length === 0 && [...document.querySelectorAll('#base-shop .shop-row[data-item] b > .picto')].every((p) => p.querySelector('svg path') && p.getBoundingClientRect().width >= 16)), await page.evaluate(() => [...document.querySelectorAll('#base-shop .picto')].map((i) => i.dataset.picto).join(' ')));
   await page.click('.shop-sell[data-item="mat.galdros.shell_shard"][data-count="1"]');
   check('里: 岩殻片を 1 個売ると、通貨が 20 増えて素材が減る', await until(page, () => window.__vh.save.doc.money === 960 && window.__vh.save.doc.items['mat.galdros.shell_shard'] === 2, 8000), JSON.stringify(await hubState()));
   await page.screenshot({ path: `${OUT}94_hub_shop_panel.png` });

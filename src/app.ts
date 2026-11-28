@@ -32,7 +32,7 @@ import { Hud } from './ui/hud';
 import { Menu, type MenuHost } from './ui/menus';
 import { counterOf, shortName } from './ui/targets';
 import { ResultScreen, type ResultHost } from './ui/result';
-import { iconUrl } from './ui/icons';
+import { pictoDataUrl } from './ui/pictogram';
 import { StoryDialog, type StoryPlay } from './ui/story';
 import { nearestFacility } from './game/hub';
 import { HUB_FISH_BITE, HUB_RESOURCE_POINTS, nearbyResource, resourceStatus, resourceReward, resourceCycle, type HubResourcePoint } from './game/hubResources';
@@ -898,7 +898,8 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
         dodge: (pl.drawn && labels?.dodge) || '回避',
         item: stack ? `${this.content.items.get(stack.itemId)?.name ?? ''}\n${sheathesFirst ? '納刀' : `×${stack.count}`}` : '道具',
       });
-      this.touch.setIcon('item', stack ? iconUrl(stack.itemId) : null);
+      // 道具ボタンの絵は、種類の絵文字（v0.84.0）
+      this.touch.setIcon('item', stack ? pictoDataUrl(this.content, stack.itemId) : null);
       this.touch.root.classList.toggle('item-empty', !!stack && stack.count === 0);
       const h = this.sim.hunt;
       if (h?.closed) {

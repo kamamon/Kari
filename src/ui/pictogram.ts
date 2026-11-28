@@ -5,7 +5,7 @@
  * 形の表と SVG の文字列は DOM に触れない（Node の検査で、どの種類にも絵があることを確かめる）。
  */
 import type { ArmorSlot, Content } from '../data/schemas';
-import { gearGrade, gearPicto, itemOwner, itemPicto, itemRarity, type ItemPicto } from '../data/itemInfo';
+import { gearPicto, gearRarity, itemOwner, itemPicto, itemRarity, type ItemPicto } from '../data/itemInfo';
 
 /** f: 塗り / l: 色の線 / d: 陰の線 / h: 光の線 / D: 陰の塗り / H: 光の塗り */
 type Kind = 'f' | 'l' | 'd' | 'h' | 'D' | 'H';
@@ -178,7 +178,7 @@ export function itemColor(c: Content, id: string): string {
 /** 絵の鍵と色（装備・道具・素材のどれでも。収録の無い id は「？」の箱） */
 export function pictoOf(c: Content, id: string): { key: string; color: string } {
   const g = gearPicto(c, id);
-  if (g) return { key: g.kind === 'weapon' ? `weapon:${g.family}` : `armor:${g.slot}`, color: rarityColor(gearGrade(c, id)) };
+  if (g) return { key: g.kind === 'weapon' ? `weapon:${g.family}` : `armor:${g.slot}`, color: rarityColor(gearRarity(c, id)) };
   return { key: `item:${itemPicto(c, id)}`, color: itemColor(c, id) };
 }
 
@@ -197,4 +197,10 @@ export function pictoKeyEl(key: string, color: string, cls = ''): HTMLSpanElemen
 export function pictoEl(c: Content, id: string, cls = ''): HTMLSpanElement {
   const { key, color } = pictoOf(c, id);
   return pictoKeyEl(key, color, cls);
+}
+
+/** 絵文字を、画像の URL にしたもの（img の src・背景の絵に使う所。v0.84.0 のタッチの道具ボタン） */
+export function pictoDataUrl(c: Content, id: string): string {
+  const { key, color } = pictoOf(c, id);
+  return `data:image/svg+xml,${encodeURIComponent(pictoSvg(key, color))}`;
 }

@@ -16,7 +16,7 @@ import { checkBuy, checkCraft, craftRankOpen, checkDelivery, defenseOf, ownedArm
 import type { SaveManager, SaveResult } from '../save/saveManager';
 import { canFullscreen, fullscreenHint, toggleFullscreen } from './fullscreen';
 import { questGoal } from './targets';
-import { fieldArtUrl, withIcon } from './icons';
+import { fieldArtUrl } from './icons';
 import { renderStoryPanel } from './story';
 import { receptionGroups, questActivity, QUEST_ACTIVITY_LABELS, questIconStrip, deliveryIconStrip, deliveryReceptionRank, type ReceptionEntry } from './questReception';
 import { DRAFT_KIND_NAMES, changedKinds, describeKind, draftOf, editableAppearance, emptyDraft } from '../data/appearance';
@@ -25,7 +25,8 @@ import { armorStat, gearSummary, weaponShortName, weaponStat } from './gearText'
 
 import { HubLifePanel, type HubLifeHost } from './hubLife';
 import { ClassicBoxPanel } from './classicBox';
-import { RARITY_COLORS, pictoEl, pictoKeyEl, pictoOf } from './pictogram';
+import { RARITY_COLORS, pictoEl, pictoKeyEl, pictoOf, rarityColor } from './pictogram';
+import { gearRarity } from '../data/itemInfo';
 import { pouchRoom } from '../save/classicBox';
 import { lifeOf, prepText, type HubTab } from '../data/hubLife';
 
@@ -33,6 +34,14 @@ import { lifeOf, prepText, type HubTab } from '../data/hubLife';
 function withPicto<T extends HTMLElement>(c: Content, e: T, id: string, text: string): T {
   e.appendChild(pictoEl(c, id, 'ico'));
   e.appendChild(document.createTextNode(text));
+  return e;
+}
+/** 装備の希少度の札（v0.84.0。色は絵文字と同じ） */
+function rarityTag(c: Content, id: string): HTMLSpanElement {
+  const r = gearRarity(c, id);
+  const e = el('span', 'forge-rarity', `希少度 ${r}`);
+  e.dataset.rarity = String(r);
+  e.style.color = rarityColor(r);
   return e;
 }
 function lifePreviewLink(id:string):HTMLAnchorElement{
@@ -545,7 +554,7 @@ export class BaseScreen {
       if (list.length === 0) p.append(none);
       list.forEach(([id, text], i) => {
         if (i > 0) p.append('　');
-        p.appendChild(withIcon(el('span', 'inv-item'), id, text));
+        p.appendChild(withPicto(c, el('span', 'inv-item'), id, text));
       });
       return p;
     };
@@ -682,7 +691,11 @@ export class BaseScreen {
     const row = (name: string, sub: string, buttons: HTMLButtonElement[], iconId = ''): HTMLElement => {
       const r = el('div', 'shop-row');
       const t = el('div', 'shop-text');
-      t.append(withIcon(el('b'), iconId, name), el('span', undefined, sub));
+      // 絵は、種類の絵文字（v0.84.0。倉庫・工房と同じ）
+      const title = el('b');
+      if (iconId) withPicto(c, title, iconId, name);
+      else title.textContent = name;
+      t.append(title, el('span', undefined, sub));
       const bs = el('div', 'shop-buttons');
       bs.append(...buttons);
       r.append(t, bs);
@@ -1142,7 +1155,7 @@ export class BaseScreen {
       const text = chk.state === 'claimed'
         ? `${name(i.itemId)} ${i.need} 個を納品済み（いまの所持 ${i.have} 個）`
         : `${name(i.itemId)} ${i.need} 個を渡す（所持 ${i.have} 個。${i.after < i.keep ? `残す分を含めて、あと ${i.keep - i.after} 個要る` : `納品の後 ${i.after} 個`}。${i.keep} 個は残す）`;
-      ul.appendChild(withIcon(el('li', chk.state === 'short' && i.after < i.keep ? 'short' : undefined), i.itemId, text));
+      ul.appendChild(withPicto(this.content, el('li', chk.state === 'short' && i.after < i.keep ? 'short' : undefined), i.itemId, text));
     }
     box.appendChild(ul);
     box.append(el('h4', 'reception-client', `依頼人: ${d.client}`), el('p', 'reception-letter', d.text));
@@ -1234,7 +1247,7 @@ export class BaseScreen {
     tab(null, 'すべて');
     for (const fam of c.families.values()) tab(`weapon:${fam.id}`, fam.name);
     for (const slot of ARMOR_SLOTS) tab(`armor:${slot}`, c.armorRules.slotNames[slot]);
-    const filterNote = el('p', 'forge-filter-name', `種類: ${filterName}　｜　絵の色は装備の段（白 → 紫 → 桃 → 青 → 水色の順に、上の級）`);
+    const filterNote = el('p', 'forge-filter-name', `種類: ${filterName}　｜　絵の色は希少度（1 白・2 紫・3 黄・4 桃・5 緑・6 青・7 赤・8 水色）`);
     this.forgeBody.append(bar, filterNote);
     const equipped = this.host.weaponId;
     const rankName = (itemId: string): string => {
@@ -1266,6 +1279,7 @@ export class BaseScreen {
         box.dataset.recipe = r.id;
         // 絵は、2G と同じ「種類の絵文字を、段の色で」（v0.82.0。D-182）。強化の先の装備の絵
         box.appendChild(withPicto(c, el('b'), to, `${nameOf(from)} → ${nameOf(to)}`));
+        box.appendChild(rarityTag(c, to));
         box.appendChild(el('span', 'forge-stat', `${statOf(from)} → ${statOf(to).replace(/^\S+ /, '')}`));
         box.appendChild(lifePreviewLink(to));
         const ul = el('ul', 'forge-cost');
@@ -1354,6 +1368,7 @@ export class BaseScreen {
         const row = el('div', 'forge-recipe');
         row.dataset.recipe = r.id;
         row.appendChild(withPicto(c, el('b'), to, nameOf(to)));
+        row.appendChild(rarityTag(c, to));
         row.appendChild(el('span', 'forge-stat', w ? weaponStat(c, w) : a ? armorStat(c, a, '防御力') : ''));
         row.appendChild(lifePreviewLink(to));
         if (chk.ownsResult) {

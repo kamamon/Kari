@@ -20,7 +20,7 @@ import type { StatusKind } from '../data/schemas';
 
 /** モンスターに状態異常が付いた時の知らせ（v0.33.0） */
 const AILMENT_ON: Record<StatusKind, string> = { poison: 'が毒になった', para: 'が麻痺した', sleep: 'が眠った', stun: 'が気絶した' };
-import { withIcon } from './icons';
+import { pictoEl } from './pictogram';
 import { LocalMap } from './localMap';
 import { FieldMapOverlay } from './fieldMap';
 
@@ -649,7 +649,7 @@ export class Hud {
     const itemText = stack ? `${sim.content.items.get(stack.itemId)?.name ?? ''} ×${stack.count}` : '';
     this.set('item', itemText, () => {
       this.item.textContent = '';
-      if (stack) withIcon(this.item, stack.itemId, itemText);
+      if (stack) this.item.append(pictoEl(sim.content, stack.itemId, 'ico'), itemText);
       this.item.hidden = itemText === '';
     });
     // 達成後: 剥ぎ取りの残りと、帰還までの時間

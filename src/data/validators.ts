@@ -27,6 +27,7 @@ import {
   type ActionDef,
   type AppearanceCatalog,
   type ArmorDef,
+  type GearRarityRules,
   type ElementRules,
   type SkillDef,
   type ArmorSlot,
@@ -1231,6 +1232,37 @@ function validateMotionSet(set: MotionSetDef, id: string, index: ContentIndex, e
 }
 
 /** content.json を起点に全データを読み、検証して返す。問題があれば ContentError を投げる。 */
+/** 決まりから引く希少度（装備のデータに rarity が無い時）。決まらなければ null */
+export function ruledGearRarity(def: { id: string; series?: string; rankId?: string }, rules: GearRarityRules): number | null {
+  const over = rules.overrides?.[def.id];
+  if (over !== undefined) return over;
+  const bonus = (rules.seriesBonus ?? []).reduce((n, b) => n + (def.series?.startsWith(b.prefix) ? b.add : 0), 0);
+  if (def.rankId) {
+    const base = rules.byRank?.[def.rankId];
+    return base === undefined ? null : base + bonus;
+  }
+  const tier = Number(/\.0*(\d+)$/.exec(def.id)?.[1] ?? NaN);
+  const base = rules.ladder?.[tier - 1];
+  return base === undefined ? null : base + bonus;
+}
+
+/** 武器と防具のどれにも、希少度（1〜10 の整数）を入れる。データの値が先。決まらない・範囲の外は、誤りにして止める */
+export function applyGearRarity(content: Content, rules: GearRarityRules): string[] {
+  const errors: string[] = [];
+  const ok = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 10;
+  for (const [key, list] of [['ladder', rules.ladder], ['byRank', Object.values(rules.byRank ?? {})], ['overrides', Object.values(rules.overrides ?? {})]] as const) {
+    if (!Array.isArray(list) || !list.every(ok)) errors.push(`gear rarity: ${key} は 1〜10 の整数`);
+  }
+  for (const map of [content.weapons, content.armor] as Map<string, WeaponDef | ArmorDef>[]) {
+    for (const [id, def] of map) {
+      const r = def.rarity ?? ruledGearRarity(def, rules);
+      if (!ok(r)) errors.push(`gear rarity: ${id} の希少度が決まらない（${String(r)}）`);
+      else map.set(id, { ...def, rarity: r });
+    }
+  }
+  return errors;
+}
+
 export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}): Promise<Content> {
   const errors: string[] = [];
   const index = (await getRaw('content.json')) as ContentIndex;
@@ -1409,6 +1441,12 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
     for (const q of g.quests) putUnique(content.quests,q.id,q,'quest',errors);
     errors.push(...validateFieldGatherCatalog(content,g));
     carveGatherPond(content,g,errors);
+  }
+  // 装備の希少度（v0.84.0。D-184）: データに無い装備へ、決まりの値を入れる（表示と絵文字の色だけ。戦闘・強化は読まない）
+  if (index.files.gearRarity) {
+    const rules = (await get(index.files.gearRarity)) as GearRarityRules;
+    checkVersion(index.files.gearRarity, rules.schemaVersion, errors);
+    errors.push(...applyGearRarity(content, rules));
   }
   if (index.files.regionalGathering) {
     const doc = (await get(index.files.regionalGathering)) as { schemaVersion:number; catalogs:FieldGatherCatalog[] };

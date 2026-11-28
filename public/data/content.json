@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.83.0",
+  "contentVersion": "0.84.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -142,6 +142,7 @@
     "deliveries": "deliveries.json",
     "appearance": "appearance.json",
     "elements": "elements.json",
+    "gearRarity": "gear_rarity.json",
     "skills": "skills.json",
     "equipment": [
       "equipment_series.json",

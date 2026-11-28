@@ -2,7 +2,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadContent } from './helpers';
 import { ARMOR_SLOTS, type Content } from '../src/data/schemas';
-import { INFO_MAX_LINES, ITEM_PICTOS, gearGrade, gearPicto, itemInfo, itemOwner, itemPicto, itemRarity } from '../src/data/itemInfo';
+import { INFO_MAX_LINES, ITEM_PICTOS, gearPicto, gearRarity, itemInfo, itemOwner, itemPicto, itemRarity } from '../src/data/itemInfo';
+import { applyGearRarity, ruledGearRarity } from '../src/data/validators';
+import type { GearRarityRules } from '../src/data/schemas';
 import { ARMOR_PICTOS, ITEM_PICTO_SHAPES, OWNER_COLORS, RARITY_COLORS, WEAPON_PICTOS, itemColor, pictoOf, pictoSvg, rarityColor } from '../src/ui/pictogram';
 
 let c: Content;
@@ -92,18 +94,36 @@ describe('絵文字の形（pictoSvg）', () => {
   });
 });
 
-describe('色（装備は段、素材は持ち主か希少度）', () => {
-  it('段の道（里鍛ち → 岩殻 → 脈殻 → 晶殻 → 輝殻）は 1・2・4・6・8、級のある装備は級 × 2', () => {
-    expect([1, 2, 3, 4, 5].map((n) => gearGrade(c, `weapon.heavy_blade.00${n}`))).toEqual([1, 2, 4, 6, 8]);
-    expect([1, 2, 3, 4, 5].map((n) => gearGrade(c, `armor.head.00${n}`))).toEqual([1, 2, 4, 6, 8]);
-    expect(gearGrade(c, 'weapon.gunlance.spinegale.r1')).toBe(2);
-    expect(gearGrade(c, 'weapon.gunlance.spinegale.r3')).toBe(6);
-    expect(gearGrade(c, 'armor.head.ore_only.r4')).toBe(8);
-    // どの装備も 1〜10 で、色の表の中
-    for (const id of [...c.weapons.keys(), ...c.armor.keys()]) {
-      const g = gearGrade(c, id);
-      expect(g >= 1 && g <= RARITY_COLORS.length, id).toBe(true);
+describe('色（装備は希少度、素材は持ち主か希少度）', () => {
+  it('装備の希少度（v0.84.0。D-184）: 段の道は 1・2・4・6・8、採集の系列は級 × 2、モンスターの系列は級 × 2 + 1', () => {
+    expect([1, 2, 3, 4, 5].map((n) => gearRarity(c, `weapon.heavy_blade.00${n}`))).toEqual([1, 2, 4, 6, 8]);
+    expect([1, 2, 3, 4, 5].map((n) => gearRarity(c, `armor.head.00${n}`))).toEqual([1, 2, 4, 6, 8]);
+    expect([1, 2, 3].map((n) => gearRarity(c, `weapon.gunlance.spinegale.r${n}`))).toEqual([3, 5, 7]);
+    expect([1, 2, 3].map((n) => gearRarity(c, `armor.legs.frostald.r${n}`))).toEqual([3, 5, 7]);
+    expect([1, 2, 3, 4].map((n) => gearRarity(c, `armor.head.ore_only.r${n}`))).toEqual([2, 4, 6, 8]);
+    // 読み込んだ装備は、どれも 1〜10 の整数の rarity を持つ（データに無ければ、決まりの値が入っている）
+    for (const def of [...c.weapons.values(), ...c.armor.values()]) {
+      expect(Number.isInteger(def.rarity) && def.rarity! >= 1 && def.rarity! <= RARITY_COLORS.length, def.id).toBe(true);
+      expect(gearRarity(c, def.id)).toBe(def.rarity);
     }
+    expect(gearRarity(c, 'weapon.no_such.001')).toBe(1);
+  });
+
+  it('希少度の決まり: データの値が先、次に id ごとの値、級と系列の足し、段の番号。決まらない・範囲の外は誤り', () => {
+    const rules: GearRarityRules = { schemaVersion: 1, ladder: [1, 2, 4, 6, 8], byRank: { 'rank.1': 2, 'rank.2': 4 }, seriesBonus: [{ prefix: 'series.', add: 1 }], overrides: { 'weapon.x.special': 9 } };
+    expect(ruledGearRarity({ id: 'weapon.x.003' }, rules)).toBe(4);
+    expect(ruledGearRarity({ id: 'weapon.x.a.r1', series: 'series.a', rankId: 'rank.1' }, rules)).toBe(3);
+    expect(ruledGearRarity({ id: 'weapon.x.b.r2', series: 'gathering.b', rankId: 'rank.2' }, rules)).toBe(4);
+    expect(ruledGearRarity({ id: 'weapon.x.special', rankId: 'rank.1' }, rules)).toBe(9);
+    expect(ruledGearRarity({ id: 'weapon.x.c.r9', rankId: 'rank.9' }, rules)).toBeNull();
+    expect(ruledGearRarity({ id: 'weapon.x.006' }, rules)).toBeNull();
+    const fake = { weapons: new Map([['weapon.x.002', { id: 'weapon.x.002' }], ['weapon.x.own', { id: 'weapon.x.own', rarity: 7 }], ['weapon.x.006', { id: 'weapon.x.006' }]]), armor: new Map([['armor.h.r1', { id: 'armor.h.r1', series: 'series.a', rankId: 'rank.2' }]]) };
+    const errors = applyGearRarity(fake as never, rules);
+    expect(fake.weapons.get('weapon.x.002')).toMatchObject({ rarity: 2 });
+    expect(fake.weapons.get('weapon.x.own')).toMatchObject({ rarity: 7 });
+    expect(fake.armor.get('armor.h.r1')).toMatchObject({ rarity: 5 });
+    expect(errors).toEqual(['gear rarity: weapon.x.006 の希少度が決まらない（null）']);
+    expect(applyGearRarity({ weapons: new Map(), armor: new Map() } as never, { ...rules, ladder: [0, 11] })).toEqual(['gear rarity: ladder は 1〜10 の整数']);
   });
 
   it('強化の前と後は、色が違う（段が上がったことが、絵の色で分かる）', () => {
@@ -121,6 +141,7 @@ describe('色（装備は段、素材は持ち主か希少度）', () => {
 
   it('絵の鍵: 武器は系統、防具は部位', () => {
     expect(pictoOf(c, 'weapon.heavy_blade.001')).toEqual({ key: 'weapon:heavy_blade', color: rarityColor(1) });
+    expect(pictoOf(c, 'weapon.heavy_blade.spinegale.r1').color).toBe(rarityColor(3));
     expect(pictoOf(c, 'armor.legs.frostald.r2').key).toBe('armor:legs');
     expect(gearPicto(c, 'mat.galdros.shell_shard')).toBeNull();
     expect(pictoOf(c, 'mat.galdros.shell_shard').key).toBe('item:shell');

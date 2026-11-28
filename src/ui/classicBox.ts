@@ -6,7 +6,7 @@ import { MIXES, afford } from '../game/hubLife';
 import { lifeOf } from '../data/hubLife';
 import { iconEl } from './icons';
 import { weaponStat, armorStat } from './gearText';
-import { itemInfo } from '../data/itemInfo';
+import { gearRarity, itemInfo } from '../data/itemInfo';
 import { pictoEl, rarityColor } from './pictogram';
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls='',txt=''):HTMLElementTagNameMap[K]=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e;};
 export class ClassicBoxPanel{
@@ -118,7 +118,10 @@ export class ClassicBoxPanel{
    info.dataset.gear=id;
    head.append(pictoEl(this.c,id,'classic-info-picto'));
    const art=w||a?iconEl(id,'classic-info-art'):null;if(art&&!art.src.endsWith('.svg'))head.append(art);
-   head.append(el('h4','',w?.name??a?.name??id));info.append(head,el('p','classic-info-kind',kind+(rank?'　'+rank:'')+(worn?'　装備中':'')));
+   const kindLine=el('p','classic-info-kind',kind+(rank?'　'+rank:'')+'　');
+   if(w||a){const r=el('span','classic-info-rarity','希少度 '+gearRarity(this.c,id));r.style.color=rarityColor(gearRarity(this.c,id));kindLine.append(r);}
+   if(worn)kindLine.append('　装備中');
+   head.append(el('h4','',w?.name??a?.name??id));info.append(head,kindLine);
   }else info.append(el('h4','','空き枠'));
   if(w){info.append(el('p','classic-info-summary',weaponStat(this.c,w)));const sum=this.c.families.get(w.family)?.summary;if(sum)info.append(el('p','classic-info-note',sum));info.append(this.button('装備する',()=>void this.run(()=>this.save.equip(w.id),'装備しました'),d.equippedWeaponId===w.id));}
   if(a){info.append(el('p','classic-info-summary',armorStat(this.c,a)),this.button('装備する',()=>void this.run(()=>this.save.equipArmor(a.slot,a.id),'装備しました'),d.equippedArmorIds.includes(a.id)),this.button('外す',()=>void this.run(()=>this.save.equipArmor(a.slot,null),'装備を外しました'),!d.equippedArmorIds.includes(a.id)));}

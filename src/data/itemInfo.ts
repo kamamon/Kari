@@ -94,16 +94,11 @@ export function gearPicto(c: Content, id: string): { kind: 'weapon'; family: str
 const costOf = (r: RecipeDef): { itemId: string; count: number }[] => r.cost.items;
 
 /**
- * 装備の色の段（1〜10。表示だけ。能力・強化に使わない）: 級のある装備は級 × 2、段の道（里鍛ち → 岩殻 → 脈殻 → 晶殻 → 輝殻）は 1・2・4・6・8。
- * 装備のデータに希少度は無いので、画面には数を出さず、色だけに使う
+ * 装備の希少度（1〜10。v0.84.0。D-184）: 装備のデータの rarity（無ければ、読み込みが public/data/gear_rarity.json の決まりで入れた値）。
+ * 表示と絵文字の色に使う。能力・強化に使わない。収録の無い id は 1
  */
-const LADDER_GRADES = [1, 2, 4, 6, 8];
-export function gearGrade(c: Content, id: string): number {
-  const def = c.weapons.get(id) ?? c.armor.get(id);
-  const order = def?.rankId ? c.ranks.get(def.rankId)?.order : undefined;
-  if (order) return Math.min(10, order * 2);
-  const tier = Number(/\.0*(\d+)$/.exec(id)?.[1] ?? '1');
-  return LADDER_GRADES[Math.max(1, Math.min(LADDER_GRADES.length, Number.isFinite(tier) ? tier : 1)) - 1]!;
+export function gearRarity(c: Content, id: string): number {
+  return (c.weapons.get(id) ?? c.armor.get(id))?.rarity ?? 1;
 }
 
 export interface ItemInfo {

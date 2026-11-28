@@ -2,7 +2,7 @@
 // 持ち物への加算は App が依頼 1 回につき一度だけ行う（結果画面を何度開いても増えない）。
 import type { Simulation } from '../game/sim';
 import { counterOf, shortName } from './targets';
-import { withIcon } from './icons';
+import { pictoEl } from './pictogram';
 import { starLabel } from '../data/questBoard';
 import { errandProgress } from '../game/errand';
 
@@ -149,7 +149,8 @@ export class ResultScreen {
       for (const [key, n] of rows2) {
         const [itemId, src] = key.split('|');
         const li = document.createElement('li');
-        withIcon(li, itemId!, `${sim.content.materials.get(itemId!)?.name ?? itemId} ×${n}`);
+        // 絵は、種類の絵文字（v0.84.0）
+        li.append(pictoEl(sim.content, itemId!, 'ico'), `${sim.content.materials.get(itemId!)?.name ?? itemId} ×${n}`);
         const sp = document.createElement('span');
         sp.textContent = label(src!);
         li.appendChild(sp);

@@ -319,6 +319,8 @@ export interface WeaponDef {
   assetId: string;
   /** 最初から持っている武器（新しい保存データへ配る） */
   starter?: boolean;
+  /** 希少度（1〜10。v0.84.0。表示と絵文字の色だけ。データに無ければ、読み込みが gear_rarity.json の決まりで入れる） */
+  rarity?: number;
   /** 系列（v0.32.0。ChatGPT の全装備四級版 #15 の series の id）と級（ranks の id）。級の開いていない物は作れない */
   series?: string;
   rankId?: string;
@@ -404,6 +406,18 @@ export const recipeResult = (r: RecipeDef): string => (recipeIsWeapon(r) ? r.res
 export const ARMOR_SLOTS = ['head', 'chest', 'arms', 'waist', 'legs'] as const;
 export type ArmorSlot = (typeof ARMOR_SLOTS)[number];
 
+/**
+ * 装備の希少度の決まり（v0.84.0。public/data/gear_rarity.json）: 段の道（id の末尾の番号 1〜5）は ladder、級のある装備は byRank、
+ * 系列の id の頭が seriesBonus の prefix なら add を足す（モンスターの系列は、同じ級の採集の系列より 1 つ上）。overrides は id ごと
+ */
+export interface GearRarityRules {
+  schemaVersion: number;
+  ladder: number[];
+  byRank: Record<string, number>;
+  seriesBonus: { prefix: string; add: number }[];
+  overrides: Record<string, number>;
+}
+
 export interface ArmorDef {
   id: string;
   slot: ArmorSlot;
@@ -412,6 +426,8 @@ export interface ArmorDef {
   defense: number;
   /** 最初から持っている防具（新しい保存データへ配る） */
   starter?: boolean;
+  /** 希少度（1〜10。v0.84.0。WeaponDef と同じ） */
+  rarity?: number;
   /** 見た目（素材台帳の id）。同じ式・同じ段の 5 部位は、同じ id を持つ。無ければ、着ても姿は変わらない（里の装束） */
   assetId?: string;
   /** 系列と級（v0.32.0。WeaponDef と同じ） */
@@ -1315,6 +1331,8 @@ export interface ContentIndex {
     regionalGathering?: string;
     /** 属性と状態異常の決まり（v0.33.0） */
     elements: string;
+    /** 装備の希少度の決まり（v0.84.0） */
+    gearRarity?: string;
     /** 防具の技能（v0.33.0。npm run equipment:gen の出力） */
     skills: string;
     support: string;

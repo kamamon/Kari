@@ -940,3 +940,5 @@ button.reception-desk { cursor: pointer; }
 .forge-filter-btn[aria-pressed="true"]{border-color:#d9b262;background:rgba(176,141,87,.36)}
 .forge-filter-btn .picto{width:30px;height:30px}
 .forge-filter-name{margin:2px 0 0;font-size:12px;color:var(--bronze)}
+/* 装備の希少度の札（v0.84.0。D-184） */
+.forge-rarity{margin-left:.5em;font-size:.72rem;font-weight:700;white-space:nowrap}

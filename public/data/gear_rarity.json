@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "note": "装備（武器・防具）の希少度（1〜10）の決まり（v0.84.0。D-184。docs/spec.md の 34.6）。表示と絵文字の色に使う。能力・強化・報酬の計算は読まない。装備のデータに rarity があれば、それを使う（この決まりより先）。値は Kari の仮の値。",
+  "ladder": [1, 2, 4, 6, 8],
+  "byRank": { "rank.1": 2, "rank.2": 4, "rank.3": 6, "rank.4": 8 },
+  "seriesBonus": [{ "prefix": "series.", "add": 1 }],
+  "overrides": {}
+}
