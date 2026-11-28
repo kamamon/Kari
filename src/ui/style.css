@@ -875,22 +875,68 @@ button.reception-desk { cursor: pointer; }
 .classic-box-body{display:grid;gap:7px}
 .classic-box-top,.classic-box-nav,.classic-box-actions,.classic-qty-row,.classic-mix-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .classic-box-top{justify-content:space-between;font-size:.82rem}
-.classic-box-main{display:grid;grid-template-columns:minmax(180px,1.35fr) minmax(75px,.55fr) minmax(115px,.8fr);gap:7px;align-items:start}
+.classic-box-main{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,2fr) minmax(190px,7fr);gap:7px;align-items:start}
 .classic-zone{min-width:0}.classic-box-nav{justify-content:space-between;font-size:.7rem;margin-bottom:4px;flex-wrap:nowrap}
 .classic-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
 .classic-zone.pouch .classic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .classic-slot{position:relative;aspect-ratio:1;min-width:0;min-height:0;padding:0;border:1px solid #61705d;background:#303c31;border-radius:2px;color:#ddd;display:grid;place-items:center;touch-action:manipulation}
 .classic-slot.selected{border:2px solid #ffd48a;background:#625139}.classic-slot.marked{outline:1px dashed #8cc5ce}
-.classic-icon{width:85%;height:85%;object-fit:contain}.classic-fallback{font-size:clamp(8px,1.8vw,16px);color:#cfdbbc}
+.classic-icon{width:88%;height:88%;object-fit:contain}.classic-fallback{font-size:clamp(8px,1.8vw,16px);color:#cfdbbc}
 .classic-count{position:absolute;right:1px;bottom:0;background:#101810be;font-size:clamp(7px,1.4vw,12px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
 .classic-box-info{background:#182019;border:1px solid var(--line);border-radius:4px;padding:5px;font-size:.73rem;display:grid;gap:4px}
 .classic-box-info h4,.classic-box-info p{margin:0;overflow-wrap:anywhere}.classic-qty-row{flex-wrap:nowrap}.classic-qty{width:3em;min-width:0;background:#101812;color:var(--ink);border:1px solid var(--line);text-align:center}
 .classic-box-btn,.shop-pouch-buy{padding:5px 7px;border:1px solid #87734c;background:#3a4536;border-radius:3px;color:var(--ink);font-size:.72rem;min-height:28px}
 .classic-box-btn:disabled,.shop-pouch-buy:disabled{opacity:.45}.classic-box-status{margin:3px;font-size:.75rem}.classic-box-status.bad,.classic-warning{color:#ffba9f}
 .classic-mix-row{justify-content:space-between;padding:4px;border-bottom:1px solid var(--line);font-size:.75rem}.classic-mix-row span{flex:1}
-@media(max-width:680px){.classic-box-main{grid-template-columns:minmax(160px,1.35fr) minmax(65px,.5fr) minmax(95px,.8fr);gap:4px}.classic-box-btn{padding:4px;min-height:26px}.classic-grid{gap:1px}}
+@media(max-width:680px){.classic-box-main{gap:4px}.classic-box-btn{padding:4px;min-height:26px}.classic-grid{gap:1px}}
 
 .classic-supply{position:absolute;left:50%;top:calc(var(--sat) + 52px);transform:translateX(-50%);z-index:9;background:#202b22eb;border:1px solid #b89460;padding:5px 9px;border-radius:5px;font-size:.8rem;max-width:min(50vw,340px);max-height:58vh;overflow:auto;pointer-events:auto}
 .classic-supply summary{cursor:pointer;color:#f5e0ab}.classic-supply button{display:block;width:100%;background:#384638;color:var(--ink);border:1px solid var(--line);padding:5px;margin-top:3px;text-align:left}.classic-supply button:disabled{opacity:.5}
 
-.classic-equipment-grid{max-width:420px;margin:5px 0}.classic-gear .classic-box-info{max-width:420px}.classic-gear .classic-count{font-size:7px}
+.classic-equipment-grid{margin:5px 0}
+/* 絵文字（v0.82.0。D-182）: 装備と物の、種類の絵。枠いっぱいに描く */
+.picto{display:inline-block;line-height:0;flex:0 0 auto;aspect-ratio:1}
+.picto svg{display:block;width:100%;height:auto}
+.classic-slot .picto.classic-icon{position:absolute;inset:4%;width:auto;height:auto}
+/* 枠は、列の幅の正方形（.base-section button の min-height 40px・余白に負けて、列からはみ出して重ならないように） */
+.classic-box .classic-slot{min-width:0;min-height:0;padding:0}
+.classic-box .classic-box-ops .classic-box-btn{padding:5px 7px}
+.classic-box .classic-box-ops .classic-qty-row{gap:3px}
+.classic-box .classic-zone .classic-box-nav .classic-box-btn{padding:6px 10px}
+/* 倉庫・工房・商店の画面は、横向きの画面の幅を使う（箱の枠を大きく、説明を広く） */
+#base[data-section="chest"] .base-card,#base[data-section="workshop"] .base-card,#base[data-section="shop"] .base-card{width:min(100%,54rem)}
+.forge-recipe b .picto.ico{width:1.9em;height:1.9em;margin-right:0.35em}
+.base-weapon .picto,.base-armor-pick .picto{width:22px;height:22px;margin-right:4px;vertical-align:middle}
+/* 倉庫: 選んだ物の説明（箱を送っても見えるように、上に貼り付く） */
+.classic-box-info{position:sticky;top:4px;max-height:calc(100dvh - 96px);overflow-y:auto;align-content:start}
+.classic-box-main>.classic-box-info{grid-column:3;grid-row:1/3}
+.classic-box-ops{grid-column:1/3;grid-row:1;position:sticky;top:4px;z-index:2;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px;background:#182019;border:1px solid var(--line);border-radius:4px;min-height:30px}
+.classic-box-main>.classic-zone.box{grid-column:1;grid-row:2}
+.classic-box-main>.classic-zone.pouch{grid-column:2;grid-row:2}
+.classic-zone.pouch .classic-box-btn{flex:1 1 0;min-width:0;padding:4px 0}
+.classic-info-head{display:flex;gap:7px;align-items:center}
+.classic-info-head h4{min-width:0;font-size:.92rem;color:#f2e2b8;line-height:1.3}
+.classic-info-picto{width:44px;height:44px;padding:3px;background:#303c31;border:1px solid #61705d;border-radius:3px;box-sizing:border-box}
+.classic-info-art{width:44px;height:44px;object-fit:contain;flex:0 0 auto}
+.classic-info-kind{color:#b9c6ad;font-size:.7rem}
+.classic-info-rarity{font-weight:700}
+.classic-info-summary{line-height:1.5}
+.classic-info-note{color:#b9c6ad;line-height:1.5}
+.classic-info-list{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 6px;align-items:start;line-height:1.45}
+.classic-info-list b{color:#e8d2a0;white-space:nowrap}
+.classic-info-list ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.classic-info-count{color:#b9c6ad;font-variant-numeric:tabular-nums}
+.classic-zone.pouch .classic-box-nav{flex-wrap:wrap;justify-content:center;gap:2px}
+.classic-zone.pouch .classic-box-nav b{flex:1 0 100%;order:-1;text-align:center;white-space:nowrap}
+.classic-gear-main{display:grid;grid-template-columns:minmax(0,12fr) minmax(190px,7fr);gap:7px;align-items:start}
+.classic-slot.worn{border-color:#d9b262}
+.classic-worn{right:auto;left:1px;top:0;bottom:auto;background:#d9b262;color:#1c1608;font-weight:700;padding:0 2px;border-radius:0 0 2px 0}
+/* 箱の置かれた幅が狭い時（一覧の拠点の 40rem の枠など）は、説明を上へ出して、枠を横いっぱいに並べる */
+.classic-box-body{container-type:inline-size}
+@container (max-width:620px){.classic-box-main{grid-template-columns:minmax(0,10fr) minmax(0,2fr)}.classic-gear-main{grid-template-columns:minmax(0,1fr)}.classic-box-main>.classic-box-info{grid-column:1/-1;grid-row:1;position:static;max-height:none}.classic-box-main>.classic-box-ops{grid-column:1/-1;grid-row:2}.classic-box-main>.classic-zone.box{grid-row:3}.classic-box-main>.classic-zone.pouch{grid-row:3}.classic-gear-main>.classic-box-info{grid-row:1;position:static;max-height:none}}
+/* 工房: 種類で絞る（v0.82.0。D-182） */
+.forge-filter{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}
+.forge-filter-btn{min-width:40px;height:40px;padding:3px 6px;border-radius:6px;border:1px solid rgba(232,226,205,.28);background:rgba(232,226,205,.06);color:inherit;font:inherit;font-size:12px;display:grid;place-items:center;touch-action:manipulation}
+.forge-filter-btn[aria-pressed="true"]{border-color:#d9b262;background:rgba(176,141,87,.36)}
+.forge-filter-btn .picto{width:30px;height:30px}
+.forge-filter-name{margin:2px 0 0;font-size:12px;color:var(--bronze)}

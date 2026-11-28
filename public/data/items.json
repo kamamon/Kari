@@ -90,43 +90,53 @@
   "materials": [
     {
       "id": "mat.galdros.shell_shard",
-      "name": "岩殻片"
+      "name": "岩殻片",
+      "rarity": 1
     },
     {
       "id": "mat.galdros.hard_bone",
-      "name": "硬骨"
+      "name": "硬骨",
+      "rarity": 1
     },
     {
       "id": "mat.galdros.bronze_vein",
-      "name": "青銅晶脈"
+      "name": "青銅晶脈",
+      "rarity": 2
     },
     {
       "id": "mat.galdros.foreleg_plate",
-      "name": "前脚甲"
+      "name": "前脚甲",
+      "rarity": 2
     },
     {
       "id": "mat.galdros.veined_shell",
-      "name": "脈岩殻"
+      "name": "脈岩殻",
+      "rarity": 3
     },
     {
       "id": "mat.galdros.tail_crystal",
-      "name": "尾端晶"
+      "name": "尾端晶",
+      "rarity": 3
     },
     {
       "id": "mat.galdros.crystal_shell",
-      "name": "晶岩殻"
+      "name": "晶岩殻",
+      "rarity": 4
     },
     {
       "id": "mat.galdros.bronze_lump",
-      "name": "青銅晶塊"
+      "name": "青銅晶塊",
+      "rarity": 4
     },
     {
       "id": "mat.galdros.radiant_shell",
-      "name": "輝岩殻"
+      "name": "輝岩殻",
+      "rarity": 5
     },
     {
       "id": "mat.galdros.pulse_core",
-      "name": "脈動晶芯"
+      "name": "脈動晶芯",
+      "rarity": 6
     },
     {
       "id": "mat.gather.flatnagi_leaf",

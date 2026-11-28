@@ -25,9 +25,16 @@ import { armorStat, gearSummary, weaponShortName, weaponStat } from './gearText'
 
 import { HubLifePanel, type HubLifeHost } from './hubLife';
 import { ClassicBoxPanel } from './classicBox';
+import { RARITY_COLORS, pictoEl, pictoKeyEl, pictoOf } from './pictogram';
 import { pouchRoom } from '../save/classicBox';
 import { lifeOf, prepText, type HubTab } from '../data/hubLife';
 
+/** 絵文字と文字を、1 つの要素にまとめる（v0.82.0。工房と装備箱。withIcon の、種類の絵文字の版） */
+function withPicto<T extends HTMLElement>(c: Content, e: T, id: string, text: string): T {
+  e.appendChild(pictoEl(c, id, 'ico'));
+  e.appendChild(document.createTextNode(text));
+  return e;
+}
 function lifePreviewLink(id:string):HTMLAnchorElement{
  const a=el('a','life-button','3Dで試着'),q=new URLSearchParams({bones:'0',shapes:'0',stance:'idle',yaw:'0.5'});
  q.set(id.startsWith('armor.')?'previewArmor':'previewWeapon',id);
@@ -174,6 +181,8 @@ export class BaseScreen {
   private busy = false;
   /** 強化の確認を出しているレシピ */
   private confirming: string | null = null;
+  /** 工房の、種類の絞り込み（絵の鍵 `weapon:<系統>`・`armor:<部位>`。null = すべて。v0.82.0） */
+  private forgeFilter: string | null = null;
   /** 取り込む前の確認に出している内容 */
   private pendingImport: string | null = null;
 
@@ -450,6 +459,7 @@ export class BaseScreen {
       const w = c.weapons.get(id)!;
       // 武器種の名前と、系列の短い名前（同じ武器種を、作った物と並べても見分けられるように。v0.33.0）
       const b = el('button', 'base-weapon', c.families.get(w.family)?.name ?? w.name);
+      b.prepend(pictoEl(c, id));
       b.appendChild(el('small', undefined, weaponShortName(c, w)));
       b.dataset.weapon = id;
       b.classList.toggle('on', id === current);
@@ -475,7 +485,9 @@ export class BaseScreen {
       const picks = el('div', 'base-armor-picks');
       const pick = (label: string, sub: string, id: string | null, active: boolean): void => {
         const b = el('button', 'base-armor-pick');
-        b.append(el('b', undefined, label), el('small', undefined, sub));
+        const name = el('b', undefined, label);
+        if (id) name.prepend(pictoEl(c, id));
+        b.append(name, el('small', undefined, sub));
         b.dataset.armor = id ?? '';
         b.classList.toggle('on', active);
         b.addEventListener('click', () => {
@@ -1184,7 +1196,7 @@ export class BaseScreen {
       box.appendChild(el('b', undefined, `${pack.name}${st === 'claimed' ? '　受け取り済み' : ''}`));
       box.appendChild(el('span', 'forge-support-text', pack.text));
       const ul = el('ul', 'forge-cost');
-      for (const s of pack.items) ul.appendChild(withIcon(el('li'), s.itemId, `${c.materials.get(s.itemId)?.name ?? s.itemId} ×${s.count}`));
+      for (const s of pack.items) ul.appendChild(withPicto(c, el('li'), s.itemId, `${c.materials.get(s.itemId)?.name ?? s.itemId} ×${s.count}`));
       box.appendChild(ul);
       if (st === 'locked') {
         const need = pack.requires.filter((id) => !(doc.progress.questClears[id] ?? 0)).map((id) => `「${c.quests.get(id)?.name ?? id}」`);
@@ -1197,6 +1209,33 @@ export class BaseScreen {
       }
       this.forgeBody.appendChild(box);
     }
+    // 種類で絞る（v0.82.0。2G の「種類を選ぶ → 一覧」。絞っても、見出しの「強化できます・作れます」の数は変えない）
+    const shown = (id: string): boolean => !this.forgeFilter || pictoOf(c, id).key === this.forgeFilter;
+    const bar = el('div', 'forge-filter');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', '種類で絞る');
+    let filterName = 'すべて';
+    const tab = (key: string | null, label: string): void => {
+      const b = el('button', 'forge-filter-btn');
+      b.type = 'button';
+      b.dataset.filter = key ?? '';
+      b.setAttribute('aria-pressed', String(this.forgeFilter === key));
+      b.setAttribute('aria-label', label);
+      if (key) b.appendChild(pictoKeyEl(key, RARITY_COLORS[0]!));
+      else b.textContent = 'すべて';
+      if (this.forgeFilter === key) filterName = label;
+      b.addEventListener('click', () => {
+        this.forgeFilter = key;
+        this.confirming = null;
+        this.refresh();
+      });
+      bar.appendChild(b);
+    };
+    tab(null, 'すべて');
+    for (const fam of c.families.values()) tab(`weapon:${fam.id}`, fam.name);
+    for (const slot of ARMOR_SLOTS) tab(`armor:${slot}`, c.armorRules.slotNames[slot]);
+    const filterNote = el('p', 'forge-filter-name', `種類: ${filterName}　｜　絵の色は装備の段（白 → 紫 → 桃 → 青 → 水色の順に、上の級）`);
+    this.forgeBody.append(bar, filterNote);
     const equipped = this.host.weaponId;
     const rankName = (itemId: string): string => {
       const order = this.matRank.get(itemId) ?? 1;
@@ -1207,7 +1246,10 @@ export class BaseScreen {
     // 強化の前後の性能（武器は属性・状態異常・会心も。v0.34.0）
     const statOf = (id: string): string => (c.weapons.has(id) ? weaponStat(c, c.weapons.get(id)!) : `防御力 ${c.armor.get(id)?.defense ?? 0}`);
     const section = (title: string, kind: RecipeDef['kind'], ownedIds: string[]): void => {
-      this.forgeBody.appendChild(el('p', 'forge-head', title));
+      // 絞り込みが、もう一方（武器 ↔ 防具）の種類なら、この見出しと行は出さない（強化できる数は数える）
+      const group = kind === 'upgrade' ? 'weapon:' : 'armor:';
+      const open = !this.forgeFilter || this.forgeFilter.startsWith(group);
+      if (open) this.forgeBody.appendChild(el('p', 'forge-head', title));
       const next = [...c.recipes.values()].filter((r) => r.kind === kind && checkCraft(doc, r).ownsBase);
       // 系列の装備の強化（v0.34.0）は、結果の級が開くまでできない（ガルドロスの段の道は、いつも開いている）
       const chkOf = (r: RecipeDef) => checkCraft(doc, r, craftRankOpen(doc, c, r));
@@ -1218,19 +1260,21 @@ export class BaseScreen {
         if (chk.ownsResult) continue;
         const from = recipeFrom(r)!;
         const to = recipeResult(r);
+        if (chk.ok) ready++;
+        if (!shown(to)) continue;
         const box = el('div', 'forge-recipe');
         box.dataset.recipe = r.id;
-        box.appendChild(withIcon(el('b'), to, `${nameOf(from)} → ${nameOf(to)}`));
+        // 絵は、2G と同じ「種類の絵文字を、段の色で」（v0.82.0。D-182）。強化の先の装備の絵
+        box.appendChild(withPicto(c, el('b'), to, `${nameOf(from)} → ${nameOf(to)}`));
         box.appendChild(el('span', 'forge-stat', `${statOf(from)} → ${statOf(to).replace(/^\S+ /, '')}`));
         box.appendChild(lifePreviewLink(to));
         const ul = el('ul', 'forge-cost');
         for (const i of chk.items) {
           const short = i.have < i.need;
-          ul.appendChild(withIcon(el('li', short ? 'short' : undefined), i.itemId, `${c.materials.get(i.itemId)?.name ?? i.itemId} ${i.have} / ${i.need}${short ? rankName(i.itemId) : ''}`));
+          ul.appendChild(withPicto(c, el('li', short ? 'short' : undefined), i.itemId, `${c.materials.get(i.itemId)?.name ?? i.itemId} ${i.have} / ${i.need}${short ? rankName(i.itemId) : ''}`));
         }
         ul.appendChild(el('li', chk.money.have >= chk.money.need ? undefined : 'short', `通貨 ${chk.money.have} / ${chk.money.need}`));
         box.appendChild(ul);
-        if (chk.ok) ready++;
         if (this.confirming === r.id && chk.ok) {
           const p = el('p', 'forge-confirm', `素材と通貨を使って、${nameOf(from)}を${nameOf(to)}に変えます。元には戻せません。`);
           const yes = el('button', 'go', '強化する');
@@ -1262,11 +1306,11 @@ export class BaseScreen {
       const sources = new Set([...c.recipes.values()].map(recipeFrom));
       const upgraded = new Set([...c.recipes.values()].filter((r) => r.kind === 'upgrade' || r.kind === 'armor_upgrade').map(recipeResult));
       const done = ownedIds.filter((id) => (c.weapons.has(id) || c.armor.has(id)) && !sources.has(id) && upgraded.has(id));
-      if (done.length > 0) this.forgeBody.appendChild(el('p', 'forge-done', `最後の段まで強化済み: ${done.map((id) => `${nameOf(id)}（${statOf(id)}）`).join('　')}`));
+      if (done.length > 0 && open) this.forgeBody.appendChild(el('p', 'forge-done', `最後の段まで強化済み: ${done.map((id) => `${nameOf(id)}（${statOf(id)}）`).join('　')}`));
     };
     section('武器', 'upgrade', doc.weapons);
     section('防具', 'armor_upgrade', doc.armor);
-    const made = this.renderMake(nameOf);
+    const made = this.renderMake(nameOf, shown);
     const notes = [ready > 0 ? `強化できます: ${ready}` : '', made > 0 ? `作れます: ${made}` : '', packs > 0 ? '支給を受け取れます' : ''].filter(Boolean);
     this.forge.querySelector('summary')!.textContent = notes.length ? `工房（${notes.join('・')}）` : '工房';
   }
@@ -1275,7 +1319,7 @@ export class BaseScreen {
    * 作る（v0.32.0。ChatGPT の全装備四級版 #15 の直接生産）: 系列ごとにたたんだ欄。作れる数を返す。
    * 級の開いていない物は「まだ作れない級」、持っている物は「持っています」。作った物は装備箱で持ち替える（装備は替えない）。
    */
-  private renderMake(nameOf: (id: string) => string): number {
+  private renderMake(nameOf: (id: string) => string, shown: (id: string) => boolean): number {
     const c = this.content;
     const doc = this.host.save.doc;
     const crafts = [...c.recipes.values()].filter((r) => r.kind === 'craft' || r.kind === 'armor_craft');
@@ -1294,15 +1338,22 @@ export class BaseScreen {
       box.dataset.series = series;
       const head = el('summary');
       box.appendChild(head);
-      let can = 0, have = 0;
+      let can = 0, have = 0, rows = 0;
       for (const r of list) {
         const rankOpen = craftRankOpen(doc, c, r);
         const chk = checkCraft(doc, r, rankOpen);
         const to = recipeResult(r);
         const w = c.weapons.get(to), a = c.armor.get(to);
+        // 絞り込みで出さない行も、作れる数・持っている数には数える
+        if (!shown(to)) {
+          if (chk.ownsResult) have++;
+          else if (chk.ok) can++;
+          continue;
+        }
+        rows++;
         const row = el('div', 'forge-recipe');
         row.dataset.recipe = r.id;
-        row.appendChild(withIcon(el('b'), to, nameOf(to)));
+        row.appendChild(withPicto(c, el('b'), to, nameOf(to)));
         row.appendChild(el('span', 'forge-stat', w ? weaponStat(c, w) : a ? armorStat(c, a, '防御力') : ''));
         row.appendChild(lifePreviewLink(to));
         if (chk.ownsResult) {
@@ -1313,7 +1364,7 @@ export class BaseScreen {
           continue;
         }
         const ul = el('ul', 'forge-cost');
-        for (const i of chk.items) ul.appendChild(withIcon(el('li', i.have < i.need ? 'short' : undefined), i.itemId, `${c.materials.get(i.itemId)?.name ?? i.itemId} ${i.have} / ${i.need}`));
+        for (const i of chk.items) ul.appendChild(withPicto(c, el('li', i.have < i.need ? 'short' : undefined), i.itemId, `${c.materials.get(i.itemId)?.name ?? i.itemId} ${i.have} / ${i.need}`));
         ul.appendChild(el('li', chk.money.have >= chk.money.need ? undefined : 'short', `通貨 ${chk.money.have} / ${chk.money.need}`));
         row.appendChild(ul);
         if (chk.ok) can++;
@@ -1348,6 +1399,7 @@ export class BaseScreen {
       }
       head.textContent = `${label}（${species}の素材）　${list.length} 点${can > 0 ? `・作れる ${can}` : ''}${have > 0 ? `・持っている ${have}` : ''}`;
       ready += can;
+      box.hidden = rows === 0;
       wrap.appendChild(box);
     }
     this.forgeBody.appendChild(wrap);

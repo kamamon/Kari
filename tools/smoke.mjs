@@ -783,6 +783,118 @@ const startTraining = async (page, tap = false) => {
   await ctx.close();
 }
 
+// ---- 絵文字（工房・装備箱）と、倉庫で選んだ物の説明（v0.82.0。D-182）。横向きのスマホの大きさで ----
+{
+  const { ctx, page } = await open({ width: 844, height: 390 }, true);
+  await page.click('#boot-start');
+  await until(page, () => window.__vh && !document.getElementById('base').hidden);
+  await page.evaluate(async () => {
+    await window.__vh.save.settle({ runId: 'smoke-picto-1', questId: 'quest.gather.001', money: 500, items: [
+      { itemId: 'mat.galdros.shell_shard', count: 5 }, { itemId: 'mat.galdros.hard_bone', count: 3 }, { itemId: 'mat.spinegale.spine.r1', count: 2 },
+      { itemId: 'mat.ore.basin_iron', count: 4 }, { itemId: 'item.heal_tonic', count: 2 },
+    ] });
+    window.__vh.base.refresh();
+  });
+  await page.click('#base-forge > summary');
+  const forge = await page.evaluate(() => {
+    const c = window.__vh.content;
+    const keyOf = (id) => (c.weapons.has(id) ? `weapon:${c.weapons.get(id).family}` : `armor:${c.armor.get(id).slot}`);
+    const rows = [...document.querySelectorAll('.forge-recipe[data-recipe]')];
+    const bad = rows.filter((row) => {
+      const r = c.recipes.get(row.dataset.recipe), to = r.resultWeaponId ?? r.resultArmorId;
+      const p = row.querySelector('b > .picto');
+      return !p || p.dataset.picto !== keyOf(to) || !p.querySelector('svg path');
+    }).map((row) => row.dataset.recipe);
+    const up = rows.filter((row) => !row.closest('.forge-make'));
+    const first = up[0].querySelector('b > .picto');
+    return {
+      rows: rows.length, up: up.length, bad,
+      size: Math.round(first.getBoundingClientRect().width), upColors: [...new Set(up.map((row) => row.querySelector('b > .picto').dataset.color))].join(),
+      costPicto: up.every((row) => [...row.querySelectorAll('.forge-cost li')].slice(0, -1).every((li) => li.querySelector('.picto svg'))),
+      imgs: document.querySelectorAll('.forge-recipe img.ico').length,
+      // 絵は文字を持たない（行の文字は、これまでと同じ）
+      text: up[0].querySelector('b').textContent, filters: document.querySelectorAll('.forge-filter-btn').length,
+      summary: document.querySelector('#base-forge summary').textContent,
+    };
+  });
+  check('工房: どの行も、先の装備の「種類の絵文字」（武器は系統・防具は部位）が名前の前に出る。素材も絵文字で、小さな原画は出さない', forge.rows > 100 && forge.up === 16 && forge.bad.length === 0 && forge.size >= 22 && forge.costPicto && forge.imgs === 0 && / → /.test(forge.text), JSON.stringify(forge).slice(0, 300));
+  check('工房: 絵の色は段（里鍛ち → 岩殻の強化は、どれも同じ 2 段目の紫）', forge.upColors === '#b58ce6', forge.upColors);
+  check('工房: 種類で絞るボタンが 17（すべて・武器 11・防具 5）', forge.filters === 17, String(forge.filters));
+  await page.tap('.forge-filter-btn[data-filter="weapon:gunlance"]');
+  const gun = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('.forge-recipe[data-recipe]')];
+    return {
+      up: rows.filter((r) => !r.closest('.forge-make')).length, keys: [...new Set(rows.map((r) => r.querySelector('b > .picto').dataset.picto))].join(),
+      heads: [...document.querySelectorAll('#base-forge p.forge-head')].map((p) => p.textContent).join(), pressed: document.querySelector('.forge-filter-btn[aria-pressed="true"]').dataset.filter,
+      note: document.querySelector('.forge-filter-name').textContent, summary: document.querySelector('#base-forge summary').textContent,
+      series: [...document.querySelectorAll('.forge-series')].filter((b) => !b.hidden).length,
+    };
+  });
+  check('工房: 銃槍で絞ると、銃槍の行だけ（強化 1。防具の見出しは出ない）。見出しの「強化できます・作れます」の数は変わらない', gun.up === 1 && gun.keys === 'weapon:gunlance' && gun.heads === '武器' && gun.pressed === 'weapon:gunlance' && /種類: 銃槍/.test(gun.note) && gun.summary === forge.summary && gun.series >= 4, JSON.stringify(gun));
+  await page.screenshot({ path: `${OUT}82a_forge_picto.png` });
+  await page.tap('.forge-filter-btn[data-filter="armor:head"]');
+  const head = await page.evaluate(() => ({ keys: [...new Set([...document.querySelectorAll('.forge-recipe[data-recipe]')].map((r) => r.querySelector('b > .picto').dataset.picto))].join(), heads: [...document.querySelectorAll('#base-forge p.forge-head')].map((p) => p.textContent).join() }));
+  await page.tap('.forge-filter-btn[data-filter=""]');
+  const all = await page.evaluate(() => document.querySelectorAll('.forge-recipe[data-recipe]').length);
+  check('工房: 頭で絞ると頭の防具だけ。「すべて」で元の行数へ戻る', head.keys === 'armor:head' && head.heads === '防具' && all === forge.rows, `${JSON.stringify(head)} ${all}`);
+  // 装備箱（持ち替えのボタン）にも絵文字
+  check('装備箱: 武器の持ち替えのボタンと、防具の欄に、種類の絵文字が出る', await page.evaluate(() => {
+    const w = [...document.querySelectorAll('.base-weapon')], a = [...document.querySelectorAll('.base-armor-pick[data-armor]:not([data-armor=""])')];
+    return w.length === 11 && w.every((b) => b.querySelector('.picto')?.dataset.picto === `weapon:${b.dataset.weapon.split('.')[1]}`) && a.length === 5 && a.every((b) => b.querySelector('.picto')?.dataset.picto === `armor:${b.dataset.armor.split('.')[1]}`);
+  }));
+  // 倉庫: 枠の絵と、選んだ物の説明
+  await page.evaluate(() => { document.querySelector('.classic-box').open = true; });
+  await until(page, () => !!document.querySelector('.classic-slot[data-item="mat.galdros.shell_shard"]'));
+  const slot = await page.evaluate(() => {
+    const b = document.querySelector('.classic-slot[data-item="mat.galdros.shell_shard"]'), p = b.querySelector('.picto');
+    const r = b.getBoundingClientRect(), q = p.getBoundingClientRect();
+    return { key: p.dataset.picto, slot: Math.round(r.width), picto: Math.round(q.width), h: Math.round(q.height), fallback: document.querySelectorAll('.classic-fallback').length, count: b.querySelector('.classic-count').textContent };
+  });
+  check('倉庫: 枠には、種類の絵文字が枠いっぱいに出る（岩殻片 = 甲殻の絵。「材」「道」の字や、点のような絵にならない）', slot.key === 'item:shell' && slot.slot >= 32 && slot.picto >= slot.slot * 0.75 && slot.h >= slot.slot * 0.75 && slot.fallback === 0 && slot.count === '5', JSON.stringify(slot));
+  await page.tap('.classic-slot[data-item="mat.galdros.shell_shard"]');
+  const info = await until(page, () => document.querySelector('.classic-box-main > .classic-box-info')?.dataset.item === 'mat.galdros.shell_shard') && await page.evaluate(() => {
+    const i = document.querySelector('.classic-box-main > .classic-box-info');
+    const list = (k) => [...(i.querySelector(`.classic-info-list[data-list="${k}"]`)?.querySelectorAll('li') ?? [])].map((li) => li.textContent).join('／');
+    return {
+      name: i.querySelector('h4').textContent, kind: i.querySelector('.classic-info-kind').textContent, summary: i.querySelector('.classic-info-summary').textContent,
+      src: list('入手'), use: list('使い道'), count: i.querySelector('.classic-info-count').textContent, big: Math.round(i.querySelector('.classic-info-picto').getBoundingClientRect().width),
+      art: !!i.querySelector('img.classic-info-art'), ops: [...document.querySelectorAll('.classic-box-ops button')].map((b) => b.textContent).join(),
+    };
+  });
+  check('倉庫: 岩殻片を選ぶと、何か（ガルドロスの素材・甲殻・希少度）・入手（剥ぎ取り・部位破壊・捕獲・依頼の報酬）・使い道（装備・納品）・持っている数が出る',
+    info && info.name === '岩殻片' && /素材（甲殻）/.test(info.kind) && /希少度 1/.test(info.kind) && /ガルドロスの素材/.test(info.summary) && /ガルドロス（初級.*剥ぎ取り.*頭の破壊.*捕獲の報酬/.test(info.src) && /装備 \d+ 件/.test(info.use) && /里の納品/.test(info.use) && /この枠 5 個/.test(info.count) && /箱 5・ポーチ 0/.test(info.count) && info.big >= 40 && info.art,
+    JSON.stringify(info).slice(0, 400));
+  check('倉庫: 数・取り出す・売却・並び替えは、箱の上の 1 行にまとまる', info && /取り出す →/.test(info.ops) && /売却 20 \/ 個/.test(info.ops) && /並び替え/.test(info.ops), info ? info.ops : '');
+  await page.screenshot({ path: `${OUT}82b_box_info.png` });
+  await page.tap('.classic-slot[data-item="item.heal_tonic"]');
+  const tonic = await until(page, () => document.querySelector('.classic-box-main > .classic-box-info')?.dataset.item === 'item.heal_tonic') && await page.evaluate(() => {
+    const i = document.querySelector('.classic-box-main > .classic-box-info');
+    return { kind: i.querySelector('.classic-info-kind').textContent, summary: i.querySelector('.classic-info-summary').textContent, src: i.querySelector('.classic-info-list[data-list="入手"]')?.textContent ?? '', picto: document.querySelector('.classic-slot[data-item="item.heal_tonic"] .picto').dataset.picto };
+  });
+  check('倉庫: 回復液を選ぶと、道具（薬）・効き目・商店と調合が出る', tonic && tonic.picto === 'item:potion' && /道具（薬）/.test(tonic.kind) && /体力を 40 回復/.test(tonic.summary) && /里の商店/.test(tonic.src) && /調合/.test(tonic.src), JSON.stringify(tonic));
+  // 操作は、これまでどおり働く（取り出す → ポーチへ）
+  await page.tap('.classic-slot[data-item="mat.ore.basin_iron"]');
+  await until(page, () => document.querySelector('.classic-box-main > .classic-box-info')?.dataset.item === 'mat.ore.basin_iron');
+  await page.evaluate(() => [...document.querySelectorAll('.classic-box-ops button')].find((b) => /取り出す/.test(b.textContent)).click());
+  check('倉庫: 取り出すと、ポーチの枠にも絵文字が出る（鉄鉱 = 鉱石の絵）', await until(page, () => document.querySelector('.classic-slot[data-zone="pouch"][data-item="mat.ore.basin_iron"] .picto')?.dataset.picto === 'item:ore', 8000));
+  // 装備ボックス
+  await page.evaluate(() => { document.querySelector('.classic-gear').open = true; });
+  const gear = await page.evaluate(() => {
+    const slots = [...document.querySelectorAll('.classic-gear .classic-slot[data-gear]')];
+    const worn = slots.filter((b) => b.classList.contains('worn'));
+    return { n: slots.length, ok: slots.every((b) => /^(weapon|armor):/.test(b.querySelector('.picto')?.dataset.picto ?? '')), worn: worn.length, mark: worn[0]?.querySelector('.classic-worn')?.textContent, w: Math.round(slots[0].querySelector('.picto').getBoundingClientRect().width), slot: Math.round(slots[0].getBoundingClientRect().width) };
+  });
+  check('装備ボックス: 武器 11・防具 5 の枠に、系統・部位の絵文字。身に着けている物には「E」の印', gear.n === 16 && gear.ok && gear.worn === 6 && gear.mark === 'E' && gear.w >= gear.slot * 0.75, JSON.stringify(gear));
+  await page.evaluate(() => document.querySelector('.classic-gear .classic-slot[data-gear="weapon.gunlance.001"]').click());
+  const ginfo = await until(page, () => document.querySelector('.classic-gear .classic-box-info')?.dataset.gear === 'weapon.gunlance.001') && await page.evaluate(() => {
+    const i = document.querySelector('.classic-gear .classic-box-info');
+    return { name: i.querySelector('h4').textContent, kind: i.querySelector('.classic-info-kind').textContent, stat: i.querySelector('.classic-info-summary').textContent, note: i.querySelector('.classic-info-note')?.textContent ?? '' };
+  });
+  check('装備ボックス: 銃槍を選ぶと、名前・武器（銃槍）・性能・系統の説明が出る', ginfo && ginfo.name === '里鍛ちの銃槍' && /武器（銃槍）/.test(ginfo.kind) && /攻撃力 \d+/.test(ginfo.stat) && ginfo.note.length > 10, JSON.stringify(ginfo).slice(0, 300));
+  await page.screenshot({ path: `${OUT}82c_gear_box.png` });
+  await ctx.close();
+}
+
 // ---- 保存: 版 1（防具が入る前）のデータが端末にある時 ----
 {
   const { ctx, page } = await open({ width: 1280, height: 720 }, false);
