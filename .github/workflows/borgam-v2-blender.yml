@@ -16,7 +16,7 @@ jobs:
       - name: Install Blender and Python dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
           blender --version
           python3 -m venv /tmp/borgam-v2-env
           /tmp/borgam-v2-env/bin/pip install -r tools/frostald/requirements.txt
@@ -32,7 +32,10 @@ jobs:
           /tmp/borgam-v2-env/bin/python "$SRC/build_borgam.py" --quality game --out borgam-v2-models
           /tmp/borgam-v2-env/bin/python "$SRC/validate.py" borgam-v2-models
       - name: Render actual GLB in Blender
-        run: blender -b -t 4 --python-exit-code 1 --python chatgpt-inbox/borgam-v2-blender-20261129/source/blender_preview.py -- borgam-v2-models/borgam_game.glb borgam-v2-preview
+        run: |
+          export PYTHONPATH=$(/tmp/borgam-v2-env/bin/python -c 'import site; print(site.getsitepackages()[0])'):/usr/lib/python3/dist-packages
+          blender -b --python-use-system-env --python-exit-code 1 --python-expr 'import sys,numpy; print(sys.version,numpy.__version__)'
+          blender -b -t 4 --python-use-system-env --python-exit-code 1 --python chatgpt-inbox/borgam-v2-blender-20261129/source/blender_preview.py -- borgam-v2-models/borgam_game.glb borgam-v2-preview
       - uses: actions/upload-artifact@v4
         if: always()
         with:
