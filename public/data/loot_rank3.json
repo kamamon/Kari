@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "tables": [
+    {
+      "id": "loot.dormeya",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "weight": 35
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "weight": 12
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "weight": 23
+          },
+          {
+            "itemId": "mat.dormeya.tongue.r1",
+            "weight": 15
+          },
+          {
+            "itemId": "mat.dormeya.membrane.r1",
+            "weight": 15
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "weight": 29
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "weight": 20
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "weight": 19
+          },
+          {
+            "itemId": "mat.dormeya.tongue.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.dormeya.membrane.r1",
+            "weight": 16
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.dormeya.tongue.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.dormeya.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "sac": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.dormeya.sac.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.dormeya.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "fore_l": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.dormeya.claw.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.dormeya.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "fore_r": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.dormeya.claw.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.dormeya.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "hind": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.dormeya.membrane.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.dormeya.hide.r1",
+              "weight": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loot.gravants",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "weight": 35
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "weight": 12
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "weight": 23
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "weight": 15
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "weight": 15
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "weight": 29
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "weight": 20
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "weight": 19
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "weight": 16
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.horn.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "horn": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.horn.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "back": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.plate.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "fore_l": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.claw.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "fore_r": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.claw.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "hind": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.bone.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 25
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

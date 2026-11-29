@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "items": [],
+  "materials": [
+    {
+      "id": "mat.dormeya.hide.r1",
+      "name": "眠嚢蛙の湿皮",
+      "rarity": 3
+    },
+    {
+      "id": "mat.dormeya.sac.r1",
+      "name": "眠嚢蛙の眠嚢",
+      "rarity": 4
+    },
+    {
+      "id": "mat.dormeya.claw.r1",
+      "name": "眠嚢蛙の爪",
+      "rarity": 3
+    },
+    {
+      "id": "mat.dormeya.tongue.r1",
+      "name": "眠嚢蛙の舌",
+      "rarity": 3
+    },
+    {
+      "id": "mat.dormeya.membrane.r1",
+      "name": "眠嚢蛙の水かき",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.hide.r1",
+      "name": "断角獣の厚皮",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.horn.r1",
+      "name": "断角獣の断角",
+      "rarity": 4
+    },
+    {
+      "id": "mat.gravants.claw.r1",
+      "name": "断角獣の蹄",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.plate.r1",
+      "name": "断角獣の背甲",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.bone.r1",
+      "name": "断角獣の硬骨",
+      "rarity": 3
+    }
+  ]
+}

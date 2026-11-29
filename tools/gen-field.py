@@ -521,7 +521,8 @@ field = dict(
     # 大型の巡り方。v0.75.0 で、白紙にした 11 種（v0.17.0 の 02〜12。本来の狩場が無く、ここを借りていた）を外した（利用者の指示。D-175）
     # スパインゲイル（ChatGPT の Pull Request #50）は、この盆地に住む種。巡り方はガルドロスと同じ（#50 が出力へ直に書いていたものを、ここへ移した。v0.73.0）
     routes={'monster.galdros': dict(start='a3', roam=['a3', 'a7', 'a4', 'a2'], nest='a10'),
-            'monster.spinegale': dict(start='a3', roam=['a3', 'a7', 'a4', 'a2'], nest='a10')},
+            'monster.spinegale': dict(start='a3', roam=['a3', 'a7', 'a4', 'a2'], nest='a10'),
+            'monster.gravants': dict(start='a3', roam=['a3', 'a7', 'a4', 'a2'], nest='a10')},
     # 幼体の群れの住みか（v0.18.0。docs/spec.md の 23 章）。v0.75.0 で、幼体 8 種を外したので、群れは無い（群れの仕組み src/game/herd.ts は残してある）
     herds=[],
     areas=[areas[a[0]] for a in AREAS],

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "id": "quest.dormeya.r1",
+      "name": "眠りを誘う沼の主",
+      "kind": "hunt",
+      "summary": "根絡み湿原の眠嚢蛙を討伐または捕獲せよ。眠り霧の予兆を見て、喉の眠嚢を狙え。",
+      "mapId": "map.wetland.survey",
+      "fieldId": "field.wetland",
+      "targetMonsterId": "monster.dormeya",
+      "rankId": "rank.1",
+      "requires": [
+        "quest.alvoda.r1"
+      ],
+      "monsterSpawn": {
+        "x": 900,
+        "z": 5.9,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 108000,
+      "fieldTimeLimitTicks": 108000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 1350,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    },
+    {
+      "id": "quest.gravants.r1",
+      "name": "大地を裂く断角",
+      "kind": "hunt",
+      "summary": "風礫盆地の断角獣を討伐または捕獲せよ。重突進を回避し、角と脚を狙え。",
+      "mapId": "map.basin.training",
+      "fieldId": "field.basin",
+      "targetMonsterId": "monster.gravants",
+      "rankId": "rank.1",
+      "requires": [
+        "quest.alvoda.r1"
+      ],
+      "monsterSpawn": {
+        "x": 4,
+        "z": 17,
+        "yaw": 2.6
+      },
+      "timeLimitTicks": 108000,
+      "fieldTimeLimitTicks": 108000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    }
+  ]
+}

@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.dormeya.r1",
+      "name": "眠嚢断剣",
+      "family": "heavy_blade",
+      "attack": 79,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.guard_blade.dormeya.r1",
+      "name": "眠嚢護刃",
+      "family": "guard_blade",
+      "attack": 76,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.twin_blades.dormeya.r1",
+      "name": "眠嚢双刃",
+      "family": "twin_blades",
+      "attack": 74,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.long_blade.dormeya.r1",
+      "name": "眠嚢長刀",
+      "family": "long_blade",
+      "attack": 78,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.war_maul.dormeya.r1",
+      "name": "眠嚢戦槌",
+      "family": "war_maul",
+      "attack": 80,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.long_lance.dormeya.r1",
+      "name": "眠嚢尖槍",
+      "family": "long_lance",
+      "attack": 79,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.ring_bow.dormeya.r1",
+      "name": "眠嚢環弓",
+      "family": "ring_bow",
+      "attack": 76,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.dormeya.r1",
+      "name": "眠嚢響笛",
+      "family": "hunting_horn",
+      "attack": 79,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.gunlance.dormeya.r1",
+      "name": "眠嚢銃槍",
+      "family": "gunlance",
+      "attack": 79,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.dormeya.r1",
+      "name": "眠嚢軽弩",
+      "family": "light_bowgun",
+      "attack": 75,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.dormeya.r1",
+      "name": "眠嚢重弩",
+      "family": "heavy_bowgun",
+      "attack": 81,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.dormeya",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "sleep",
+        "potency": 22
+      }
+    },
+    {
+      "id": "weapon.heavy_blade.gravants.r1",
+      "name": "断角断剣",
+      "family": "heavy_blade",
+      "attack": 92,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.guard_blade.gravants.r1",
+      "name": "断角護刃",
+      "family": "guard_blade",
+      "attack": 89,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.twin_blades.gravants.r1",
+      "name": "断角双刃",
+      "family": "twin_blades",
+      "attack": 87,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_blade.gravants.r1",
+      "name": "断角長刀",
+      "family": "long_blade",
+      "attack": 91,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.war_maul.gravants.r1",
+      "name": "断角戦槌",
+      "family": "war_maul",
+      "attack": 93,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_lance.gravants.r1",
+      "name": "断角尖槍",
+      "family": "long_lance",
+      "attack": 92,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.ring_bow.gravants.r1",
+      "name": "断角環弓",
+      "family": "ring_bow",
+      "attack": 89,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.hunting_horn.gravants.r1",
+      "name": "断角響笛",
+      "family": "hunting_horn",
+      "attack": 92,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.gunlance.gravants.r1",
+      "name": "断角銃槍",
+      "family": "gunlance",
+      "attack": 92,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.light_bowgun.gravants.r1",
+      "name": "断角軽弩",
+      "family": "light_bowgun",
+      "attack": 88,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_bowgun.gravants.r1",
+      "name": "断角重弩",
+      "family": "heavy_bowgun",
+      "attack": 94,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.dormeya.r1",
+      "slot": "head",
+      "name": "眠嚢頭冠",
+      "defense": 12,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -3
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "sleep",
+        "points": 1
+      },
+      "series": "series.dormeya",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.dormeya.r1",
+      "slot": "chest",
+      "name": "眠嚢胴鎧",
+      "defense": 12,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -3
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "sleep",
+        "points": 1
+      },
+      "series": "series.dormeya",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.dormeya.r1",
+      "slot": "arms",
+      "name": "眠嚢腕甲",
+      "defense": 12,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -3
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.dormeya",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.dormeya.r1",
+      "slot": "waist",
+      "name": "眠嚢腰帯",
+      "defense": 12,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -3
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "sleep",
+        "points": 1
+      },
+      "series": "series.dormeya",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.dormeya.r1",
+      "slot": "legs",
+      "name": "眠嚢脚装",
+      "defense": 12,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -3
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.dormeya",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.gravants.r1",
+      "slot": "head",
+      "name": "断角頭冠",
+      "defense": 14,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.gravants.r1",
+      "slot": "chest",
+      "name": "断角胴鎧",
+      "defense": 14,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.gravants.r1",
+      "slot": "arms",
+      "name": "断角腕甲",
+      "defense": 14,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.gravants.r1",
+      "slot": "waist",
+      "name": "断角腰帯",
+      "defense": 14,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.gravants.r1",
+      "slot": "legs",
+      "name": "断角脚装",
+      "defense": 14,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.dormeya.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.dormeya.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.dormeya.r1",
+      "cost": {
+        "money": 1450,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.dormeya.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.dormeya.r1",
+      "cost": {
+        "money": 750,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.dormeya.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.dormeya.r1",
+      "cost": {
+        "money": 750,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.dormeya.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.dormeya.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.dormeya.r1",
+      "cost": {
+        "money": 750,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.dormeya.tongue.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.dormeya.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.dormeya.r1",
+      "cost": {
+        "money": 750,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.dormeya.membrane.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.dormeya.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.dormeya.r1",
+      "cost": {
+        "money": 750,
+        "items": [
+          {
+            "itemId": "mat.dormeya.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.dormeya.sac.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.gravants.r1",
+      "cost": {
+        "money": 1650,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.gravants.r1",
+      "cost": {
+        "money": 850,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.gravants.r1",
+      "cost": {
+        "money": 850,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.claw.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.gravants.r1",
+      "cost": {
+        "money": 850,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.gravants.r1",
+      "cost": {
+        "money": 850,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.gravants.r1",
+      "cost": {
+        "money": 850,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 2
+          }
+        ]
+      }
+    }
+  ]
+}

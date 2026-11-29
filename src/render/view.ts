@@ -36,6 +36,7 @@ import { VenolkaRig } from './venolkaRig';
 import { BorgamRig } from './borgamRig';
 import { DelvasRig } from './delvasRig';
 import { AlvodaRig } from './alvodaRig';
+import { Rank3Rig } from './rank3Rig';
 import { makePool, type PoolView } from './poolView';
 import type { HazardLook } from '../data/schemas';
 import { DummyRig, type MonsterRig } from './monsterRig';
@@ -417,7 +418,7 @@ export class GameView {
     const had = this.rigs.get(m.id);
     if (had) return had;
     const ids = m.def.parts.map((p) => p.id);
-    const rig: MonsterRig = m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
+    const rig: MonsterRig = (m.def.id === 'monster.dormeya' || m.def.id === 'monster.gravants') ? new Rank3Rig(m.def.id) : m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
     const shadow = blobShadow(1.7);
     shadow.scale.setScalar(m.def.id === 'monster.galdros' ? 1.45 : 1);
     this.scene.add(rig.root, shadow, ...(rig.extras ?? []));

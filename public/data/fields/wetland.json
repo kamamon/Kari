@@ -52,6 +52,18 @@
         "a4"
       ],
       "nest": "a9"
+    },
+    "monster.dormeya": {
+      "start": "a3",
+      "roam": [
+        "a3",
+        "a2",
+        "a6",
+        "a8",
+        "a7",
+        "a4"
+      ],
+      "nest": "a9"
     }
   },
   "herds": [],
