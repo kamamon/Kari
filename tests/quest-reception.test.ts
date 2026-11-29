@@ -31,16 +31,16 @@ function walkTo(sim: Simulation, x: number, z: number): boolean {
 }
 
 describe('級ごとの受付と、星ごとの依頼', () => {
-  it('現在の106件が4受付へ一度ずつ届き、初級27+5件、中級・上級21+5件、極級21+1件になる（v0.86.0 でボルガムの 3 件）。ロック中の仕事も消えない', () => {
+  it('現在の109件が4受付へ一度ずつ届き、初級27+6件、中級・上級21+6件、極級21+1件になる（v0.86.0 でボルガムの 3 件、v0.88.0 でデルヴァスの 3 件）。ロック中の仕事も消えない', () => {
     const groups = RANKS.map((rank) => receptionGroups(content, rank));
     const actual = groups.flatMap((list) => list.flatMap((group) => group.entries.map((entry) => entry.id)));
     const expected = [...content.quests.keys(), ...content.deliveries.keys()];
-    expect(expected).toHaveLength(106);
-    expect(actual).toHaveLength(106);
-    expect(new Set(actual).size).toBe(106);
+    expect(expected).toHaveLength(109);
+    expect(actual).toHaveLength(109);
+    expect(new Set(actual).size).toBe(109);
     expect([...actual].sort()).toEqual([...expected].sort());
     expect(groups.map((list) => list.map((group) => [group.stars, group.entries.length]))).toEqual([
-      [[1, 27], [2, 5]], [[3, 21], [4, 5]], [[5, 21], [6, 5]], [[7, 21], [8, 1]],
+      [[1, 27], [2, 6]], [[3, 21], [4, 6]], [[5, 21], [6, 6]], [[7, 21], [8, 1]],
     ]);
     for (let i = 0; i < RANKS.length; i++) {
       for (const group of groups[i]!) {
@@ -52,15 +52,15 @@ describe('級ごとの受付と、星ごとの依頼', () => {
     expect(RANKS.slice(1).flatMap((rank) => idsAt(content, rank))).not.toContain(DELIVERY);
   });
 
-  it('arenaではフィールド専用の採取89件だけを除き、里納品D09と全狩猟（16件）を残す', () => {
+  it('arenaではフィールド専用の採取89件だけを除き、里納品D09と全狩猟（19件）を残す', () => {
     const fieldIds = RANKS.flatMap((rank) => idsAt(content, rank));
     const arenaIds = RANKS.flatMap((rank) => idsAt(content, rank, false));
     const excluded = fieldIds.filter((id) => !arenaIds.includes(id)).sort();
     expect(excluded).toEqual([...content.quests.values()].filter(q=>q.kind==='gather').map(q=>q.id).sort());
     expect(excluded).toHaveLength(89);
-    expect(arenaIds).toHaveLength(17);
+    expect(arenaIds).toHaveLength(20);
     expect(arenaIds).toContain(DELIVERY);
-    expect(arenaIds.filter((id) => content.quests.get(id)?.kind !== 'gather')).toHaveLength(17);
+    expect(arenaIds.filter((id) => content.quests.get(id)?.kind !== 'gather')).toHaveLength(20);
   });
 
   it('上級の星が1でも上級に留まり、掲示が欠けても星未設定の末尾に残る。入力データは変わらない', () => {
@@ -82,7 +82,7 @@ describe('級ごとの受付と、星ごとの依頼', () => {
     const groups = receptionGroups(unposted, 'rank.3');
     expect(groups.at(-1)!.stars).toBeNull();
     expect(groups.at(-1)!.entries.map((entry) => entry.id)).toEqual([original.id]);
-    expect(groups.flatMap((group) => group.entries)).toHaveLength(26);
+    expect(groups.flatMap((group) => group.entries)).toHaveLength(27);
     expect(content.quests.get(original.id)).toBe(original);
     expect(content.board.quests.some((board) => board.questId === original.id)).toBe(true);
   });
@@ -91,7 +91,7 @@ describe('級ごとの受付と、星ごとの依頼', () => {
 describe('対象の小画像と、非狩猟の区別', () => {
   it('現行3標的種のURLが実在する図鑑WebPを指す。絵の無い種・知らない種は null', () => {
     const targetIds = new Set([...content.quests.values()].flatMap((quest) => questTargets(quest).map((target) => target.monsterId)));
-    expect([...targetIds].sort()).toEqual(['monster.borgam', 'monster.frostald', 'monster.galdros', 'monster.spinegale', 'monster.venolka']);
+    expect([...targetIds].sort()).toEqual(['monster.borgam', 'monster.delvas', 'monster.frostald', 'monster.galdros', 'monster.spinegale', 'monster.venolka']);
     for (const id of targetIds) {
       const species = content.bestiary.species.find((entry) => entry.id === id)!;
       const url = monsterQuestImageUrl(content, id);

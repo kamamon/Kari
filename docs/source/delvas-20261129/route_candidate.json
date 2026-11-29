@@ -1,0 +1,1 @@
+{"fieldId":"field.coast","monsterId":"monster.delvas","route":{"start":"a3","roam":["a3","a2","a6","a7"],"nest":"a9"},"note":"各エリアIDは現行coast.jsonで確認済み。大型用出口の連結と13.4mの体の旋回余裕は未検証。地域フィールド生成器に登録し、生成済みJSONを手編集しないこと。"}

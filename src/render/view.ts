@@ -6,7 +6,7 @@ import { STATUS_KINDS, type Content, type ElementId, type MonsterDef, type Statu
 import { inWindow, renderTick } from '../game/action';
 import { aimDir, aimEye } from '../game/aim';
 import type { SimEvent } from '../game/events';
-import { monsterBlockers, monsterShapes, type MonsterState } from '../game/monster';
+import { monsterBlockers, monsterShapes, monsterSubmerged, type MonsterState } from '../game/monster';
 import { CLIMB_DOWN_TICKS, CLIMB_EXIT_TICKS, CLIMB_MOUNT_TICKS, VAULT_TICKS, familyOf, isGuarding, playerHurtCapsule } from '../game/player';
 import type { Simulation } from '../game/sim';
 import { sampleTrack, sampleTrackNormal, trackSegment } from '../game/tracks';
@@ -34,6 +34,7 @@ import { SpinegaleRig } from './spinegaleRig';
 import { FrostaldRig } from './frostaldRig';
 import { VenolkaRig } from './venolkaRig';
 import { BorgamRig } from './borgamRig';
+import { DelvasRig } from './delvasRig';
 import type { HazardLook } from '../data/schemas';
 import { DummyRig, type MonsterRig } from './monsterRig';
 import { MOTION_STYLE, blendPose, climbPose, clipPose, deadPose, dropPose, emptyPose, guardPose, hurtPose, landPose, locomotionPose, vaultPose, type BodyPose } from './poses';
@@ -397,7 +398,7 @@ export class GameView {
     const had = this.rigs.get(m.id);
     if (had) return had;
     const ids = m.def.parts.map((p) => p.id);
-    const rig: MonsterRig = m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
+    const rig: MonsterRig = m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
     const shadow = blobShadow(1.7);
     shadow.scale.setScalar(m.def.id === 'monster.galdros' ? 1.45 : 1);
     this.scene.add(rig.root, shadow, ...(rig.extras ?? []));
@@ -896,7 +897,8 @@ export class GameView {
       const e = here ? this.rigOf(m) : this.rigs.get(m.id);
       if (!e) continue;
       e.rig.root.visible = here;
-      e.shadow.visible = here && !m.dead;
+      // 砂に潜っている間は、体の下の影を消す（v0.88.0）
+      e.shadow.visible = here && !m.dead && !monsterSubmerged(m);
       if (!here) continue;
       const mp = lerpV(m.prevPos, m.pos, alpha);
       e.rig.root.position.set(mp.x, mp.y, mp.z);

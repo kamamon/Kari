@@ -1,0 +1,211 @@
+// 砂潜蛇デルヴァスの体（v0.88.0。docs/spec.md の 36 章）。
+// 体と動きは、ChatGPT のモデル V1（Pull Request #59。tools/delvas。npm run delvas:build が作る GLB。67 関節・42 の動き）。
+// もとは ChatGPT の integration/delvasRig.ts（borgamRig.ts と同じ作り）。simulation の状態を読んで、動きと時刻を選ぶだけ（値を書き戻さない）。
+// 足したもの（Claude）: 砂に潜る技（技データの burrow）の間の砂煙・砂の盛り上がりの筋（体が見えない間も、どこを進んでいるかが分かる）と、
+// 地面を割って出る時の土ぼこり。どれも描画だけ（当たりは変えない）。
+import { AnimationMixer, type AnimationAction, Color, Group, InstancedMesh, LoopOnce, Matrix4, Mesh, MeshStandardMaterial, type Object3D, Quaternion, SkinnedMesh, SphereGeometry, Vector3 } from 'three';
+import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { assetUrl } from '../core/assets';
+import { renderTick } from '../game/action';
+import { activeControl } from '../game/ailment';
+import type { MonsterState } from '../game/monster';
+import type { MonsterRig, MonsterRigCtx } from './monsterRig';
+
+export const DELVAS_MODEL = 'assets/models/monsters/delvas_game.glb';
+/** 歩き・走りの 1 周で進む距離 (m)。足が滑らないように、進んだ距離で動きを送る（ChatGPT の値） */
+const STRIDE: Record<string, number> = { dv_walk: 1.35, dv_run: 2.45, dv_limp: 0.93 };
+/** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
+const STUN_TICKS = 144;
+/** 砂煙を出す間隔（秒）。潜っている間と、潜る前・出る時 */
+const SAND_EVERY = 0.07;
+/** 砂の盛り上がり（潜って進む筋）: 数・残る秒・高さ (m)・足す間隔（秒）。体の前 4.2m（頭）と、体の真ん中の上に 1 つずつ */
+const MOUNDS = 44;
+const MOUND_LIFE = 1.5;
+const MOUND_HEIGHT = 0.36;
+const MOUND_EVERY = 0.08;
+/** 潜る前・出た後の、盛り上がりを足す tick（潜る少し前から盛り上がり、出た後は足さない） */
+const MOUND_LEAD = 8;
+
+let cached: Promise<GLTF> | null = null;
+function load(): Promise<GLTF> {
+  if (!cached) cached = new GLTFLoader().loadAsync(assetUrl(DELVAS_MODEL)).catch((e) => { cached = null; throw e; });
+  return cached;
+}
+/** モデルが読めなければ出発を始めない。 */
+export async function preloadDelvas(): Promise<void> { await load(); }
+
+/** 壊すと縮む骨（部位の id → 骨の名前）。頭 = 眉の甲、前脚 = 掘爪の先。背殻の壊れた見た目は、まだ無い */
+function breakBones(part: string): string[] {
+  if (part === 'head') return ['brow_l', 'brow_r'];
+  if (part === 'claw_l' || part === 'claw_r') return [1, 2, 3, 4].map((n) => `claw_${n}_${part.slice(-1)}`);
+  return [];
+}
+
+const MOUND_M = new Matrix4();
+const MOUND_P = new Vector3();
+const MOUND_Q = new Quaternion();
+const MOUND_S = new Vector3();
+
+export class DelvasRig implements MonsterRig {
+  readonly root = new Group();
+  private readonly pending = new Mesh(new SphereGeometry(0.5, 12, 8), new MeshStandardMaterial({ color: 0x777777 }));
+  private mixer: AnimationMixer | null = null;
+  private clips = new Map<string, AnimationAction>();
+  private current: AnimationAction | null = null;
+  private readonly bones = new Map<string, Object3D>();
+  private readonly mats = new Map<MeshStandardMaterial, Color>();
+  private last: Vector3 | null = null;
+  private cycle = 0;
+  private flash = 0;
+  private sandClock = 0;
+  private wasUnder = false;
+  /** 砂の盛り上がり。体に付いて動かないので、シーンへ直に置く */
+  readonly extras: Group[] = [];
+  private readonly moundMesh: InstancedMesh;
+  private readonly mounds: { x: number; y: number; z: number; r: number; age: number }[] = [];
+  private moundClock = 0;
+  private moundSeed = 0;
+
+  constructor() {
+    this.pending.position.y = 1;
+    this.root.add(this.pending);
+    // 砂の盛り上がり: 半球を平たくしたもの。1 回で描く
+    this.moundMesh = new InstancedMesh(new SphereGeometry(1, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2), new MeshStandardMaterial({ color: 0xb49b68, roughness: 1, metalness: 0 }), MOUNDS);
+    this.moundMesh.name = 'delvas-sand-mound';
+    this.moundMesh.count = 0;
+    this.moundMesh.frustumCulled = false;
+    this.moundMesh.receiveShadow = true;
+    const trail = new Group();
+    trail.add(this.moundMesh);
+    this.extras.push(trail);
+    // 読み込んだ場面を、この体のものにする（18 万三角形を複製しない）。次の個体は、あらためて読む
+    const owned = load();
+    cached = null;
+    void owned.then((g) => {
+      g.scene.traverse((o) => {
+        if (o.name) this.bones.set(o.name, o);
+        if (!(o instanceof Mesh)) return;
+        o.castShadow = true;
+        o.receiveShadow = true;
+        if (o instanceof SkinnedMesh) o.frustumCulled = false;
+        for (const mat of Array.isArray(o.material) ? o.material : [o.material]) {
+          if (mat instanceof MeshStandardMaterial && !this.mats.has(mat)) this.mats.set(mat, mat.emissive.clone());
+        }
+      });
+      this.root.remove(this.pending);
+      this.pending.geometry.dispose();
+      this.pending.material.dispose();
+      this.root.add(g.scene);
+      this.mixer = new AnimationMixer(g.scene);
+      for (const c of g.animations) this.clips.set(c.name, this.mixer.clipAction(c));
+      this.root.userData.ready = true;
+    }).catch((e) => { this.root.userData.assetError = String(e); console.error('Delvas model missing or invalid', e); });
+  }
+
+  hitFlash(_partIndex: number): void { this.flash = 0.12; }
+
+  update(m: MonsterState, c: MonsterRigCtx): void {
+    const p = new Vector3(m.pos.x, m.pos.y, m.pos.z);
+    const moved = this.last ? Math.hypot(p.x - this.last.x, p.z - this.last.z) : 0;
+    this.last = p;
+    this.cycle += moved;
+    if (!this.mixer) return;
+    let name = 'dv_idle';
+    let tick = c.time * 60;
+    let loop = true;
+    const ail = m.ailments.ticks;
+    const control = String(activeControl(m.ailments));
+    if (m.dead) { name = 'dv_death'; tick = m.deadTicks; loop = false; }
+    else if (m.captured) { name = 'dv_capture'; tick = 139; loop = false; }
+    else if (m.staggerTicks > 0 && m.staggerKind) {
+      name = m.staggerKind === 'topple' ? 'dv_topple' : 'dv_flinch_body';
+      const dur = this.clips.get(name)?.getClip().duration ?? 0.9;
+      tick = (1 - m.staggerTicks / Math.max(1, m.staggerTotal)) * dur * 60;
+      loop = false;
+    } else if (m.trapTicks > 0) name = 'dv_trap';
+    else if (control === 'para' || control === 'paralysis') name = 'dv_paralysis';
+    else if (ail.stun > 0) { name = 'dv_stun'; tick = ail.stun % STUN_TICKS; }
+    else if (m.asleep || ail.sleep > 0) name = 'dv_sleep';
+    else if (m.action) { name = m.action.def.clip; tick = Math.max(0, renderTick(m.action, c.alpha)); loop = false; }
+    else if (moved > 0.001) {
+      const speed = moved / Math.max(c.dt, 0.001);
+      name = m.roam?.limping ? 'dv_limp' : speed > 4 ? 'dv_run' : 'dv_walk';
+      tick = (this.cycle / STRIDE[name]!) * (this.clips.get(name)?.getClip().duration ?? 1) * 60;
+    }
+    const action = this.clips.get(name) ?? this.clips.get('dv_idle');
+    if (!action) return;
+    if (this.current !== action) {
+      this.current?.stop();
+      this.current = action;
+      action.reset().setLoop(LoopOnce, 1);
+      action.clampWhenFinished = true;
+      action.play();
+    }
+    const duration = action.getClip().duration;
+    action.enabled = true;
+    action.paused = false;
+    action.time = loop ? (tick / 60) % duration : Math.min(duration - 0.00001, Math.max(0, tick / 60));
+    this.mixer.update(0);
+
+    // 壊した所は縮む（骨。動きは、この骨の大きさを動かさないので、毎フレーム掛け直す）
+    for (const [i, part] of m.def.parts.entries()) {
+      const k = m.parts[i]?.broken ? 0.55 : 1;
+      for (const n of breakBones(part.id)) this.bones.get(n)?.scale.setScalar(k);
+    }
+
+    // 砂に潜る技: 潜る前から出るまで、頭の進む所に砂煙。出る時（潜っている区間の終わり）に、土ぼこりと揺れ
+    const b = m.action?.def.burrow;
+    const t = m.action?.tick ?? 0;
+    const under = !!b && t >= b.from && t < b.to;
+    if (b && c.fx && t >= Math.max(0, b.from - 30) && t < b.to + 10) {
+      this.sandClock += c.dt;
+      if (this.sandClock >= SAND_EVERY) {
+        this.sandClock = 0;
+        const fx = Math.sin(m.yaw), fz = Math.cos(m.yaw);
+        // 頭（体の前 4m）と、胴（体の真ん中）の上に
+        c.fx.puff(m.pos.x + fx * 4, m.pos.y + 0.15, m.pos.z + fz * 4, under ? 3 : 1.5);
+        c.fx.puff(m.pos.x - fx * 1.5, m.pos.y + 0.15, m.pos.z - fz * 1.5, under ? 2 : 1);
+      }
+    }
+    if (this.wasUnder && !under && c.fx && m.action) {
+      const fx = Math.sin(m.yaw), fz = Math.cos(m.yaw);
+      c.fx.footfall(m.pos.x + fx * 4, m.pos.y, m.pos.z + fz * 4, 1.6);
+    }
+    this.wasUnder = under;
+    this.updateMounds(m, c.dt, !!b && t >= Math.max(0, b.from - MOUND_LEAD) && t < b.to);
+
+    this.flash = Math.max(0, this.flash - c.dt);
+    for (const [mat, base] of this.mats) mat.emissive.setRGB(base.r + this.flash * 1.5, base.g + this.flash * 0.7, base.b + this.flash * 0.3);
+  }
+
+  /** 砂の盛り上がりを足して、古いものを沈める。digging = 潜っている（か、潜る直前） */
+  private updateMounds(m: MonsterState, dt: number, digging: boolean): void {
+    if (digging) {
+      this.moundClock += dt;
+      if (this.moundClock >= MOUND_EVERY) {
+        this.moundClock = 0;
+        const fx = Math.sin(m.yaw), fz = Math.cos(m.yaw);
+        for (const [ahead, r] of [[4.2, 1.3], [0.6, 1.05]] as const) {
+          // 左右へ少しずらす（同じ形が 1 列に並ばない）。見た目だけなので、決まった並びの数で足りる
+          const k = Math.sin(++this.moundSeed * 12.9898) * 0.5;
+          if (this.mounds.length >= MOUNDS) this.mounds.shift();
+          this.mounds.push({ x: m.pos.x + fx * ahead + fz * k * 0.5, y: m.pos.y, z: m.pos.z + fz * ahead - fx * k * 0.5, r: r * (1 + k * 0.2), age: 0 });
+        }
+      }
+    } else this.moundClock = MOUND_EVERY;
+    let n = 0;
+    for (const q of this.mounds) {
+      q.age += dt;
+      if (q.age >= MOUND_LIFE) continue;
+      // すぐ盛り上がって、ゆっくり沈む
+      const up = Math.min(1, q.age / 0.16);
+      const down = 1 - Math.max(0, (q.age / MOUND_LIFE - 0.3) / 0.7);
+      MOUND_M.compose(MOUND_P.set(q.x, q.y - 0.04, q.z), MOUND_Q, MOUND_S.set(q.r * (0.7 + 0.3 * up), MOUND_HEIGHT * q.r * up * down, q.r * (0.7 + 0.3 * up)));
+      this.moundMesh.setMatrixAt(n++, MOUND_M);
+    }
+    while (this.mounds.length && this.mounds[0]!.age >= MOUND_LIFE) this.mounds.shift();
+    this.moundMesh.count = n;
+    this.moundMesh.visible = n > 0;
+    if (n > 0) this.moundMesh.instanceMatrix.needsUpdate = true;
+  }
+}

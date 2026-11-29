@@ -1,0 +1,88 @@
+{
+  "result": "PASS_LOCAL_STRUCTURAL_AND_FK",
+  "models": {
+    "delvas_game.glb": {
+      "vertices": 105055,
+      "triangles": 184096,
+      "bones": 67,
+      "clips": 42,
+      "primitives": 8,
+      "embedded_textures": 12,
+      "length_m": 13.4,
+      "bounds_min": [
+        -2.1412291526794434,
+        0.0024410004261881113,
+        -8.100000381469727
+      ],
+      "bounds_max": [
+        2.1412291526794434,
+        2.074284315109253,
+        5.300000190734863
+      ],
+      "weight_error": 0,
+      "max_fk_error_m": 2.025040829857831e-06,
+      "max_track_grip_error_m": 8.021781121742473e-06,
+      "max_track_dir_error": 7.973416887983959e-06,
+      "sha256": "81292b657b45b3167b7cd70b35c4a215201f6d0df480e9aff580e82ca81877a7",
+      "bytes": 15830036
+    },
+    "delvas_master.glb": {
+      "vertices": 228778,
+      "triangles": 409704,
+      "bones": 67,
+      "clips": 42,
+      "primitives": 8,
+      "embedded_textures": 12,
+      "length_m": 13.4,
+      "bounds_min": [
+        -2.1412291526794434,
+        0.0024410004261881113,
+        -8.100000381469727
+      ],
+      "bounds_max": [
+        2.1412291526794434,
+        2.074491500854492,
+        5.300000190734863
+      ],
+      "weight_error": 0,
+      "max_fk_error_m": 2.025040829857831e-06,
+      "max_track_grip_error_m": 8.021781121742473e-06,
+      "max_track_dir_error": 7.973416887983959e-06,
+      "sha256": "46163d2724f2f067233ab79f2e9733e5078d5df48fc5336143ce67f6d8c6c082",
+      "bytes": 26950524
+    },
+    "delvas_mobile.glb": {
+      "vertices": 72782,
+      "triangles": 128024,
+      "bones": 67,
+      "clips": 42,
+      "primitives": 8,
+      "embedded_textures": 12,
+      "length_m": 13.4,
+      "bounds_min": [
+        -2.1412291526794434,
+        0.0024410004261881113,
+        -8.100000381469727
+      ],
+      "bounds_max": [
+        2.1412291526794434,
+        2.0673253536224365,
+        5.300000190734863
+      ],
+      "weight_error": 0,
+      "max_fk_error_m": 2.025040829857831e-06,
+      "max_track_grip_error_m": 8.021781121742473e-06,
+      "max_track_dir_error": 7.973416887983959e-06,
+      "sha256": "9f3938692f158b3d5a662de7ade190b8486d98d1a05acb15f8bd8ab9de44ca5e",
+      "bytes": 12962580
+    }
+  },
+  "actions": 23,
+  "attack_tracks": 16,
+  "openings": 16,
+  "materials": 18,
+  "quests": 3,
+  "unverified": [
+    "Blender import, .blend creation, actual Kari build/typecheck, gameplay, iPhone performance, long-body dynamic push collision, underground behavior and VFX, visual match to approved art"
+  ]
+}

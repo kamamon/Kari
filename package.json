@@ -1,7 +1,7 @@
 {
   "name": "veilbound-hunters",
   "private": true,
-  "version": "0.87.0",
+  "version": "0.88.0",
   "description": "霧境の狩人 - VEILBOUND HUNTERS / 横画面・三人称3Dのオリジナル狩猟アクション",
   "type": "module",
   "engines": {
@@ -9,9 +9,9 @@
   },
   "scripts": {
     "spinegale:build": "node tools/spinegale/ensure.mjs",
-    "predev": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build",
-    "prebuild": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build",
-    "pretest": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build",
+    "predev": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build",
+    "prebuild": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build",
+    "pretest": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -34,13 +34,16 @@
     "hunter:masks": "python3 tools/hunter-masks.py",
     "design:doc": "python3 tools/design-doc/build.py tools/out/design-v2.html docs/design-v2/monsters && node tools/design-doc/pdf.mjs tools/out/design-v2.html docs/source/VEILBOUND_HUNTERS_design_v2.0.pdf",
     "publish:pages": "bash tools/publish-pages.sh",
-    "preassets:validate": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build",
+    "preassets:validate": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build",
     "frostald:build": "node tools/frostald/ensure.mjs",
     "frostald:master": "npm run frostald:build && node tools/frostald/ensure.mjs --master --install",
     "venolka:build": "node tools/venolka/ensure.mjs",
     "borgam:build": "node tools/borgam/ensure.mjs",
     "borgam:bake": "node tools/borgam/ensure.mjs --bake",
-    "borgam:equipment": "python3 tools/borgam/gen_equipment.py"
+    "borgam:equipment": "python3 tools/borgam/gen_equipment.py",
+    "delvas:equipment": "python3 tools/delvas/gen_equipment.py",
+    "delvas:build": "node tools/delvas/ensure.mjs",
+    "delvas:bake": "node tools/delvas/ensure.mjs --bake"
   },
   "dependencies": {
     "three": "0.187.0"

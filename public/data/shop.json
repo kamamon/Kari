@@ -420,6 +420,78 @@
     {
       "itemId": "mat.borgam.core.r3",
       "price": 480
+    },
+    {
+      "itemId": "mat.delvas.scale.r1",
+      "price": 40
+    },
+    {
+      "itemId": "mat.delvas.fang.r1",
+      "price": 52
+    },
+    {
+      "itemId": "mat.delvas.claw.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.delvas.crest.r1",
+      "price": 56
+    },
+    {
+      "itemId": "mat.delvas.belly.r1",
+      "price": 44
+    },
+    {
+      "itemId": "mat.delvas.sand_gland.r1",
+      "price": 78
+    },
+    {
+      "itemId": "mat.delvas.scale.r2",
+      "price": 69
+    },
+    {
+      "itemId": "mat.delvas.fang.r2",
+      "price": 89
+    },
+    {
+      "itemId": "mat.delvas.claw.r2",
+      "price": 83
+    },
+    {
+      "itemId": "mat.delvas.crest.r2",
+      "price": 96
+    },
+    {
+      "itemId": "mat.delvas.belly.r2",
+      "price": 76
+    },
+    {
+      "itemId": "mat.delvas.sand_gland.r2",
+      "price": 134
+    },
+    {
+      "itemId": "mat.delvas.scale.r3",
+      "price": 132
+    },
+    {
+      "itemId": "mat.delvas.fang.r3",
+      "price": 172
+    },
+    {
+      "itemId": "mat.delvas.claw.r3",
+      "price": 158
+    },
+    {
+      "itemId": "mat.delvas.crest.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.delvas.belly.r3",
+      "price": 145
+    },
+    {
+      "itemId": "mat.delvas.sand_gland.r3",
+      "price": 257
     }
   ]
 }

@@ -1,0 +1,48 @@
+# 砂潜蛇デルヴァス（monster.delvas）のモデルと戦闘データ
+
+v0.88.0（2026-11-29）。利用者の指示「次のモンスター登録したので仕上げまでして」で、ChatGPT の Pull Request #59 の届け物を、狩れる種としてゲームへつないだ。
+決まりは docs/spec.md の 36 章、決めたことは docs/decisions.md の D-190〜。ChatGPT の説明と検査の記録は docs/source/delvas-20261129/。
+
+## 出どころ
+
+- ChatGPT の Pull Request #59（ブランチ `chatgpt/delvas-v1-20261129`。コミット 162e42d）の
+  `chatgpt-inbox/delvas-v1-20261129/Delvas_V1_reproducible_source.zip`（SHA-256 801bb4909ca1…cbf266a。README の値と一致）。
+- 中身は、作り直せる元（Python。数値と絵だけ。通信・外部の実行は無いことを、読んで確かめた）:
+  `build_delvas.py`（形・骨 67・皮・絵・動き 42・GLB の書き出し）、`bake_delvas.py`（戦闘データ）、`validate_delvas.py`（GLB と軌道の照合）、
+  `blender_prepare.py`（Blender で開く用。ここでは使っていない・確かめていない）。絵の元の画像は無い（絵も道具が作る）。
+- 届いたままの道具でここで作ったモデルは、ChatGPT の出力とバイトまで同じだった（`delvas_game.glb` の SHA-256 81292b657b45…a81877a7）。
+  **いまのモデルは、転倒・討伐・捕獲の動きの尾を直したので、その値と合わない**（下の「Claude が変えた所」。いまの値は f78e8deedcf9…a2ff787e。形・骨・絵・ほかの 39 の動きは同じ）。
+
+## Claude が変えた所（`Kari（Claude` と書いてある所）
+
+- `build_delvas.py`（1 か所）: **転倒・討伐・捕獲の動きで、尾が地面の下へ沈んでいたのを直した**。もとは、横倒しの体の向きのまま尾（胴の後ろの 25 節）を横へ丸めていたので、
+  丸まりが下を向き、尾の先が地面の 3.2m 下にあった。尾の初めの 8 節で体のひねりを少しずつ戻し、平らに戻った 9 節目から丸める（付け根を少し下げて、尾の先が地面に着く）。
+  前半身（胸・前脚・頭）の横倒しと、ほかの 39 の動き・形・骨・絵は、届いたまま。
+- `bake_delvas.py`:
+  - 出力の置き場所（ゲームのデータは public/data、図鑑の案と後隙の測った値は tools/delvas/data）
+  - 無属性は `element` を書かない（`'none'` は属性の id に無い）
+  - 1 つの狩場（調査区画）で出る所を、狩人の出る所から 16m 離した
+  - **砂に潜る技（砂中突進・突き上げ）を、AI の表へ入れた**: 技データに `burrow`（潜っている tick の区間。ChatGPT の burrow_contract.json の値。
+    突き上げは、背が出たままなので `exposed` = 当たりと押し合いを残す）と、モンスターのデータに `burrowGrounds`（潜ってよい砂地 = 硝砂海岸の砂のエリアと、1 つの狩場）。
+    向きを合わせるのは、出る前の予告の始まりまで（その後は追わない）。音の合図
+  - **技の威力を 0.9 倍**（`DAMAGE_SCALE`。20〜33 → 18〜30。狩りの通しの検査で、正面に立ち続ける近接が 3 度力尽きたため）
+  - 押し合いの円から、尾の先を外した（尾を振る技で、尾の無い所に見えない壁が残るため）
+  - 後隙の反撃の狙える部位: 尾と体の横薙ぎ 4 つは、薙いだ側の前脚（ほかは頭のまま）
+- `validate_delvas.py`・`blender_prepare.py` は、届いたまま。
+- `ensure.mjs`・`ensure_assets.py` は、ほかの種と同じ作りに書き直した（Python の環境は tools/frostald/requirements.txt。形の確かめを足した）。
+- 系列の装備の道具 `gen_equipment.py` は、Claude（ChatGPT の届け物に、装備は無かった）。
+
+## 作り方
+
+| コマンド | すること |
+| --- | --- |
+| `npm run delvas:build` | モデル `public/assets/models/monsters/delvas_game.glb`（リポジトリに入れない。15.8MB・184,096 三角形）を確かめ、無ければ作る（数秒）。dev・build・test・assets:validate の前に走る |
+| `npm run delvas:bake` | モデルの動きから、戦闘データ（`public/data/*delvas*.json` のうち monsters・actions・tracks・curves・follow・items・loot・quests）を作り直す |
+| `npm run delvas:equipment` | 系列の装備 `public/data/equipment_delvas.json` を作り直す |
+
+## まだのこと
+
+- 軽い版（mobile）・高密度版（master）は、ゲームでは使っていない。Blender での編集は確かめていない。
+- 背殻の壊れた見た目は無い（頭の甲と掘爪の先は、壊すと縮む）。装備の専用の形と絵は無い。原画は届いていない（図鑑の絵は、モデルを狩場で撮ったもの）。
+- 狩場は、採取ツアー用の硝砂海岸（戦闘用に作った地形ではない。砂のエリアと、洞の床・岩棚の区別は、エリアの名前から決めた）。
+- 音は、ガルドロスの音を借りている（専用の声・砂の音は無い）。

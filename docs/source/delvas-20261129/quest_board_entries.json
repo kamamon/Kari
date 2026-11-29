@@ -1,0 +1,5 @@
+[
+ {"questId":"quest.delvas.r1","stars":3,"lane":"free","client":"海岸の採取組合","clearMinutes":[12,18],"text":"潮溝の広場に、長い溝と掘爪の跡が見つかりました。白砂の浜で砂潜蛇デルヴァスを一頭狩猟してください。頭を低く引いた時と、長い胴を曲げた時には距離を取ってください。討伐・捕獲どちらでも達成できます。"},
+ {"questId":"quest.delvas.r2","stars":5,"lane":"free","client":"硝砂の巡回係","clearMinutes":[16,24],"text":"成長した砂潜蛇が採掘路を塞いでいます。前脚と頭甲を狙い、大きな攻撃を出した後の隙を逃さず狩猟してください。"},
+ {"questId":"quest.delvas.r3","stars":7,"lane":"free","client":"受付ミナギ","clearMinutes":[22,32],"text":"海岸全体に長い砂溝を残す大型個体が現れました。尾と頭の間合いを見極め、採取班が戻れるよう一頭狩猟してください。"}
+]

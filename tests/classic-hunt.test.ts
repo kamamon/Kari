@@ -264,9 +264,9 @@ describe('ガルドロスの動き（#19 の M01・M02。v0.41.0）', () => {
     expect(first[0]).not.toMatch(/turn_/);
   });
 
-  it('大型 5 種（ガルドロス・スパインゲイル・フロストアルド・ヴェノルカ・ボルガム）とも、足を踏み替える向き直り（左右 90°・180°）を持ち、判定は無い（v0.65.0。D-162。v0.75.0 で、生成の体の 19 種を外した）', () => {
+  it('大型 6 種（ガルドロス・スパインゲイル・フロストアルド・ヴェノルカ・ボルガム・デルヴァス）とも、足を踏み替える向き直り（左右 90°・180°）を持ち、判定は無い（v0.65.0。D-162。v0.75.0 で、生成の体の 19 種を外した）', () => {
     const large = [...content.monsters.values()].filter((d) => d.captureAllowed);
-    expect(large.map((d) => d.id).sort()).toEqual(['monster.borgam', 'monster.frostald', 'monster.galdros', 'monster.spinegale', 'monster.venolka']);
+    expect(large.map((d) => d.id).sort()).toEqual(['monster.borgam', 'monster.delvas', 'monster.frostald', 'monster.galdros', 'monster.spinegale', 'monster.venolka']);
     for (const d of large) {
       const ts = d.turnSteps;
       expect(ts, d.id).toBeTruthy();
@@ -647,19 +647,26 @@ describe('ほかの種の転倒・気絶の、攻撃を受ける部位の追従�
   };
   const species = (): string[] => [...content.monsters.values()].filter((d) => d.id !== 'monster.training_dummy' && d.id !== 'monster.galdros').map((d) => d.id);
 
-  it('どの種も、転倒・怯み・気絶の表を持つ（ガルドロスのほかの 4 種。気絶の表の長さは、種の動きの長さ）', () => {
-    expect(species().sort()).toEqual(['monster.borgam', 'monster.frostald', 'monster.spinegale', 'monster.venolka']);
+  it('どの種も、転倒・怯み・気絶の表を持つ（ガルドロスのほかの 5 種。気絶の表の長さは、種の動きの長さ）', () => {
+    expect(species().sort()).toEqual(['monster.borgam', 'monster.delvas', 'monster.frostald', 'monster.spinegale', 'monster.venolka']);
     for (const id of species()) {
       const d = content.monsters.get(id)!;
       const st = d.follow!.states;
       const topples = d.parts.some((p) => p.flinch?.topple);
       expect(!!st.topple, id).toBe(topples);
       expect(st.flinch, id).toBeTruthy();
-      expect(st.stun?.ticks, id).toBe(id === 'monster.borgam' ? 144 : id === 'monster.venolka' ? 150 : 164);
+      expect(st.stun?.ticks, id).toBe(id === 'monster.borgam' || id === 'monster.delvas' ? 144 : id === 'monster.venolka' ? 150 : 164);
     }
   });
 
   const moved = (a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+  /** 頭の形の、先の端（カプセルの b。無ければ a）。首の付け根（a）がほとんど動かず、鼻先が振れる種（デルヴァス。v0.88.0）のために、両方の端を見る */
+  const snoutOf = (m: MonsterState): { x: number; y: number; z: number } => {
+    const hi = m.def.parts.findIndex((p) => p.head);
+    const s = monsterShapes(m).find((x) => x.partIndex === hi)!;
+    const b = s.b ?? s.a;
+    return { x: b.x - m.pos.x, y: b.y, z: b.z - m.pos.z };
+  };
 
   it('転倒の半ばでは、頭の形が体といっしょに倒れて動き（大型は 0.2m 以上。ヴェリトのほかは低くなる。幼体は 3cm 以上）、起き上がると立った時の位置へ戻る', () => {
     for (const id of species()) {
@@ -672,8 +679,9 @@ describe('ほかの種の転倒・気絶の、攻撃を受ける部位の追従�
       const down = headOf(m);
       const msg = `${id}: 立った時 ${JSON.stringify(stand[0])} 転倒の半ば ${JSON.stringify(down[0])}`;
       expect(moved(down[0]!, stand[0]!), msg).toBeGreaterThan(d.captureAllowed ? 0.2 : 0.03);
-      // ヴェリトは、羽袋の重い体が横に倒れると、頭が持ち上がる形
-      if (id !== 'monster.verito') expect(down[0]!.y, msg).toBeLessThan(stand[0]!.y);
+      // ヴェリトは、羽袋の重い体が横に倒れると、頭が持ち上がる形。デルヴァス（v0.88.0）は、立っている時の頭が地面すれすれ（0.73m）で、
+      // 胸から前が横倒しになると、頭の形は横へずれて上がる（低くはならない）
+      if (id !== 'monster.verito' && id !== 'monster.delvas') expect(down[0]!.y, msg).toBeLessThan(stand[0]!.y);
       run(sim, m.staggerTicks + 1);
       expect(m.staggerKind, id).toBeNull();
       headOf(m).forEach((h, i) => {
@@ -688,10 +696,11 @@ describe('ほかの種の転倒・気絶の、攻撃を受ける部位の追従�
       const d = content.monsters.get(id)!;
       if (!d.captureAllowed) continue;
       const { sim, m } = put(id);
-      const stand = headOf(m);
+      const stand = headOf(m), tip = snoutOf(m);
       m.ailments.ticks.stun = 300;
       run(sim, 100);
-      expect(moved(headOf(m)[0]!, stand[0]!), id).toBeGreaterThan(0.2);
+      // 頭の形の、どちらかの端が 0.2m 以上動く（v0.88.0 から、先の端も見る。それまでの 4 種は、付け根の端だけで 0.2m を超える）
+      expect(Math.max(moved(headOf(m)[0]!, stand[0]!), moved(snoutOf(m), tip)), id).toBeGreaterThan(0.2);
       run(sim, 250);
       expect(m.ailments.ticks.stun, id).toBe(0);
       expect(headOf(m)[0]!.y, id).toBeCloseTo(stand[0]!.y, 6);

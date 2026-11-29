@@ -159,9 +159,17 @@ export function resetMonster(m: MonsterState): void {
   Object.assign(m, fresh);
 }
 
+/** 砂に潜っているか（v0.88.0）: 潜る技（技データの burrow）の、from〜to の tick の間。技が途切れれば（怯み・討伐・捕獲）、すぐ地上の扱いへ戻る */
+export function monsterSubmerged(m: MonsterState): boolean {
+  const b = m.action?.def.burrow;
+  return !!b && !b.exposed && !m.dead && m.action!.tick >= b.from && m.action!.tick < b.to;
+}
+
 /** 部位の当たり形状（ワールド座標）。並び順が「同時接触の固定優先順」になる。切断済みの部位は短い形状へ替わる。 */
 export function monsterShapes(m: MonsterState): WorldShape[] {
   const out: WorldShape[] = [];
+  // 砂に潜っている間（技データの burrow）は、攻撃を受ける形が無い
+  if (monsterSubmerged(m)) return out;
   // 部位の追従（v0.25.0。src/game/follow.ts）: 技の間と、眠っている間は、表のとおりに形を動かす。
   // v0.36.0（#12 の M3）: 転倒・怯み（部位破壊・切断を含む）・気絶の間も、戦闘の状態（経過・残りの tick）から引く。切断の後は、残った形の表
   const fol = m.def.follow;
@@ -200,6 +208,8 @@ export function monsterShapes(m: MonsterState): WorldShape[] {
 
 /** プレイヤーが通り抜けられない円（ワールド座標）。 */
 export function monsterBlockers(m: MonsterState): { x: number; z: number; r: number }[] {
+  // 砂に潜っている間は、押し合わない（上を歩ける）
+  if (monsterSubmerged(m)) return [];
   const list = m.def.collision ?? [{ z: 0, r: m.def.bodyRadius }];
   const f = forwardOf(m.yaw);
   return list.map((c) => ({ x: m.pos.x + f.x * c.z, z: m.pos.z + f.z * c.z, r: c.r }));
@@ -238,6 +248,7 @@ function chooseAction(m: MonsterState, player: PlayerState, ctx: SimCtx): Monste
       (!m.frostald || (m.frostald.charge >= frostCost(c.actionId) && (m.frostald.rank > 1 || !c.actionId.includes('.ice_sweep_')) && (m.frostald.rank > 2 || !c.actionId.endsWith('.ice_burst')))) &&
       (!m.venolka || venolkaCan(m,c.actionId)) &&
       (!m.borgam || borgamCan(m, c.actionId)) &&
+      burrowOk(m, c.actionId, ctx) &&
       (!m.spinegale || m.spinegale.rank >= 2 || !c.actionId.endsWith('.triple_dash')) &&
       dist >= c.minDist &&
       dist <= c.maxDist &&
@@ -288,6 +299,30 @@ export function venolkaCan(m:MonsterState,id:string):boolean{
   if(n.startsWith('poison_tail_')&&venolkaBroken(m,'tail'))return false;
   return true;
 }
+// ---- 砂に潜る技（v0.88.0。デルヴァス。docs/spec.md の 36 章）
+/**
+ * 潜る技（技データの burrow）を選べるか: 砂地（モンスターのデータの burrowGrounds = フィールドの id・「フィールドの id/エリアの id」・1 つの狩場の地図の id）で、掘爪（部位 claw_l・claw_r）が残っている。
+ * 片方の掘爪を壊すと、長く潜って進む技（移動が 4m より長い = 砂中突進）が出ない。両方壊すと、潜る技は出ない。潜らない技は、いつでも選べる。
+ */
+export function burrowOk(m: MonsterState, actionId: string, ctx: SimCtx): boolean {
+  const def = ctx.content.actions.get(actionId);
+  if (!def?.burrow) return true;
+  const grounds = m.def.burrowGrounds ?? [];
+  const field = ctx.field;
+  // 居るエリア: 大型は巡り方のエリア（sim の monsterArea と同じ）。無ければ、立っている所
+  const at = field ? ctx.world.areaAt(m.pos.x, m.pos.z) : null;
+  const areaId = field ? m.roam?.areaId ?? field.areas.find((a) => a === at)?.id ?? '' : '';
+  const sand = field ? grounds.includes(field.id) || grounds.includes(`${field.id}/${areaId}`) : grounds.includes(ctx.world.map.id);
+  if (!sand) return false;
+  const broken = ['claw_l', 'claw_r'].filter((id) => { const i = m.def.parts.findIndex((p) => p.id === id); return i >= 0 && !!m.parts[i]?.broken; }).length;
+  if (broken >= 2) return false;
+  if (broken === 1) {
+    const keys = def.rootMotion.curveId ? ctx.content.curves.get(def.rootMotion.curveId)?.keys : undefined;
+    if (keys && Math.abs(keys[keys.length - 1]![1]) > 4) return false;
+  }
+  return true;
+}
+
 // ---- ボルガムの帯電（v0.86.0。docs/spec.md の 35 章。値は Kari の仮の値）
 const BG_PREFIX = 'monster.borgam.';
 /** 雷の技が使う帯電の量 */

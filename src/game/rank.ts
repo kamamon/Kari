@@ -19,7 +19,8 @@ export function scaleMonsterDef(def: MonsterDef, rank: RankDef): MonsterDef {
     ...(def.id === 'monster.frostald' ? { frostaldRank: rank.order, moveSpeed: [2.45,2.65,2.85][Math.min(2,rank.order-1)]! } : {}),
     ...(def.id === 'monster.venolka' ? { venolkaRank: rank.order, moveSpeed: [3,3.2,3.4][Math.min(2,rank.order-1)]! } : {}),
     ...(def.id === 'monster.borgam' ? { borgamRank: rank.order, moveSpeed: [2.9, 3.1, 3.3][Math.min(2, rank.order - 1)]! } : {}),
-    hp: def.id === 'monster.borgam' ? [2100, 4400, 7400][Math.min(2, rank.order - 1)]! : def.id === 'monster.venolka' ? [1950,4100,7000][Math.min(2,rank.order-1)]! : def.id === 'monster.frostald' ? [1750,3700,6400][Math.min(2,rank.order-1)]! : def.id === 'monster.spinegale' ? [1450, 3200, 5800][Math.min(2,rank.order-1)]! : Math.max(1, Math.round(def.hp * s.hpScale)),
+    ...(def.id === 'monster.delvas' ? { moveSpeed: [2.7, 2.9, 3.1][Math.min(2, rank.order - 1)]! } : {}),
+    hp: def.id === 'monster.delvas' ? [2350, 4900, 8300][Math.min(2, rank.order - 1)]! : def.id === 'monster.borgam' ? [2100, 4400, 7400][Math.min(2, rank.order - 1)]! : def.id === 'monster.venolka' ? [1950,4100,7000][Math.min(2,rank.order-1)]! : def.id === 'monster.frostald' ? [1750,3700,6400][Math.min(2,rank.order-1)]! : def.id === 'monster.spinegale' ? [1450, 3200, 5800][Math.min(2,rank.order-1)]! : Math.max(1, Math.round(def.hp * s.hpScale)),
     rage: def.rage ? { ...def.rage, threshold: Math.max(1, Math.round(def.rage.threshold * s.hpScale)) } : def.rage,
     parts: def.parts.map((p) => ({
       ...p,

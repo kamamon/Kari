@@ -103,6 +103,11 @@ export function validateAction(a: ActionDef, errors: string[]): void {
     else if (!rec || o.from < rec.from || o.to > rec.to) errors.push(`${w}: opening は後隙（recovery）の中に置く`);
     else if ((a.hitWindows ?? []).some((h) => h.to > o.from)) errors.push(`${w}: opening は最後の判定が終わった後に置く`);
   }
+  // 砂に潜る技（v0.88.0）: 潜っている区間は技の中で、判定の区間より前に終わる（地面から出てから当たる）
+  if (a.burrow) {
+    if (!inRange(a.burrow.from, a.burrow.to)) errors.push(`${w}: burrow が不正`);
+    else if ((a.hitWindows ?? []).some((h) => h.from < a.burrow!.to)) errors.push(`${w}: burrow は、最初の判定が始まる前に終わる`);
+  }
   const ids = new Set<string>();
   for (const h of a.hitWindows ?? []) {
     if (!inRange(h.from, h.to)) errors.push(`${w}: hitWindow ${h.id} の区間が範囲外`);
@@ -356,6 +361,13 @@ export function crossCheck(c: Content, errors: string[]): void {
         if (!partIds.has(ch.ifSevered.partId)) errors.push(`monster ${m.id}: ifSevered の部位 ${ch.ifSevered.partId} が無い`);
       }
     }
+    // 砂に潜る技（v0.88.0）: 潜る技を選ぶ種は、潜ってよい所（フィールドか地図の id）を持つ
+    for (const g of m.burrowGrounds ?? []) {
+      const [fid, aid] = g.split('/');
+      const fld = c.fields.get(fid!);
+      if (aid === undefined ? !fld && !c.maps.has(g) : !fld?.areas.some((ar) => ar.id === aid)) errors.push(`monster ${m.id}: burrowGrounds の ${g} が無い（フィールド・「フィールド/エリア」・地図の id）`);
+    }
+    if (!m.burrowGrounds?.length && m.ai.choices.some((ch) => c.actions.get(ch.actionId)?.burrow)) errors.push(`monster ${m.id}: 潜る技を選ぶのに、burrowGrounds が無い`);
     // 後隙の反撃（v0.73.0）: 狙える部位は、その種の部位
     for (const a of c.actions.values()) {
       if (a.opening && a.actionId.startsWith(`${m.id}.`) && !partIds.has(a.opening.partId)) errors.push(`action ${a.actionId}: opening の部位 ${a.opening.partId} が ${m.id} に無い`);
@@ -1411,7 +1423,7 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
     const eq = (await get(f)) as { schemaVersion: number; weapons?: WeaponDef[]; armor?: ArmorDef[]; recipes?: RecipeDef[]; armorTraits?: Record<string, Pick<ArmorDef, 'resist' | 'skill'>> };
     checkVersion(f, eq.schemaVersion, errors);
     // スパインゲイルの11系統を保存し、実装済みの系統だけを有効化する（保留モーションセットも対応）。
-    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json';
+    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json';
     const enabled = new Set((eq.weapons ?? []).filter(w => !deferred || content.families.has(w.family)).map(w => w.id));
     for (const w of eq.weapons ?? []) if (!deferred || enabled.has(w.id)) putUnique(content.weapons, w.id, w, 'weapon', errors);
     for (const a of eq.armor ?? []) putUnique(content.armor, a.id, a, 'armor', errors);

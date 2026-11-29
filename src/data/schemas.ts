@@ -156,6 +156,12 @@ export interface ActionDef {
    */
   brake?: { from: number; to: number };
   /**
+   * 砂に潜る技（v0.88.0。デルヴァス。docs/spec.md の 36 章。モンスターの技）: from〜to の tick は、体が地面の下にある。
+   * その間、攻撃を受ける形（monsterShapes）と、押し合いの円（monsterBlockers）が無い = 当たらない・押し合わない。
+   * 攻撃の判定の区間は、to より後（地面から出てから）に置く。潜っているかは、技と tick だけで決まる（別の旗を持たない。技が途切れれば、地上に居る）
+   `exposed` があれば、半分だけ潜る技（背が出たまま。当たりと押し合いは残り、砂地でだけ出す・掘爪を壊すと出ないのは同じ）。*/
+  burrow?: { from: number; to: number; exposed?: boolean };
+  /**
    * 後隙の反撃（v0.73.0。#19 の M02。D-171。モンスターの技）: 後隙の中の from〜to の間、部位 partId が低い所（下の端が 1.3m 以下）でほとんど動かずに止まり、
    * 技を避けた狩人が斬りに行ける。戦闘の計算は読まない（決まりを tests/creature-openings.test.ts が確かめる。当たりの表示で色を変える）。
    * ガルドロスは tools/gen-galdros-moves.mjs の `OPEN` と actions/galdros.json、スパインゲイルは tools/gen-openings.py の `SPINEGALE_OPEN`（npm run monsters:gen）
@@ -588,6 +594,8 @@ export interface MonsterDef {
   /** フロストアルド専用の蓄冷容量。 */
   frostaldRank?: number;
   venolkaRank?: number;
+  /** 砂に潜る技（技データの burrow）を出してよい所（フィールドの id = 全部のエリア・「フィールドの id/エリアの id」= そのエリアだけ・1 つの狩場の地図の id）。砂地だけ。無ければ、潜る技を選ばない（v0.88.0） */
+  burrowGrounds?: string[];
   /** ボルガム専用の級。帯電の容量と、級で増える技に使う（v0.86.0）。 */
   borgamRank?: number;
   schemaVersion: number;

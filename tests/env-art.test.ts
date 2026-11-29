@@ -243,8 +243,9 @@ describe('図鑑に出す原画', () => {
     const withArt = content.bestiary.species.filter((s) => s.art);
     // v0.75.0: いま居る 3 種すべて（ガルドロスは採用した設定図 galdros/…。ほかは ChatGPT の原画で、concepts/ にある）
     // v0.86.0: ボルガムの絵は、モデルをゲームの画面で撮ったもの（concepts/borgam_model_v2.png）
-    expect(withArt.length).toBe(5);
-    expect(content.bestiary.species.length).toBe(5);
+    // v0.88.0: デルヴァスも同じ（concepts/delvas_model_v1.png）
+    expect(withArt.length).toBe(6);
+    expect(content.bestiary.species.length).toBe(6);
     for (const s of withArt) {
       const src = s.art!.includes('/') ? join(ROOT, 'art-source/monster', s.art!) : join(ROOT, 'art-source/monster/concepts', s.art!);
       expect(existsSync(src), s.art).toBe(true);
