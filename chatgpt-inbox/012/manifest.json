@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "images": [
+    {
+      "path": "delvas/delvas_concept_d",
+      "source": "砂潜蛇デルバスの砂塵咆哮.png",
+      "dim": [
+        1448,
+        1086
+      ],
+      "bytes": 3175828,
+      "sha256": "46c84b5ba87db165044e0177d7df732a1eac23d67109ab4a4fea894f6eda090b",
+      "pngGit": "5aa496939547b30a849563617d039153e7d6272c",
+      "webp": "540284fc5bca665a3752f288ee2ed71ec7d5d161",
+      "parts": [
+        "3d7a3c1b89525411a8a54e86cc7c422f9fb79575",
+        "bcb41d467367a0b91f7acd809d8aadfc6f683c3d",
+        "941718ba0e6aef6c84b4bdf5c36f6e40087aa70e",
+        "fb6052d39b55e4f1122141b66abab897b5145c0b",
+        "35f3bac8182df91924cbe4c6f2eb9182b4958e30",
+        "5c1574c1d1afa91c6a02e1a31eb19ff5f2ee0086"
+      ]
+    },
+    {
+      "path": "delvas/delvas_model_sheet",
+      "source": "砂潜蛇デルヴァス_クリーチャー制作シート.png",
+      "dim": [
+        1448,
+        1086
+      ],
+      "bytes": 2945727,
+      "sha256": "8d7ca890004ef8e1a1cd305b8062f4a553c3b8b5974ef8040d645a794a5162e0",
+      "pngGit": "f91656622a40ca493cfba080bdaacc72d5a3ec7d",
+      "webp": "af229a083fd4aaa0c540ad5fb35715870a5227bb",
+      "parts": [
+        "1679e2e7181cded38a923c4368eea85ca62e8ddf",
+        "09e4f8ac0002661a2a9a5f3cf8f7b4a779e4a068",
+        "79ca87d467d07d492ff2d69027217fb9c7850988",
+        "35fcef32ef60ff24cda47bf2db1051391c5204ff",
+        "9fe464aee5e31b44f4d1539ef052e67a863cc62d"
+      ]
+    },
+    {
+      "path": "alvoda/alvoda_concept_d",
+      "source": "瀑鰭獣アルヴォーダ_銅苔段丘に咆哮.png",
+      "dim": [
+        1122,
+        1402
+      ],
+      "bytes": 3583819,
+      "sha256": "65ebf7a5202a3cdb7cd6d638ef4d92b91f6e3b078eccb5fcfb1c8eb40661e913",
+      "pngGit": "e0a29276d0a2a7c12962138f5bb78d00f42dde99",
+      "webp": "bb7202e1c2e1602204787d119a434eaad65428cd",
+      "parts": [
+        "c218c6d09637b36d6d80f74a249ee60b94133bad",
+        "7c02c232ffd64b10bb57a8d5f443d6068418a937",
+        "8e2062392bd18d7a23696979de6229ef20e06885",
+        "a6f3ed9113444ce29cfbbdbd86aa6fea7334e96b",
+        "6d0ab7324717513d84263da27eb06d1ea50ce3b0",
+        "499c55710ecbda925c0ca135da63da75d7c79d17"
+      ]
+    },
+    {
+      "path": "alvoda/alvoda_model_sheet",
+      "source": "瀑鰭獣アルヴォーダ設定資料集.png",
+      "dim": [
+        1448,
+        1086
+      ],
+      "bytes": 3267074,
+      "sha256": "fcf92093eb3b9a079d65ee1e9d75053b32be74dc3d504ef5d6bd1226a7506f82",
+      "pngGit": "9c6a09947d9808d51f6c23efcb4412f85ead8cb6",
+      "webp": "08e8383c6f114e8356cb3147ba811824583e2bf2",
+      "parts": [
+        "d7ba2f86794c95fbafe450c88c2db5882b01b1ad",
+        "45efe1ba7a73931bca6b11944465bcb5529e325a",
+        "d47eed07b1fd167eeb1418f08c7c331d2d7b10a4",
+        "8173b5a1b7b5dee5a1ef4772b9d2702360e53585",
+        "d25a29849cd022e31c9389d4c274914632f693a4",
+        "2a80f62294c8694c90bca69d23290d83b5d2076a"
+      ]
+    }
+  ]
+}
