@@ -32,17 +32,33 @@ v0.88.0（2026-11-29）。利用者の指示「次のモンスター登録した
 - `ensure.mjs`・`ensure_assets.py` は、ほかの種と同じ作りに書き直した（Python の環境は tools/frostald/requirements.txt。形の確かめを足した）。
 - 系列の装備の道具 `gen_equipment.py` は、Claude（ChatGPT の届け物に、装備は無かった）。
 
+## v0.90.0: 原画に合わせた形と絵（Claude。D-197。docs/spec.md の 36.7）
+
+利用者の指示「デルヴァスの見た目がチープ。Blenderなども使って原画そっくりに作って」で、皮の形・細部・絵を作り直した。
+**骨 67・動き 42 は `build_delvas.py` のまま**（戦闘データは、骨の動きだけから作るので、変わらない）。
+
+| ファイル | もの |
+| --- | --- |
+| `art_model.py` | 形: 頭（鋤の形・小さな鱗・角・縁のぎざぎざ・目・口と歯）、胴と尾（輪になった鱗板・背の稜・帯の色）、前脚（腕・手・指 5 本・爪） |
+| `art_textures.py` | 絵: 鱗板の図集（2048）・細かい鱗・爪・口・目。色は、原画から測った値 |
+| `../sculptkit.py` | 共通の道具（輪になって重なる鱗 `shingles`・曲がった筒・角・歯・雑音・法線の絵）。アルヴォーダも使う |
+| `blender_ao.py` | Blender（Cycles）で、陰を頂点へ焼く道具。出力が `blender_ao.npz`（リポジトリに入れてある。CI は Blender を使わない） |
+
+- 形を変えた時: `python3 tools/delvas/blender_ao.py`（`bpy` の入った python3。約 40 秒）→ `npm run delvas:build` → 出た三角形の数を `ensure_assets.py`・`tests/delvas.test.ts`・`docs/asset-manifest.json` へ。
+- ChatGPT の V1 の形（回転体の胴 + ひし形の板。184,096 三角形）は、`python build_delvas.py --v1` で作れる。
+- 見比べ方: Blender で描く（`import bpy` → GLB を読んで Cycles）か、ゲームの画面。原画は `art-source/monster/concepts/delvas_concept_d.png`・`delvas_model_sheet.png`。
+
 ## 作り方
 
 | コマンド | すること |
 | --- | --- |
-| `npm run delvas:build` | モデル `public/assets/models/monsters/delvas_game.glb`（リポジトリに入れない。15.8MB・184,096 三角形）を確かめ、無ければ作る（数秒）。dev・build・test・assets:validate の前に走る |
+| `npm run delvas:build` | モデル `public/assets/models/monsters/delvas_game.glb`（リポジトリに入れない。v0.90.0 から 27.1MB・171,651 三角形）を確かめ、無ければ作る（約 10 秒）。dev・build・test・assets:validate の前に走る |
 | `npm run delvas:bake` | モデルの動きから、戦闘データ（`public/data/*delvas*.json` のうち monsters・actions・tracks・curves・follow・items・loot・quests）を作り直す |
 | `npm run delvas:equipment` | 系列の装備 `public/data/equipment_delvas.json` を作り直す |
 
 ## まだのこと
 
 - 軽い版（mobile）・高密度版（master）は、ゲームでは使っていない。Blender での編集は確かめていない。
-- 背殻の壊れた見た目は無い（頭の甲と掘爪の先は、壊すと縮む）。装備の専用の形と絵は無い。原画は届いていない（図鑑の絵は、モデルを狩場で撮ったもの）。
+- 背殻の壊れた見た目は無い（目の上の角と掘爪は、壊すと縮む）。装備の専用の形と絵は無い。原画は v0.89.0 で届いた（図鑑の絵は原画。以前は、モデルを狩場で撮ったもの）。
 - 狩場は、採取ツアー用の硝砂海岸（戦闘用に作った地形ではない。砂のエリアと、洞の床・岩棚の区別は、エリアの名前から決めた）。
 - 音は、ガルドロスの音を借りている（専用の声・砂の音は無い）。

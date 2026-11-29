@@ -286,19 +286,19 @@ describe('デルヴァスの素材とモデル', () => {
     expect(['scale', 'fang', 'claw', 'crest', 'belly', 'sand_gland'].map((k) => itemInfo(c, `mat.delvas.${k}.r1`).picto)).toEqual(['scale', 'claw', 'claw', 'shell', 'hide', 'sac']);
   });
 
-  it('モデル（npm run delvas:build の出力）: 67 関節・42 の動き・184,096 三角形。技の動きは、どれもモデルにあって、長さが同じ', () => {
+  it('モデル（npm run delvas:build の出力）: 67 関節・42 の動き・171,651 三角形（v0.90.0 から、原画に合わせた形）。技の動きは、どれもモデルにあって、長さが同じ', () => {
     const g = glb();
     expect(g.skins[0]!.joints).toHaveLength(67);
     expect(g.animations).toHaveLength(42);
-    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(184096);
-    expect(g.materials.map((m) => m.name)).toEqual(['hide', 'horn', 'plate', 'mouth', 'dark', 'eye', 'iris', 'belly']);
+    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(171651);
+    expect(g.materials.map((m) => m.name)).toEqual(['plate', 'mouth', 'dark', 'skin', 'tooth', 'eye', 'crystal', 'claw']);
     const clips = new Map(g.animations.map((a) => [a.name, a.extras.durationTicks]));
     for (const a of c.actions.values()) if (a.actionId.startsWith('monster.delvas.')) expect(clips.get(a.clip), a.actionId).toBe(a.durationTicks);
     // 描画の体が使う動き（src/render/delvasRig.ts）
     for (const n of ['idle', 'walk', 'run', 'limp', 'death', 'capture', 'topple', 'flinch_body', 'trap', 'paralysis', 'stun', 'sleep']) expect(clips.has('dv_' + n), n).toBe(true);
     expect([clips.get('dv_topple'), clips.get('dv_stun')]).toEqual([196, 144]);
     // 道具は、リポジトリにある（モデルそのものは入れない）
-    for (const f of ['build_delvas.py', 'bake_delvas.py', 'gen_equipment.py', 'ensure.mjs', 'ensure_assets.py', 'validate_delvas.py', 'README.md']) expect(existsSync(new URL('../tools/delvas/' + f, import.meta.url)), f).toBe(true);
+    for (const f of ['build_delvas.py', 'art_model.py', 'art_textures.py', 'blender_ao.py', 'blender_ao.npz', '../sculptkit.py', 'bake_delvas.py', 'gen_equipment.py', 'ensure.mjs', 'ensure_assets.py', 'validate_delvas.py', 'README.md']) expect(existsSync(new URL('../tools/delvas/' + f, import.meta.url)), f).toBe(true);
   });
 });
 

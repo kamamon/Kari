@@ -5207,13 +5207,17 @@
       "name": "砂潜蛇 デルヴァス",
       "type": "model",
       "use": "初級〜上級・硝砂海岸",
-      "owner": "ChatGPT（専用メッシュ・絵・42 の動き・戦闘データの案。Pull Request #59）／Claude（組み込み・砂に潜る仕組み・装備）",
+      "owner": "ChatGPT（骨 67・42 の動き・戦闘データの案。Pull Request #59）／Claude（v0.90.0 から、皮の形と絵 = 原画に合わせて作り直したもの。組み込み・砂に潜る仕組み・装備）",
       "status": "integrated",
-      "version": 1,
+      "version": 2,
       "path": "assets/models/monsters/delvas_game.glb",
       "sourcePath": "tools/delvas",
       "files": [
         "build_delvas.py",
+        "art_model.py",
+        "art_textures.py",
+        "blender_ao.py",
+        "blender_ao.npz",
         "bake_delvas.py",
         "gen_equipment.py",
         "validate_delvas.py",
@@ -5225,7 +5229,7 @@
       "source": "ChatGPT の Pull Request #59 の作り直せる元（Delvas_V1_reproducible_source.zip。SHA-256 801bb490…cbf266a）。形も絵も道具が作る（元の画像は無い）。リポジトリには入れず、npm run delvas:build が作る",
       "terms": "本作オリジナル",
       "dims": "Y上 +Z前。全長 13.4m",
-      "tris": 184096,
+      "tris": 171651,
       "bones": 67,
       "clips": [
         "dv_bite",
@@ -5271,7 +5275,7 @@
         "dv_capture",
         "dv_paralysis"
       ],
-      "verification": "184096 三角形・67 関節・42 の動き。届いたままの道具で作ったモデルは、ChatGPT の出力と SHA-256 が同じだった（81292b65…a81877a7）。v0.88.0 で、転倒・討伐・捕獲の動きの尾（地面の 3.2m 下へ沈んでいた）を直したので、いまの値は f78e8dee…a2ff787e（形・骨・絵・ほかの 39 の動きは同じ）。作る時に、頂点の重み・関節の番号・三角形の数を確かめ、技データの動きの名前と長さがモデルと合うことを確かめる。軽い版・高密度版は使っていない。原画と同じ見た目か・iPhone の実機での速さは未確認。背殻の壊れた見た目は無い。"
+      "verification": "v0.90.0（D-197）: 171651 三角形・67 関節・42 の動き。皮の形と絵は、原画（art.monster.concepts.012 の delvas_concept_d.png・delvas_model_sheet.png）に合わせて、Claude が作り直した（tools/delvas/art_model.py・art_textures.py と tools/sculptkit.py。陰は、Blender の Cycles で頂点へ焼いたもの tools/delvas/blender_ao.npz）。材質 8（plate・mouth・dark・skin・tooth・eye・crystal・claw）、絵は JPEG で 15 枚、27.1MB。骨・動き・戦闘データは v0.88.0 と同じ（戦闘データは、骨の動きだけから作る = 形を変えても変わらない）。原画と並べて、Blender の描画とゲームの画面で見比べた。V1 の形は build_delvas.py --v1 で作れる（184096 三角形）。その前の記録: 184096 三角形・67 関節・42 の動き。届いたままの道具で作ったモデルは、ChatGPT の出力と SHA-256 が同じだった（81292b65…a81877a7）。v0.88.0 で、転倒・討伐・捕獲の動きの尾（地面の 3.2m 下へ沈んでいた）を直したので、いまの値は f78e8dee…a2ff787e（形・骨・絵・ほかの 39 の動きは同じ）。作る時に、頂点の重み・関節の番号・三角形の数を確かめ、技データの動きの名前と長さがモデルと合うことを確かめる。軽い版・高密度版は使っていない。原画と同じ見た目か・iPhone の実機での速さは未確認。背殻の壊れた見た目は無い。"
     },
     {
       "id": "model.monster.alvoda",
