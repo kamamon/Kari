@@ -46,6 +46,7 @@ v0.88.0（2026-11-29）。利用者の指示「次のモンスター登録した
 
 - 形を変えた時: `python3 tools/delvas/blender_ao.py`（`bpy` の入った python3。約 40 秒）→ `npm run delvas:build` → 出た三角形の数を `ensure_assets.py`・`tests/delvas.test.ts`・`docs/asset-manifest.json` へ。
 - ChatGPT の V1 の形（回転体の胴 + ひし形の板。184,096 三角形）は、`python build_delvas.py --v1` で作れる。
+- v0.92.0: 背殻（部位 back）の上の鱗板は材質 `shell`、稜のとげは `crest`、壊した時の折れた切り株は `crest_broken`（絵は `plate` と共有。`src/render/delvasRig.ts` が、材質の名前で入れ替える。名前を変えない）。
 - 見比べ方: Blender で描く（`import bpy` → GLB を読んで Cycles）か、ゲームの画面。原画は `art-source/monster/concepts/delvas_concept_d.png`・`delvas_model_sheet.png`。
 
 ## 作り方

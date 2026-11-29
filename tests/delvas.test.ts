@@ -286,12 +286,26 @@ describe('デルヴァスの素材とモデル', () => {
     expect(['scale', 'fang', 'claw', 'crest', 'belly', 'sand_gland'].map((k) => itemInfo(c, `mat.delvas.${k}.r1`).picto)).toEqual(['scale', 'claw', 'claw', 'shell', 'hide', 'sac']);
   });
 
-  it('モデル（npm run delvas:build の出力）: 67 関節・42 の動き・171,651 三角形（v0.90.0 から、原画に合わせた形）。技の動きは、どれもモデルにあって、長さが同じ', () => {
+  it('専用の音（v0.92.0）: 咆哮は delvas_roar、予告は delvas_warn。砂中突進は、潜る時と出る時に sand_burst、砂の下で sand_slide。ガルドロスの声を借りない', () => {
+    const sounds = (n: string): [number, string][] => c.actions.get(A(n))!.events.filter((e) => e.type === 'sound').map((e) => [e.tick, e.id]);
+    expect(sounds('roar')).toEqual([[25, 'delvas_roar']]);
+    const rush = c.actions.get(A('sand_rush'))!;
+    expect(sounds('sand_rush').filter(([, id]) => id === 'sand_burst').map(([t]) => t)).toEqual([rush.burrow!.from, rush.burrow!.to]);
+    expect(sounds('sand_rush').some(([t, id]) => id === 'sand_slide' && t > rush.burrow!.from && t < rush.burrow!.to)).toBe(true);
+    for (const a of c.actions.values()) {
+      if (!a.actionId.startsWith('monster.delvas.')) continue;
+      const ids = a.events.filter((e) => e.type === 'sound').map((e) => e.id);
+      expect(ids.filter((id) => id === 'galdros_roar' || id === 'galdros_warn'), a.actionId).toEqual([]);
+      if (a.hitWindows.length) expect(ids, a.actionId).toContain('delvas_warn');
+    }
+  });
+
+  it('モデル（npm run delvas:build の出力）: 67 関節・42 の動き・171,714 三角形（v0.90.0 から、原画に合わせた形。v0.92.0 で、背殻の上の鱗板 shell・稜のとげ crest・折れた切り株 crest_broken を分けた）。技の動きは、どれもモデルにあって、長さが同じ', () => {
     const g = glb();
     expect(g.skins[0]!.joints).toHaveLength(67);
     expect(g.animations).toHaveLength(42);
-    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(171651);
-    expect(g.materials.map((m) => m.name)).toEqual(['plate', 'mouth', 'dark', 'skin', 'tooth', 'eye', 'crystal', 'claw']);
+    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(171714);
+    expect(g.materials.map((m) => m.name)).toEqual(['plate', 'shell', 'crest', 'crest_broken', 'mouth', 'dark', 'skin', 'tooth', 'eye', 'crystal', 'claw']);
     const clips = new Map(g.animations.map((a) => [a.name, a.extras.durationTicks]));
     for (const a of c.actions.values()) if (a.actionId.startsWith('monster.delvas.')) expect(clips.get(a.clip), a.actionId).toBe(a.durationTicks);
     // 描画の体が使う動き（src/render/delvasRig.ts）

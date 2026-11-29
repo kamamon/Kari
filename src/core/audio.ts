@@ -18,6 +18,8 @@ export const SOUND_IDS = [
   'forge_clank', 'wheel_creak', 'bell_far',
   // 響笛の音 3 つ・銃槍の砲撃と大砲撃・装填・軽弩と重弩の射撃（v0.80.0。合成の仮の音）
   'xw_note_1', 'xw_note_2', 'xw_note_3', 'xw_shell', 'xw_shell_heavy', 'xw_reload', 'xw_shot',
+  // 砂潜蛇デルヴァスと瀑鰭獣アルヴォーダの声と、砂・水の音（v0.92.0。合成の仮の音。それまでは、ガルドロスの音を借りていた）
+  'delvas_roar', 'delvas_warn', 'sand_burst', 'sand_slide', 'alvoda_roar', 'alvoda_warn', 'water_jet', 'water_plunge',
 ] as const;
 
 /** 里の音の大きさ（v0.35.0。0〜1）: 沢・炉・風。環境音の音量（設定の「環境音」）の中で、ゆっくり変える */
@@ -342,6 +344,58 @@ export class AudioSystem {
         this.noiseBurst(0.6, 'lowpass', 500, 90, 0.8);
         break;
       // ---- 大型 11 種（v0.17.0。合成音の仮素材）----
+      case 'delvas_roar':
+        // 乾いた、かすれた咆哮: 低いうなりと、砂まじりの息（高い雑音が、後から細く残る）
+        this.tone('sawtooth', 82, 44, 1.25, 0.32);
+        this.tone('square', 123, 61, 1.0, 0.10);
+        this.noiseBurst(1.2, 'bandpass', 1500, 500, 0.42, 1.6);
+        this.noiseBurst(0.9, 'highpass', 4200, 2600, 0.20, 0.8, 0.35);
+        break;
+      case 'delvas_warn':
+        // 鱗をこすり合わせる、短い警告の音
+        this.noiseBurst(0.42, 'highpass', 3000, 4600, 0.30, 1.2);
+        this.noiseBurst(0.22, 'bandpass', 1800, 900, 0.22, 2.0, 0.12);
+        this.tone('sawtooth', 70, 52, 0.4, 0.14);
+        break;
+      case 'sand_burst':
+        // 砂を割って潜る・飛び出す: 鈍い衝撃と、ざあっと降る砂
+        this.tone('sine', 62, 34, 0.5, 0.6 * k);
+        this.noiseBurst(0.55, 'lowpass', 1600, 300, 0.7 * k);
+        this.noiseBurst(1.0, 'bandpass', 2600, 1400, 0.22 * k, 0.7, 0.18);
+        break;
+      case 'sand_slide':
+        // 砂の下を進む: 低い地鳴りと、砂の流れる音が続く
+        this.tone('sine', 44, 38, 0.9, 0.5 * k);
+        this.noiseBurst(0.95, 'bandpass', 420, 700, 0.42 * k, 0.8);
+        this.noiseBurst(0.9, 'highpass', 3200, 2400, 0.10 * k, 0.7, 0.05);
+        break;
+      case 'alvoda_roar':
+        // 太く、ぬれた咆哮: 低い声が持ち上がって落ち、のどの水が泡立つ
+        this.tone('sawtooth', 64, 98, 0.45, 0.30);
+        this.tone('sawtooth', 98, 50, 0.95, 0.30, 0.42);
+        this.tone('sine', 196, 120, 1.1, 0.14, 0.1);
+        this.noiseBurst(1.3, 'bandpass', 600, 240, 0.45, 1.2);
+        this.noiseBurst(0.5, 'bandpass', 1400, 2200, 0.16, 3.0, 0.5);
+        break;
+      case 'alvoda_warn':
+        // のどを鳴らす、ごろごろした低い音
+        this.tone('sawtooth', 56, 70, 0.5, 0.24);
+        this.tone('sine', 112, 84, 0.45, 0.12, 0.05);
+        this.noiseBurst(0.45, 'lowpass', 520, 260, 0.30, 1.0);
+        break;
+      case 'water_jet':
+        // 高圧の水流: 鋭い噴き出しと、水のうなり
+        this.noiseBurst(1.1, 'bandpass', 2400, 1500, 0.55 * k, 0.6);
+        this.noiseBurst(1.0, 'highpass', 5200, 3800, 0.22 * k, 0.7);
+        this.tone('sawtooth', 150, 96, 1.0, 0.10 * k);
+        this.noiseBurst(0.3, 'lowpass', 900, 300, 0.5 * k);
+        break;
+      case 'water_plunge':
+        // 深い水へ飛び込む・水から上がる: 重い水音と、後から降るしぶき
+        this.tone('sine', 150, 46, 0.55, 0.55 * k);
+        this.noiseBurst(0.6, 'lowpass', 1500, 240, 0.75 * k);
+        this.noiseBurst(1.1, 'bandpass', 3000, 1800, 0.20 * k, 0.6, 0.22);
+        break;
       case 'beast_cry':
         this.tone('sawtooth', 240, 150, 0.8, 0.22);
         this.tone('sawtooth', 330, 210, 0.7, 0.12);

@@ -267,7 +267,7 @@ def build(quality,out,v1=False):
                     for c in arr:
                         k=len(c[0]);c[6][:]=c[6]*(AO_FLOOR+(1-AO_FLOOR)*(ao[off:off+k,None]/255.));off+=k
             else:print(f'blender_ao.npz: 頂点の数が合わない（{len(ao)} / {len(allp)}）。陰を掛けずに作る。tools/delvas/blender_ao.py で焼き直す')
-    g=GLB();total=0;verts=0
+    g=GLB();total=0;verts=0;shared={}
     for i,(name,pa,p) in enumerate(B):
         node={'name':name,'translation':(p-(rest[pa] if pa>=0 else 0)).tolist()};kids=[k for k,b in enumerate(parent) if b==i];
         if kids:node['children']=kids
@@ -284,7 +284,9 @@ def build(quality,out,v1=False):
             d=art[mat];m['pbrMetallicRoughness'].update(baseColorFactor=d.get('color',[1,1,1,1]),roughnessFactor=d.get('rough',.84))
             if 'emissive' in d:m['emissiveFactor']=d['emissive']
             if 'tex' in d:
-                a,b,o=g.tex(d['tex'][0],92),g.tex(d['tex'][1],94),g.tex(d['tex'][2],90);m['pbrMetallicRoughness'].update(baseColorTexture={'index':a},metallicRoughnessTexture={'index':o});m['normalTexture']={'index':b,'scale':d.get('nscale',1.)}
+                key=id(d['tex'])
+                if key not in shared:shared[key]=(g.tex(d['tex'][0],92),g.tex(d['tex'][1],94),g.tex(d['tex'][2],90))   # 同じ絵は、1 度だけ入れる（crest は plate と同じ絵）
+                a,b,o=shared[key];m['pbrMetallicRoughness'].update(baseColorTexture={'index':a},metallicRoughnessTexture={'index':o});m['normalTexture']={'index':b,'scale':d.get('nscale',1.)}
                 if d.get('ao',0)>0:m['occlusionTexture']={'index':o,'strength':d['ao']}
                 if d.get('glow',0)>0:m['emissiveTexture']={'index':a};m['emissiveFactor']=[d['glow']]*3
         elif mat in tex:

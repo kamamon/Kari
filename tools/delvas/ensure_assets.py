@@ -6,7 +6,7 @@
 ChatGPT の ensure_assets.py（Pull Request #59）と同じ考え方（作る道具のハッシュで作り直す・技の動きの名前と長さを照合）に、
 形の確かめ（関節 67・動き 42・三角形・頂点の重み）を足したもの（Claude。v0.88.0）。
 v0.90.0 から、皮の形と絵は、原画に合わせて作り直したもの（art_model.py・art_textures.py・../sculptkit.py と、
-Blender で焼いた陰 blender_ao.npz）。三角形は 171,651（V1 は 184,096）。
+Blender で焼いた陰 blender_ao.npz）。三角形は 171,714（v0.92.0 で、背殻の折れた切り株を足した。V1 は 184,096）。
 """
 from pathlib import Path
 import hashlib, json, os, shutil, struct, subprocess, sys
@@ -16,7 +16,7 @@ P = Path(__file__).resolve().parent
 ROOT = P.parent.parent
 TARGET = ROOT / 'public/assets/models/monsters'
 CACHE = ROOT / 'tools/out/delvas'
-JOINTS, CLIPS, TRIANGLES = 67, 42, 171651
+JOINTS, CLIPS, TRIANGLES = 67, 42, 171714
 SOURCES = [P / 'build_delvas.py', P / 'art_model.py', P / 'art_textures.py', P.parent / 'sculptkit.py', P / 'blender_ao.npz']
 KEY = hashlib.sha256(b''.join(p.read_bytes() for p in SOURCES)).hexdigest()
 

@@ -34,12 +34,16 @@ function load(): Promise<GLTF> {
 /** モデルが読めなければ出発を始めない。 */
 export async function preloadDelvas(): Promise<void> { await load(); }
 
-/** 壊すと縮む骨（部位の id → 骨の名前）。頭 = 眉の甲、前脚 = 掘爪の先。背殻の壊れた見た目は、まだ無い */
+/** 壊すと縮む骨（部位の id → 骨の名前）。頭 = 目の上の角、前脚 = 掘爪の先。
+ *  背殻は、骨ではなく、形の入れ替え（v0.92.0）: 背の稜のとげ（材質 crest）を隠して、折れた切り株（crest_broken）を出し、背殻の上の鱗板（shell）を暗くする */
 function breakBones(part: string): string[] {
   if (part === 'head') return ['brow_l', 'brow_r'];
   if (part === 'claw_l' || part === 'claw_r') return [1, 2, 3, 4].map((n) => `claw_${n}_${part.slice(-1)}`);
   return [];
 }
+
+/** 壊した背殻の鱗板の色（もとの色に掛ける）。表面がはがれて、暗い下地が出た感じ */
+const BACK_BROKEN_TINT = 0.5;
 
 const MOUND_M = new Matrix4();
 const MOUND_P = new Vector3();
@@ -54,6 +58,11 @@ export class DelvasRig implements MonsterRig {
   private current: AnimationAction | null = null;
   private readonly bones = new Map<string, Object3D>();
   private readonly mats = new Map<MeshStandardMaterial, Color>();
+  /** 背殻の稜のとげ（壊す前）と、折れた切り株（壊した後）。モデルの材質の名前で見分ける */
+  private readonly crest: Object3D[] = [];
+  private readonly crestBroken: Object3D[] = [];
+  /** 背殻の上の鱗板（材質 shell）と、もとの色。壊すと、暗くする */
+  private shell: { mat: MeshStandardMaterial; color: Color } | null = null;
   private last: Vector3 | null = null;
   private cycle = 0;
   private flash = 0;
@@ -90,6 +99,9 @@ export class DelvasRig implements MonsterRig {
         if (o instanceof SkinnedMesh) o.frustumCulled = false;
         for (const mat of Array.isArray(o.material) ? o.material : [o.material]) {
           if (mat instanceof MeshStandardMaterial && !this.mats.has(mat)) this.mats.set(mat, mat.emissive.clone());
+          if (mat.name === 'shell' && mat instanceof MeshStandardMaterial && !this.shell) this.shell = { mat, color: mat.color.clone() };
+          if (mat.name === 'crest') this.crest.push(o);
+          if (mat.name === 'crest_broken') { this.crestBroken.push(o); o.visible = false; }
         }
       });
       this.root.remove(this.pending);
@@ -151,6 +163,12 @@ export class DelvasRig implements MonsterRig {
     for (const [i, part] of m.def.parts.entries()) {
       const k = m.parts[i]?.broken ? 0.55 : 1;
       for (const n of breakBones(part.id)) this.bones.get(n)?.scale.setScalar(k);
+      if (part.id === 'back') {
+        const on = !!m.parts[i]?.broken;
+        for (const o of this.crest) o.visible = !on;
+        for (const o of this.crestBroken) o.visible = on;
+        if (this.shell) this.shell.mat.color.copy(this.shell.color).multiplyScalar(on ? BACK_BROKEN_TINT : 1);
+      }
     }
 
     // 砂に潜る技: 潜る前から出るまで、頭の進む所に砂煙。出る時（潜っている区間の終わり）に、土ぼこりと揺れ

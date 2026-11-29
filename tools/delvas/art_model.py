@@ -42,6 +42,7 @@ PROFILE = np.array([
 _prof = PchipInterpolator(PROFILE[:, 0], PROFILE[:, 1:], axis=0)
 Z_FRONT, Z_TIP = 3.36, -8.07
 A_D = 2.30            # 背の鱗の列が覆う角（背の正中から左右へ）
+BACK_Z = (-1.25, 2.30)  # 背殻（部位 back）の範囲（z）。当たりの形（bake_delvas.py の PARTS）と同じ = 胸の骨から、尾の 5 番めの骨まで
 N_COL = 31            # 背の鱗の列
 
 
@@ -115,9 +116,22 @@ def body(ctx, rng):
         col = lerp(col, T.C_CREAM * .95, .45 * sstep(1.75, 2.3, a))
         return tint(col * jitter[k, pi])
 
-    acc = Acc()
+    # 背殻（部位 back）の上の鱗板は、別の材質 shell へ分ける（絵は同じ。壊した時に、描画が色を暗くする。v0.92.0）
+    shell = Acc()
+
+    class Split(Acc):
+        def put(self, P, N, UV, C, F):
+            c = np.asarray(P, float).reshape(-1, 3).mean(0)
+            yc, wx, _, _ = _prof(np.clip(c[2], -8.1, 3.75))
+            on = BACK_Z[0] < c[2] < BACK_Z[1] and c[1] > yc and abs(c[0]) < .60 * wx
+            Acc.put(shell if on else self, P, N, UV, C, F)
+
+    acc = Split()
     shingles(acc, body_base, body_centre, edges, patches_of, h0, tint_of, rng, nu=4, scallop=.06, point=2.0, blunt=.05)
-    # 背の稜（正中の列の、後ろへ倒れたとげ）: 首と肩は大きく、尾へ小さく
+    # 背の稜（正中の列の、後ろへ倒れたとげ）: 首と肩は大きく、尾へ小さく。
+    # 背殻（部位 back = 肩から尾の付け根まで）の上のとげは、別の材質 crest。壊した時の、折れた形（低い切り株）は crest_broken（描画が入れ替える。v0.92.0）
+    crest, stub = Acc(), Acc()
+    srng = np.random.default_rng(5150)          # 切り株の乱数は別にする（ほかの形の乱数の並びを変えない）
     for k in range(K):
         s0, s1 = edges[k], edges[k + 1]
         z = zmid[k]
@@ -138,9 +152,20 @@ def body(ctx, rng):
             tv = np.clip((f[2] - P[:, 2]) / max(f[2] - bk[2], 1e-6), 0, 1)
             return A.uv(tile, np.full(len(P), .5), .30 + .6 * tv)
 
-        facets(acc, [[f, l, apex], [l, bk, apex], [bk, r, apex], [r, f, apex]], m, uv,
+        back = BACK_Z[0] < z < BACK_Z[1]
+        facets(crest if back else acc, [[f, l, apex], [l, bk, apex], [bk, r, apex], [r, f, apex]], m, uv,
                lambda P, col=col, m=m, hgt=hgt: col[None, :] * (.62 + .5 * np.clip((P[:, 1] - m[1]) / max(hgt, 1e-6), 0, 1))[:, None])
+        if back:
+            # 折れた切り株: 高さ 3 割。上の面は、斜めに割れて、暗い
+            h2 = hgt * srng.uniform(.22, .38)
+            t0, t1 = m + [w * .5, h2, L[k] * .10], m + [-w * .5, h2 * srng.uniform(.6, 1.0), -L[k] * .22]
+            tris = [[f, l, t0], [l, bk, t1], [l, t1, t0], [bk, r, t1], [r, f, t0], [r, t0, t1], [f, t0, t0 * .5 + t1 * .5]]
+            facets(stub, tris, m, lambda P, tile=tile: A.uv(tile, np.full(len(P), .5), np.full(len(P), .55)),
+                   lambda P, col=col, m=m, h2=h2: col[None, :] * (.55 - .25 * np.clip((P[:, 1] - m[1]) / max(h2, 1e-6), 0, 1))[:, None])
     acc.flush(ctx, 'plate', lambda P: ctx.axial(P[:, 2]))
+    shell.flush(ctx, 'shell', lambda P: ctx.axial(P[:, 2]))
+    crest.flush(ctx, 'crest', lambda P: ctx.axial(P[:, 2]))
+    stub.flush(ctx, 'crest_broken', lambda P: ctx.axial(P[:, 2]))
 
 
 # ================================================================ 頭
@@ -535,8 +560,12 @@ def build(ctx):
     body(ctx, rng)
     head(ctx, rng)
     limbs(ctx, rng)
+    plate = T.plate_atlas()
     return {
-        'plate': dict(tex=T.plate_atlas(), rough=1., nscale=1.0, ao=.9),
+        'plate': dict(tex=plate, rough=1., nscale=1.0, ao=.9),
+        'shell': dict(tex=plate, rough=1., nscale=1.0, ao=.9),               # 絵は plate と同じもの（GLB の中でも共有する）
+        'crest': dict(tex=plate, rough=1., nscale=1.0, ao=.9),
+        'crest_broken': dict(tex=plate, rough=1., nscale=1.0, ao=.9),
         'skin': dict(tex=T.skin_tile(), rough=1., nscale=.9, ao=.8),
         'claw': dict(tex=T.claw_map(), rough=1., nscale=.8, ao=.6),
         'mouth': dict(tex=T.mouth_map(), rough=1., nscale=.8, ao=.7, emissive=[.05, .018, .016]),     # 影の中でも、肉の色に見える

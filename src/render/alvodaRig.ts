@@ -33,6 +33,16 @@ export async function preloadAlvoda(): Promise<void> { await load(); }
 
 const UP = new Vector3(0, 1, 0);
 
+/** 壊すと縮む骨（部位の id → [骨の名前, 縮める割合]）。背鰭と尾鰭は、条ごとに違う割合 = 裂けて、ぎざぎざに低くなる */
+const BREAK_SCALE: [string, [string, number][]][] = [
+  ['fin', [0.92, 0.7, 0.5, 0.66, 0.4, 0.58, 0.46, 0.7, 0.56, 0.8, 0.95].map((k, i) => [`fin_${String(i + 1).padStart(2, '0')}`, k] as [string, number])],
+  ['tail', [0.8, 0.52, 0.7, 0.42, 0.64, 0.5, 0.78].map((k, i) => [`caudal_${String(i + 1).padStart(2, '0')}`, k] as [string, number])],
+  ['head', [['brow_l', 0.5], ['brow_r', 0.5]]],
+  ['sac', [['sac_l', 0.72], ['sac_r', 0.72]]],
+  ['claw_l', [1, 2, 3, 4].map((n) => [`fore_claw_${n}_l`, 0.58] as [string, number])],
+  ['claw_r', [1, 2, 3, 4].map((n) => [`fore_claw_${n}_r`, 0.58] as [string, number])],
+];
+
 export class AlvodaRig implements MonsterRig {
   readonly root = new Group();
   private readonly pending = new Mesh(new SphereGeometry(0.5, 12, 8), new MeshStandardMaterial({ color: 0x777777 }));
@@ -182,9 +192,15 @@ export class AlvodaRig implements MonsterRig {
     }
     this.wasUnder = under;
 
-    // 壊した鰭は、色がくすむ（背鰭 = 素材 fin、尾鰭 = finblue。形は変えない = 当たりも変えない。壊れた形は、まだ無い）
+    // 壊した部位の見た目（v0.92.0）: 骨を縮める（動きは、回転と位置だけを動かすので、縮めたままになる）。当たりは変えない。
+    //   背鰭 = 条が不ぞろいに折れて低くなる・尾鰭 = 条が折れて小さくなる・頭 = 目の上のとげが折れる・前脚 = 爪が欠ける・貯水嚢 = しぼむ
+    // 鰭の膜は、色もくすむ（背鰭 = 素材 fin、尾鰭 = finblue）
     const broken = (id: string): boolean => { const i = m.def.parts.findIndex((q) => q.id === id); return i >= 0 && !!m.parts[i]?.broken; };
     const fin = broken('fin'), tail = broken('tail');
+    for (const [id, list] of BREAK_SCALE) {
+      const on = broken(id);
+      for (const [bone, k] of list) this.bones.get(bone)?.scale.setScalar(on ? k : 1);
+    }
     this.flash = Math.max(0, this.flash - c.dt);
     for (const [mat, base] of this.mats) {
       if (mat.name === 'fin') mat.color.copy(base.color).multiplyScalar(fin ? 0.62 : 1);

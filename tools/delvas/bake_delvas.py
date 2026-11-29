@@ -53,7 +53,7 @@ def bake(out):
   ac=dict(schemaVersion=1,actionId=BASE+n,clip='dv_'+n,tickRate=60,durationTicks=D,phases=ph,rootMotion={'mode':'none'},hitWindows=[],cancelWindows=[],events=[],onFinish='keep')
   if n in TURN:
    deg,s,e=TURN[n];ac['spin']={'from':s,'to':e,'degrees':deg}
-  if n=='roar':ac['events']=[{'tick':25,'type':'sound','id':'galdros_roar'}]
+  if n=='roar':ac['events']=[{'tick':25,'type':'sound','id':'delvas_roar'}]   # Kari（Claude。v0.92.0）: 専用の声（それまでは galdros_roar）
   if n=='retreat':
    ac['rootMotion']={'mode':'controller','curveId':'dv_move_retreat','dirDeg':180};curves.append({'id':'dv_move_retreat','keys':[[0,0],[12,0],[70,3.6],[D,3.6]]})
   if wins:
@@ -67,7 +67,8 @@ def bake(out):
    if not n.startswith(('tail_','body_')):ac['turning']={'untilTick':BURROW[n]['warn'] if n in BURROW else wins[0][0]-8,'maxDegreesPerSecond':58}
    # 潜る技: 潜っている区間。向きを合わせるのは、出る前の予告の始まりまで（その後は追わない）
    if n in BURROW:ac['burrow']={'from':BURROW[n]['submerged'][0],'to':BURROW[n]['submerged'][1],**({'exposed':True} if BURROW[n].get('exposed') else {})}
-   ac['events']=([{'tick':6,'type':'sound','id':'galdros_scrape'},{'tick':BURROW[n]['submerged'][0],'type':'sound','id':'galdros_rumble'}] if n in BURROW else [])+[{'tick':max(0,wins[0][0]-16),'type':'sound','id':'galdros_warn'}]+[{'tick':s,'type':'sound','id':'ground_slam' if n in ('head_slam','rear_crash','emerge','sand_rush') else 'galdros_swing'} for s,e in wins]
+   # Kari（Claude。v0.92.0）: 専用の音。潜る時と出る時に sand_burst、砂の下を進む間に sand_slide（1 秒ごと）、予告は delvas_warn
+   ac['events']=([{'tick':BURROW[n]['submerged'][0],'type':'sound','id':'sand_burst'},{'tick':BURROW[n]['submerged'][1],'type':'sound','id':'sand_burst'}]+[{'tick':t,'type':'sound','id':'sand_slide'} for t in range(BURROW[n]['submerged'][0]+4,BURROW[n]['submerged'][1]-20,54)] if n in BURROW else [])+[{'tick':max(0,wins[0][0]-16),'type':'sound','id':'delvas_warn'}]+[{'tick':s,'type':'sound','id':'ground_slam' if n in ('head_slam','rear_crash','emerge','sand_rush') else 'galdros_swing'} for s,e in wins]
    st=math.ceil((wins[-1][1]+18)/6)*6;en=math.floor((D-12)/6)*6
    pts=np.array([[pos(a('head'),f,t),pos(a('nose'),f,t)] for t in range(st,en+1)]);step=float(np.linalg.norm(np.diff(pts,axis=0),axis=-1).max());low=float(np.max(np.min(pts[:,:,1],axis=1))-.44);assert en-st>=30 and step<.02 and low<=1.6,(n,st,en,step,low)
    # Kari（Claude。v0.88.0）: 尾と体の横薙ぎの後は、薙いだ側の前脚（掘爪）が狙える部位。頭は、避けた狩人から遠い（右へ薙ぐ 2 つは、区間の内に届かない。

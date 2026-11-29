@@ -95,6 +95,16 @@ describe('瀑鰭獣アルヴォーダ', () => {
     expect([d.element, d.weak, d.resist]).toEqual(['water', ['thunder', 'ice'], ['water']]);
   });
 
+  it('背鰭の当たりは、見た目の背鰭の高さまである（v0.92.0。いちばん高い条は、地面から 約 4.8m。下は、背の上から）', () => {
+    const fin = c.monsters.get('monster.alvoda')!.parts.find((p) => p.id === 'fin')!;
+    expect(fin.shapes).toHaveLength(4);
+    const tops = fin.shapes.map((s) => Math.max(s.a[1]!, (s.b ?? s.a)[1]!) + s.r), lows = fin.shapes.map((s) => Math.min(s.a[1]!, (s.b ?? s.a)[1]!) - s.r);
+    expect(Math.max(...tops)).toBeGreaterThan(4.6);
+    expect(Math.max(...tops)).toBeLessThan(5.0);
+    expect(Math.min(...lows)).toBeGreaterThan(2.2);
+    expect(Math.min(...lows)).toBeLessThan(2.6);
+  });
+
   it('部位: 頭・貯水嚢・左右の前脚・背鰭・尾鰭は壊せる。前脚で転倒。転倒・怯み・気絶・眠りの表がある', () => {
     const d = c.monsters.get('monster.alvoda')!;
     expect(d.parts.map((p) => [p.id, p.breakDurability])).toEqual([['head', 280], ['sac', 250], ['claw_l', 220], ['claw_r', 220], ['fin', 240], ['tail', 260], ['hind', null], ['body', null]]);
@@ -321,6 +331,20 @@ describe('アルヴォーダの素材とモデル', () => {
       expect(c.shop.sell.some((x) => x.itemId === id), id).toBe(true);
     }
     expect(['scale', 'fang', 'claw', 'sail', 'tail_fin', 'sac'].map((k) => itemInfo(c, `mat.alvoda.${k}.r1`).picto)).toEqual(['scale', 'claw', 'claw', 'hide', 'hide', 'sac']);
+  });
+
+  it('専用の音（v0.92.0）: 咆哮は alvoda_roar、予告は alvoda_warn。水流は water_jet、爆水と飛沫と潜水は water_plunge。ガルドロスの声を借りない', () => {
+    const sounds = (n: string): [number, string][] => c.actions.get(A(n))!.events.filter((e) => e.type === 'sound').map((e) => [e.tick, e.id]);
+    expect(sounds('roar')).toEqual([[25, 'alvoda_roar']]);
+    for (const n of ['water_jet', 'water_sweep_l', 'water_sweep_r']) expect(sounds(n).map(([, id]) => id), n).toEqual(['alvoda_warn', 'water_jet']);
+    for (const n of ['water_burst', 'back_splash']) expect(sounds(n).map(([, id]) => id), n).toContain('water_plunge');
+    expect(sounds('dive_refill')).toEqual([[30, 'water_plunge'], [316, 'water_plunge']]);
+    for (const a of c.actions.values()) {
+      if (!a.actionId.startsWith('monster.alvoda.')) continue;
+      const ids = a.events.filter((e) => e.type === 'sound').map((e) => e.id);
+      expect(ids.filter((id) => id === 'galdros_roar' || id === 'galdros_warn'), a.actionId).toEqual([]);
+      if (a.hitWindows.length) expect(ids, a.actionId).toContain('alvoda_warn');
+    }
   });
 
   it('モデル（npm run alvoda:build の出力）: 106 関節・41 の動き・191,098 三角形（v0.91.0 から、原画に合わせた形）。背鰭と尾鰭の材質の名前は fin・finblue のまま（壊すと、くすむ）。技の動きは、どれもモデルにあって、長さが同じ', () => {

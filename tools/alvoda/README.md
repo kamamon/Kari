@@ -40,7 +40,7 @@ v0.89.0（2026-11-29）。利用者の指示「アルヴォーダも同じよう
 
 - 形を変えた時: `python3 tools/alvoda/blender_ao.py` → `npm run alvoda:build` → 出た三角形の数を `ensure_assets.py`・`tests/alvoda.test.ts`・`docs/asset-manifest.json` へ。
 - 材質の名前 `fin`（背鰭の膜）・`finblue`（尾鰭の膜）は変えない（`src/render/alvodaRig.ts` が、壊した鰭をくすませるのに使う）。
-- 背鰭は、原画に合わせて高くした（当たりより高い）。ChatGPT の V1 の形は、`python build_alvoda.py --v1`。
+- 背鰭は、原画に合わせて高くした。当たりは、v0.92.0 で同じ高さへ合わせた（`bake_alvoda.py` の PARTS の fin）。壊した部位は、`src/render/alvodaRig.ts` の `BREAK_SCALE` が、骨を縮めて形を変える。ChatGPT の V1 の形は、`python build_alvoda.py --v1`。
 
 ## 作り方
 
