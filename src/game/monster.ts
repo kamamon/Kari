@@ -274,6 +274,7 @@ function chooseAction(m: MonsterState, player: PlayerState, ctx: SimCtx): Monste
       ang >= (c.minAngleDeg ?? 0) &&
       (!c.side || (c.side === 'left' ? rel > 0 : rel <= 0)) &&
       !(m.moveCooldowns[c.actionId]! > 0) &&
+      !(m.def.id === 'monster.gravants' && c.actionId.includes('.horn_') && borgamBroken(m, 'horn')) &&
       (!c.clearAhead || clearAhead(m, c.clearAhead, ctx)),
   );
   if (cands.length === 0) return null;
@@ -690,7 +691,7 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   for (const hz of adef.hazards ?? []) {
     if (hz.tick === t) {
       const h = fa && maneBroken(m) ? {...hz, count:Math.max(1,Math.ceil(hz.count*.65)),radius:hz.radius*.85,baseDamage:Math.round(hz.baseDamage*.7)} : hz;
-      const v=vn&&venolkaBroken(m,'sac')?{...h,count:Math.max(1,Math.ceil(h.count*.6)),radius:h.radius*.8,baseDamage:Math.round(h.baseDamage*.7),status:h.status?{...h.status,power:Math.ceil(h.status.power*.45)}:undefined}:h;
+      const v=(vn||m.def.id==='monster.dormeya')&&venolkaBroken(m,'sac')?{...h,count:Math.max(1,Math.ceil(h.count*.6)),radius:h.radius*.8,baseDamage:Math.round(h.baseDamage*.7),status:h.status?{...h.status,power:Math.ceil(h.status.power*.45)}:undefined}:h;
       // ボルガム: 背の結晶を壊すと、雷が弱まる（数・広さ・威力）
       const z = bg && borgamBroken(m, 'back') ? { ...v, count: Math.max(1, Math.ceil(v.count * 0.65)), radius: v.radius * 0.85, baseDamage: Math.round(v.baseDamage * 0.7) } : v;
       ctx.spawnHazards(z, player.pos, z.origin ? toWorld(fromArr(z.origin), m.pos, m.yaw) : undefined, def);

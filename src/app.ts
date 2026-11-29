@@ -26,6 +26,7 @@ import { preloadVenolka } from './render/venolkaRig';
 import { preloadBorgam } from './render/borgamRig';
 import { preloadDelvas } from './render/delvasRig';
 import { preloadAlvoda } from './render/alvodaRig';
+import { preloadRank3 } from './render/rank3Rig';
 import { armorTierOf } from './render/hunterArmor';
 import { defenseOf, playWeaponId, pouchOf, questUnlocked, wornArmor, type RunRewards } from './save/profile';
 import type { SaveManager, SaveResult } from './save/saveManager';
@@ -654,10 +655,10 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
     if(this.unsaved.length||this.settleState?.state==='saving'){this.base.notify('未保存の報酬を先に保存してください。',true);return;}
     const prep={...lifeOf(this.save.doc).prep};
     const start=()=>{this.huntPrep=prep;this.createSession(questId);this.huntPrep=undefined;this.setOverlay(null);this.audio.play('ui');};
-    if (quest.targetMonsterId === 'monster.spinegale' || quest.targetMonsterId === 'monster.frostald' || quest.targetMonsterId === 'monster.venolka' || quest.targetMonsterId === 'monster.borgam' || quest.targetMonsterId === 'monster.delvas' || quest.targetMonsterId === 'monster.alvoda') {
+    if (quest.targetMonsterId === 'monster.spinegale' || quest.targetMonsterId === 'monster.frostald' || quest.targetMonsterId === 'monster.venolka' || quest.targetMonsterId === 'monster.borgam' || quest.targetMonsterId === 'monster.delvas' || quest.targetMonsterId === 'monster.alvoda' || quest.targetMonsterId === 'monster.dormeya' || quest.targetMonsterId === 'monster.gravants') {
       this.departing=true;
       this.base.notify('大型モンスターのモデルを読み込んでいます…',false);
-      void (quest.targetMonsterId==='monster.alvoda'?preloadAlvoda():quest.targetMonsterId==='monster.delvas'?preloadDelvas():quest.targetMonsterId==='monster.borgam'?preloadBorgam():quest.targetMonsterId==='monster.venolka'?preloadVenolka():quest.targetMonsterId==='monster.frostald'?preloadFrostald():preloadSpinegale()).then(async()=>{
+      void ((quest.targetMonsterId==='monster.dormeya'||quest.targetMonsterId==='monster.gravants')?preloadRank3(quest.targetMonsterId):quest.targetMonsterId==='monster.alvoda'?preloadAlvoda():quest.targetMonsterId==='monster.delvas'?preloadDelvas():quest.targetMonsterId==='monster.borgam'?preloadBorgam():quest.targetMonsterId==='monster.venolka'?preloadVenolka():quest.targetMonsterId==='monster.frostald'?preloadFrostald():preloadSpinegale()).then(async()=>{
         if(hasPrep(prep)){
           const r=await this.save.hubLife({kind:'consumePrep'},this.save.doc.revision);
           if(!r.ok){this.base.notify(r.message,true);return;}
