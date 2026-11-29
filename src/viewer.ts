@@ -586,7 +586,7 @@ async function main(): Promise<void> {
     const m = createMonster(def, { x: 0, z: 0, yaw: 0 }, key);
     m.aware = true;
     const ids = def.parts.map((p) => p.id);
-    const rig: MonsterRig = def.rigFamily === 'quadruped_heavy' ? new GaldrosRig(ids) : new DummyRig(ids);
+    const rig: MonsterRig = def.rigFamily === 'quadruped_heavy' ? new GaldrosRig(ids, true) : new DummyRig(ids);
     monsters[key] = { m, rig };
     scene.add(rig.root);
   }

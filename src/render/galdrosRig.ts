@@ -23,6 +23,7 @@ import { isWeak } from '../game/monster';
 import { GALDROS_AO } from './galdrosAo';
 import { GALDROS_BONES, GALDROS_EYES, GALDROS_LEGS, GALDROS_LEG_EXTRAS, GALDROS_LIDS, GALDROS_NEW_BONE_REST, GALDROS_PLATES, GALDROS_RIBS, GALDROS_SCAPULAE, GALDROS_TAIL, buildBoneTree, galdrosBone } from './galdrosBones';
 import { GALDROS_ATLAS } from './galdrosAtlas';
+import { galdrosBody, loadGaldrosHi3d, type GaldrosHi3dAsset } from './galdrosHi3d';
 import { Geo, blob, crystal, fbm, hash3, hex, horn, loft, makeHideTextures, makeRockTextures, mix, packCharts, plate, shade, slab, sstep, type AtlasChart, type RGB, type Ring, type SlabOpts } from './procGeo';
 
 // ---- 骨の番号（名前 → 番号の表から引く。v0.30.0。番号の足し算はしない: 尾・脚・岩板・まぶたは、表の並びの配列で引く） ----
@@ -323,6 +324,13 @@ export class GaldrosRig implements MonsterRig {
   private coreMesh: SkinnedMesh;
   private glowMat: MeshStandardMaterial;
   private flashUniform = { value: new Float32Array(8) };
+  private skeleton!: Skeleton;
+  /** コードで作った体のメッシュ（Hi3D の体を出している間は隠す）。always = 壊れ方によらず出す物 */
+  private classicAlways: SkinnedMesh[] = [];
+  /** Hi3D のモデルの体（v0.96.0。読めた時だけ。無ければ、コードで作った体） */
+  private hi3d: { mesh: SkinnedMesh; flesh: SkinnedMesh | null; head: number; back: number; broken: { value: Float32Array }; mat: MeshStandardMaterial; sleeves: { bone: Bone; leg: number; rest: Matrix4; origin: Vector3; axis: Vector3; k: number }[] } | null = null;
+  /** 壊した形へ移る割合（頭・背。0〜1） */
+  private brokenAmt = [0, 0];
   /** 捕獲されてからの時間（眠る姿勢へ移る） */
   private capT = 0;
   /** 気絶で倒れている重み（v0.33.0。0〜1） */
@@ -395,7 +403,8 @@ export class GaldrosRig implements MonsterRig {
   private q4 = new Quaternion();
   private q5 = new Quaternion();
 
-  constructor(partIds: readonly string[]) {
+  /** lazyBody = Hi3D の体を、はじめて見えた時に読む（素材ビューア: ほかの物を見ているページでは読まない）。無ければ、作った時に読む */
+  constructor(partIds: readonly string[], lazyBody = false) {
     partIds.forEach((id, i) => (this.index[id] = i));
     const part: PartIds = (this.part = {
       head: this.index.head ?? 0,
@@ -500,7 +509,7 @@ export class GaldrosRig implements MonsterRig {
     this.root.updateMatrixWorld(true);
     this.scapRest = GALDROS_SCAPULAE.map((b) => this.bones[b]!.position.clone());
     this.eyeLocal = EYES.map((e) => e.clone().sub(rest[HEAD]!));
-    const skeleton = new Skeleton(this.bones);
+    const skeleton = (this.skeleton = new Skeleton(this.bones));
     legSpecs.forEach((s, i) => {
       const r = legRest[i]!;
       const L = GALDROS_LEGS[i]!;
@@ -864,6 +873,7 @@ export class GaldrosRig implements MonsterRig {
       return mesh;
     };
     this.hideMesh = skin(hide, hideMat, 'hide');
+    this.classicAlways.push(this.hideMesh);
     {
       // ひじ・ひざの補正形状を、皮のメッシュの形の変化（morph target）として付ける（頂点の数・並びは変えない。焼いた陰と絵の区画はそのまま）
       const geo = this.hideMesh.geometry;
@@ -876,12 +886,12 @@ export class GaldrosRig implements MonsterRig {
       geo.morphTargetsRelative = true;
       this.hideMesh.updateMorphTargets();
     }
-    skin(rock, rockMat, 'rock');
+    this.classicAlways.push(skin(rock, rockMat, 'rock'));
     this.capMesh = skin(cap, rockMat, 'cap');
     this.domeMesh = skin(dome, rockMat, 'dome');
     this.domeRimMesh = skin(domeRim, this.glowMat, 'domeRim');
     this.coreMesh = skin(core, rockMat, 'core');
-    skin(glow, this.glowMat, 'glow');
+    this.classicAlways.push(skin(glow, this.glowMat, 'glow'));
 
     // ================= 体から離れる物 =================
     const plain = (g: Geo): BufferGeometry => {
@@ -949,6 +959,87 @@ export class GaldrosRig implements MonsterRig {
       this.debrisGeo.push(plain(g));
     }
     this.extras.push(this.debrisGroup);
+    // Hi3D のモデルの体（v0.96.0）: 読めたら、コードで作った体と入れ替える。画面の無い所（Node の検査）では読まない
+    this.bodyAsked = lazyBody;
+    if (!lazyBody) this.askBody();
+  }
+
+  /** まだ読んでいない Hi3D の体を、読みに行く（1 度だけ） */
+  private bodyAsked = false;
+  private askBody(): void {
+    this.bodyAsked = false;
+    if (galdrosBody() === 'hi3d') void loadGaldrosHi3d().then((a) => { if (a) this.attachHi3d(a); });
+  }
+
+  /** Hi3D のモデルの体が出ているか（検査と素材ビューア用） */
+  get hi3dActive(): boolean {
+    return this.hi3d !== null;
+  }
+
+  /**
+   * Hi3D のモデルの体を付ける（v0.96.0。docs/spec.md の 39 章）。骨は、この体の 79 本をそのまま使う（動き・追従の表は変わらない）。
+   * 形は種で共有し、素材は体ごとに持つ（命中の光り・壊した岩の色は、体ごと）。
+   */
+  private attachHi3d(a: GaldrosHi3dAsset): void {
+    if (this.hi3d) return;
+    const mat = a.material.clone();
+    // 金属の度合いは、絵の値を弱めて使う（映り込む空が無いので、金属のままだと暗く沈む）
+    mat.metalness = 0.15;
+    mat.roughness = 1;
+    const broken = { value: new Float32Array(2) };
+    const hasRock = !!a.geometry.getAttribute('aRock');
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uFlash = this.flashUniform;
+      shader.uniforms.uBroken = broken;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>\nattribute float aPart;\n${hasRock ? 'attribute float aRock;\n' : ''}uniform float uFlash[8];\nuniform float uBroken[2];\nvarying float vFlash;\nvarying float vBroken;`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvFlash = uFlash[int(aPart + 0.5)];\nvBroken = ${hasRock ? '(aRock > 0.5 && aRock < 1.5 ? uBroken[0] : aRock > 1.5 ? uBroken[1] : 0.0)' : '0.0'};`);
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying float vFlash;\nvarying float vBroken;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(vec3(1.0), vec3(0.5, 0.44, 0.4), vBroken);')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(0.9, 0.7, 0.4) * vFlash;');
+    };
+    mat.customProgramCacheKey = () => `galdros-hi3d-${hasRock ? 'rock' : 'plain'}`;
+    const mesh = new SkinnedMesh(a.geometry, mat);
+    mesh.name = 'hi3d';
+    mesh.bind(this.skeleton, new Matrix4());
+    mesh.castShadow = true;
+    mesh.frustumCulled = false;
+    this.root.add(mesh);
+    let flesh: SkinnedMesh | null = null;
+    const fleshMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0 });
+    if (a.flesh) {
+      flesh = new SkinnedMesh(a.flesh, fleshMat);
+      flesh.name = 'hi3dFlesh';
+      flesh.bind(this.skeleton, new Matrix4());
+      flesh.frustumCulled = false;
+      this.root.add(flesh);
+    }
+    // 切り落とした尾の先も、同じモデルの形へ替える
+    if (a.drop) {
+      const dropRoot = this.extras[0]!;
+      dropRoot.clear();
+      const piece = new Group();
+      const m = new Mesh(a.drop.geometry, mat);
+      m.castShadow = true;
+      piece.add(m);
+      if (a.drop.flesh) piece.add(new Mesh(a.drop.flesh, fleshMat));
+      // 地面に転がす: 少し傾けて、いちばん低い所が地面に着く高さへ
+      piece.rotation.z = 0.35;
+      a.drop.geometry.computeBoundingSphere();
+      const bs = a.drop.geometry.boundingSphere;
+      if (bs) piece.position.y = bs.radius * 0.42 - bs.center.y;
+      dropRoot.add(piece);
+    }
+    // 前脚の、隠れた上腕（そで）: 借りる骨（眼の骨）は、ここで直に行列を書く（位置・向き・大きさの 3 つへ分けられない動き = 軸の周りだけ太くする）
+    const sleeves = a.sleeves.map((sv) => {
+      const bone = this.bones[galdrosBone(sv.bone)]!;
+      bone.matrixAutoUpdate = false;
+      const rest = new Matrix4().copy(this.skeleton.boneInverses[galdrosBone(sv.bone)]!).invert();
+      return { bone, leg: sv.side === 'l' ? 0 : 1, rest, origin: new Vector3(...sv.origin), axis: new Vector3(...sv.axis).normalize(), k: SLEEVE_THIN };
+    });
+    this.hi3d = { mesh, flesh, head: a.morphs.head_broken ?? -1, back: a.morphs.back_broken ?? -1, broken, mat, sleeves };
+    for (const m of [...this.classicAlways, this.capMesh, this.domeMesh, this.domeRimMesh, this.coreMesh]) m.visible = false;
   }
 
   /**
@@ -1129,6 +1220,7 @@ export class GaldrosRig implements MonsterRig {
   }
 
   update(m: MonsterState, c: MonsterRigCtx): void {
+    if (this.bodyAsked && this.root.visible) this.askBody();
     const B = this.bones;
     const dt = Math.min(0.05, Math.max(0, c.dt));
     const time = c.time;
@@ -1148,9 +1240,23 @@ export class GaldrosRig implements MonsterRig {
     }
     this.wasBroken.head = headBroken;
     this.wasBroken.back = backBroken;
-    this.capMesh.visible = !headBroken;
-    this.domeMesh.visible = this.domeRimMesh.visible = !backBroken;
-    this.coreMesh.visible = backBroken;
+    if (this.hi3d) {
+      // Hi3D の体: 壊した岩は、形（モーフ）と色で表す。コードで作った体は隠したまま
+      const h = this.hi3d;
+      const want = [headBroken ? 1 : 0, backBroken ? 1 : 0];
+      for (let i = 0; i < 2; i++) this.brokenAmt[i] = this.started ? this.brokenAmt[i]! + (want[i]! - this.brokenAmt[i]!) * (1 - Math.exp(-dt * 14)) : want[i]!;
+      const inf = h.mesh.morphTargetInfluences;
+      if (inf) {
+        if (h.head >= 0) inf[h.head] = this.brokenAmt[0]!;
+        if (h.back >= 0) inf[h.back] = this.brokenAmt[1]!;
+      }
+      h.broken.value[0] = this.brokenAmt[0]!;
+      h.broken.value[1] = this.brokenAmt[1]!;
+    } else {
+      this.capMesh.visible = !headBroken;
+      this.domeMesh.visible = this.domeRimMesh.visible = !backBroken;
+      this.coreMesh.visible = backBroken;
+    }
     B[GALDROS_TAIL[CUT]!]!.scale.setScalar(severed ? 0.0001 : 1);
     const flash = this.flashUniform.value;
     for (let i = 0; i < flash.length; i++) flash[i] = Math.max(0, flash[i]! - dt * 5);
@@ -1168,6 +1274,8 @@ export class GaldrosRig implements MonsterRig {
     // 段階が上の個体（晶脈の育った個体）は、晶脈の光が強い。設定図は無く、見分けるための仮の表現
     const grown = Math.max(0, (c.rankOrder ?? 1) - 1) * 0.22;
     this.glowMat.emissiveIntensity = m.dead ? 0.06 : 0.3 + grown + rage * 0.55;
+    // Hi3D の体: 岩の間の晶（光る所の絵）が、怒りと級で明るくなる
+    if (this.hi3d) this.hi3d.mat.emissiveIntensity = m.dead ? 0.03 : 0.3 + grown * 1.6 + rage * 1.5;
 
     // ================= 体全体の速さと向きの変化（見た目用） =================
     if (!this.started) {
@@ -1965,10 +2073,56 @@ export class GaldrosRig implements MonsterRig {
       const swing = Math.atan2(d.z, -d.y) - Math.atan2(l.restU.z, -l.restU.y);
       const abd = (Math.asin(clamp(d.x, -1, 1)) - Math.asin(clamp(l.restU.x, -1, 1))) * l.side;
       const sc = B[GALDROS_SCAPULAE[i]!]!;
+      if (this.hi3d) {
+        // Hi3D の体（v0.96.0）: 肩甲は、上腕の回りの半分で、脚の付け根の周りを回る。
+        // 肩の皮は、胴 → 肩甲 → 上腕の 2 段で曲がる（腕を高く振り上げても、1 段でつぶれない。重みは tools/galdros/hi3d_build.py の split_shoulder）
+        sc.quaternion.identity().slerp(l.upper.quaternion, 0.5);
+        sc.position.copy(this.scapRest[i]!).sub(l.upper.position).applyQuaternion(sc.quaternion).add(l.upper.position);
+        continue;
+      }
       sc.rotation.set(-0.3 * swing, 0, 0.25 * abd * l.side);
       sc.position.copy(this.scapRest[i]!).add(this.v2.set(0, -0.03 * Math.abs(swing), 0.07 * swing));
     }
+    if (this.hi3d && this.hi3d.sleeves.length > 0) this.driveSleeves(dt);
     this.wasLimp = limp > 0.5;
     this.started = true;
   }
+
+  /**
+   * Hi3D の体の、隠れた上腕（そで。v0.96.0）: 肩からひじまでの、前腕の皮の写し。上腕の骨と同じに動かし、軸の周りの太さだけを変える。
+   * 立つ・歩く間は細くして体の中に隠し、腕を大きく振り上げた時（前脚叩き・踏みつけ）だけ、前腕と同じ太さにする。
+   */
+  private driveSleeves(dt: number): void {
+    const h = this.hi3d!;
+    for (const sv of h.sleeves) {
+      const l = this.legs[sv.leg]!;
+      // 上腕が、基準の向きからどれだけ回ったか
+      const now = this.v1.copy(l.restU).applyQuaternion(l.upper.quaternion);
+      const swing = Math.acos(clamp(now.dot(l.restU), -1, 1));
+      const want = SLEEVE_THIN + (1 - SLEEVE_THIN) * smoothstep((swing - 0.55) / 0.7);
+      sv.k = this.started ? sv.k + (want - sv.k) * (1 - Math.exp(-dt * 18)) : want;
+      // 骨の世界の行列 = 上腕の世界の行列 × 上腕の基準の逆 × 太さ（肩を通る軸の周り）× この骨の基準
+      l.upper.updateWorldMatrix(true, false);
+      const upperInv = this.skeleton.boneInverses[GALDROS_LEGS[sv.leg]!.upper]!;
+      const a = sv.axis, k = sv.k, o = sv.origin;
+      // 太さ: v → o + (a aᵀ + k (I − a aᵀ)) (v − o)
+      const m = _sleeve.set(
+        k + (1 - k) * a.x * a.x, (1 - k) * a.x * a.y, (1 - k) * a.x * a.z, 0,
+        (1 - k) * a.y * a.x, k + (1 - k) * a.y * a.y, (1 - k) * a.y * a.z, 0,
+        (1 - k) * a.z * a.x, (1 - k) * a.z * a.y, k + (1 - k) * a.z * a.z, 0,
+        0, 0, 0, 1,
+      );
+      const t = this.v2.copy(o).applyMatrix4(m);
+      m.setPosition(o.x - t.x, o.y - t.y, o.z - t.z);
+      const world = _sleeveW.copy(l.upper.matrixWorld).multiply(upperInv).multiply(m).multiply(sv.rest);
+      const parent = sv.bone.parent!;
+      parent.updateWorldMatrix(true, false);
+      sv.bone.matrix.copy(_sleeveP.copy(parent.matrixWorld).invert()).multiply(world);
+      sv.bone.matrixWorldNeedsUpdate = true;
+    }
+  }
 }
+
+/** 隠れた上腕（そで）の、立っている時の太さ（前腕の太さを 1 として） */
+const SLEEVE_THIN = 0.2;
+const _sleeve = new Matrix4(), _sleeveW = new Matrix4(), _sleeveP = new Matrix4();
