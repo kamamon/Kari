@@ -3041,6 +3041,8 @@ const startTraining = async (page, tap = false) => {
       summary: document.querySelector('#base-forge summary').textContent, series: document.querySelectorAll('.forge-series').length, gatherSeries: [...document.querySelectorAll('.forge-series')].map((b) => b.dataset.series).filter((s) => s.startsWith('gathering.')).sort().join(), head: box.querySelector('summary').textContent, button: b?.textContent ?? '', enabled: b ? !b.disabled : false, weapon: window.__vh.save.doc.equippedWeaponId, rev: window.__vh.save.doc.revision,
       ice: stat('recipe.craft.weapon.frostald.heavy_blade.r1'), crit: stat('recipe.craft.weapon.spinegale.heavy_blade.r1'), frost: stat('recipe.craft.armor.frostald.head.r1'),
       allSeries: [...document.querySelectorAll('.forge-series')].map((b) => b.dataset.series).sort().join(),
+      // v0.87.0: ボルガムの系列（雷属性の武器・雷に強い防具）
+      thunder: stat('recipe.craft.weapon.borgam.heavy_blade.r1'), thunderArmor: stat('recipe.craft.armor.borgam.head.r1'), borgamHead: document.querySelector('.forge-series[data-series="series.borgam"] summary')?.textContent ?? '',
     };
   }, CRAFT);
   await page.click(`.forge-recipe[data-recipe="${CRAFT}"] button.go`);
@@ -3049,10 +3051,12 @@ const startTraining = async (page, tap = false) => {
   const made = await until(page, (w) => window.__vh.save.doc.weapons.includes(w) && /を作りました/.test(document.querySelector('.base-message')?.textContent ?? ''), 8000, MADE);
   const makeAfter = await page.evaluate((w) => ({ msg: document.querySelector('.base-message').textContent, weapon: window.__vh.save.doc.equippedWeaponId, rev: window.__vh.save.doc.revision, owned: !!document.querySelector('.forge-series[data-series="series.spinegale"] .forge-recipe.owned'), has: window.__vh.save.doc.weapons.includes(w) }), MADE);
   check('工房で作る（v0.32.0）: 系列 4 の欄（スパインゲイル・フロストアルドと、採集の純鉱石・純骨の 2。#32）に「作る」が出て、素材をそろえると作れる。作ると持ち物に入り、装備は替わらない（保存の書き込みは 1 回）',
-    makeBefore.series === 5 && makeBefore.allSeries === 'gathering.bone_only,gathering.ore_only,series.frostald,series.spinegale,series.venolka' && makeBefore.gatherSeries === 'gathering.bone_only,gathering.ore_only' && /作れます/.test(makeBefore.summary) && makeBefore.button === '作る' && makeBefore.enabled && made && makeAfter.has && makeAfter.owned && makeAfter.weapon === makeBefore.weapon && makeAfter.rev === makeBefore.rev + 1,
+    makeBefore.series === 6 && makeBefore.allSeries === 'gathering.bone_only,gathering.ore_only,series.borgam,series.frostald,series.spinegale,series.venolka' && makeBefore.gatherSeries === 'gathering.bone_only,gathering.ore_only' && /作れます/.test(makeBefore.summary) && makeBefore.button === '作る' && makeBefore.enabled && made && makeAfter.has && makeAfter.owned && makeAfter.weapon === makeBefore.weapon && makeAfter.rev === makeBefore.rev + 1,
     JSON.stringify({ makeBefore, makeAfter }));
   check('工房で作る（v0.33.0）: 属性・会心の武器と、防具の技能・耐性が、性能の欄に出る（氷冠断剣 氷 22・疾棘断剣 会心 10%・氷冠頭冠 個別属性耐性（氷）・火 -2 雷 -1 氷 +3）',
     makeBefore.ice === '攻撃力 80・氷 22' && makeBefore.crit === '攻撃力 82・会心 10%' && makeBefore.frost === '防御力 9・個別属性耐性（氷）・火 -2 雷 -1 氷 +3', JSON.stringify(makeBefore));
+  check('工房で作る（v0.87.0）: 雷腕獣シリーズの欄があり、雷属性の武器と、雷に強い防具が出る（雷腕断剣 雷 18・雷腕頭冠 個別属性耐性（雷））',
+    /雷腕獣シリーズ/.test(makeBefore.borgamHead) && makeBefore.thunder === '攻撃力 83・雷 18' && /^防御力 10・個別属性耐性（雷）/.test(makeBefore.thunderArmor) && /雷 \+3/.test(makeBefore.thunderArmor), JSON.stringify({ head: makeBefore.borgamHead, w: makeBefore.thunder, a: makeBefore.thunderArmor }));
   await page.click('.base-close');
   await put('chest');
   await until(page, () => window.__vh.nearFacility?.id === 'chest');

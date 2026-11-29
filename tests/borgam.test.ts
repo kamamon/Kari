@@ -6,7 +6,10 @@ import type { Content } from '../src/data/schemas';
 import { applyDamageToMonster, borgamCan, stepMonster, type MonsterState } from '../src/game/monster';
 import { Simulation } from '../src/game/sim';
 import { newSave, questUnlocked } from '../src/save/profile';
-import { itemInfo } from '../src/data/itemInfo';
+import { gearRarity, itemInfo } from '../src/data/itemInfo';
+import { questMaterials } from '../src/data/validators';
+import { typedElementZone } from '../src/game/gear';
+import { craft, craftRankOpen, type SaveDoc } from '../src/save/profile';
 import { baseOptions, Btn, frame, loadContent } from './helpers';
 import { hunt } from './huntBot';
 
@@ -173,6 +176,64 @@ describe('雷腕獣ボルガム', () => {
     for (const n of ['idle', 'walk', 'trot', 'sprint', 'limp', 'death', 'capture', 'topple', 'flinch_body', 'trap', 'paralysis', 'stun', 'sleep']) expect(clips.has('bg_' + n), n).toBe(true);
     // 道具と絵の元は、リポジトリにある（モデルそのものは入れない）
     for (const f of ['build_borgam.py', 'bake_combat.py', 'blender_crystal.json', 'reference_tiles.jpg', 'material_source/provenance.json']) expect(existsSync(new URL('../tools/borgam/' + f, import.meta.url)), f).toBe(true);
+  });
+});
+
+describe('雷腕獣の系列の装備（v0.87.0。tools/borgam/gen_equipment.py の出力）', () => {
+  const FAMILIES = ['heavy_blade', 'guard_blade', 'twin_blades', 'long_blade', 'war_maul', 'long_lance', 'ring_bow', 'hunting_horn', 'gunlance', 'light_bowgun', 'heavy_bowgun'];
+  const SLOTS = ['head', 'chest', 'arms', 'waist', 'legs'];
+  it('武器 33（11 系統 × 3 級。雷属性 18・26・38）、防具 15（雷に強く、氷と水に弱い。個別属性耐性と属性調律の雷）、レシピ 48。希少度は 3・5・7', () => {
+    const weapons = [...c.weapons.values()].filter((w) => w.series === 'series.borgam');
+    const armor = [...c.armor.values()].filter((a) => a.series === 'series.borgam');
+    const recipes = [...c.recipes.values()].filter((r) => r.id.includes('.borgam.'));
+    expect([weapons.length, armor.length, recipes.length]).toEqual([33, 15, 48]);
+    expect(new Set(weapons.map((w) => w.name)).size).toBe(33);
+    expect(new Set(armor.map((a) => a.name)).size).toBe(15);
+    for (const r of [1, 2, 3]) {
+      for (const fam of FAMILIES) {
+        const w = c.weapons.get(`weapon.${fam}.borgam.r${r}`)!;
+        expect([w.family, w.rankId, w.element], w.id).toEqual([fam, `rank.${r}`, { type: 'thunder', value: [18, 26, 38][r - 1] }]);
+        expect(gearRarity(c, w.id), w.id).toBe([3, 5, 7][r - 1]);
+        // 攻撃は、同じ級・同じ系統のスパインゲイルの系列より 1 高い（会心は無いか、わずか）
+        expect(w.attack - c.weapons.get(`weapon.${fam}.spinegale.r${r}`)!.attack, w.id).toBe(1);
+      }
+      for (const slot of SLOTS) {
+        const a = c.armor.get(`armor.${slot}.borgam.r${r}`)!;
+        expect([a.slot, a.resist, a.skill?.element], a.id).toEqual([slot, { thunder: 3, ice: -2, water: -1 }, 'thunder']);
+        expect(a.skill?.id, a.id).toBe(slot === 'arms' || slot === 'legs' ? 'element_tuning' : 'element_resistance');
+        expect(a.defense, a.id).toBeGreaterThan(c.armor.get(`armor.${slot}.frostald.r${r}`)!.defense);
+      }
+    }
+    // 上の級ほど強い
+    for (const fam of FAMILIES) expect([1, 2, 3].map((r) => c.weapons.get(`weapon.${fam}.borgam.r${r}`)!.attack), fam).toEqual([1, 2, 3].map((r) => c.weapons.get(`weapon.${fam}.borgam.r${r}`)!.attack).sort((a, b) => a - b));
+  });
+
+  it('初級は作る・上の級は 1 つ下からの強化。素材は、その級のボルガムの依頼で、どれも手に入る。素材 21 のどれにも、使い道がある', () => {
+    const used = new Set<string>();
+    for (const r of [...c.recipes.values()].filter((x) => x.id.includes('.borgam.'))) {
+      const rank = Number(r.id.at(-1));
+      expect(r.kind, r.id).toBe(rank === 1 ? (('resultWeaponId' in r) ? 'craft' : 'armor_craft') : (('resultWeaponId' in r) ? 'upgrade' : 'armor_upgrade'));
+      const have = questMaterials(c, c.quests.get(q(rank))!);
+      for (const it of r.cost.items) { expect(have.has(it.itemId), `${r.id}: ${it.itemId}`).toBe(true); used.add(it.itemId); }
+    }
+    expect([...c.materials.keys()].filter((id) => id.startsWith('mat.borgam.') && !used.has(id))).toEqual([]);
+    expect(itemInfo(c, 'mat.borgam.crystal.r1').uses.join(' ')).toContain('雷腕断剣');
+    // 作る: 級が開いていて（初級は最初から）、素材と通貨がそろえば、持ち物へ足される
+    const r = c.recipes.get('recipe.craft.weapon.borgam.heavy_blade.r1')!;
+    const base = newSave(c, { now: '2026-11-29T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
+    const doc: SaveDoc = { ...base, money: r.cost.money, items: Object.fromEntries(r.cost.items.map((x) => [x.itemId, x.count])) };
+    expect(craftRankOpen(doc, c, r)).toBe(true);
+    const next = craft(doc, r);
+    expect(next.weapons).toContain('weapon.heavy_blade.borgam.r1');
+    expect(next.money).toBe(0);
+  });
+
+  it('雷は、フロストアルドとヴェノルカの弱点（部位の属性の係数が上がる）で、ボルガム自身には効きにくい', () => {
+    const zone = (id: string, part: string): number => { const d = c.monsters.get(id)!; return typedElementZone(c, d, d.parts.find((p) => p.id === part)!, 'thunder'); };
+    const plain = (id: string, part: string): number => c.monsters.get(id)!.parts.find((p) => p.id === part)!.elementZone ?? 0;
+    expect(zone('monster.frostald', 'head')).toBeGreaterThan(plain('monster.frostald', 'head'));
+    expect(zone('monster.venolka', 'head')).toBeGreaterThan(plain('monster.venolka', 'head'));
+    expect(zone('monster.borgam', 'head')).toBeLessThan(plain('monster.borgam', 'head'));
   });
 });
 

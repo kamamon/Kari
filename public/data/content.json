@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.86.0",
+  "contentVersion": "0.87.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -155,7 +155,8 @@
       "equipment_series.json",
       "equipment_spinegale.json",
       "equipment_frostald.json",
-      "equipment_venolka.json"
+      "equipment_venolka.json",
+      "equipment_borgam.json"
     ],
     "follow": [
       "follow/galdros.json",
