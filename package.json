@@ -9,9 +9,9 @@
   },
   "scripts": {
     "spinegale:build": "node tools/spinegale/ensure.mjs",
-    "predev": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build",
-    "prebuild": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build",
-    "pretest": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build",
+    "predev": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run rank3:build",
+    "prebuild": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run rank3:build",
+    "pretest": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run rank3:build",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -34,7 +34,7 @@
     "hunter:masks": "python3 tools/hunter-masks.py",
     "design:doc": "python3 tools/design-doc/build.py tools/out/design-v2.html docs/design-v2/monsters && node tools/design-doc/pdf.mjs tools/out/design-v2.html docs/source/VEILBOUND_HUNTERS_design_v2.0.pdf",
     "publish:pages": "bash tools/publish-pages.sh",
-    "preassets:validate": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build",
+    "preassets:validate": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run rank3:build",
     "frostald:build": "node tools/frostald/ensure.mjs",
     "frostald:master": "npm run frostald:build && node tools/frostald/ensure.mjs --master --install",
     "venolka:build": "node tools/venolka/ensure.mjs",
@@ -46,7 +46,9 @@
     "alvoda:bake": "node tools/alvoda/ensure.mjs --bake",
     "alvoda:equipment": "python3 tools/alvoda/gen_equipment.py",
     "delvas:build": "node tools/delvas/ensure.mjs",
-    "delvas:bake": "node tools/delvas/ensure.mjs --bake"
+    "delvas:bake": "node tools/delvas/ensure.mjs --bake",
+    "rank3:build": "node tools/rank3/ensure.mjs",
+    "rank3:bake": "node tools/rank3/ensure.mjs --bake"
   },
   "dependencies": {
     "three": "0.187.0"
