@@ -5,7 +5,7 @@
 // 外周は、四角（bounds）か、自然な形の多角形（shape。v0.20.0。src/game/areaShape.ts）。
 import { clamp, type V3 } from '../core/math';
 import type { SeededRng } from '../core/seededRng';
-import type { ClimbDef, MapDef, PlatformLook, VaultDef } from '../data/schemas';
+import type { ClimbDef, MapDef, PlatformLook, PoolDef, VaultDef } from '../data/schemas';
 import { AreaShape, NavGraph, type Pt } from './areaShape';
 import { reliefAt, type ReliefDef } from './relief';
 
@@ -38,6 +38,8 @@ export interface AreaGeom {
   vaults?: readonly VaultDef[];
   /** 地面の起伏（v0.46.0）。無ければ平ら */
   relief?: ReliefDef;
+  /** 深い水場（v0.89.0）。歩いては入れない円。無ければ、水場は無い */
+  pools?: PoolDef[];
 }
 
 /** 段のある区画（stepDown）で、体の半径の先に空ける余り（m）。柵は縁の上（縁から 0.07m）に立つので、それより広く */
@@ -173,7 +175,7 @@ export class World {
     const b = area.bounds;
     for (let i = 0; i < 20; i++) {
       const x = b.minX + rng.next() * (b.maxX - b.minX), z = b.minZ + rng.next() * (b.maxZ - b.minZ);
-      if (this.inArea(area, x, z, inset) && groundAt(area.platforms, x, z) - reliefAt(area.relief, x, z) <= area.stepUp) return { x, z };
+      if (this.inArea(area, x, z, inset) && groundAt(area.platforms, x, z) - reliefAt(area.relief, x, z) <= area.stepUp && !(area.pools ?? []).some((p) => Math.hypot(x - p.x, z - p.z) < p.r + inset)) return { x, z };
     }
     return this.centerOf(area);
   }
@@ -245,6 +247,8 @@ export class World {
     for (let pass = 0; pass < 2; pass++) {
       for (const c of area.rocks) [nx, nz] = pushOut(nx, nz, radius, c.x, c.z, c.r);
       for (const c of others) [nx, nz] = pushOut(nx, nz, radius, c.x, c.z, c.r);
+      // 深い水場（v0.89.0）: 歩いては入れない（潜る種は、技の中で位置を直に決める）
+      for (const c of area.pools ?? []) [nx, nz] = pushOut(nx, nz, radius, c.x, c.z, c.r);
     }
     [nx, nz] = keepIn(nx, nz);
 

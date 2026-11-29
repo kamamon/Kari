@@ -145,7 +145,7 @@ describe('砂に潜る技（技データの burrow。docs/spec.md の 36.3）', 
     expect([rush.hitWindows[0]!.from, em.hitWindows[0]!.from]).toEqual([105, 77]);
     expect([rush.turning?.untilTick, em.turning?.untilTick]).toEqual([85, 58]);
     // ほかの技は、潜らない
-    expect([...c.actions.values()].filter((a) => a.burrow).map((a) => a.actionId).sort()).toEqual([A('emerge'), A('sand_rush')]);
+    expect([...c.actions.values()].filter((a) => a.burrow && a.actionId.startsWith('monster.delvas.')).map((a) => a.actionId).sort()).toEqual([A('emerge'), A('sand_rush')]);
     // 潜る技には、前の空きが要る（壁の前では選ばない）
     const ch = (n: string): { clearAhead?: number; minDist?: number; maxDist?: number } => c.monsters.get('monster.delvas')!.ai.choices.find((x) => x.actionId === A(n))!;
     expect([ch('sand_rush').clearAhead, ch('emerge').clearAhead, ch('sand_rush').minDist, ch('sand_rush').maxDist]).toEqual([8, 2.5, 10, 14.5]);

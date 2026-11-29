@@ -83,7 +83,8 @@ export interface AreaLook {
 export function buildArena(scene: Scene, map: MapDef, shadows: boolean): Arena {
   const sky = setupSky(scene, shadows, 'basin');
   // キャンプ側の出入口だけ開ける（見た目のみ。衝突は外周で止まる）
-  const group = buildAreaGroup({ bounds: map.bounds, rocks: map.rocks, platforms: map.platforms, camp: map.camp, gates: [{ x: map.camp.x, z: map.bounds.minZ }] });
+  // 深い水場（v0.89.0）の中には、草と小物を置かない
+  const group = buildAreaGroup({ bounds: map.bounds, rocks: map.rocks, platforms: map.platforms, camp: map.camp, gates: [{ x: map.camp.x, z: map.bounds.minZ }], clear: (map.pools ?? []).map((p) => ({ x: p.x, z: p.z, r: p.r + 0.8 })) });
   scene.add(group);
   return { group, ...sky };
 }

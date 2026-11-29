@@ -6,7 +6,7 @@ import { STATUS_KINDS, type Content, type ElementId, type MonsterDef, type Statu
 import { inWindow, renderTick } from '../game/action';
 import { aimDir, aimEye } from '../game/aim';
 import type { SimEvent } from '../game/events';
-import { monsterBlockers, monsterShapes, monsterSubmerged, type MonsterState } from '../game/monster';
+import { monsterBlockers, monsterHidden, monsterShapes, monsterSubmerged, type MonsterState } from '../game/monster';
 import { CLIMB_DOWN_TICKS, CLIMB_EXIT_TICKS, CLIMB_MOUNT_TICKS, VAULT_TICKS, familyOf, isGuarding, playerHurtCapsule } from '../game/player';
 import type { Simulation } from '../game/sim';
 import { sampleTrack, sampleTrackNormal, trackSegment } from '../game/tracks';
@@ -35,6 +35,8 @@ import { FrostaldRig } from './frostaldRig';
 import { VenolkaRig } from './venolkaRig';
 import { BorgamRig } from './borgamRig';
 import { DelvasRig } from './delvasRig';
+import { AlvodaRig } from './alvodaRig';
+import { makePool, type PoolView } from './poolView';
 import type { HazardLook } from '../data/schemas';
 import { DummyRig, type MonsterRig } from './monsterRig';
 import { MOTION_STYLE, blendPose, climbPose, clipPose, deadPose, dropPose, emptyPose, guardPose, hurtPose, landPose, locomotionPose, vaultPose, type BodyPose } from './poses';
@@ -211,6 +213,8 @@ export class GameView {
   private arena: Arena;
   /** フィールド: 作ったエリアの地形（入った時に作り、居るエリアだけ見せる）と、いま見せているエリア */
   private areaGroups = new Map<string, Group>();
+  /** 深い水場の見た目（v0.89.0。エリアの地形といっしょに作る） */
+  private poolViews: PoolView[] = [];
   /** 里に立つ人の板（拠点の時だけ） */
   private npcs: Group | null = null;
   /** 狩らない依頼（v0.27.0）の採取点と納品箱 */
@@ -315,7 +319,15 @@ export class GameView {
       this.arena = { group, ...setupSky(this.scene, settings.shadows, 'village') };
       this.hubLifeScene=new HubLifeScene(sim.world.map,this.scene,this.arena);
       this.scene.add(this.hubLifeScene.group);
-    } else this.arena = buildArena(this.scene, sim.world.map, settings.shadows);
+    } else {
+      this.arena = buildArena(this.scene, sim.world.map, settings.shadows);
+      // 深い水場（v0.89.0）: 1 つの狩場の地図にも、同じ所に描く
+      for (const pool of sim.world.map.pools ?? []) {
+        const pv = makePool(pool, sim.world.groundHeight(pool.shore.x, pool.shore.z));
+        this.poolViews.push(pv);
+        this.arena.group.add(pv.group);
+      }
+    }
     this.scene.add(this.hunter.root, this.playerShadow);
     if (sim.errand) {
       this.errandProps = buildErrandProps(sim.errand.def, (x, z) => sim.world.groundHeight(x, z));
@@ -366,9 +378,16 @@ export class GameView {
         bounds: area.bounds, shape: area.shape, rocks: area.rocks, platforms: area.platforms, kind: area.kind, seed: 9001 + area.no * 131, climbs: area.climbs, relief: area.relief, groundTint: area.look?.ground,
         landscape: landscapeProfile(field.id,area),
         center: area.center,
+        // 深い水場（v0.89.0）の中には、草と小物を置かない
+        clear: (area.pools ?? []).map((p) => ({ x: p.x, z: p.z, r: p.r + 0.8 })),
         camp: area.kind === 'camp' ? field.camp : null,
         gates: area.exits.map((e) => ({ x: e.x, z: e.z, marker: true })),
       });
+      for (const pool of area.pools ?? []) {
+        const pv = makePool(pool, sim.world.groundHeight(pool.shore.x, pool.shore.z));
+        this.poolViews.push(pv);
+        g.add(pv.group);
+      }
       g.visible = false;
       this.areaGroups.set(area.id, g);
       this.scene.add(g);
@@ -398,7 +417,7 @@ export class GameView {
     const had = this.rigs.get(m.id);
     if (had) return had;
     const ids = m.def.parts.map((p) => p.id);
-    const rig: MonsterRig = m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
+    const rig: MonsterRig = m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
     const shadow = blobShadow(1.7);
     shadow.scale.setScalar(m.def.id === 'monster.galdros' ? 1.45 : 1);
     this.scene.add(rig.root, shadow, ...(rig.extras ?? []));
@@ -995,12 +1014,16 @@ export class GameView {
     } else if (this.ambienceTimer >= 0.25) {
       this.ambienceTimer = 0;
       // 狩場の風の音は、居るエリアの大きさ（v0.51.0。#19 の F06。広い原・台地は強く、狭い谷・沢・巣は弱く）
-      this.onAmbience?.({ water: 0, forge: 0, wind: sim.field ? sim.area()?.look?.wind ?? 1 : 1 });
+      // 深い水場（v0.89.0）の近くでは、水の音（縁から 26m で消える）
+      let water = 0;
+      for (const p of sim.world.areaAt(sim.player.pos.x, sim.player.pos.z).pools ?? []) water = Math.max(water, 0.6 * Math.max(0, Math.min(1, 1 - (Math.hypot(sim.player.pos.x - p.x, sim.player.pos.z - p.z) - p.r) / 26)));
+      this.onAmbience?.({ water, forge: 0, wind: sim.field ? sim.area()?.look?.wind ?? 1 : 1 });
     }
     bodies.sort((a, b) => a.d - b.d);
     for (const b of bodies.slice(0, 3)) pushers.push(b);
     setGrassPushers(pushers);
     if(this.fieldGatherProps)updateFieldGatherProps(this.fieldGatherProps,sim,this.time);
+    for (const pv of this.poolViews) pv.update(this.time);
     if (this.errandProps && sim.errand) updateErrandProps(this.errandProps, sim.errand, sim.areaId, sim.hunt?.phase === 'active', this.cam.camera.position, this.time);
     if(this.hubLifeScene){this.hubLifeScene.update(this.time,dt,this.cam.camera.position);const cue=this.hubLifeScene.ambienceCue(this.time);if(cue)this.onSound?.(cue.id,cue.k);const sample=this.hubLifeScene.sampleCue(this.time,this.cam.camera.position);if(sample)this.onHubSample?.(sample.id,sample.k);}
     this.arena.sky?.setTime(this.time);
@@ -1065,7 +1088,8 @@ export class GameView {
    */
   lockTarget(sim: Simulation): MonsterState | null {
     const p = sim.player.pos;
-    const ok = (m: MonsterState | null | undefined): m is MonsterState => !!m && !m.dead && !m.captured && this.shown(sim, m) && Math.hypot(m.pos.x - p.x, m.pos.z - p.z) <= 70;
+    // 長く潜っている相手（水の中。v0.89.0）は、ロックできない（ロック中なら外れる）
+    const ok = (m: MonsterState | null | undefined): m is MonsterState => !!m && !m.dead && !m.captured && !monsterHidden(m) && this.shown(sim, m) && Math.hypot(m.pos.x - p.x, m.pos.z - p.z) <= 70;
     if (!sim.pack) {
       const m = sim.main ?? sim.monsters[0];
       return ok(m) ? m : null;

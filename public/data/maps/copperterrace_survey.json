@@ -47,5 +47,18 @@
       "art": "R-07"
     }
   ],
-  "platforms": []
+  "platforms": [],
+  "pools": [
+    {
+      "id": "pool.copperterrace.a3",
+      "x": 906,
+      "z": -21,
+      "r": 11,
+      "shore": {
+        "x": 906,
+        "z": -7,
+        "yaw": 3.1416
+      }
+    }
+  ]
 }

@@ -1,0 +1,42 @@
+# 瀑鰭獣アルヴォーダ（monster.alvoda）のモデルと戦闘データ
+
+v0.89.0（2026-11-29）。利用者の指示「アルヴォーダも同じように作り込んで出力して」（狩れる所まで、と確かめた）で、ChatGPT の Pull Request #60 の届け物を、狩れる種としてゲームへつないだ。
+決まりは docs/spec.md の 37 章、決めたことは docs/decisions.md の D-193〜D-195。ChatGPT の説明・検査の記録・組み込みの案は docs/source/alvoda-20261129/。
+
+## 出どころ
+
+- ChatGPT の Pull Request #60（ブランチ `chatgpt/alvoda-v1-water-20261129`。コミット 4ef6b9c）の
+  `chatgpt-inbox/alvoda-v1-water-20261129/Alvoda_V1_reproducible_source.zip`（SHA-256 ba55f4ce6867…5c2f721。README の値と一致）。
+- 中身は、作り直せる元（Python。数値と絵だけ。通信は無いことを、読んで確かめた）:
+  `build_alvoda.py`（形・骨 106・皮・絵・動き 41・GLB の書き出し）、`bake_alvoda.py`（戦闘データ）、`validate_alvoda.py`、`blender_prepare.py`（使っていない）。
+  組み込みの案（`integration/`。水場の状態・描画・本体へのパッチ 30 か所・導入の道具）は、**走らせていない**。読んで、資料にした（docs/source/alvoda-20261129/integration）。
+- 届いたままの `build_alvoda.py` で作ったモデルは、ChatGPT の出力とバイトまで同じだった（SHA-256 23e27c967074…c637e536）。
+  **いまのモデルは、下の 2 か所を直したので、その値と合わない**（f4edf7fb… から、さらに潜る動きを直した後の値。形・骨・絵・ほかの動きは同じ）。
+
+## Claude が変えた所（`Kari（Claude` と書いてある所）
+
+- `build_alvoda.py`（2 か所）:
+  - **転倒・討伐・捕獲の姿**: もとは、体の軸を上げて 66° 回すだけで、胴が地面から 0.5m 浮き、下の脚が地面の 0.7m 下・上の脚が 2.8m の高さで固まり、尾の先が地面の下にあった。
+    胴の脇が地面に着くまで下げ、下の脚を腹の側へ畳み、上の脚を垂らし、首と頭を地面へ落とし、尾を地面に沿わせた（`TOPPLE_DROP`・`TOPPLE_TAIL`）。
+  - **潜って給水する動きの、沈む速さ**（`DIVE_DEPTH`）: 当たらなくなる 30 tick から 1.5 秒かけて沈んでいたのを、0.6 秒に。上がる時も、岸へ着く直前の 0.47 秒で浮く（「見えているのに当たらない」間を短く）。
+- `bake_alvoda.py`: 出力の置き場所、潜水の `invulnerable`（Kari に無い欄）→ `burrow`（デルヴァスの砂と同じ仕組み）、依頼の解禁（デルヴァスの初級の後）、1 つの狩場で出る所。
+  威力は、届いたまま（検査の狩人が、4 系統とも力尽きずに狩り切った）。
+- 星は 2・4・6（届いた案は 3・5・7。`public/data/quest_board.json`）。中級・上級の体力 5100・8700 は Claude の仮の値（`src/game/rank.ts`）。
+- `field_setup.py`（Claude）: 銅苔段丘のエリア 3 と、1 つの狩場の地図へ、深い水場・巡り方・大型の出口を書く。
+- `ensure.mjs`・`ensure_assets.py`（Claude。デルヴァスと同じ作り）、`gen_equipment.py`（Claude。届け物に装備は無かった）。
+- 水場と潜水の仕組みは、Claude が本体の作りで書いた（`src/game/monster.ts` の `alvoda`・`src/game/world.ts` の `pools`・`src/render/poolView.ts`・`src/render/alvodaRig.ts`）。量と tick は、ChatGPT の案のまま。
+
+## 作り方
+
+| コマンド | すること |
+| --- | --- |
+| `npm run alvoda:build` | モデル `public/assets/models/monsters/alvoda_game.glb`（リポジトリに入れない。23MB・268,520 三角形）を確かめ、無ければ作る（数秒）。dev・build・test・assets:validate の前に走る |
+| `npm run alvoda:bake` | モデルの動きから、戦闘データ（`public/data/*alvoda*.json` のうち monsters・actions・tracks・curves・follow・items・loot・quests）を作り直す |
+| `npm run alvoda:equipment` | 系列の装備 `public/data/equipment_alvoda.json` を作り直す |
+| `python3 tools/alvoda/field_setup.py` | 銅苔段丘の水場・巡り方・大型の出口を書き直す（何度走らせても同じ） |
+
+## まだのこと
+
+- **見た目は、計算で作った形と絵のまま**（利用者から「チープ」と言われたデルヴァスと同じ作り）。原画（依頼 12。`art-source/monster/concepts/alvoda_concept_d.png`・`alvoda_model_sheet.png`）に合わせた作り直しは、これから。
+- 水場は、平らな地面の上に描いた水面（掘っていない。水の底・狩人が泳ぐ仕組みは無い）。水場はエリア 3 だけ（ほかのエリアでは、給水できない）。
+- 壊した鰭は、色がくすむだけ（形は変わらない）。専用の声と水の音は無い（ガルドロスの音と、里の水の音を借りている）。装備の専用の形と絵は無い。

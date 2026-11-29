@@ -4,7 +4,7 @@
 import { followShape, staggerFollowTick } from './follow';
 import { DEG, angleDiff, forwardOf, fromArr, toWorld, turnToward, v3, yawOf, type V3 } from '../core/math';
 import type { SeededRng } from '../core/seededRng';
-import type { DamageType, MonsterAiChoice, MonsterDef } from '../data/schemas';
+import type { DamageType, MonsterAiChoice, MonsterDef, PoolDef } from '../data/schemas';
 import { newRun, type ActionRun } from './action';
 import { activeControl, ailmentRules, clearAilments, freshAilments, stepAilments, type MonsterAilments } from './ailment';
 import { shapeToWorld, type WorldShape } from './combat';
@@ -30,6 +30,8 @@ export interface MonsterState {
   venolka?: { charge:number; capacity:number; rank:number };
   /** ボルガムの帯電（v0.86.0。雷の技で減り、少なくなると溜め直す。背の結晶を壊すと上限が下がる）。 */
   borgam?: { charge:number; capacity:number; rank:number };
+  /** アルヴォーダの貯水（v0.89.0。docs/spec.md の 37 章）。charge = いまの水、retry = 次に潜れるまでの tick、seek = 岸へ向かっている tick */
+  alvoda?: { charge: number; capacity: number; retry: number; seek: number };
   /** フィールドでの移動と休息（フィールドでなければ null） */
   roam: RoamState | null;
   /** 巣で眠っている（攻撃されると起きる） */
@@ -111,6 +113,7 @@ export function createMonster(def: MonsterDef, spawn: { x: number; z: number; ya
     ...(def.id === 'monster.frostald' ? { frostald: frostaldState(def.frostaldRank ?? 1) } : {}),
     ...(def.id === 'monster.venolka' ? { venolka: venolkaState(def.venolkaRank ?? 1) } : {}),
     ...(def.id === 'monster.borgam' ? { borgam: borgamState(def.borgamRank ?? 1) } : {}),
+    ...(def.id === 'monster.alvoda' ? { alvoda: { charge: AV_FULL, capacity: AV_FULL, retry: 0, seek: 0 } } : {}),
     ...(def.id === 'monster.spinegale' ? { spinegale: spinegaleState(def.spinegaleRank ?? 1) } : {}),
     pos,
     prevPos: { ...pos },
@@ -163,6 +166,15 @@ export function resetMonster(m: MonsterState): void {
 export function monsterSubmerged(m: MonsterState): boolean {
   const b = m.action?.def.burrow;
   return !!b && !b.exposed && !m.dead && m.action!.tick >= b.from && m.action!.tick < b.to;
+}
+
+/**
+ * 長く潜っているか（v0.89.0）: 潜っている区間が 2 秒（120 tick）以上の技（アルヴォーダの潜水 = 4.8 秒）の、潜っている間。
+ * ロックオンは、この間だけ外れる。短い潜行（デルヴァスの砂中突進 = 0.7 秒）では外さない（出てくるたびに、ロックし直させない）
+ */
+export function monsterHidden(m: MonsterState): boolean {
+  const b = m.action?.def.burrow;
+  return !!b && b.to - b.from >= 120 && monsterSubmerged(m);
 }
 
 /** 部位の当たり形状（ワールド座標）。並び順が「同時接触の固定優先順」になる。切断済みの部位は短い形状へ替わる。 */
@@ -226,6 +238,11 @@ function clearAhead(m: MonsterState, dist: number, ctx: SimCtx): boolean {
   const x = m.pos.x + f.x * dist;
   const z = m.pos.z + f.z * dist;
   const r = m.def.bodyRadius;
+  // 深い水場（v0.89.0）: 行き先までの線が、水場にかからない
+  for (const p of area.pools ?? []) {
+    const u = Math.max(0, Math.min(1, ((p.x - m.pos.x) * f.x + (p.z - m.pos.z) * f.z) / Math.max(dist, 1e-6)));
+    if (Math.hypot(m.pos.x + f.x * dist * u - p.x, m.pos.z + f.z * dist * u - p.z) < p.r + r) return false;
+  }
   // 自然な形のエリア: 行き先が、外周から体の半径より内側で、そこまでの間も外周に遮られない
   const g = ctx.world.geo(area);
   if (g) return g.shape.signedDistance(x, z) > r && g.shape.clear(m.pos.x, m.pos.z, x, z, r * 0.8);
@@ -248,6 +265,7 @@ function chooseAction(m: MonsterState, player: PlayerState, ctx: SimCtx): Monste
       (!m.frostald || (m.frostald.charge >= frostCost(c.actionId) && (m.frostald.rank > 1 || !c.actionId.includes('.ice_sweep_')) && (m.frostald.rank > 2 || !c.actionId.endsWith('.ice_burst')))) &&
       (!m.venolka || venolkaCan(m,c.actionId)) &&
       (!m.borgam || borgamCan(m, c.actionId)) &&
+      (!m.alvoda || alvodaCan(m, c.actionId)) &&
       burrowOk(m, c.actionId, ctx) &&
       (!m.spinegale || m.spinegale.rank >= 2 || !c.actionId.endsWith('.triple_dash')) &&
       dist >= c.minDist &&
@@ -342,8 +360,100 @@ export function borgamCan(m: MonsterState, id: string): boolean {
   if ((n === 'shock_l' && borgamBroken(m, 'arm_l')) || (n === 'shock_r' && borgamBroken(m, 'arm_r'))) return false;
   return true;
 }
+// ---- アルヴォーダの貯水と、水場へ潜る給水（v0.89.0。docs/spec.md の 37 章。量と tick は、ChatGPT の Pull Request #60 の案）
+const AV_PREFIX = 'monster.alvoda.';
+const AV_FULL = 100;
+/** 貯水嚢を壊した後の上限 */
+const AV_BROKEN = 55;
+/** 水の技が使う水の量 */
+const AV_COST: Record<string, number> = { water_jet: 30, water_sweep_l: 38, water_sweep_r: 38, water_burst: 45, back_splash: 15 };
+/** これより少なくなると、同じエリアの水場へ給水に行く */
+const AV_LOW = 25;
+/**
+ * 潜って給水する技（dive_refill。420 tick）の区切り: 岸で構える [0, enter)・水の中 [enter, shore)（深い所を回るのは [deep, rise)）・
+ * 岸へ上がった後の隙 [shore, 420)。水の中に居る区間は、技データの burrow（= 当たらない・押し合わない。monsterSubmerged）と同じ。
+ * retry = 上がってから次に潜れるまで、seekLimit = 岸へ向かってよい長さ（届かなければ retryBlocked の間あきらめる）
+ */
+export const AV_DIVE = { enter: 30, deep: 120, rise: 246, shore: 318, retry: 1200, seekLimit: 360, retryBlocked: 600 } as const;
+const avCost = (id: string): number => AV_COST[id.slice(AV_PREFIX.length)] ?? 0;
+/** いま居るエリアの深い水場（無ければ null）。潜っている間も、同じエリアの中 */
+export function poolOf(m: MonsterState, ctx: SimCtx): PoolDef | null {
+  return ctx.world.areaAt(m.pos.x, m.pos.z).pools?.[0] ?? null;
+}
+/** その技を出せるか: 水が足りる。背鰭を壊すと水流の薙ぎが、尾鰭を壊すと後ろへの飛沫が出ない */
+export function alvodaCan(m: MonsterState, id: string): boolean {
+  const av = m.alvoda;
+  if (!av || !id.startsWith(AV_PREFIX)) return true;
+  const n = id.slice(AV_PREFIX.length);
+  if (av.charge < (AV_COST[n] ?? 0)) return false;
+  if (n.startsWith('water_sweep_') && borgamBroken(m, 'fin')) return false;
+  if (n === 'back_splash' && borgamBroken(m, 'tail')) return false;
+  return true;
+}
+const ease01 = (v: number): number => { const u = Math.max(0, Math.min(1, v)); return u * u * (3 - 2 * u); };
+/**
+ * 潜っている間の位置と向き（技の tick から決まる。乱数を使わない）: 岸 → 水場の真ん中 → 深い所をひと回り → 同じ岸。
+ * 入る時は水場を向き、上がる時は岸の外（来た方）を向く
+ */
+export function divePosition(pool: PoolDef, t: number): { x: number; z: number; yaw: number } {
+  const s = pool.shore, D = AV_DIVE;
+  const L = Math.hypot(pool.x - s.x, pool.z - s.z) || 1;
+  // 岸から水場の真ん中への向き（in）と、その右手（side）
+  const ix = (pool.x - s.x) / L, iz = (pool.z - s.z) / L, sx = iz, sz = -ix;
+  const yawIn = yawOf(ix, iz), yawOut = yawIn + Math.PI;
+  if (t < D.enter) return { x: s.x, z: s.z, yaw: yawIn };
+  if (t < D.deep) { const u = ease01((t - D.enter) / (D.deep - D.enter)); return { x: s.x + (pool.x - s.x) * u, z: s.z + (pool.z - s.z) * u, yaw: yawIn }; }
+  if (t < D.rise) {
+    const u = (t - D.deep) / (D.rise - D.deep), a = u * 2 * Math.PI;
+    const side = 2.1 * Math.sin(a), back = 1.1 * (1 - Math.cos(a));
+    return { x: pool.x + sx * side - ix * back, z: pool.z + sz * side - iz * back, yaw: yawIn + Math.PI * ease01(u) };
+  }
+  if (t < D.shore) { const u = ease01((t - D.rise) / (D.shore - D.rise)); return { x: pool.x + (s.x - pool.x) * u, z: pool.z + (s.z - pool.z) * u, yaw: yawOut }; }
+  return { x: s.x, z: s.z, yaw: yawOut };
+}
+/** 岸へ歩く時の目当て: まっすぐ行くと水場を横切る時は、水場の横の点を回る */
+function shoreTarget(pool: PoolDef, x: number, z: number, r: number): { x: number; z: number } {
+  const s = pool.shore, dx = s.x - x, dz = s.z - z, L = dx * dx + dz * dz;
+  const u = L ? Math.max(0, Math.min(1, ((pool.x - x) * dx + (pool.z - z) * dz) / L)) : 0;
+  if (Math.hypot(x + dx * u - pool.x, z + dz * u - pool.z) > pool.r + r + 0.3) return { x: s.x, z: s.z };
+  // 水場の真ん中から見て、岸の右手か左手（自分の居る側）へ出る
+  const d = Math.hypot(pool.x - s.x, pool.z - s.z) || 1, ix = (pool.x - s.x) / d, iz = (pool.z - s.z) / d;
+  const side = (x - pool.x) * iz - (z - pool.z) * ix >= 0 ? 1 : -1, out = pool.r + r + 2.1;
+  // 水場の向こう側に居る時は、まず真横へ。手前側なら、岸の高さの真横へ
+  const far = (x - pool.x) * ix + (z - pool.z) * iz > 2;
+  const cx = far ? pool.x : s.x, cz = far ? pool.z : s.z;
+  return { x: cx + iz * side * out * (far ? 1 : 0.9), z: cz - ix * side * out * (far ? 1 : 0.9) };
+}
+/**
+ * 水が少ない時に、同じエリアの水場の岸へ歩き、着いたら潜る。歩いている間は true（ほかの技を選ばない）。
+ * seekLimit の間に着けなければ、retryBlocked の間あきらめて、地上の技で戦う（給水へ行こうとし続けて、動けなくならない）
+ */
+function seekWater(m: MonsterState, ctx: SimCtx): boolean {
+  const av = m.alvoda!;
+  const pool = av.charge < AV_LOW && av.retry === 0 ? poolOf(m, ctx) : null;
+  if (!pool) { av.seek = 0; return false; }
+  if (++av.seek > AV_DIVE.seekLimit) { av.seek = 0; av.retry = AV_DIVE.retryBlocked; return false; }
+  const s = pool.shore, dist = Math.hypot(s.x - m.pos.x, s.z - m.pos.z);
+  if (dist > 0.18) {
+    const q = shoreTarget(pool, m.pos.x, m.pos.z, m.def.bodyRadius);
+    const heading = yawOf(q.x - m.pos.x, q.z - m.pos.z);
+    m.yaw = turnToward(m.yaw, heading, (110 * DEG) / 60);
+    const f = forwardOf(m.yaw), d = Math.min(Math.hypot(q.x - m.pos.x, q.z - m.pos.z), 4.8 / 60);
+    if (Math.abs(angleDiff(m.yaw, heading)) < 65 * DEG) ctx.world.move(m.pos, m.def.bodyRadius, f.x * d, f.z * d);
+    return true;
+  }
+  m.yaw = turnToward(m.yaw, s.yaw, (120 * DEG) / 60);
+  if (Math.abs(angleDiff(m.yaw, s.yaw)) > 0.05) return true;
+  m.pos.x = s.x; m.pos.z = s.z; m.pos.y = ctx.world.groundHeight(s.x, s.z); m.yaw = s.yaw;
+  av.seek = 0;
+  av.retry = AV_DIVE.retry;
+  begin(m, AV_PREFIX + 'dive_refill', ctx);
+  return true;
+}
+
 function begin(m: MonsterState, actionId: string, ctx: SimCtx): void {
   if (m.borgam) m.borgam.charge = Math.max(0, m.borgam.charge - boltCost(actionId));
+  if (m.alvoda) m.alvoda.charge = Math.max(0, m.alvoda.charge - avCost(actionId));
   if(m.venolka)m.venolka.charge=Math.max(0,m.venolka.charge-venomCost(actionId));
   if(m.frostald)m.frostald.charge=Math.max(0,m.frostald.charge-frostCost(actionId));
   if (m.spinegale) {
@@ -392,6 +502,13 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   if(vn&&venolkaBroken(m,'sac')){vn.capacity=Math.min(vn.capacity,[50,60,70][vn.rank-1]!);vn.charge=Math.min(vn.charge,vn.capacity);}
   const bg = m.borgam;
   if (bg && borgamBroken(m, 'back')) { bg.capacity = Math.min(bg.capacity, [55, 65, 75][bg.rank - 1]!); bg.charge = Math.min(bg.charge, bg.capacity); }
+  const av = m.alvoda;
+  if (av) {
+    if (av.retry > 0) av.retry--;
+    av.capacity = borgamBroken(m, 'sac') ? AV_BROKEN : AV_FULL;
+    av.charge = Math.min(av.charge, av.capacity);
+  }
+  const diving = !!av && m.action?.def.actionId === AV_PREFIX + 'dive_refill';
   if(fa && maneBroken(m)){fa.capacity=Math.min(fa.capacity,[55,65,75][fa.rank-1]!);fa.charge=Math.min(fa.charge,fa.capacity);}
   const sg = m.spinegale;
   if (sg && sg.remaining === 0 && sgFatigueAction(m.action?.def.actionId)) m.action = null;
@@ -442,7 +559,8 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   // 別のエリアに居る相手には、気づかないし、向かっていかない（エリアが 1 つの狩場では、いつも同じエリア）
   const sameArea = ctx.world.areaAt(player.pos.x, player.pos.z) === ctx.world.areaAt(m.pos.x, m.pos.z);
   // フィールド: エリアを移る・巣で眠る（その間は、気づく・技を選ぶ、をしない）
-  if (m.roam && stepRoam(m, sameArea, ctx)) return;
+  // 潜って給水している間は、エリアを移らない（上がってから）
+  if (m.roam && !diving && stepRoam(m, sameArea, ctx)) return;
 
   const dx = player.pos.x - m.pos.x;
   const dz = player.pos.z - m.pos.z;
@@ -464,7 +582,10 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   const active = m.aiEnabled && sameArea && player.mode !== 'dead' && dist <= def.ai.aggroRange;
 
   if (!m.action) {
-    if(vn&&active&&vn.charge<26){
+    if (av && active && !m.pendingRoar && seekWater(m, ctx)) {
+      // 岸へ歩いている（着いた tick は、潜る技が始まっている）
+      if (!m.action) return;
+    } else if(vn&&active&&vn.charge<26){
       begin(m,VN_PREFIX+'refill',ctx);
     } else if (bg && active && bg.charge < BG_LOW) {
       begin(m, BG_PREFIX + 'recharge', ctx);
@@ -522,6 +643,16 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   const run = m.action!;
   const adef = run.def;
   const t = run.tick;
+  // アルヴォーダの潜水（v0.89.0）: 岸から入って、同じ岸へ上がるまでが 1 つの技。位置と向きは tick から決まる。岸へ上がった tick に、水が満ちる
+  if (av && adef.actionId === AV_PREFIX + 'dive_refill') {
+    const pool = poolOf(m, ctx);
+    if (pool) {
+      const p = divePosition(pool, t);
+      m.pos.x = p.x; m.pos.z = p.z; m.pos.y = ctx.world.groundHeight(pool.shore.x, pool.shore.z);
+      m.yaw = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw));
+    }
+    if (t === AV_DIVE.shore) av.charge = av.capacity;
+  }
   if (active && adef.turning && t < adef.turning.untilTick) {
     m.yaw = turnToward(m.yaw, toPlayer, (adef.turning.maxDegreesPerSecond * DEG) / 60);
   }
@@ -603,7 +734,17 @@ function stagger(m: MonsterState, kind: StaggerKind, ticks: number, partIndex: n
  * 切断の蓄積は切断属性（cut）のダメージだけ。
  */
 /** 倒れた: 終端の状態を先に決める（動き・怯み・怒り・状態異常を止める） */
-function markDead(m: MonsterState): void {
+function markDead(m: MonsterState, ctx: SimCtx): void {
+  // 水の中で倒れた時（潜る前に付いた毒など。v0.89.0）: 体を岸へ戻す（水場の中では、剥ぎ取りに行けない）
+  if (m.alvoda && m.action?.def.actionId === AV_PREFIX + 'dive_refill') {
+    const pool = poolOf(m, ctx);
+    if (pool) {
+      m.pos.x = pool.shore.x; m.pos.z = pool.shore.z; m.pos.y = ctx.world.groundHeight(pool.shore.x, pool.shore.z);
+      m.prevPos = { ...m.pos };
+      m.yaw = Math.atan2(Math.sin(pool.shore.yaw + Math.PI), Math.cos(pool.shore.yaw + Math.PI));
+      m.prevYaw = m.yaw;
+    }
+  }
   m.dead = true;
   m.asleep = false;
   m.deadTicks = 0;
@@ -621,7 +762,7 @@ export function applyStatusDamage(m: MonsterState, damage: number, ctx: SimCtx):
   if (m.dead || m.captured || damage <= 0) return;
   m.hp = Math.max(0, m.hp - damage);
   if (m.hp <= 0) {
-    markDead(m);
+    markDead(m, ctx);
     ctx.emit({ type: 'monster_dead', target: m.id });
   }
 }
@@ -663,7 +804,7 @@ export function applyDamageToMonster(m: MonsterState, partIndex: number, damage:
   };
 
   if (m.hp <= 0) {
-    markDead(m);
+    markDead(m, ctx);
     emitChanges();
     ctx.emit({ type: 'monster_dead', target: m.id });
     return;

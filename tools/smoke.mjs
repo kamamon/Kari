@@ -154,8 +154,8 @@ const startTraining = async (page, tap = false) => {
   const rows0 = await receptionRows(page);
   const rowRank = (id) => rows0.find((r) => r.id === id);
   check('拠点: 依頼は級ごとの受付に分かれる（v0.38.0。v0.75.0 から、初級 3 件 + 里の納品 1・中級 3・上級 3・極級 1）。最初に受けられるのは初級だけで、ほかは未解放', desks0.length === 4
-    && ['rank.1', 'rank.2', 'rank.3', 'rank.4'].map((r) => rows0.filter((x) => x.rank === r).length).join() === '7,6,6,1'
-    && rows0.filter((x) => x.rank === 'rank.1' && x.id !== 'quest.delivery.009' && x.id !== 'quest.spinegale.r1' && x.id !== 'quest.frostald.r1' && x.id !== 'quest.venolka.r1' && x.id !== 'quest.borgam.r1' && x.id !== 'quest.delvas.r1').every((x) => !x.locked) && rows0.find((x) => x.id === 'quest.delivery.009')?.locked === true && rows0.find(x=>x.id==='quest.spinegale.r1')?.locked===true && rows0.find((x) => x.id === 'quest.frostald.r1')?.locked === true && rows0.find(x=>x.id==='quest.venolka.r1')?.locked===true && rows0.find((x) => x.id === 'quest.borgam.r1')?.locked === true && rows0.find((x) => x.id === 'quest.delvas.r1')?.locked === true && rows0.filter((x) => x.rank !== 'rank.1').every((x) => x.locked)
+    && ['rank.1', 'rank.2', 'rank.3', 'rank.4'].map((r) => rows0.filter((x) => x.rank === r).length).join() === '8,7,7,1'
+    && rows0.filter((x) => x.rank === 'rank.1' && x.id !== 'quest.delivery.009' && x.id !== 'quest.spinegale.r1' && x.id !== 'quest.frostald.r1' && x.id !== 'quest.venolka.r1' && x.id !== 'quest.borgam.r1' && x.id !== 'quest.delvas.r1' && x.id !== 'quest.alvoda.r1').every((x) => !x.locked) && rows0.find((x) => x.id === 'quest.delivery.009')?.locked === true && rows0.find(x=>x.id==='quest.spinegale.r1')?.locked===true && rows0.find((x) => x.id === 'quest.frostald.r1')?.locked === true && rows0.find(x=>x.id==='quest.venolka.r1')?.locked===true && rows0.find((x) => x.id === 'quest.borgam.r1')?.locked === true && rows0.find((x) => x.id === 'quest.delvas.r1')?.locked === true && rows0.find((x) => x.id === 'quest.alvoda.r1')?.locked === true && rows0.filter((x) => x.rank !== 'rank.1').every((x) => x.locked)
     && rowRank('quest.basin.003')?.rank === 'rank.1' && rowRank('quest.basin.r2.001')?.rank === 'rank.2' && rowRank('quest.basin.r4.001')?.rank === 'rank.4'
     && await page.evaluate(() => /^防御力の合計 0（受けるダメージ ×1\.00）$/.test(document.querySelector('.base-armor-note').textContent) && document.querySelectorAll('.base-armor-row').length === 5),
     JSON.stringify({ desks: desks0.length, n: ['rank.1', 'rank.2', 'rank.3', 'rank.4'].map((r) => rows0.filter((x) => x.rank === r).length) }));
@@ -3044,6 +3044,8 @@ const startTraining = async (page, tap = false) => {
       // v0.87.0: ボルガムの系列（雷属性の武器・雷に強い防具）
       thunder: stat('recipe.craft.weapon.borgam.heavy_blade.r1'), thunderArmor: stat('recipe.craft.armor.borgam.head.r1'), borgamHead: document.querySelector('.forge-series[data-series="series.borgam"] summary')?.textContent ?? '',
       // v0.88.0: デルヴァスの系列（属性なし・会心の武器、急所観察と砕きの防具）
+      // v0.89.0: アルヴォーダの系列（水属性の武器・水に強い防具）
+      aqua: stat('recipe.craft.weapon.alvoda.heavy_blade.r1'), aquaArmor: stat('recipe.craft.armor.alvoda.head.r1'), alvodaHead: document.querySelector('.forge-series[data-series="series.alvoda"] summary')?.textContent ?? '',
       sand: stat('recipe.craft.weapon.delvas.heavy_blade.r1'), sandArmor: stat('recipe.craft.armor.delvas.head.r1'), sandArms: stat('recipe.craft.armor.delvas.arms.r1'), delvasHead: document.querySelector('.forge-series[data-series="series.delvas"] summary')?.textContent ?? '',
     };
   }, CRAFT);
@@ -3053,12 +3055,14 @@ const startTraining = async (page, tap = false) => {
   const made = await until(page, (w) => window.__vh.save.doc.weapons.includes(w) && /を作りました/.test(document.querySelector('.base-message')?.textContent ?? ''), 8000, MADE);
   const makeAfter = await page.evaluate((w) => ({ msg: document.querySelector('.base-message').textContent, weapon: window.__vh.save.doc.equippedWeaponId, rev: window.__vh.save.doc.revision, owned: !!document.querySelector('.forge-series[data-series="series.spinegale"] .forge-recipe.owned'), has: window.__vh.save.doc.weapons.includes(w) }), MADE);
   check('工房で作る（v0.32.0）: 系列 4 の欄（スパインゲイル・フロストアルドと、採集の純鉱石・純骨の 2。#32）に「作る」が出て、素材をそろえると作れる。作ると持ち物に入り、装備は替わらない（保存の書き込みは 1 回）',
-    makeBefore.series === 7 && makeBefore.allSeries === 'gathering.bone_only,gathering.ore_only,series.borgam,series.delvas,series.frostald,series.spinegale,series.venolka' && makeBefore.gatherSeries === 'gathering.bone_only,gathering.ore_only' && /作れます/.test(makeBefore.summary) && makeBefore.button === '作る' && makeBefore.enabled && made && makeAfter.has && makeAfter.owned && makeAfter.weapon === makeBefore.weapon && makeAfter.rev === makeBefore.rev + 1,
+    makeBefore.series === 8 && makeBefore.allSeries === 'gathering.bone_only,gathering.ore_only,series.alvoda,series.borgam,series.delvas,series.frostald,series.spinegale,series.venolka' && makeBefore.gatherSeries === 'gathering.bone_only,gathering.ore_only' && /作れます/.test(makeBefore.summary) && makeBefore.button === '作る' && makeBefore.enabled && made && makeAfter.has && makeAfter.owned && makeAfter.weapon === makeBefore.weapon && makeAfter.rev === makeBefore.rev + 1,
     JSON.stringify({ makeBefore, makeAfter }));
   check('工房で作る（v0.33.0）: 属性・会心の武器と、防具の技能・耐性が、性能の欄に出る（氷冠断剣 氷 22・疾棘断剣 会心 10%・氷冠頭冠 個別属性耐性（氷）・火 -2 雷 -1 氷 +3）',
     makeBefore.ice === '攻撃力 80・氷 22' && makeBefore.crit === '攻撃力 82・会心 10%' && makeBefore.frost === '防御力 9・個別属性耐性（氷）・火 -2 雷 -1 氷 +3', JSON.stringify(makeBefore));
   check('工房で作る（v0.87.0）: 雷腕獣シリーズの欄があり、雷属性の武器と、雷に強い防具が出る（雷腕断剣 雷 18・雷腕頭冠 個別属性耐性（雷））',
     /雷腕獣シリーズ/.test(makeBefore.borgamHead) && makeBefore.thunder === '攻撃力 83・雷 18' && /^防御力 10・個別属性耐性（雷）/.test(makeBefore.thunderArmor) && /雷 \+3/.test(makeBefore.thunderArmor), JSON.stringify({ head: makeBefore.borgamHead, w: makeBefore.thunder, a: makeBefore.thunderArmor }));
+  check('工房で作る（v0.89.0）: 瀑鰭獣シリーズの欄があり、水属性の武器と、水に強い防具が出る（瀑鰭断剣 水 20・瀑鰭頭冠 個別属性耐性（水））',
+    /瀑鰭獣シリーズ/.test(makeBefore.alvodaHead) && makeBefore.aqua === '攻撃力 84・水 20' && /^防御力 11・個別属性耐性（水）/.test(makeBefore.aquaArmor) && /水 \+3/.test(makeBefore.aquaArmor), JSON.stringify({ head: makeBefore.alvodaHead, w: makeBefore.aqua, a: makeBefore.aquaArmor }));
   check('工房で作る（v0.88.0）: 砂潜蛇シリーズの欄があり、属性の無い会心の武器と、急所観察・砕きの防具が出る（砂潜断剣 会心 5%・砂潜頭甲 急所観察・砂潜腕甲 砕き）',
     /砂潜蛇シリーズ/.test(makeBefore.delvasHead) && makeBefore.sand === '攻撃力 86・会心 5%' && /^防御力 11・急所観察/.test(makeBefore.sandArmor) && /雷 \+2/.test(makeBefore.sandArmor) && /水 -2/.test(makeBefore.sandArmor) && /^防御力 10・砕き/.test(makeBefore.sandArms), JSON.stringify({ head: makeBefore.delvasHead, w: makeBefore.sand, a: makeBefore.sandArmor, arms: makeBefore.sandArms }));
   await page.click('.base-close');
@@ -3175,15 +3179,15 @@ const startTraining = async (page, tap = false) => {
     };
   });
   check('図鑑: 依頼の欄に、いま居る 3 種（ガルドロス・スパインゲイル・フロストアルド）が並ぶ（初級から 3 種。種の居ない段階は出ない。番号は 01〜03）。どれも遊べる種で、数の計画は出ない（v0.75.0）',
-    zukan.shown && zukan.summary === '図鑑 6種' && zukan.n === 6 && zukan.heads.join('|') === '初級から 6 種' && zukan.done === 'monster.galdros,monster.spinegale,monster.frostald,monster.venolka,monster.borgam,monster.delvas' && zukan.nos === '01,02,03,04,05,06' && zukan.art === 0 && zukan.planned === 0 && zukan.lazy === 2 && /1 種ずつ増えます/.test(zukan.note) && !/計画/.test(zukan.note), JSON.stringify({ ...zukan, fieldText: '', frostText: '', basinText: '' }));
+    zukan.shown && zukan.summary === '図鑑 7種' && zukan.n === 7 && zukan.heads.join('|') === '初級から 7 種' && zukan.done === 'monster.galdros,monster.spinegale,monster.frostald,monster.venolka,monster.borgam,monster.delvas,monster.alvoda' && zukan.nos === '01,02,03,04,05,06,07' && zukan.art === 0 && zukan.planned === 0 && zukan.lazy === 2 && /1 種ずつ増えます/.test(zukan.note) && !/計画/.test(zukan.note), JSON.stringify({ ...zukan, fieldText: '', frostText: '', basinText: '' }));
   check('図鑑: 種を開くと、絵と、生態 8 項目が出る。専用の 3D モデルの種には、そう出る。ガルドロスは採用した設定図', zukan.img >= 720 && /専用の 3D モデル/.test(zukan.cap) && /専用の 3D モデル/.test(zukan.frostCap) && /食べ物,行動と気性,なわばり,1 日の動き,巣と眠り,ほかとの関わり,幼体,痕跡$/.test(zukan.eco) && /白霧氷谷／氷/.test(zukan.frostTags)
     && /^設定図（採用済み.*galdros_left_v1\.webp$/.test(zukan.galdrosCap), JSON.stringify({ img: zukan.img, cap: zukan.cap, frostCap: zukan.frostCap, frostTags: zukan.frostTags, eco: zukan.eco, galdrosCap: zukan.galdrosCap }));
   // v0.23.0: 狩場の案を開くと、景色の原画（ChatGPT の追加原画。640 × 427）が出る
   await page.evaluate(() => { document.querySelector('[data-field="根絡み湿原"]').open = true; });
   const fieldArt = await until(page, () => document.querySelector('[data-field="根絡み湿原"] figure img')?.naturalWidth === 640, 8000);
   check('図鑑: 狩場を開くと、景色の原画が出る（ゲーム内地形とは別）', fieldArt && await page.evaluate(() => /この絵とは別/.test(document.querySelector('[data-field="根絡み湿原"] figcaption').textContent)), await page.evaluate(() => document.querySelector('[data-field="根絡み湿原"]')?.innerHTML.slice(0, 200)));
-  check('図鑑: 21 狩場を歩ける。狩りの依頼があるのは 5（風礫盆地・根絡み湿原・硝砂海岸・霧灯樹海・白霧氷谷）で、ほかは採取専用の暫定地形（種はまだ居ない）',
-    zukan.fields === 21 && zukan.walkable.split(',').length === 21 && zukan.walkable.split(',').includes('白霧氷谷') && zukan.fieldHead === '狩場 21（歩けるのは 21。狩りの依頼があるのは 5）' && zukan.basinState === '歩ける' && zukan.frostState === '歩ける' && /氷冠獣 フロストアルド/.test(zukan.frostText) && /岩殻獣 ガルドロス、疾棘竜 スパインゲイル/.test(zukan.basinText)
+  check('図鑑: 21 狩場を歩ける。狩りの依頼があるのは 6（風礫盆地・根絡み湿原・硝砂海岸・霧灯樹海・銅苔段丘・白霧氷谷）で、ほかは採取専用の暫定地形（種はまだ居ない）',
+    zukan.fields === 21 && zukan.walkable.split(',').length === 21 && zukan.walkable.split(',').includes('白霧氷谷') && zukan.fieldHead === '狩場 21（歩けるのは 21。狩りの依頼があるのは 6）' && zukan.basinState === '歩ける' && zukan.frostState === '歩ける' && /氷冠獣 フロストアルド/.test(zukan.frostText) && /岩殻獣 ガルドロス、疾棘竜 スパインゲイル/.test(zukan.basinText)
     && /燠脈台地/.test(zukan.fieldText) && /まだ居ません/.test(zukan.fieldText) && zukan.fieldState === '採取可（暫定）', JSON.stringify({ fields: zukan.fields, walkable: zukan.walkable, head: zukan.fieldHead, state: zukan.fieldState, frostState: zukan.frostState, text: zukan.fieldText, frostText: zukan.frostText, basinText: zukan.basinText }));
   await page.evaluate(() => document.getElementById('base-bestiary').scrollIntoView({ block: 'start' }));
   await page.screenshot({ path: `${OUT}99_bestiary.png` });
@@ -3360,15 +3364,15 @@ const startTraining = async (page, tap = false) => {
 // ---- 遊べる 3 種（v0.75.0。利用者の指示で、白紙にした 19 種 = 大型 11・幼体 8 と群れを外した。D-175）: 依頼が始まり、体が出て、近くに立つと技を出す。状態異常の札 ----
 // （それまでの「大型 11 種」「幼体 8 種と群れ」の項目は、種と一緒に外した。フロストアルドは、軽い版のモデルで見る）
 {
-  const ROSTER = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka','quest.venolka.r1'], ['borgam', 'quest.borgam.r1'], ['delvas', 'quest.delvas.r1']];
+  const ROSTER = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka','quest.venolka.r1'], ['borgam', 'quest.borgam.r1'], ['delvas', 'quest.delvas.r1'], ['alvoda', 'quest.alvoda.r1']];
   const { ctx, page } = await open({ width: 1280, height: 720 }, false, `${ARENA}&frostaldQuality=game&venolkaQuality=game`);
   await page.click('#boot-start');
   await until(page, () => window.__vh && !document.getElementById('base').hidden);
   {
     const all = await receptionRows(page);
     const hunts = await page.evaluate(() => [...window.__vh.content.quests.values()].filter((q) => q.kind !== 'gather').map((q) => q.id).sort().join());
-    check('遊べる 6 種: 狩りの依頼は 19 件（ガルドロス 4・ほかの 5 種は 3 件ずつ）。外した種の依頼は、受付に無い',
-      hunts === 'quest.basin.003,quest.basin.r2.001,quest.basin.r3.001,quest.basin.r4.001,quest.borgam.r1,quest.borgam.r2,quest.borgam.r3,quest.delvas.r1,quest.delvas.r2,quest.delvas.r3,quest.frostald.r1,quest.frostald.r2,quest.frostald.r3,quest.spinegale.r1,quest.spinegale.r2,quest.spinegale.r3,quest.venolka.r1,quest.venolka.r2,quest.venolka.r3'
+    check('遊べる 7 種: 狩りの依頼は 22 件（ガルドロス 4・ほかの 6 種は 3 件ずつ）。外した種の依頼は、受付に無い',
+      hunts === 'quest.alvoda.r1,quest.alvoda.r2,quest.alvoda.r3,quest.basin.003,quest.basin.r2.001,quest.basin.r3.001,quest.basin.r4.001,quest.borgam.r1,quest.borgam.r2,quest.borgam.r3,quest.delvas.r1,quest.delvas.r2,quest.delvas.r3,quest.frostald.r1,quest.frostald.r2,quest.frostald.r3,quest.spinegale.r1,quest.spinegale.r2,quest.spinegale.r3,quest.venolka.r1,quest.venolka.r2,quest.venolka.r3'
         && ROSTER.every(([, q]) => all.some((r) => r.id === q && r.rank === 'rank.1')) && !all.some((r) => /selvark|kordopil|palseit|basin_young|pack/.test(r.id)), JSON.stringify({ hunts, n: all.length }));
   }
   // スパインゲイルとフロストアルドの依頼は、前の依頼の達成が要る（達成した保存にする）
@@ -3379,6 +3383,7 @@ const startTraining = async (page, tap = false) => {
     await s.settle({runId:'smoke-roster-3',questId:'quest.frostald.r1',money:0,items:[]});
     await s.settle({ runId: 'smoke-roster-4', questId: 'quest.venolka.r1', money: 0, items: [] });
     await s.settle({ runId: 'smoke-roster-5', questId: 'quest.borgam.r1', money: 0, items: [] });
+    await s.settle({ runId: 'smoke-roster-6', questId: 'quest.delvas.r1', money: 0, items: [] });
   });
   const rows = [];
   for (const [key, quest] of ROSTER) {
@@ -3420,6 +3425,38 @@ const startTraining = async (page, tap = false) => {
       return '';
     });
     rows.push({ key, ready, acted, calls: info.calls, tris: info.triangles, herds: info.herds });
+    // 潜って給水（v0.89.0。アルヴォーダ）: 水を減らすと、岸へ歩いて潜る。水場が描かれていて、潜っている間は、波の輪が出て影が消える。上がると、水が満ちている
+    if (key === 'alvoda') {
+      const dive = await page.evaluate(async () => {
+        const v = window.__vh, s = v.sim, m = s.monsters[0], p = s.player;
+        const frames = (n) => new Promise((r) => { let k = 0; const f = () => (++k > n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+        const step = (n) => { for (let i = 0; i < n; i++) s.step({ moveX: 0, moveZ: 0, held: 0, pressed: 0, released: 0 }); };
+        const pool = s.world.map.pools?.[0];
+        const DIVE = 'monster.alvoda.dive_refill';
+        const fx = () => { const g = v.view.monsterRig.root.getObjectByName('alvoda-water-fx'); return g ? g.children.filter((c) => c.geometry?.type === 'RingGeometry' && c.visible).length : -1; };
+        const look = () => ({ tick: m.action?.def.actionId === DIVE ? m.action.tick : -1, rings: fx(), shadow: [...v.view.rigs.values()][0].shadow.visible, charge: m.alvoda.charge });
+        m.aiEnabled = true; m.aware = true; m.pendingRoar = false; m.action = null; m.cooldown = 0; m.staggerTicks = 0; m.staggerKind = null;
+        m.pos = { x: pool.shore.x - 5, y: 0, z: pool.shore.z + 8 }; m.prevPos = { ...m.pos };
+        // 狩人は、同じエリアの離れた所（技の届かない 24m 先）
+        p.pos = { x: pool.shore.x - 5, y: 0, z: pool.shore.z + 32 }; p.prevPos = { ...p.pos };
+        m.alvoda.charge = 10;
+        let walked = 0;
+        while (m.action?.def.actionId !== DIVE && walked < 900) { step(1); walked++; p.hp = 100; }
+        await frames(1);
+        const start = look();
+        step(Math.max(0, 150 - (m.action?.def.actionId === DIVE ? m.action.tick : 150)));
+        await frames(2);
+        const under = look();
+        step(Math.max(0, 330 - (m.action?.def.actionId === DIVE ? m.action.tick : 330)));
+        await frames(2);
+        const after = look();
+        return { pool: !!pool, poolMesh: !!v.view.scene.getObjectByName('deep-pool'), walked, start, under, after, dist: Math.hypot(m.pos.x - pool.shore.x, m.pos.z - pool.shore.z) };
+      });
+      check('アルヴォーダ: 水が減ると、岸へ歩いて水場へ潜る。潜っている間は、水面に波の輪が出て、体の下の影が消える。岸へ上がると、水が満ちている（水場は、地図に描かれている）',
+        dive.pool && dive.poolMesh && dive.walked > 0 && dive.walked < 900 && dive.start.tick >= 0 && dive.start.shadow === true && dive.start.charge === 10
+          && dive.under.tick >= 30 && dive.under.tick < 318 && dive.under.rings > 0 && dive.under.shadow === false
+          && dive.after.tick >= 318 && dive.after.shadow === true && dive.after.rings === 0 && dive.after.charge === 100 && dive.dist < 0.5, JSON.stringify(dive));
+    }
     // 砂に潜る技（v0.88.0。デルヴァス）: 砂中突進を始めさせて、潜っている tick（50〜91）で、砂の盛り上がりの筋が出て、体の下の影が消える。出ると、影が戻る
     if (key === 'delvas') {
       const burrow = await page.evaluate(async () => {
@@ -3451,8 +3488,8 @@ const startTraining = async (page, tap = false) => {
     await page.evaluate(() => window.__vh.toBase());
     await until(page, () => !document.getElementById('base').hidden, 8000);
   }
-  check('遊べる 6 種: どの依頼も始まり、標的の体が出る（群れは居ない）', rows.every((r) => r.ready && r.herds === 0), JSON.stringify(rows.map((r) => `${r.key}:${r.ready ? '' : '×'}${r.calls}calls/${r.tris}tri`)));
-  check('遊べる 6 種: 近くに立つと、5 秒（300 tick）以内に技を出す', rows.every((r) => !!r.acted), JSON.stringify(rows.map((r) => `${r.key}:${r.acted || '×'}`)));
+  check('遊べる 7 種: どの依頼も始まり、標的の体が出る（群れは居ない）', rows.every((r) => r.ready && r.herds === 0), JSON.stringify(rows.map((r) => `${r.key}:${r.ready ? '' : '×'}${r.calls}calls/${r.tris}tri`)));
+  check('遊べる 7 種: 近くに立つと、5 秒（300 tick）以内に技を出す', rows.every((r) => !!r.acted), JSON.stringify(rows.map((r) => `${r.key}:${r.acted || '×'}`)));
   // 状態異常の札（HUD）
   await page.evaluate(() => window.__vh.startHunt('quest.basin.003'));
   await until(page, () => window.__vh.sim.tick > 5);
@@ -3478,7 +3515,7 @@ const startTraining = async (page, tap = false) => {
   // v0.38.0（ChatGPT の #17）: 依頼は級ごとの受付で、星ごとの短い一覧 → 詳細
   const boardRows = await receptionRows(page);
   const boardInfo = boardRows.map((r) => `${r.id}:${r.stars}`);
-  check('依頼の掲示: 109 件（狩り 19・狩らない 5・採取ツアー84・里の納品 1。v0.86.0 でボルガムの 3 件、v0.88.0 でデルヴァスの 3 件。v0.75.0 で、白紙にした種の依頼 29 を外した）が、4 つの受付の星ごとの一覧に 1 度ずつ。主線・昇級確認の札が短い行に出る。里の納品は、まだ', boardRows.length === 109 && new Set(boardRows.map((r) => r.id)).size === 109
+  check('依頼の掲示: 112 件（狩り 22・狩らない 5・採取ツアー84・里の納品 1。v0.86.0 でボルガム、v0.88.0 でデルヴァス、v0.89.0 でアルヴォーダの 3 件ずつ。v0.75.0 で、白紙にした種の依頼 29 を外した）が、4 つの受付の星ごとの一覧に 1 度ずつ。主線・昇級確認の札が短い行に出る。里の納品は、まだ', boardRows.length === 112 && new Set(boardRows.map((r) => r.id)).size === 112
     && ['r1', 'r2', 'r3', 'r4'].every((k) => boardRows.some((r) => r.id === `quest.explore.basin.${k}`))
     && boardRows.every((r) => r.stars >= 1 && r.stars <= 8) && /主線/.test(boardRows.find((r) => r.id === 'quest.basin.003')?.text ?? '') && /昇級確認/.test(boardRows.find((r) => r.id === 'quest.basin.r4.001')?.text ?? '')
     && !/30 分/.test(boardRows.find((r) => r.id === 'quest.basin.003')?.text ?? '') && /未解放/.test(boardRows.find((r) => r.id === 'quest.delivery.009')?.text ?? '') && boardRows.find((r) => r.id === 'quest.basin.r4.001')?.stars === 8,

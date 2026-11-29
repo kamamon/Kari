@@ -1106,6 +1106,23 @@ export function validateField(c: Content, f: FieldDef, errors: string[]): void {
       const dx = Math.max(o.bounds.minX - b.maxX, b.minX - o.bounds.maxX, 0), dz = Math.max(o.bounds.minZ - b.maxZ, b.minZ - o.bounds.maxZ, 0);
       if (Math.hypot(dx, dz) < FIELD_AREA_GAP) errors.push(`${wa}: area ${o.id} と近すぎる（${FIELD_AREA_GAP}m 以上離す）`);
     }
+    // 深い水場（v0.89.0）: エリアの中にあって、岩・出口・着く所と重ならない。岸は、水場の外（縁から 1.5〜8m）で、大型が立てる所
+    for (const p of a.pools ?? []) {
+      const wp = `${wa} pool ${p.id}`;
+      // 外周からの距離は 8m までしか測れない（AreaShape）ので、縁の 1m 外を 24 点で見る
+      const rim = Array.from({ length: 24 }, (_, i) => (i / 24) * Math.PI * 2).every((t) => inside(a, p.x + Math.sin(t) * (p.r + 1), p.z + Math.cos(t) * (p.r + 1), 1));
+      if (!isStr(p.id) || !(p.r >= 3) || !inside(a, p.x, p.z, 1) || !rim) errors.push(`${wp}: 水場がエリアの外か、外周に近すぎる`);
+      if ((a.rocks ?? []).some((r) => Math.hypot(r.x - p.x, r.z - p.z) < p.r + r.r + 0.5)) errors.push(`${wp}: 岩と重なる`);
+      if ((a.exits ?? []).some((e) => Math.hypot(e.x - p.x, e.z - p.z) < p.r + e.r + 2)) errors.push(`${wp}: 出口に近すぎる`);
+      const sd = p.shore ? Math.hypot(p.shore.x - p.x, p.shore.z - p.z) - p.r : NaN;
+      if (!p.shore || !isNum(p.shore.yaw) || !(sd >= 1.5 && sd <= 8) || !inside(a, p.shore.x, p.shore.z, 3)) errors.push(`${wp}: 岸（shore）は、水場の縁から 1.5〜8m 外で、エリアの中`);
+      else if ((a.rocks ?? []).some((r) => Math.hypot(r.x - p.shore.x, r.z - p.shore.z) < r.r + 3)) errors.push(`${wp}: 岸が岩に近すぎる`);
+      // ほかのエリアから着く所が、水場の中に無い
+      for (const o of f.areas) for (const e of o.exits ?? []) {
+        if (e.to !== a.id) continue;
+        for (const q of [e.arrive, e.arriveLarge]) if (q && Math.hypot(q.x - p.x, q.z - p.z) < p.r + 2) errors.push(`${wp}: ${o.id} から着く所が、水場に近すぎる`);
+      }
+    }
     const tos = new Set<string>();
     for (const e of a.exits ?? []) {
       const we = `${wa} exit→${e.to}`;
@@ -1423,7 +1440,7 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
     const eq = (await get(f)) as { schemaVersion: number; weapons?: WeaponDef[]; armor?: ArmorDef[]; recipes?: RecipeDef[]; armorTraits?: Record<string, Pick<ArmorDef, 'resist' | 'skill'>> };
     checkVersion(f, eq.schemaVersion, errors);
     // スパインゲイルの11系統を保存し、実装済みの系統だけを有効化する（保留モーションセットも対応）。
-    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json';
+    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json' || f === 'equipment_alvoda.json';
     const enabled = new Set((eq.weapons ?? []).filter(w => !deferred || content.families.has(w.family)).map(w => w.id));
     for (const w of eq.weapons ?? []) if (!deferred || enabled.has(w.id)) putUnique(content.weapons, w.id, w, 'weapon', errors);
     for (const a of eq.armor ?? []) putUnique(content.armor, a.id, a, 'armor', errors);

@@ -11,7 +11,7 @@ import { Btn, type InputFrame } from './inputFrame';
 import { defenseScale, scaleMonsterDef, totalDefense } from './rank';
 import { computeGear, skillValue, critChance, incomingElementScale, weaponElementZone, type GearEffects } from './gear';
 import { addAilment, ailmentAmount, ailmentRules, activeControl, clearAilments, startPoison, wakeFromSleep } from './ailment';
-import { applyDamageToMonster, createMonster, monsterBlockers, monsterShapes, stepMonster, type MonsterState } from './monster';
+import { applyDamageToMonster, createMonster, monsterBlockers, monsterShapes, monsterSubmerged, stepMonster, type MonsterState } from './monster';
 import { questTimeLimitTicks } from './field';
 import { addMember, createHerdGroup, herdArea, herdHurt, livingMembers, slotOf, stepHerdGroup, type HerdGroup } from './herd';
 import { createRoam } from './roam';
@@ -638,7 +638,8 @@ export class Simulation implements SimCtx {
     let best: MonsterState | null = null;
     let bestDist = Infinity;
     for (const m of this.monsters) {
-      if (m.dead || m.captured || m.herd) continue;
+      // 潜っている相手（砂の下・水の中。v0.89.0）には、当たらない
+      if (m.dead || m.captured || m.herd || monsterSubmerged(m)) continue;
       const dx = m.pos.x - p.pos.x, dz = m.pos.z - p.pos.z;
       const dist = Math.max(0, Math.hypot(dx, dz) - m.def.bodyRadius);
       if (dist > q.range || dist >= bestDist) continue;
@@ -701,7 +702,8 @@ export class Simulation implements SimCtx {
       }
       for (const m of this.monsters) {
         // 罠は大型だけが踏む（幼体は軽くて作動しない）
-        if (m.dead || m.captured || m.trapTicks > 0 || m.herd) continue;
+        // 潜っている間（砂の下・水の中。v0.89.0）は、罠を踏まない
+        if (m.dead || m.captured || m.trapTicks > 0 || m.herd || monsterSubmerged(m)) continue;
         if (Math.hypot(m.pos.x - t.x, m.pos.z - t.z) > t.radius + TRAP_REACH) continue;
         // 2 回目からは慣れて、止まる時間が 6 割ずつになる
         m.trapTicks = Math.max(60, Math.round(t.holdTicks * Math.pow(0.6, m.trapCount)));
@@ -727,7 +729,7 @@ export class Simulation implements SimCtx {
     if (!h || h.phase !== 'active' || h.quest.kind !== 'hunt') return;
     for (const m of this.monsters) {
       const c = m.def.capture;
-      if (m.dead || m.captured || !m.def.captureAllowed || !c) continue;
+      if (m.dead || m.captured || !m.def.captureAllowed || !c || monsterSubmerged(m)) continue;
       if (m.hp > m.def.hp * c.hpRatio || m.trapTicks <= 0 || m.tranq < c.tranqNeeded) continue;
       m.captured = true;
       m.action = null;
@@ -1504,6 +1506,7 @@ export class Simulation implements SimCtx {
       if(m.frostald)parts.push(m.frostald.charge,m.frostald.capacity,m.frostald.rank);
       if(m.venolka)parts.push(m.venolka.charge,m.venolka.capacity,m.venolka.rank);
       if (m.borgam) parts.push(m.borgam.charge, m.borgam.capacity, m.borgam.rank);
+      if (m.alvoda) parts.push(m.alvoda.charge, m.alvoda.capacity, m.alvoda.retry, m.alvoda.seek);
       for (const q of m.parts) parts.push(q.durability, q.broken ? 1 : 0, q.severed ? 1 : 0, q.severAcc, q.flinchAcc, q.flinchThreshold);
     }
     for (const h of this.hazards) parts.push(h.x, h.z, h.warn, h.active, h.hit ? 1 : 0);

@@ -46,14 +46,14 @@ const settle = (s: Simulation, max = 400): SimEvent[] => {
 };
 
 describe('11 の武器の系統（データ）', () => {
-  it('系統は 11、最初から持つ武器も 11。足した 4 系統には、里鍛ち〜輝殻の 5 段と、採集の系列・5 種の系列の武器がある', () => {
+  it('系統は 11、最初から持つ武器も 11。足した 4 系統には、里鍛ち〜輝殻の 5 段と、採集の系列・6 種の系列の武器がある', () => {
     expect([...content.families.keys()]).toEqual(['heavy_blade', 'guard_blade', 'war_maul', 'twin_blades', 'long_blade', 'long_lance', 'ring_bow', ...EXTRA_FAMILIES]);
     expect([...content.weapons.values()].filter((w) => w.starter)).toHaveLength(11);
     for (const family of EXTRA_FAMILIES) {
       const own = [...content.weapons.values()].filter((w) => w.family === family);
       expect(own.filter((w) => !w.series).map((w) => w.id), family).toEqual([1, 2, 3, 4, 5].map((n) => `weapon.${family}.00${n}`));
       expect(own.filter((w) => w.series?.startsWith('gathering.')), family).toHaveLength(8);
-      expect(own.filter((w) => w.series?.startsWith('series.')), family).toHaveLength(15);
+      expect(own.filter((w) => w.series?.startsWith('series.')), family).toHaveLength(18);
     }
   });
 

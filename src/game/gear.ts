@@ -98,7 +98,9 @@ export function computeGear(content: Content, weapon: WeaponDef, armorIds: reado
     staminaRegen: 1 + pct('stamina_recovery'),
     edgeWear: bow ? 1 : 1 - pct('edge_keep'),
     partDamage: 1 + pct('part_damage'),
-    element: 1 + pct('element_tuning'),
+    // 属性調律: 属性を書いた技能（属性調律（氷）など。フロストアルド・ボルガム・アルヴォーダの系列の防具）は、その属性の武器を持っている時だけ効く。
+    // v0.89.0 までは、属性を書いた属性調律が数えられていなかった（技能の鍵が「element_tuning:ice」になり、ここで読まれなかった）
+    element: 1 + pct('element_tuning') + (weapon.element && weapon.element.type !== 'none' ? pct(`element_tuning:${weapon.element.type}`) : 0),
     status: 1 + pct('status_tuning'),
     stun: 1 + pct('stun_tuning'),
     weakCrit: skillValue(content, levels, 'weak_crit'),

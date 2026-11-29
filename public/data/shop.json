@@ -492,6 +492,78 @@
     {
       "itemId": "mat.delvas.sand_gland.r3",
       "price": 257
+    },
+    {
+      "itemId": "mat.alvoda.scale.r1",
+      "price": 42
+    },
+    {
+      "itemId": "mat.alvoda.fang.r1",
+      "price": 54
+    },
+    {
+      "itemId": "mat.alvoda.claw.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.alvoda.sail.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.alvoda.tail_fin.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.alvoda.sac.r1",
+      "price": 82
+    },
+    {
+      "itemId": "mat.alvoda.scale.r2",
+      "price": 72
+    },
+    {
+      "itemId": "mat.alvoda.fang.r2",
+      "price": 93
+    },
+    {
+      "itemId": "mat.alvoda.claw.r2",
+      "price": 86
+    },
+    {
+      "itemId": "mat.alvoda.sail.r2",
+      "price": 103
+    },
+    {
+      "itemId": "mat.alvoda.tail_fin.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.alvoda.sac.r2",
+      "price": 141
+    },
+    {
+      "itemId": "mat.alvoda.scale.r3",
+      "price": 139
+    },
+    {
+      "itemId": "mat.alvoda.fang.r3",
+      "price": 178
+    },
+    {
+      "itemId": "mat.alvoda.claw.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.alvoda.sail.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.alvoda.tail_fin.r3",
+      "price": 191
+    },
+    {
+      "itemId": "mat.alvoda.sac.r3",
+      "price": 271
     }
   ]
 }

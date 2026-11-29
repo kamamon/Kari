@@ -736,6 +736,18 @@ export interface FieldHerdDef {
   native: boolean;
 }
 
+/**
+ * 深い水場（v0.89.0。docs/spec.md の 37.3）。狩人も、ほかの生き物も、歩いては入れない円（src/game/world.ts の move が押し出す）。
+ * 水に潜る種（アルヴォーダ）は、岸（shore。円の外。yaw は水場を向く向き）から入って潜り、同じ岸へ上がる。
+ */
+export interface PoolDef {
+  id: string;
+  x: number;
+  z: number;
+  r: number;
+  shore: { x: number; z: number; yaw: number };
+}
+
 export interface MapDef {
   schemaVersion: number;
   id: string;
@@ -747,6 +759,8 @@ export interface MapDef {
   spawn: { x: number; z: number; yaw: number };
   camp: { x: number; z: number; r: number };
   monsterSpawn: { x: number; z: number; yaw: number };
+  /** 深い水場（v0.89.0）。無ければ、水場は無い */
+  pools?: PoolDef[];
   /** 当たりの円柱。h は上の端、y は下の端（無ければ 0。カメラだけが使う。v0.31.0） */
   rocks: { x: number; z: number; r: number; h: number; y?: number }[];
   /** 段差。h は上の面の高さ（v0.31.0 から 0 より低くてもよい: 里の下の段と階段）。look は描き方（PlatformLook。simulation は読まない） */
@@ -836,6 +850,8 @@ export interface FieldAreaDef {
   climbs?: ClimbDef[];
   /** 低い岩棚の乗り越え（v0.49.0）。無ければ乗り越えられる所は無い */
   vaults?: VaultDef[];
+  /** 深い水場（v0.89.0）。無ければ、水場は無い */
+  pools?: PoolDef[];
   /**
    * 色合いと風の音（v0.51.0。#19 の F06。描画と音だけ）。ground = 地面の色に掛ける倍率（赤・緑・青。0.7〜1.3）、
    * wind = 風の音の大きさ（1 = ふつう。0〜1.6）。無ければ、どちらも 1

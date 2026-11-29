@@ -137,6 +137,7 @@ export const OWNER_COLORS: Record<string, string> = {
   'monster.venolka': '#b27ce2',
   'monster.borgam': '#f0a44a',
   'monster.delvas': '#d8c48a',
+  'monster.alvoda': '#5fb6c8',
 };
 
 const OUTLINE = '#15120c';

@@ -1,0 +1,5 @@
+[
+ {"questId":"quest.alvoda.r1","stars":3,"lane":"free","client":"銅苔段丘の水路守り","clearMinutes":[13,19],"text":"深い淵に瀑鰭獣が棲みつき、水路の見回りができなくなりました。潜水中は攻撃も罠も届きません。岸で待って給水を終えた隙を狙い、討伐または捕獲してください。"},
+ {"questId":"quest.alvoda.r2","stars":5,"lane":"free","client":"水源の調査班","clearMinutes":[18,26],"text":"高圧の水流を吐く大型個体が現れました。貯水嚢を壊すと連続水流を抑えられます。上陸時の反撃機会を逃さないでください。"},
+ {"questId":"quest.alvoda.r3","stars":7,"lane":"free","client":"受付ミナギ","clearMinutes":[24,34],"text":"銅苔の水鏡を荒らす瀑鰭獣の強個体を狩猟してください。背鰭と尾鰭の破壊で攻撃を制限し、水際の戦いを制してください。"}
+]

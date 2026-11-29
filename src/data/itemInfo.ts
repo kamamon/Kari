@@ -28,7 +28,7 @@ const ID_WORDS: readonly (readonly [RegExp, ItemPicto])[] = [
   [/feather|plume/, 'feather'], // crest（冠）は、名前の字で決める: 冠羽（ヴェノルカ）は羽、頭甲（デルヴァス）は甲殻。v0.88.0
   [/sac|brine/, 'sac'],
   [/core|crystal|vein|lump|crown/, 'gem'],
-  [/dewlap|membrane|tendon|mane|tail|wool|fur/, 'hide'],
+  [/dewlap|membrane|tendon|mane|tail|wool|fur|sail/, 'hide'], // sail = 背鰭の膜（アルヴォーダ。v0.89.0）
   [/egg|fruit/, 'fruit'],
   [/leaf|fiber/, 'leaf'],
 ];

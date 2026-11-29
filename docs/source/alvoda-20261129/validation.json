@@ -1,0 +1,63 @@
+{
+  "result": "PASS_LOCAL_STRUCTURAL_AND_FK",
+  "models": {
+    "alvoda_game.glb": {
+      "vertices": 150705,
+      "triangles": 268520,
+      "bones": 106,
+      "clips": 41,
+      "primitives": 10,
+      "embedded_textures": 18,
+      "length_m": 11.201,
+      "bounds_min": [
+        -2.365790605545044,
+        -0.03699715435504913,
+        -6.100584983825684
+      ],
+      "bounds_max": [
+        2.365790605545044,
+        3.9616010189056396,
+        5.099999904632568
+      ],
+      "weight_error": 0,
+      "max_fk_error_m": 1.3668714799181303e-06,
+      "max_track_grip_error_m": 8.264691195115262e-06,
+      "max_track_dir_error": 8.19186052524118e-06,
+      "sha256": "23e27c967074d59740b9126f01b04484b5e749fefc428188b5c85ca5c637e536",
+      "bytes": 22964616
+    },
+    "alvoda_mobile.glb": {
+      "vertices": 120437,
+      "triangles": 215240,
+      "bones": 106,
+      "clips": 41,
+      "primitives": 10,
+      "embedded_textures": 18,
+      "length_m": 11.201,
+      "bounds_min": [
+        -2.365790605545044,
+        -0.03699715435504913,
+        -6.100584983825684
+      ],
+      "bounds_max": [
+        2.365790605545044,
+        3.9616010189056396,
+        5.099999904632568
+      ],
+      "weight_error": 0,
+      "max_fk_error_m": 1.3668714799181303e-06,
+      "max_track_grip_error_m": 8.264691195115262e-06,
+      "max_track_dir_error": 8.19186052524118e-06,
+      "sha256": "4120d201c88021d35c57757741b03964086cbfda2f4bcac2ba2630da346977b1",
+      "bytes": 20267024
+    }
+  },
+  "actions": 23,
+  "attack_tracks": 15,
+  "openings": 15,
+  "materials": 18,
+  "quests": 3,
+  "unverified": [
+    "Blender import, .blend creation, actual Kari build/typecheck, gameplay, iPhone performance, deep-pool behavior, physical foot contact and VFX, visual match to approved art"
+  ]
+}
