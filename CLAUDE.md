@@ -75,6 +75,7 @@ main へ push すると Actions（Build and publish）が gh-pages（配信元�
 - `npm run alvoda:build` アルヴォーダの 3D モデル public/assets/models/monsters/alvoda_game.glb（リポジトリに入れない）を確かめ、無ければ tools/alvoda の道具から作る（Python が必要。dev・build・test・assets:validate の前に自動で走る。v0.89.0）
 - `npm run alvoda:bake` アルヴォーダの戦闘データ（部位・技・判定の軌道・追従の表・素材・依頼）を、モデルの動きから作り直す（出力は手で編集しない。値は tools/alvoda/bake_alvoda.py の表）
 - `npm run alvoda:equipment` 瀑鰭獣の系列の装備 public/data/equipment_alvoda.json を作り直す（Python が必要。出力は手で編集しない。v0.89.0）
+- `npm run hi3d:images` Hi3D（Hitem3D。画像から 3D を作る道具）へ入れる画像を作る: いまのモンスターと武器を、正面・背面・左・右・斜め前から撮り（tools/hi3d-shots.mjs。平行投影・同じ縮尺・白い背景。`npm run build` の後。Chrome が必要）、設定図・原画といっしょに ZIP と見本の一覧にまとめる（tools/hi3d-pack.py。Python が必要）。出力は tools/out（リポジトリに入れない）。種・武器を足したら、2 つの道具の表にも足す（v0.94.0。D-202。docs/spec.md の 38 章）
 - `npm run field:gen` フィールド（エリアに分かれた狩場）のデータ public/data/fields/ を作り直す（Python が必要。出力は手で編集しない）
 - `npm run hub:gen` 里の段差・階段・沢と当たり public/data/maps/hub_village.json を、public/data/hub.json から作り直す（Python が必要。出力は手で編集しない。v0.35.0）
 - `npm run props:art` 物語の原画 #13 の小物 6 枚（art-source/story/prop_story_*）から、里の小物の図集 public/assets/textures/props/ と src/render/propArt.ts を作り直す（Python が必要。出力は手で編集しない）

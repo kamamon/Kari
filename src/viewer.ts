@@ -643,7 +643,8 @@ async function main(): Promise<void> {
   if (q.get('bones') === '0') state.bones = false;
   const glb = q.get('glb');
   if (glb) await loadGlb(glb);
-  (window as unknown as { __viewer?: unknown }).__viewer = { state, monsters, packCharts, hunter, rack: rackModels, solved: () => lastSolved };
+  // scene・camera・renderer は、tools/hi3d-shots.mjs（Hi3D へ入れる 4 方向の画像）が、武器を 1 つずつ撮るのに使う（v0.94.0）
+  (window as unknown as { __viewer?: unknown }).__viewer = { state, monsters, packCharts, hunter, rack: rackModels, solved: () => lastSolved, scene, camera, renderer };
   requestAnimationFrame(frame);
 }
 
