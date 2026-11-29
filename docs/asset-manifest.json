@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "note": "素材台帳の正本。path は実行時に読む素材（public/ からの相対）、sourcePath は原画などの編集原本（リポジトリの先頭からの相対、配信物には含めない）。3D は planned→concept→modeled→rigged→animated→integrated→approved、2D と音は planned→generated→validated→integrated→approved。path が null の素材はまだファイルが無い。placeholder がある素材は、ゲーム内で仮素材（コードで生成）を使っている。",
   "assets": [
     {
@@ -2288,7 +2288,7 @@
     },
     {
       "id": "art.monster.bestiary",
-      "name": "図鑑に出す絵（いま居る 3 種: ガルドロス・スパインゲイル・フロストアルド）",
+      "name": "図鑑に出す絵（いま居る 5 種のうち、ガルドロス・スパインゲイル・フロストアルド・ボルガム。ヴェノルカの絵は、その種の道具が置く）",
       "type": "image",
       "use": "登録簿（public/data/bestiary.json）の art。ゲームのモンスター図鑑と、依頼の受付の標的の小さな絵に出す",
       "owner": "ChatGPT（原画）→ Claude（小さな絵）",
@@ -2299,11 +2299,12 @@
       "files": [
         "galdros/galdros_left_v1.png",
         "concepts/spinegale_concept_v1.webp",
-        "concepts/frostald_concept.webp"
+        "concepts/frostald_concept.webp",
+        "concepts/borgam_model_v2.png"
       ],
-      "source": "ガルドロスは採用した設定図（左の側面）。スパインゲイルとフロストアルドは ChatGPT の原画（Pull Request #50・#51。利用者がマージ）。小さな絵（幅 720px）は tools/concept-thumbs.py（npm run bestiary:thumbs）が、登録簿の art から作る",
+      "source": "ガルドロスは採用した設定図（左の側面）。スパインゲイルとフロストアルドは ChatGPT の原画（Pull Request #50・#51。利用者がマージ）。小さな絵（幅 720px）は tools/concept-thumbs.py（npm run bestiary:thumbs）が、登録簿の art から作る v0.86.0: ボルガムは、原画がリポジトリに無いので、ゲームの中のモデルを狩場（霧灯樹海）で撮った絵（concepts/borgam_model_v2.png。1440×960。Claude が撮影）。",
       "terms": "本作オリジナル",
-      "dims": "幅 720px の WebP 3 枚",
+      "dims": "幅 720px の WebP（ガルドロス・スパインゲイル・ボルガムの 3 枚はリポジトリにある。フロストアルド・ヴェノルカは、その種の道具が置く）",
       "clips": [],
       "dependsOn": [
         "art.monster.galdros.turnaround"
@@ -5092,6 +5093,89 @@
         "vn_pant"
       ],
       "verification": "高密度2298702・軽量285404三角形、111関節・56クリップ。原画V2の素材ハッシュ・両解像度・UVアトラスレイアウト・分割バッファを検査。原画同等の写実品質とiPhone実機性能は未確認。"
+    },
+    {
+      "id": "model.monster.borgam",
+      "name": "雷腕獣 ボルガム",
+      "type": "model",
+      "use": "初級〜上級・霧灯樹海",
+      "owner": "ChatGPT（専用メッシュ・絵・35 の動き。V2）／Claude（足した 14 の動き・戦闘データ・組み込み）",
+      "status": "integrated",
+      "version": 2,
+      "path": "assets/models/monsters/borgam_game.glb",
+      "sourcePath": "tools/borgam",
+      "files": [
+        "build_borgam.py",
+        "volume.py",
+        "make_materials.py",
+        "groom_v2.py",
+        "blender_sculpt.py",
+        "blender_crystal.json",
+        "reference_tiles.jpg",
+        "reference_regions.json",
+        "material_source/provenance.json",
+        "bake_combat.py",
+        "ensure_assets.py",
+        "ensure.mjs",
+        "README.md"
+      ],
+      "source": "ChatGPT の見た目の確認用のモデル V2（ブランチ chatgpt/borgam-v2-blender-20261129。原画から切り出した絵・Blender で面取りした結晶 7 種）。リポジトリには入れず、npm run borgam:build が道具から作る",
+      "terms": "本作オリジナル",
+      "dims": "Y上 +Z前。全長 約 8.3m",
+      "tris": 372178,
+      "bones": 92,
+      "clips": [
+        "bg_idle",
+        "bg_walk",
+        "bg_trot",
+        "bg_sprint",
+        "bg_turn_l",
+        "bg_turn_r",
+        "bg_roar",
+        "bg_thunder_charge",
+        "bg_rear_up",
+        "bg_land",
+        "bg_exhausted",
+        "bg_charge",
+        "bg_slam",
+        "bg_hook_l",
+        "bg_hook_r",
+        "bg_double_slam",
+        "bg_thunder_burst",
+        "bg_jump",
+        "bg_fall_l",
+        "bg_fall_r",
+        "bg_rise",
+        "bg_flinch_head",
+        "bg_flinch_body",
+        "bg_sleep_enter",
+        "bg_sleep",
+        "bg_sleep_exit",
+        "bg_stun",
+        "bg_paralysis",
+        "bg_trap",
+        "bg_capture",
+        "bg_death",
+        "bg_break_arm_l",
+        "bg_break_arm_r",
+        "bg_break_back",
+        "bg_break_fang",
+        "bg_pound_l",
+        "bg_pound_r",
+        "bg_backhand_l",
+        "bg_backhand_r",
+        "bg_bite",
+        "bg_tackle",
+        "bg_thunder_slam",
+        "bg_shock_l",
+        "bg_shock_r",
+        "bg_limp",
+        "bg_pivot_l",
+        "bg_pivot_r",
+        "bg_retreat",
+        "bg_topple"
+      ],
+      "verification": "372178 三角形・92 関節・49 の動き（ChatGPT の 35 + Claude の 14）。作る時に、頂点の重み・関節の番号・三角形の数・道具と絵のハッシュを確かめ、技データの動きの名前と長さがモデルと合うことを確かめる。結晶の透過は使わない（描画が 2 度になるため）。高密度版（約 390 万三角形）は作っていない。原画と同じ見た目か・iPhone の実機での速さは未確認。牙の折れた見た目は無い。"
     }
   ]
 }

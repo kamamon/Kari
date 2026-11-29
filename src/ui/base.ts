@@ -106,7 +106,9 @@ export type BaseSection = 'all' | 'life' | FacilityKind;
  * 図鑑の絵の説明。adopted = 採用した設定図（ガルドロス）。ほかは ChatGPT の原画。
  * v0.75.0: 側面の原画から作った仮の体の種（19 種）を外したので、遊べる種の体は、専用の体（ガルドロス）か、専用の 3D モデル（1 匹ずつ足される種）。
  */
-export function artCaption(state: string, _cls: string, adopted: boolean): string {
+export function artCaption(state: string, _cls: string, adopted: boolean, modelShot = false): string {
+  // v0.86.0（ボルガム）: 原画がリポジトリに無い種は、ゲームの中のモデルを狩場で撮った絵を出す（絵の名前に _model_ が入る）
+  if (modelShot) return 'ゲームの中の体（専用の 3D モデル）を、狩場で撮った絵です。原画は、まだ取り込んでいません。';
   if (adopted) return '設定図（採用済み。左の側面）。ゲームの中の体は、この図から作った専用の形です。';
   if (state !== 'implemented') return '原画（ChatGPT）。ゲームの中の体と動きは、まだありません。';
   return '原画（ChatGPT）。ゲームの中の体は、この絵をもとにした専用の 3D モデルです。';
@@ -630,7 +632,7 @@ export class BaseScreen {
             const img = document.createElement('img');
             img.alt = `${s.title} ${s.name} の原画`;
             img.src = assetUrl(`assets/bestiary/${art.split('/').pop()!.replace(/\.png$/, '.webp')}`);
-            fig.append(img, el('figcaption', undefined, artCaption(s.state, s.class, art.includes('/'))));
+            fig.append(img, el('figcaption', undefined, artCaption(s.state, s.class, art.includes('/'), art.includes('_model_'))));
             d.appendChild(fig);
           } else if (s.state === 'planned') d.appendChild(el('p', 'bestiary-note', '案だけです（絵も、ゲームの中の体も、まだありません）。'));
           d.appendChild(dl);

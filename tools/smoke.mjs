@@ -154,8 +154,8 @@ const startTraining = async (page, tap = false) => {
   const rows0 = await receptionRows(page);
   const rowRank = (id) => rows0.find((r) => r.id === id);
   check('拠点: 依頼は級ごとの受付に分かれる（v0.38.0。v0.75.0 から、初級 3 件 + 里の納品 1・中級 3・上級 3・極級 1）。最初に受けられるのは初級だけで、ほかは未解放', desks0.length === 4
-    && ['rank.1', 'rank.2', 'rank.3', 'rank.4'].map((r) => rows0.filter((x) => x.rank === r).length).join() === '5,4,4,1'
-    && rows0.filter((x) => x.rank === 'rank.1' && x.id !== 'quest.delivery.009' && x.id !== 'quest.spinegale.r1' && x.id !== 'quest.frostald.r1' && x.id !== 'quest.venolka.r1').every((x) => !x.locked) && rows0.find((x) => x.id === 'quest.delivery.009')?.locked === true && rows0.find(x=>x.id==='quest.spinegale.r1')?.locked===true && rows0.find((x) => x.id === 'quest.frostald.r1')?.locked === true && rows0.find(x=>x.id==='quest.venolka.r1')?.locked===true && rows0.filter((x) => x.rank !== 'rank.1').every((x) => x.locked)
+    && ['rank.1', 'rank.2', 'rank.3', 'rank.4'].map((r) => rows0.filter((x) => x.rank === r).length).join() === '6,5,5,1'
+    && rows0.filter((x) => x.rank === 'rank.1' && x.id !== 'quest.delivery.009' && x.id !== 'quest.spinegale.r1' && x.id !== 'quest.frostald.r1' && x.id !== 'quest.venolka.r1' && x.id !== 'quest.borgam.r1').every((x) => !x.locked) && rows0.find((x) => x.id === 'quest.delivery.009')?.locked === true && rows0.find(x=>x.id==='quest.spinegale.r1')?.locked===true && rows0.find((x) => x.id === 'quest.frostald.r1')?.locked === true && rows0.find(x=>x.id==='quest.venolka.r1')?.locked===true && rows0.find((x) => x.id === 'quest.borgam.r1')?.locked === true && rows0.filter((x) => x.rank !== 'rank.1').every((x) => x.locked)
     && rowRank('quest.basin.003')?.rank === 'rank.1' && rowRank('quest.basin.r2.001')?.rank === 'rank.2' && rowRank('quest.basin.r4.001')?.rank === 'rank.4'
     && await page.evaluate(() => /^防御力の合計 0（受けるダメージ ×1\.00）$/.test(document.querySelector('.base-armor-note').textContent) && document.querySelectorAll('.base-armor-row').length === 5),
     JSON.stringify({ desks: desks0.length, n: ['rank.1', 'rank.2', 'rank.3', 'rank.4'].map((r) => rows0.filter((x) => x.rank === r).length) }));
@@ -3167,15 +3167,15 @@ const startTraining = async (page, tap = false) => {
     };
   });
   check('図鑑: 依頼の欄に、いま居る 3 種（ガルドロス・スパインゲイル・フロストアルド）が並ぶ（初級から 3 種。種の居ない段階は出ない。番号は 01〜03）。どれも遊べる種で、数の計画は出ない（v0.75.0）',
-    zukan.shown && zukan.summary === '図鑑 4種' && zukan.n === 4 && zukan.heads.join('|') === '初級から 4 種' && zukan.done === 'monster.galdros,monster.spinegale,monster.frostald,monster.venolka' && zukan.nos === '01,02,03,04' && zukan.art === 0 && zukan.planned === 0 && zukan.lazy === 2 && /1 種ずつ増えます/.test(zukan.note) && !/計画/.test(zukan.note), JSON.stringify({ ...zukan, fieldText: '', frostText: '', basinText: '' }));
+    zukan.shown && zukan.summary === '図鑑 5種' && zukan.n === 5 && zukan.heads.join('|') === '初級から 5 種' && zukan.done === 'monster.galdros,monster.spinegale,monster.frostald,monster.venolka,monster.borgam' && zukan.nos === '01,02,03,04,05' && zukan.art === 0 && zukan.planned === 0 && zukan.lazy === 2 && /1 種ずつ増えます/.test(zukan.note) && !/計画/.test(zukan.note), JSON.stringify({ ...zukan, fieldText: '', frostText: '', basinText: '' }));
   check('図鑑: 種を開くと、絵と、生態 8 項目が出る。専用の 3D モデルの種には、そう出る。ガルドロスは採用した設定図', zukan.img >= 720 && /専用の 3D モデル/.test(zukan.cap) && /専用の 3D モデル/.test(zukan.frostCap) && /食べ物,行動と気性,なわばり,1 日の動き,巣と眠り,ほかとの関わり,幼体,痕跡$/.test(zukan.eco) && /白霧氷谷／氷/.test(zukan.frostTags)
     && /^設定図（採用済み.*galdros_left_v1\.webp$/.test(zukan.galdrosCap), JSON.stringify({ img: zukan.img, cap: zukan.cap, frostCap: zukan.frostCap, frostTags: zukan.frostTags, eco: zukan.eco, galdrosCap: zukan.galdrosCap }));
   // v0.23.0: 狩場の案を開くと、景色の原画（ChatGPT の追加原画。640 × 427）が出る
   await page.evaluate(() => { document.querySelector('[data-field="根絡み湿原"]').open = true; });
   const fieldArt = await until(page, () => document.querySelector('[data-field="根絡み湿原"] figure img')?.naturalWidth === 640, 8000);
   check('図鑑: 狩場を開くと、景色の原画が出る（ゲーム内地形とは別）', fieldArt && await page.evaluate(() => /この絵とは別/.test(document.querySelector('[data-field="根絡み湿原"] figcaption').textContent)), await page.evaluate(() => document.querySelector('[data-field="根絡み湿原"]')?.innerHTML.slice(0, 200)));
-  check('図鑑: 21 狩場を歩ける。狩りの依頼があるのは 2（風礫盆地と白霧氷谷）で、ほかは採取専用の暫定地形（種はまだ居ない）',
-    zukan.fields === 21 && zukan.walkable.split(',').length === 21 && zukan.walkable.split(',').includes('白霧氷谷') && zukan.fieldHead === '狩場 21（歩けるのは 21。狩りの依頼があるのは 3）' && zukan.basinState === '歩ける' && zukan.frostState === '歩ける' && /氷冠獣 フロストアルド/.test(zukan.frostText) && /岩殻獣 ガルドロス、疾棘竜 スパインゲイル/.test(zukan.basinText)
+  check('図鑑: 21 狩場を歩ける。狩りの依頼があるのは 4（風礫盆地・根絡み湿原・霧灯樹海・白霧氷谷）で、ほかは採取専用の暫定地形（種はまだ居ない）',
+    zukan.fields === 21 && zukan.walkable.split(',').length === 21 && zukan.walkable.split(',').includes('白霧氷谷') && zukan.fieldHead === '狩場 21（歩けるのは 21。狩りの依頼があるのは 4）' && zukan.basinState === '歩ける' && zukan.frostState === '歩ける' && /氷冠獣 フロストアルド/.test(zukan.frostText) && /岩殻獣 ガルドロス、疾棘竜 スパインゲイル/.test(zukan.basinText)
     && /燠脈台地/.test(zukan.fieldText) && /まだ居ません/.test(zukan.fieldText) && zukan.fieldState === '採取可（暫定）', JSON.stringify({ fields: zukan.fields, walkable: zukan.walkable, head: zukan.fieldHead, state: zukan.fieldState, frostState: zukan.frostState, text: zukan.fieldText, frostText: zukan.frostText, basinText: zukan.basinText }));
   await page.evaluate(() => document.getElementById('base-bestiary').scrollIntoView({ block: 'start' }));
   await page.screenshot({ path: `${OUT}99_bestiary.png` });
@@ -3352,15 +3352,15 @@ const startTraining = async (page, tap = false) => {
 // ---- 遊べる 3 種（v0.75.0。利用者の指示で、白紙にした 19 種 = 大型 11・幼体 8 と群れを外した。D-175）: 依頼が始まり、体が出て、近くに立つと技を出す。状態異常の札 ----
 // （それまでの「大型 11 種」「幼体 8 種と群れ」の項目は、種と一緒に外した。フロストアルドは、軽い版のモデルで見る）
 {
-  const ROSTER = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka','quest.venolka.r1']];
+  const ROSTER = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka','quest.venolka.r1'], ['borgam', 'quest.borgam.r1']];
   const { ctx, page } = await open({ width: 1280, height: 720 }, false, `${ARENA}&frostaldQuality=game&venolkaQuality=game`);
   await page.click('#boot-start');
   await until(page, () => window.__vh && !document.getElementById('base').hidden);
   {
     const all = await receptionRows(page);
     const hunts = await page.evaluate(() => [...window.__vh.content.quests.values()].filter((q) => q.kind !== 'gather').map((q) => q.id).sort().join());
-    check('遊べる 3 種: 狩りの依頼は 10 件（ガルドロス 4・スパインゲイル 3・フロストアルド 3）。外した種の依頼は、受付に無い',
-      hunts === 'quest.basin.003,quest.basin.r2.001,quest.basin.r3.001,quest.basin.r4.001,quest.frostald.r1,quest.frostald.r2,quest.frostald.r3,quest.spinegale.r1,quest.spinegale.r2,quest.spinegale.r3,quest.venolka.r1,quest.venolka.r2,quest.venolka.r3'
+    check('遊べる 5 種: 狩りの依頼は 16 件（ガルドロス 4・ほかの 4 種は 3 件ずつ）。外した種の依頼は、受付に無い',
+      hunts === 'quest.basin.003,quest.basin.r2.001,quest.basin.r3.001,quest.basin.r4.001,quest.borgam.r1,quest.borgam.r2,quest.borgam.r3,quest.frostald.r1,quest.frostald.r2,quest.frostald.r3,quest.spinegale.r1,quest.spinegale.r2,quest.spinegale.r3,quest.venolka.r1,quest.venolka.r2,quest.venolka.r3'
         && ROSTER.every(([, q]) => all.some((r) => r.id === q && r.rank === 'rank.1')) && !all.some((r) => /selvark|kordopil|palseit|basin_young|pack/.test(r.id)), JSON.stringify({ hunts, n: all.length }));
   }
   // スパインゲイルとフロストアルドの依頼は、前の依頼の達成が要る（達成した保存にする）
@@ -3369,6 +3369,7 @@ const startTraining = async (page, tap = false) => {
     await s.settle({ runId: 'smoke-roster-1', questId: 'quest.basin.003', money: 0, items: [] });
     await s.settle({ runId: 'smoke-roster-2', questId: 'quest.spinegale.r1', money: 0, items: [] });
     await s.settle({runId:'smoke-roster-3',questId:'quest.frostald.r1',money:0,items:[]});
+    await s.settle({ runId: 'smoke-roster-4', questId: 'quest.venolka.r1', money: 0, items: [] });
   });
   const rows = [];
   for (const [key, quest] of ROSTER) {
@@ -3413,8 +3414,8 @@ const startTraining = async (page, tap = false) => {
     await page.evaluate(() => window.__vh.toBase());
     await until(page, () => !document.getElementById('base').hidden, 8000);
   }
-  check('遊べる 3 種: どの依頼も始まり、標的の体が出る（群れは居ない）', rows.every((r) => r.ready && r.herds === 0), JSON.stringify(rows.map((r) => `${r.key}:${r.ready ? '' : '×'}${r.calls}calls/${r.tris}tri`)));
-  check('遊べる 3 種: 近くに立つと、5 秒（300 tick）以内に技を出す', rows.every((r) => !!r.acted), JSON.stringify(rows.map((r) => `${r.key}:${r.acted || '×'}`)));
+  check('遊べる 5 種: どの依頼も始まり、標的の体が出る（群れは居ない）', rows.every((r) => r.ready && r.herds === 0), JSON.stringify(rows.map((r) => `${r.key}:${r.ready ? '' : '×'}${r.calls}calls/${r.tris}tri`)));
+  check('遊べる 5 種: 近くに立つと、5 秒（300 tick）以内に技を出す', rows.every((r) => !!r.acted), JSON.stringify(rows.map((r) => `${r.key}:${r.acted || '×'}`)));
   // 状態異常の札（HUD）
   await page.evaluate(() => window.__vh.startHunt('quest.basin.003'));
   await until(page, () => window.__vh.sim.tick > 5);
@@ -3440,7 +3441,7 @@ const startTraining = async (page, tap = false) => {
   // v0.38.0（ChatGPT の #17）: 依頼は級ごとの受付で、星ごとの短い一覧 → 詳細
   const boardRows = await receptionRows(page);
   const boardInfo = boardRows.map((r) => `${r.id}:${r.stars}`);
-  check('依頼の掲示: 100 件（狩り 10・狩らない 5・採取ツアー84・里の納品 1。v0.75.0 で、白紙にした種の依頼 29 を外した）が、4 つの受付の星ごとの一覧に 1 度ずつ。主線・昇級確認の札が短い行に出る。里の納品は、まだ', boardRows.length === 103 && new Set(boardRows.map((r) => r.id)).size === 103
+  check('依頼の掲示: 106 件（狩り 16・狩らない 5・採取ツアー84・里の納品 1。v0.86.0 でボルガムの 3 件。v0.75.0 で、白紙にした種の依頼 29 を外した）が、4 つの受付の星ごとの一覧に 1 度ずつ。主線・昇級確認の札が短い行に出る。里の納品は、まだ', boardRows.length === 106 && new Set(boardRows.map((r) => r.id)).size === 106
     && ['r1', 'r2', 'r3', 'r4'].every((k) => boardRows.some((r) => r.id === `quest.explore.basin.${k}`))
     && boardRows.every((r) => r.stars >= 1 && r.stars <= 8) && /主線/.test(boardRows.find((r) => r.id === 'quest.basin.003')?.text ?? '') && /昇級確認/.test(boardRows.find((r) => r.id === 'quest.basin.r4.001')?.text ?? '')
     && !/30 分/.test(boardRows.find((r) => r.id === 'quest.basin.003')?.text ?? '') && /未解放/.test(boardRows.find((r) => r.id === 'quest.delivery.009')?.text ?? '') && boardRows.find((r) => r.id === 'quest.basin.r4.001')?.stars === 8,

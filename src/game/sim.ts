@@ -1503,6 +1503,7 @@ export class Simulation implements SimCtx {
       if (m.spinegale) parts.push(m.spinegale.stamina,m.spinegale.remaining,m.spinegale.rank);
       if(m.frostald)parts.push(m.frostald.charge,m.frostald.capacity,m.frostald.rank);
       if(m.venolka)parts.push(m.venolka.charge,m.venolka.capacity,m.venolka.rank);
+      if (m.borgam) parts.push(m.borgam.charge, m.borgam.capacity, m.borgam.rank);
       for (const q of m.parts) parts.push(q.durability, q.broken ? 1 : 0, q.severed ? 1 : 0, q.severAcc, q.flinchAcc, q.flinchThreshold);
     }
     for (const h of this.hazards) parts.push(h.x, h.z, h.warn, h.active, h.hit ? 1 : 0);

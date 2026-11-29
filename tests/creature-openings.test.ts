@@ -26,7 +26,7 @@ const OPEN_MIN = 20, OPEN_HEAVY_MIN = 30;
 const LOW_Y = 1.6, STILL = 0.02;
 
 /** 動きを変えずに、いまの動きで決まりを満たす区間だけを書いた種（専用の体のガルドロスと、GLB のスパインゲイル） */
-const KEPT = ['monster.galdros', 'monster.spinegale'];
+const KEPT = ['monster.galdros', 'monster.spinegale', 'monster.borgam'];
 /** 決まりを確かめる種の全部 */
 const all = (): MonsterDef[] => KEPT.map((id) => content.monsters.get(id)!);
 const attacksOf = (m: MonsterDef): ActionDef[] => [...content.actions.values()].filter((a) => a.actionId.startsWith(`${m.id}.`) && (a.hitWindows.length > 0 || (a.hazards?.length ?? 0) > 0));

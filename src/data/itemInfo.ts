@@ -24,11 +24,11 @@ const ID_WORDS: readonly (readonly [RegExp, ItemPicto])[] = [
   [/bone/, 'bone'],
   [/scale/, 'scale'],
   [/shell|plate/, 'shell'],
-  [/claw|spine|sheath/, 'claw'],
+  [/claw|spine|sheath|tusk/, 'claw'],
   [/feather|plume|crest/, 'feather'],
   [/sac|brine/, 'sac'],
   [/core|crystal|vein|lump|crown/, 'gem'],
-  [/dewlap|membrane|tendon|mane|tail|wool/, 'hide'],
+  [/dewlap|membrane|tendon|mane|tail|wool|fur/, 'hide'],
   [/egg|fruit/, 'fruit'],
   [/leaf|fiber/, 'leaf'],
 ];

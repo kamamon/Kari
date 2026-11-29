@@ -336,6 +336,90 @@
     {
       "itemId": "mat.venolka.core.r3",
       "price": 460
+    },
+    {
+      "itemId": "mat.borgam.fur.r1",
+      "price": 38
+    },
+    {
+      "itemId": "mat.borgam.claw.r1",
+      "price": 44
+    },
+    {
+      "itemId": "mat.borgam.tusk.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.borgam.mane.r1",
+      "price": 46
+    },
+    {
+      "itemId": "mat.borgam.arm_plate.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.borgam.crystal.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.borgam.fur.r2",
+      "price": 65
+    },
+    {
+      "itemId": "mat.borgam.claw.r2",
+      "price": 76
+    },
+    {
+      "itemId": "mat.borgam.tusk.r2",
+      "price": 86
+    },
+    {
+      "itemId": "mat.borgam.mane.r2",
+      "price": 79
+    },
+    {
+      "itemId": "mat.borgam.arm_plate.r2",
+      "price": 83
+    },
+    {
+      "itemId": "mat.borgam.crystal.r2",
+      "price": 114
+    },
+    {
+      "itemId": "mat.borgam.back_crystal.r2",
+      "price": 127
+    },
+    {
+      "itemId": "mat.borgam.fur.r3",
+      "price": 125
+    },
+    {
+      "itemId": "mat.borgam.claw.r3",
+      "price": 145
+    },
+    {
+      "itemId": "mat.borgam.tusk.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.borgam.mane.r3",
+      "price": 152
+    },
+    {
+      "itemId": "mat.borgam.arm_plate.r3",
+      "price": 158
+    },
+    {
+      "itemId": "mat.borgam.crystal.r3",
+      "price": 218
+    },
+    {
+      "itemId": "mat.borgam.back_crystal.r3",
+      "price": 244
+    },
+    {
+      "itemId": "mat.borgam.core.r3",
+      "price": 480
     }
   ]
 }

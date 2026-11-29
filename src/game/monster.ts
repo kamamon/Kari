@@ -28,6 +28,8 @@ export interface MonsterState {
   spinegale?: { stamina: number; remaining: number; max: number; restTicks: number; rank: number };
   frostald?: { charge:number; capacity:number; rank:number };
   venolka?: { charge:number; capacity:number; rank:number };
+  /** ボルガムの帯電（v0.86.0。雷の技で減り、少なくなると溜め直す。背の結晶を壊すと上限が下がる）。 */
+  borgam?: { charge:number; capacity:number; rank:number };
   /** フィールドでの移動と休息（フィールドでなければ null） */
   roam: RoamState | null;
   /** 巣で眠っている（攻撃されると起きる） */
@@ -108,6 +110,7 @@ export function createMonster(def: MonsterDef, spawn: { x: number; z: number; ya
     def,
     ...(def.id === 'monster.frostald' ? { frostald: frostaldState(def.frostaldRank ?? 1) } : {}),
     ...(def.id === 'monster.venolka' ? { venolka: venolkaState(def.venolkaRank ?? 1) } : {}),
+    ...(def.id === 'monster.borgam' ? { borgam: borgamState(def.borgamRank ?? 1) } : {}),
     ...(def.id === 'monster.spinegale' ? { spinegale: spinegaleState(def.spinegaleRank ?? 1) } : {}),
     pos,
     prevPos: { ...pos },
@@ -234,6 +237,7 @@ function chooseAction(m: MonsterState, player: PlayerState, ctx: SimCtx): Monste
     (c) =>
       (!m.frostald || (m.frostald.charge >= frostCost(c.actionId) && (m.frostald.rank > 1 || !c.actionId.includes('.ice_sweep_')) && (m.frostald.rank > 2 || !c.actionId.endsWith('.ice_burst')))) &&
       (!m.venolka || venolkaCan(m,c.actionId)) &&
+      (!m.borgam || borgamCan(m, c.actionId)) &&
       (!m.spinegale || m.spinegale.rank >= 2 || !c.actionId.endsWith('.triple_dash')) &&
       dist >= c.minDist &&
       dist <= c.maxDist &&
@@ -284,7 +288,27 @@ export function venolkaCan(m:MonsterState,id:string):boolean{
   if(n.startsWith('poison_tail_')&&venolkaBroken(m,'tail'))return false;
   return true;
 }
+// ---- ボルガムの帯電（v0.86.0。docs/spec.md の 35 章。値は Kari の仮の値）
+const BG_PREFIX = 'monster.borgam.';
+/** 雷の技が使う帯電の量 */
+const BG_COST: Record<string, number> = { thunder_burst: 45, thunder_slam: 34, shock_l: 22, shock_r: 22 };
+/** これより少なくなると、技の合間に溜め直す */
+const BG_LOW = 22;
+function boltCost(id: string): number { return BG_COST[id.slice(BG_PREFIX.length)] ?? 0; }
+function borgamState(rank: number) { const i = Math.max(0, Math.min(2, rank - 1)); const capacity = [100, 120, 140][i]!; return { charge: capacity, capacity, rank: i + 1 }; }
+export function borgamBroken(m: MonsterState, id: string): boolean { const i = m.def.parts.findIndex((p) => p.id === id); return i >= 0 && !!m.parts[i]?.broken; }
+/** その技を選べるか: 帯電が足りる・級で増える技（雷の叩きつけは中級から、二連の叩きつけは上級から）・腕の結晶を壊された側の地走りは出ない */
+export function borgamCan(m: MonsterState, id: string): boolean {
+  const b = m.borgam;
+  if (!b) return true;
+  const n = id.slice(BG_PREFIX.length);
+  if (b.charge < boltCost(id)) return false;
+  if ((n === 'thunder_slam' && b.rank < 2) || (n === 'double_slam' && b.rank < 3)) return false;
+  if ((n === 'shock_l' && borgamBroken(m, 'arm_l')) || (n === 'shock_r' && borgamBroken(m, 'arm_r'))) return false;
+  return true;
+}
 function begin(m: MonsterState, actionId: string, ctx: SimCtx): void {
+  if (m.borgam) m.borgam.charge = Math.max(0, m.borgam.charge - boltCost(actionId));
   if(m.venolka)m.venolka.charge=Math.max(0,m.venolka.charge-venomCost(actionId));
   if(m.frostald)m.frostald.charge=Math.max(0,m.frostald.charge-frostCost(actionId));
   if (m.spinegale) {
@@ -331,6 +355,8 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   const fa = m.frostald;
   const vn=m.venolka;
   if(vn&&venolkaBroken(m,'sac')){vn.capacity=Math.min(vn.capacity,[50,60,70][vn.rank-1]!);vn.charge=Math.min(vn.charge,vn.capacity);}
+  const bg = m.borgam;
+  if (bg && borgamBroken(m, 'back')) { bg.capacity = Math.min(bg.capacity, [55, 65, 75][bg.rank - 1]!); bg.charge = Math.min(bg.charge, bg.capacity); }
   if(fa && maneBroken(m)){fa.capacity=Math.min(fa.capacity,[55,65,75][fa.rank-1]!);fa.charge=Math.min(fa.charge,fa.capacity);}
   const sg = m.spinegale;
   if (sg && sg.remaining === 0 && sgFatigueAction(m.action?.def.actionId)) m.action = null;
@@ -405,6 +431,8 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   if (!m.action) {
     if(vn&&active&&vn.charge<26){
       begin(m,VN_PREFIX+'refill',ctx);
+    } else if (bg && active && bg.charge < BG_LOW) {
+      begin(m, BG_PREFIX + 'recharge', ctx);
     } else if (fa && active && fa.charge < 25) {
       begin(m,FA_PREFIX+'recharge',ctx);
     } else if (m.pendingRoar && def.rage) {
@@ -497,7 +525,9 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
     if (hz.tick === t) {
       const h = fa && maneBroken(m) ? {...hz, count:Math.max(1,Math.ceil(hz.count*.65)),radius:hz.radius*.85,baseDamage:Math.round(hz.baseDamage*.7)} : hz;
       const v=vn&&venolkaBroken(m,'sac')?{...h,count:Math.max(1,Math.ceil(h.count*.6)),radius:h.radius*.8,baseDamage:Math.round(h.baseDamage*.7),status:h.status?{...h.status,power:Math.ceil(h.status.power*.45)}:undefined}:h;
-      ctx.spawnHazards(v, player.pos, v.origin ? toWorld(fromArr(v.origin), m.pos, m.yaw) : undefined, def);
+      // ボルガム: 背の結晶を壊すと、雷が弱まる（数・広さ・威力）
+      const z = bg && borgamBroken(m, 'back') ? { ...v, count: Math.max(1, Math.ceil(v.count * 0.65)), radius: v.radius * 0.85, baseDamage: Math.round(v.baseDamage * 0.7) } : v;
+      ctx.spawnHazards(z, player.pos, z.origin ? toWorld(fromArr(z.origin), m.pos, m.yaw) : undefined, def);
     }
   }
   for (const ev of adef.events) {
@@ -509,6 +539,7 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   if (run.tick >= adef.durationTicks) {
     if(fa && adef.actionId===FA_PREFIX+'recharge')fa.charge=fa.capacity;
     if(vn&&adef.actionId===VN_PREFIX+'refill')vn.charge=vn.capacity;
+    if (bg && adef.actionId === BG_PREFIX + 'recharge') bg.charge = bg.capacity;
     m.action = null;
     const [lo, hi] = def.ai.cooldownTicks;
     m.cooldown = Math.round((lo + rngOf(m, ctx).int(hi - lo + 1)) * (rage ? rage.cooldownScale : 1));

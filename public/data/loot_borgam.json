@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "tables": [
+    {
+      "id": "loot.borgam",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "weight": 34
+          },
+          {
+            "itemId": "mat.borgam.claw.r1",
+            "weight": 19
+          },
+          {
+            "itemId": "mat.borgam.mane.r1",
+            "weight": 17
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r1",
+            "weight": 14
+          },
+          {
+            "itemId": "mat.borgam.tusk.r1",
+            "weight": 9
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "weight": 7
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "weight": 26
+          },
+          {
+            "itemId": "mat.borgam.claw.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.borgam.mane.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.borgam.tusk.r1",
+            "weight": 12
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "weight": 12
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.tusk.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.borgam.mane.r1",
+              "weight": 30
+            }
+          ]
+        },
+        "arm_l": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.crystal.r1",
+              "weight": 55
+            },
+            {
+              "itemId": "mat.borgam.arm_plate.r1",
+              "weight": 45
+            }
+          ]
+        },
+        "arm_r": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.crystal.r1",
+              "weight": 55
+            },
+            {
+              "itemId": "mat.borgam.arm_plate.r1",
+              "weight": 45
+            }
+          ]
+        },
+        "back": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.crystal.r1",
+              "weight": 100
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loot.borgam.r2",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "weight": 31
+          },
+          {
+            "itemId": "mat.borgam.claw.r2",
+            "weight": 19
+          },
+          {
+            "itemId": "mat.borgam.mane.r2",
+            "weight": 17
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r2",
+            "weight": 14
+          },
+          {
+            "itemId": "mat.borgam.tusk.r2",
+            "weight": 9
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "weight": 7
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "weight": 3
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "weight": 23
+          },
+          {
+            "itemId": "mat.borgam.claw.r2",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.borgam.mane.r2",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r2",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.borgam.tusk.r2",
+            "weight": 12
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "weight": 10
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "weight": 5
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.tusk.r2",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.borgam.mane.r2",
+              "weight": 30
+            }
+          ]
+        },
+        "arm_l": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.crystal.r2",
+              "weight": 55
+            },
+            {
+              "itemId": "mat.borgam.arm_plate.r2",
+              "weight": 45
+            }
+          ]
+        },
+        "arm_r": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.crystal.r2",
+              "weight": 55
+            },
+            {
+              "itemId": "mat.borgam.arm_plate.r2",
+              "weight": 45
+            }
+          ]
+        },
+        "back": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.back_crystal.r2",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.borgam.crystal.r2",
+              "weight": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loot.borgam.r3",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "weight": 30
+          },
+          {
+            "itemId": "mat.borgam.claw.r3",
+            "weight": 19
+          },
+          {
+            "itemId": "mat.borgam.mane.r3",
+            "weight": 17
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r3",
+            "weight": 14
+          },
+          {
+            "itemId": "mat.borgam.tusk.r3",
+            "weight": 9
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "weight": 6
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r3",
+            "weight": 3
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "weight": 2
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "weight": 22
+          },
+          {
+            "itemId": "mat.borgam.claw.r3",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.borgam.mane.r3",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r3",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.borgam.tusk.r3",
+            "weight": 12
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "weight": 9
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r3",
+            "weight": 5
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "weight": 2
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.tusk.r3",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.borgam.mane.r3",
+              "weight": 30
+            }
+          ]
+        },
+        "arm_l": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.crystal.r3",
+              "weight": 55
+            },
+            {
+              "itemId": "mat.borgam.arm_plate.r3",
+              "weight": 45
+            }
+          ]
+        },
+        "arm_r": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.crystal.r3",
+              "weight": 55
+            },
+            {
+              "itemId": "mat.borgam.arm_plate.r3",
+              "weight": 45
+            }
+          ]
+        },
+        "back": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.borgam.back_crystal.r3",
+              "weight": 62
+            },
+            {
+              "itemId": "mat.borgam.crystal.r3",
+              "weight": 30
+            },
+            {
+              "itemId": "mat.borgam.core.r3",
+              "weight": 8
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

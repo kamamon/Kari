@@ -264,9 +264,9 @@ describe('ガルドロスの動き（#19 の M01・M02。v0.41.0）', () => {
     expect(first[0]).not.toMatch(/turn_/);
   });
 
-  it('大型 3 種（ガルドロス・スパインゲイル・フロストアルド）とも、足を踏み替える向き直り（左右 90°・180°）を持ち、判定は無い（v0.65.0。D-162。v0.75.0 で、生成の体の 19 種を外した）', () => {
+  it('大型 5 種（ガルドロス・スパインゲイル・フロストアルド・ヴェノルカ・ボルガム）とも、足を踏み替える向き直り（左右 90°・180°）を持ち、判定は無い（v0.65.0。D-162。v0.75.0 で、生成の体の 19 種を外した）', () => {
     const large = [...content.monsters.values()].filter((d) => d.captureAllowed);
-    expect(large.map((d) => d.id).sort()).toEqual(['monster.frostald', 'monster.galdros', 'monster.spinegale', 'monster.venolka']);
+    expect(large.map((d) => d.id).sort()).toEqual(['monster.borgam', 'monster.frostald', 'monster.galdros', 'monster.spinegale', 'monster.venolka']);
     for (const d of large) {
       const ts = d.turnSteps;
       expect(ts, d.id).toBeTruthy();
@@ -341,7 +341,8 @@ describe('ガルドロスの動き（#19 の M01・M02。v0.41.0）', () => {
 
   // v0.66.0〜v0.68.0（D-163・D-166）で、生成の体の大型の長い突進 8 つにも同じ制動を付けて、ここで確かめていた。v0.75.0（D-175）で、その 8 種を外した。
   // いまは、制動を持って届いた種の技（スパインゲイルの突進、フロストアルドの体当たりと滑走）を、同じ決まりで見る
-  const CHARGES: [string, string][] = [['spinegale', 'dash'], ['frostald', 'body_ram'], ['frostald', 'slide']];
+  // v0.86.0: ボルガムの突進（12.5m）
+  const CHARGES: [string, string][] = [['spinegale', 'dash'], ['frostald', 'body_ram'], ['frostald', 'slide'], ['borgam', 'charge']];
   it('突進の制動は、ほかの大型の長い突進にも（壁の 3m 手前から走らせると、走る間に 1 度だけ走る区間の終わりへ進め、壁を越えない）', () => {
     for (const [sp, name] of CHARGES) {
       const id = `monster.${sp}.${name}`;
@@ -646,15 +647,15 @@ describe('ほかの種の転倒・気絶の、攻撃を受ける部位の追従�
   };
   const species = (): string[] => [...content.monsters.values()].filter((d) => d.id !== 'monster.training_dummy' && d.id !== 'monster.galdros').map((d) => d.id);
 
-  it('どの種も、転倒・怯み・気絶の表を持つ（v0.75.0 から、ここで見るのはスパインゲイルとフロストアルド）', () => {
-    expect(species().sort()).toEqual(['monster.frostald', 'monster.spinegale', 'monster.venolka']);
+  it('どの種も、転倒・怯み・気絶の表を持つ（ガルドロスのほかの 4 種。気絶の表の長さは、種の動きの長さ）', () => {
+    expect(species().sort()).toEqual(['monster.borgam', 'monster.frostald', 'monster.spinegale', 'monster.venolka']);
     for (const id of species()) {
       const d = content.monsters.get(id)!;
       const st = d.follow!.states;
       const topples = d.parts.some((p) => p.flinch?.topple);
       expect(!!st.topple, id).toBe(topples);
       expect(st.flinch, id).toBeTruthy();
-      expect(st.stun?.ticks, id).toBe(id === 'monster.venolka' ? 150 : 164);
+      expect(st.stun?.ticks, id).toBe(id === 'monster.borgam' ? 144 : id === 'monster.venolka' ? 150 : 164);
     }
   });
 

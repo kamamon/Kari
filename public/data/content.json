@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.85.0",
+  "contentVersion": "0.86.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -26,7 +26,8 @@
       "actions/galdros_ext.json",
       "actions/spinegale.json",
       "actions/frostald.json",
-      "actions/venolka.json"
+      "actions/venolka.json",
+      "actions/borgam.json"
     ],
     "tracks": [
       "tracks/heavy_blade.json",
@@ -45,7 +46,8 @@
       "tracks/galdros_ext.json",
       "tracks/spinegale.json",
       "tracks/frostald.json",
-      "tracks/venolka.json"
+      "tracks/venolka.json",
+      "tracks/borgam.json"
     ],
     "curves": [
       "curves.json",
@@ -53,7 +55,8 @@
       "curves_extra_weapons.json",
       "curves_spinegale.json",
       "curves_frostald.json",
-      "curves_venolka.json"
+      "curves_venolka.json",
+      "curves_borgam.json"
     ],
     "weapons": "weapons.json",
     "monsters": [
@@ -61,7 +64,8 @@
       "monsters/galdros.json",
       "monsters/spinegale.json",
       "monsters/frostald.json",
-      "monsters/venolka.json"
+      "monsters/venolka.json",
+      "monsters/borgam.json"
     ],
     "maps": [
       "maps/basin_training.json",
@@ -116,19 +120,22 @@
       "quests_errands.json",
       "quests_spinegale.json",
       "quests_frostald.json",
-      "quests_venolka.json"
+      "quests_venolka.json",
+      "quests_borgam.json"
     ],
     "items": [
       "items.json",
       "items_spinegale.json",
       "items_frostald.json",
-      "items_venolka.json"
+      "items_venolka.json",
+      "items_borgam.json"
     ],
     "loot": [
       "loot.json",
       "loot_spinegale.json",
       "loot_frostald.json",
-      "loot_venolka.json"
+      "loot_venolka.json",
+      "loot_borgam.json"
     ],
     "recipes": "recipes.json",
     "ranks": "ranks.json",
@@ -154,7 +161,8 @@
       "follow/galdros.json",
       "follow/spinegale.json",
       "follow/frostald.json",
-      "follow/venolka.json"
+      "follow/venolka.json",
+      "follow/borgam.json"
     ],
     "fieldGathering": "field_gathering.json",
     "regionalGathering": "regional_gathering.json"

@@ -588,6 +588,8 @@ export interface MonsterDef {
   /** フロストアルド専用の蓄冷容量。 */
   frostaldRank?: number;
   venolkaRank?: number;
+  /** ボルガム専用の級。帯電の容量と、級で増える技に使う（v0.86.0）。 */
+  borgamRank?: number;
   schemaVersion: number;
   id: string;
   name: string;

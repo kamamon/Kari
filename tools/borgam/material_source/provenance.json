@@ -1,0 +1,132 @@
+{
+  "fur_dark": {
+    "file": "fur_dark.webp",
+    "source": "retrieved approved Borgam full/head artwork; ref crop atlas",
+    "referenceRegions": [
+      0
+    ],
+    "reference_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087 / a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "a5b304be2623fa64c3b51b864a2ad70f9cdf63431b8c6a0756be20a7eb8eddca"
+  },
+  "fur_mane": {
+    "file": "fur_mane.webp",
+    "source": "retrieved approved Borgam full/head artwork; ref crop atlas",
+    "referenceRegions": [
+      2
+    ],
+    "reference_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087 / a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "c7ceaf405e79f93535665d508c5161f4d3188cdec888798d8af3e957adcffa3b"
+  },
+  "rock": {
+    "file": "rock.webp",
+    "source": "雷腕獣ボルガム_素材設計書.png",
+    "source_sha256": "182f26c6100d858240ca2b25e545eb553d43872924be31ed99af17b0540db62e",
+    "source_boxes": [
+      [
+        929,
+        357,
+        1089,
+        448
+      ],
+      [
+        894,
+        544,
+        1018,
+        637
+      ]
+    ],
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "f5ada5a0e2f5dd77128a5c31eecf86432840a116abb0c57a5cad4bf32acf3a33"
+  },
+  "crystal": {
+    "file": "crystal.webp",
+    "source": "retrieved approved Borgam full/head artwork; ref crop atlas",
+    "referenceRegions": [
+      8
+    ],
+    "reference_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087 / a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "fc71618a31c1e6d24ffe2e7f47da521c64bbd2704d085e64fae6348efc4b8c57"
+  },
+  "skin": {
+    "file": "skin.webp",
+    "source": "retrieved approved Borgam full/head artwork; ref crop atlas",
+    "referenceRegions": [
+      3,
+      4,
+      5
+    ],
+    "reference_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087 / a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "working_size": [
+      1024,
+      512
+    ],
+    "sha256": "a68f00c05f598ecaed9f5479a814f7ce4e58c5bad4b5ff8a2e126fea83be6995"
+  },
+  "arm_skin": {
+    "file": "arm_skin.webp",
+    "source": "retrieved approved Borgam full/head artwork; ref crop atlas",
+    "referenceRegions": [
+      6
+    ],
+    "reference_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087 / a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "888274ebf180945d51561e251a2b9c1b55241ec98ab2eb4b1953ca7e8c52fc64"
+  },
+  "claw": {
+    "file": "claw.webp",
+    "source": "retrieved approved Borgam full/head artwork; ref crop atlas",
+    "referenceRegions": [
+      9
+    ],
+    "reference_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087 / a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "ae83c73a66c3eb3f24301967df56126338cd8e5b9c9c11ba709862ac456f4303"
+  },
+  "ivory": {
+    "file": "ivory.webp",
+    "source": "retrieved approved Borgam full/head artwork; ref crop atlas",
+    "referenceRegions": [
+      10
+    ],
+    "reference_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087 / a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "83059c51b4ff99457b6374f2e3a4e90c4e33b290665441b894c78fd3cf3b42a6"
+  },
+  "mouth": {
+    "file": "mouth.webp",
+    "source": "retrieved approved Borgam full/head artwork; ref crop atlas",
+    "referenceRegions": [
+      11
+    ],
+    "reference_sha256": "84ed93263fa6533baaa571f14575b8dcb2e453cd7e2163b68f278ae4ea112087 / a2c124be0736616ec8055d9be8318d0ae9a63ac0a003b3d668f0a286ef6e1156",
+    "working_size": [
+      256,
+      256
+    ],
+    "sha256": "38a8ec1d8ae9a16968cb82a4ecc0b7033a0ebf6b3c621b53bb9c9048104ec8e3"
+  }
+}

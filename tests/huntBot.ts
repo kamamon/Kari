@@ -4,7 +4,7 @@
 import { ARMOR_SLOTS, type Content } from '../src/data/schemas';
 import { Btn, type InputFrame } from '../src/game/inputFrame';
 import { AMMO_UNLIMITED } from '../src/game/extraWeapons';
-import type { MonsterState } from '../src/game/monster';
+import { monsterShapes, type MonsterState } from '../src/game/monster';
 import { Simulation } from '../src/game/sim';
 import { frame } from './helpers';
 
@@ -22,6 +22,8 @@ export interface HuntLog {
   guarded: number;
   hurt: number;
   healed: number;
+  /** 被弾した時に、標的が出していた技（技の名前 → 回数。検査の読み解き用） */
+  hurtBy?: Record<string, number>;
   monsterHp: number;
   monsterMaxHp: number;
   /** 終わった時の、砲弾・弾・旋律などの状態（その系統が持つ時） */
@@ -41,6 +43,22 @@ function dangerOf(m: MonsterState): number {
 /** いまの技が終わるまでの tick（技の外は 0） */
 const restOf = (m: MonsterState): number => (m.action ? m.action.def.durationTicks - m.action.tick : 0);
 
+/** 体の円の、前の端（m）。これが長い種（ボルガム。前腕が 4m 先まである）は、中心ではなく、いちばん近い低い部位を狙う */
+const frontOf = (m: MonsterState): number => Math.max(m.def.bodyRadius, ...(m.def.collision ?? []).map((c) => c.z + c.r));
+/** いちばん近い、低い部位（下の端が 1.2m より下 = 腕・後脚）の上の点。無ければ中心 */
+function lowPart(m: MonsterState, px: number, pz: number): { x: number; z: number } {
+  let best = { x: m.pos.x, z: m.pos.z }, bd = Infinity;
+  for (const sh of monsterShapes(m)) {
+    const b = sh.b ?? sh.a;
+    if (Math.min(sh.a.y, b.y) - sh.r > 1.2) continue;
+    const ax = sh.a.x, az = sh.a.z, vx = b.x - ax, vz = b.z - az, L = vx * vx + vz * vz;
+    const t = L > 0 ? Math.max(0, Math.min(1, ((px - ax) * vx + (pz - az) * vz) / L)) : 0;
+    const x = ax + vx * t, z = az + vz * t, d = Math.hypot(px - x, pz - z) - sh.r;
+    if (d < bd) { bd = d; best = { x, z }; }
+  }
+  return best;
+}
+
 interface Bot {
   /** 押した後、次に同じボタンを押せるまでの待ち（連打で先行入力を汚さない） */
   wait: number;
@@ -53,14 +71,14 @@ interface Bot {
 const QUEST = 'quest.basin.003';
 
 /** 依頼「岩場の足音」（初級のガルドロス。訓練場の地図）を、その系統の最初の武器と防具で、終わるまで遊ぶ */
-export function hunt(content: Content, family: string, opts: { seed?: number; maxTicks?: number; armorTier?: string } = {}): HuntLog {
+export function hunt(content: Content, family: string, opts: { seed?: number; maxTicks?: number; armorTier?: string; questId?: string } = {}): HuntLog {
   const sim = new Simulation(content, {
     seed: opts.seed ?? 7,
-    mapId: 'map.basin.training',
+    mapId: content.quests.get(opts.questId ?? QUEST)!.mapId,
     weaponId: `weapon.${family}.001`,
     monsterId: null,
     monsterAttacks: true,
-    questId: QUEST,
+    questId: opts.questId ?? QUEST,
     // 防具は、段の道のいちばん上（輝殻）。bot は上手に避けられないので、最初の防具では 3 度力尽きる（武器は、最初の物のまま）
     armorIds: ARMOR_SLOTS.map((s) => `armor.${s}.${opts.armorTier ?? '005'}`),
   });
@@ -72,16 +90,22 @@ export function hunt(content: Content, family: string, opts: { seed?: number; ma
   log.monsterMaxHp = target()?.hp ?? 0;
   const max = opts.maxTicks ?? 60 * 60 * 16;
   const melee = family === 'gunlance' || family === 'hunting_horn';
-  const reach = family === 'gunlance' ? 3.3 : 2.6;
+  // 体の前が長い種は、近い低い部位（の芯）までの距離で測る。芯までなので、間合いは 1m 短く（部位の太さの分）
+  const long = (m: MonsterState): boolean => frontOf(m) > 2.5;
+  const reachOf = (m: MonsterState): number => (family === 'gunlance' ? 3.3 : 2.6) - (long(m) ? 1.0 : 0);
 
   const decide = (m: MonsterState): InputFrame => {
     if (bot.wait > 0) bot.wait--;
-    const dx = m.pos.x - p.pos.x, dz = m.pos.z - p.pos.z;
+    const at = melee && long(m) ? lowPart(m, p.pos.x, p.pos.z) : m.pos;
+    const reach = reachOf(m);
+    const dx = at.x - p.pos.x, dz = at.z - p.pos.z;
     const d = Math.hypot(dx, dz), yawTo = Math.atan2(dx, dz), off = wrap(yawTo - p.yaw);
     const toward = (k = 1): Partial<InputFrame> => ({ moveX: (dx / (d || 1)) * k, moveZ: (dz / (d || 1)) * k });
-    const away = (k = 1): Partial<InputFrame> => ({ moveX: (-dx / (d || 1)) * k, moveZ: (-dz / (d || 1)) * k });
+    // 離れる・横へ外れるのは、体の中心から（狙っている部位からではなく。体の前が長い種のため。ほかの種では同じ）
+    const cx = m.pos.x - p.pos.x, cz = m.pos.z - p.pos.z, cd = Math.hypot(cx, cz) || 1;
+    const away = (k = 1): Partial<InputFrame> => ({ moveX: (-cx / cd) * k, moveZ: (-cz / cd) * k });
     /** 横へ（突進の線から外れる向き） */
-    const side = (k = 1): Partial<InputFrame> => ({ moveX: (dz / (d || 1)) * k, moveZ: (-dx / (d || 1)) * k });
+    const side = (k = 1): Partial<InputFrame> => ({ moveX: (cz / cd) * k, moveZ: (-cx / cd) * k });
     /** 斬りかかってよい時: モンスターが技の後隙にいる（もう当たりが無く、終わるまで間がある）か、次の当たりまで遠い */
     const rest = restOf(m);
     const danger = dangerOf(m), x = p.extraWeapon;
@@ -219,7 +243,7 @@ export function hunt(content: Content, family: string, opts: { seed?: number; ma
         log.hits++;
         log.damage += e.damage;
       } else if (e.type === 'guard') log.guarded++;
-      else if (e.type === 'player_hurt') log.hurt++;
+      else if (e.type === 'player_hurt') { log.hurt++; const k = (target()?.action?.def.actionId.split('.').pop() ?? 'none') + (('hazard' in e && e.hazard) ? '*' : ''); (log.hurtBy ??= {})[k] = (log.hurtBy[k] ?? 0) + 1; }
       else if (e.type === 'action_start' && e.actionId.startsWith('player.')) {
         const k = e.actionId.split('.').pop()!;
         log.started[k] = (log.started[k] ?? 0) + 1;

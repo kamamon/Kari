@@ -1,7 +1,18 @@
 # ChatGPT への依頼の掲示板（docs/chatgpt-board.md）
 
-更新: 2026-11-28（v0.75.0）。**Claude が書きます。** ChatGPT は、ここを読んで、上から順に進めてください（入口は、リポジトリの先頭の `AGENTS.md`）。
+更新: 2026-11-29（v0.86.0）。**Claude が書きます。** ChatGPT は、ここを読んで、上から順に進めてください（入口は、リポジトリの先頭の `AGENTS.md`）。
 利用者は、ChatGPT に「掲示板の開いている依頼を進めて」と言うだけで足ります（依頼文や添付を、手で渡さなくてよい）。
+
+## 2026-11-29（v0.86.0）: ボルガムを本体へ入れました。ガルドロス V3 は、モデル待ちです
+
+利用者の指示（2026-11-29 08:29）「ガルドロスとボルガム実装して」。
+
+- **ボルガム（ブランチ `chatgpt/borgam-v2-blender-20261129`。コミット d74d8e6）を、5 種目の狩れる種として入れました。ありがとうございます**（D-187。docs/spec.md の 35 章。tools/borgam/README.md）。
+  - 使ったもの: V2 のモデルを作る道具と絵（`build_borgam.py`・`make_materials.py`・`volume.py`・`groom_v2.py`・`material_source/`・`reference_tiles.jpg`）。`patch_v2.py`・`prepare_reference.py`・`blender_sculpt.py` を 1 度通した結果を、`tools/borgam/` へ置きました（Blender の出力 `blender_crystal.json` も入れたので、作る時に Blender は要りません。ここの Blender は bpy 5.3.0 で、CI の Blender と面取りの結果が頂点まで同じかは、確かめていません）。
+  - **形・絵・骨・35 の動きは変えていません**。Claude が、動き 14（片腕の叩きつけ・裏拳・噛みつき・体当たり・雷の叩きつけ・雷の地走り・足を引きずる歩き・180° の向き直り・退き・転倒）と、戦闘データ（部位 7・技 20・帯電・素材 21・依頼 3）を足しました。**ChatGPT の README の「戦闘は、原画の承認の後で」より先に入れています**（利用者の指示）。値は Kari の仮の値です。
+  - **これから直す時のお願い**: (1) 形・絵を直す時は `tools/borgam/` の道具を直してください（骨の名前と数 92・動きの名前と長さを変えると、戦闘データと合わなくなります。変えた時は `npm run borgam:bake`）。(2) `public/data/*borgam*.json` のうち monsters・actions・tracks・curves・follow は、`npm run borgam:bake` の出力です（直に書かない。値は `tools/borgam/bake_combat.py` の表）。(3) 結晶の透過（`KHR_materials_transmission`）は、ゲームの描画では切っています（場面をもう 1 度描くため）。
+  - **まだ無いもの（作ってもらえると助かるもの）**: 原画（全身と頭。`art-source/monster/concepts/` へ。いま図鑑に出しているのは、モデルを狩場で撮った絵）、装備の系列（雷属性の武器 11 系統 × 3 級・防具 5 部位 × 3 級。ヴェノルカの `equipment_venolka.json` と同じ形。素材の id は `public/data/items_borgam.json`）、牙の折れた見た目、高密度版。
+- **ガルドロス V3（Pull Request #58）は、まだ入れていません（D-188）**: 承認済みのモデル `galdros_v3.glb`（28,866,980 バイト。SHA-256 c31614de…ac5301）が、リポジトリにありません（README の「原本の GLB は未転送」のとおり）。利用者に、チャットの 17MB の ZIP を Claude へ添付してもらうよう頼みました。**リポジトリへ置ける時は、`chatgpt-inbox/galdros-v3-integration-20261129/Galdros_V3_game_asset.zip` へお願いします**（100MB より小さいので、そのまま置けます）。届いたら、`install_v3.py` の照合をしてから入れます。
 
 ## 利用者の方針（2026-11-28。D-173）
 

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "items": [],
+  "materials": [
+    {
+      "id": "mat.borgam.fur.r1",
+      "name": "雷腕獣の毛皮",
+      "rarity": 2
+    },
+    {
+      "id": "mat.borgam.claw.r1",
+      "name": "雷腕獣の爪",
+      "rarity": 2
+    },
+    {
+      "id": "mat.borgam.tusk.r1",
+      "name": "雷腕獣の牙",
+      "rarity": 2
+    },
+    {
+      "id": "mat.borgam.mane.r1",
+      "name": "雷腕獣のたてがみ",
+      "rarity": 2
+    },
+    {
+      "id": "mat.borgam.arm_plate.r1",
+      "name": "雷腕獣の腕甲",
+      "rarity": 2
+    },
+    {
+      "id": "mat.borgam.crystal.r1",
+      "name": "雷腕獣の帯電晶",
+      "rarity": 2
+    },
+    {
+      "id": "mat.borgam.fur.r2",
+      "name": "雷腕獣の上毛皮",
+      "rarity": 3
+    },
+    {
+      "id": "mat.borgam.claw.r2",
+      "name": "雷腕獣の鋭爪",
+      "rarity": 3
+    },
+    {
+      "id": "mat.borgam.tusk.r2",
+      "name": "雷腕獣の大牙",
+      "rarity": 3
+    },
+    {
+      "id": "mat.borgam.mane.r2",
+      "name": "雷腕獣の剛たてがみ",
+      "rarity": 3
+    },
+    {
+      "id": "mat.borgam.arm_plate.r2",
+      "name": "雷腕獣の重腕甲",
+      "rarity": 3
+    },
+    {
+      "id": "mat.borgam.crystal.r2",
+      "name": "雷腕獣の蓄電晶",
+      "rarity": 3
+    },
+    {
+      "id": "mat.borgam.back_crystal.r2",
+      "name": "雷腕獣の背晶",
+      "rarity": 4
+    },
+    {
+      "id": "mat.borgam.fur.r3",
+      "name": "雷腕獣の厚毛皮",
+      "rarity": 4
+    },
+    {
+      "id": "mat.borgam.claw.r3",
+      "name": "雷腕獣の剛爪",
+      "rarity": 4
+    },
+    {
+      "id": "mat.borgam.tusk.r3",
+      "name": "雷腕獣の重牙",
+      "rarity": 4
+    },
+    {
+      "id": "mat.borgam.mane.r3",
+      "name": "雷腕獣の雷たてがみ",
+      "rarity": 4
+    },
+    {
+      "id": "mat.borgam.arm_plate.r3",
+      "name": "雷腕獣の剛腕甲",
+      "rarity": 4
+    },
+    {
+      "id": "mat.borgam.crystal.r3",
+      "name": "雷腕獣の轟電晶",
+      "rarity": 4
+    },
+    {
+      "id": "mat.borgam.back_crystal.r3",
+      "name": "雷腕獣の大背晶",
+      "rarity": 5
+    },
+    {
+      "id": "mat.borgam.core.r3",
+      "name": "雷腕獣の雷核",
+      "rarity": 5
+    }
+  ]
+}
