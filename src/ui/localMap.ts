@@ -1,5 +1,5 @@
 // 居るエリアの地図（v0.42.0。#19 の F04。docs/spec.md の 32.7）。
-// エリアの外周・岩・段・出口（行き先の番号）・自分の位置と向き・見えている標的を、上から見た向きで描く。
+// エリアの外周・岩・段・深い水場（v0.93.0）・出口（行き先の番号）・自分の位置と向き・見えている標的を、上から見た向きで描く。
 // 向き: 北（+Z）が上。上から見ているので、+X は左（前を上にした時、地図の右 = 画面の右。入力の「右 = (-cos, sin)」と同じ）。
 // データと simulation の状態を読むだけで、値を書き戻さない。
 
@@ -76,6 +76,11 @@ export class LocalMap {
       svg('rect', this.layer, { class: 'plat', x: x0.toFixed(1), y: y0.toFixed(1), width: (x1 - x0).toFixed(1), height: (y1 - y0).toFixed(1) });
     }
     const s = Math.abs(f.toMap(1, 0)[0] - f.toMap(0, 0)[0]);
+    // 深い水場（歩いては入れない円。docs/spec.md の 37.3）
+    for (const p of area.pools ?? []) {
+      const [x, y] = f.toMap(p.x, p.z);
+      svg('circle', this.layer, { class: 'pool', cx: x.toFixed(1), cy: y.toFixed(1), r: Math.max(1.5, p.r * s).toFixed(1) });
+    }
     for (const r of area.rocks) {
       const [x, y] = f.toMap(r.x, r.z);
       svg('circle', this.layer, { class: 'rock', cx: x.toFixed(1), cy: y.toFixed(1), r: Math.max(1.2, r.r * s).toFixed(1) });

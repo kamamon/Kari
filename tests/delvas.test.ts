@@ -396,4 +396,16 @@ describe('狩りの通し: 初級のデルヴァス（体力 2350）', () => {
     // 無傷では終わらない（近接は、何度も噛まれる）
     expect(hurt).toBeGreaterThan(30);
   }, 240000);
+
+  // v0.93.0: 銃槍の狩人は、突きの高さ（1.14m の細い線）が掛かる所を狙う（tests/huntBot.ts の lanceSpot・lanceReaches）。
+  // v0.92.0 までは、いちばん近い低い部位（足先・尾の先・伏せた頭）を突いて、7 割が上を通り過ぎていた（乱数の種 12 のうち、狩り切れたのは 4〜5）
+  it('銃槍は、乱数の種を変えても（1・2・3）、力尽きずに狩り切る。出した技の 6 割より多くが当たる', () => {
+    for (const seed of [1, 2, 3]) {
+      const l = hunt(c, 'gunlance', { questId: q(1), seed });
+      expect([l.phase, l.reason, l.faints], String(seed)).toEqual(['success', 'slay', 0]);
+      expect(l.ticks, String(seed)).toBeLessThan(60000);
+      const tried = ['thrust', 'thrust2', 'thrust3', 'shell', 'uppercut', 'shell_up', 'wyvern_fire'].reduce((n, k) => n + (l.started[k] ?? 0), 0);
+      expect(l.hits / tried, String(seed)).toBeGreaterThan(0.6);
+    }
+  }, 240000);
 });

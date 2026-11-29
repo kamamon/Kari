@@ -1,6 +1,9 @@
 """銅苔段丘（public/data/fields/copperterrace.json と、1 つの狩場の地図 maps/copperterrace_survey.json）へ、アルヴォーダの狩りに要るものを書く（Claude。v0.89.0）。
 
   ・エリア 3（銅筋の床）の深い水場 pools（位置と大きさは、ChatGPT の Pull Request #60 の案: 中心 (906, −21)・半径 11m・岸 (906, −7)）
+  ・v0.93.0（Claude）: 巡るほかのエリアのうち、エリア 2（湧水の段）とエリア 7（冷泉の縁）にも水場（半径 10m）。
+    位置は、外周・岩・出口・着く所・採取点・エリアの中心（道しるべ）と、出口から中心への道から離れた所を探して決めた。
+    エリア 4（丸い苔棚）には置かない（水場の無い所では給水できない = 地上の技だけで戦う所を残す）
   ・大型の巡り方 routes（エリア 3 から、3 → 2 → 4 → 7。巣は 9）
   ・大型が通る出口の印 large と、着く所 arriveLarge（出口から 18m 中へ。外周・岩・水場から離す）
 
@@ -14,6 +17,13 @@ ROOT = Path(__file__).parent.parent.parent
 FIELD = ROOT / 'public/data/fields/copperterrace.json'
 MAP = ROOT / 'public/data/maps/copperterrace_survey.json'
 POOL = dict(id='pool.copperterrace.a3', x=906, z=-21, r=11, shore=dict(x=906, z=-7, yaw=round(math.pi, 4)))
+POOLS = {
+    'a3': POOL,
+    # 岸は、どれも縁から 3m 外（潜る動きの、体が沈み切っている間に、水場の円の中に居る遠さ）
+    'a2': dict(id='pool.copperterrace.a2', x=632, z=4, r=10, shore=dict(x=620.1, z=-1.24, yaw=1.156)),
+    # エリア 7 の岸は、水場の南東（採取点の草 2 つから 9m 以上。真南は、草の採取点まで 4m で、岸に立つ体と重なる）
+    'a7': dict(id='pool.copperterrace.a7', x=897, z=323, r=10, shore=dict(x=907.65, z=315.54, yaw=-0.9598)),
+}
 ROUTE = dict(start='a3', roam=['a3', 'a2', 'a4', 'a7'], nest='a9')
 ARRIVE_IN, EDGE, ROCK_GAP, POOL_GAP = 18.0, 8.0, 4.5, 6.0
 C = dict(ensure_ascii=False, separators=(',', ':'))
@@ -54,7 +64,9 @@ for a in base['areas']:
         e.pop('large', None); e.pop('arriveLarge', None)
 base['routes'] = {k: v for k, v in base['routes'].items() if k != 'monster.alvoda'}
 areas = {a['id']: a for a in f['areas']}
-areas['a3']['pools'] = [POOL]
+for aid, pool in POOLS.items():
+    areas[aid].pop('pools', None)
+    areas[aid]['pools'] = [pool]
 f['routes'] = {**f['routes'], 'monster.alvoda': ROUTE}
 for a in f['areas']:
     for e in a['exits']:
@@ -83,10 +95,9 @@ for a in f['areas']:
             ok = (cx, cz)
         e['large'] = True
         e['arriveLarge'] = dict(x=round(ok[0], 3), z=round(ok[1], 3), yaw=e['arrive']['yaw'])
-# 鍵の並び: pools は rocks の前でも後でもよいが、毎回同じ所（platforms の後）へ
-a3 = areas['a3']
-pools = a3.pop('pools')
-a3['pools'] = pools
+# 鍵の並び: pools は、毎回同じ所（エリアの最後）へ
+for aid in POOLS:
+    areas[aid]['pools'] = areas[aid].pop('pools')
 assert dump_field(base) == dump_field(json.loads(dump_field(base)))
 FIELD.write_text(dump_field(f))
 
@@ -94,4 +105,4 @@ m = json.loads(MAP.read_text())
 m['pools'] = [POOL]
 MAP.write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n')
 n = sum(1 for a in f['areas'] for e in a['exits'] if e.get('large'))
-print('copperterrace: pool', POOL['id'], 'route', ROUTE, 'large exits', n)
+print('copperterrace: pools', [p['id'] for p in POOLS.values()], 'route', ROUTE, 'large exits', n)

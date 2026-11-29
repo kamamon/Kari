@@ -5,7 +5,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { ActionDef, Content } from '../src/data/schemas';
 import { newRun } from '../src/game/action';
 import type { SimEvent } from '../src/game/events';
-import { alvodaCan, applyDamageToMonster, applyStatusDamage, AV_DIVE, divePosition, monsterBlockers, monsterHidden, monsterShapes, monsterSubmerged, poolOf, stepMonster, type MonsterState } from '../src/game/monster';
+import { alvodaCan, applyDamageToMonster, applyStatusDamage, AV_DIVE, divePosition, monsterBlockers, monsterHidden, monsterShapes, monsterSubmerged, poolOf, seekTicks, stepMonster, type MonsterState } from '../src/game/monster';
+import { headingTo } from '../src/game/roam';
 import { Simulation } from '../src/game/sim';
 import { craft, craftRankOpen, newSave, questUnlocked, type SaveDoc } from '../src/save/profile';
 import { gearRarity, itemInfo } from '../src/data/itemInfo';
@@ -50,7 +51,7 @@ describe('瀑鰭獣アルヴォーダ', () => {
       const m = sim.monsters[0]!;
       expect(m.hp).toBe([2450, 5100, 8700][r - 1]);
       expect(m.def.moveSpeed).toBe([2.9, 3.1, 3.3][r - 1]);
-      expect(m.alvoda).toEqual({ charge: 100, capacity: 100, retry: 0, seek: 0 });
+      expect(m.alvoda).toEqual({ charge: 100, capacity: 100, retry: 0, seek: 0, limit: 0 });
       expect(sim.monsterArea(m)?.id).toBe('a3');
     }
     expect(c.fields.get('field.copperterrace')!.routes['monster.alvoda']).toEqual({ start: 'a3', roam: ['a3', 'a2', 'a4', 'a7'], nest: 'a9' });
@@ -166,7 +167,8 @@ describe('深い水場と、潜って給水する技（docs/spec.md の 37.3）'
     const pool = { id: 'pool.copperterrace.a3', x: 906, z: -21, r: 11, shore: { x: 906, z: -7, yaw: 3.1416 } };
     expect(a3.pools).toEqual([pool]);
     expect(c.maps.get('map.copperterrace.survey')!.pools).toEqual([pool]);
-    expect(f.areas.filter((a) => a.pools?.length).map((a) => a.id)).toEqual(['a3']);
+    // v0.93.0: 巡るエリアのうち、エリア 2・7 にも水場（半径 10m）。エリア 4 には無い
+    expect(f.areas.filter((a) => a.pools?.length).map((a) => [a.id, a.pools!.map((p) => `${p.id}:${p.r}`).join()])).toEqual([['a2', 'pool.copperterrace.a2:10'], ['a3', 'pool.copperterrace.a3:11'], ['a7', 'pool.copperterrace.a7:10']]);
     const broken = (fn: (p: typeof pool) => void): string => {
       const g = JSON.parse(JSON.stringify(f)) as typeof f;
       fn(g.areas.find((a) => a.id === 'a3')!.pools![0]!);
@@ -229,24 +231,145 @@ describe('深い水場と、潜って給水する技（docs/spec.md の 37.3）'
     for (let i = 0; i < 300; i++) { s.step(frame()); expect(nowOf(m)?.actionId, String(i)).not.toBe(DIVE); }
   });
 
-  it('岸へ着けない時（6 秒）は、あきらめて地上の技で戦う。水場の無いエリアでは、給水に行かない', () => {
+  it('岸へ着けない時は、歩き出した時に決めた長さ（6 秒 + 岸までの遠さを歩く分）であきらめて、地上の技で戦う。水場の無いエリアでは、給水に行かない', () => {
     const { s, m } = arena({ attacks: true });
     m.alvoda!.charge = 10;
     // 歩けなくする
     const move = s.world.move.bind(s.world);
     (s.world as { move: typeof s.world.move }).move = (pos, r, dx, dz, others) => { if (pos === m.pos) return; move(pos, r, dx, dz, others); };
+    const pool0 = poolOf(m, s)!, limit = seekTicks(pool0, Math.hypot(pool0.shore.x - m.pos.x, pool0.shore.z - m.pos.z));
+    expect(limit).toBeGreaterThan(AV_DIVE.seekLimit + 100);
+    expect(limit).toBeLessThan(900);
     const seen = new Set<string>();
-    for (let i = 0; i < 900; i++) { s.step(frame()); const a = nowOf(m); if (a) seen.add(a.actionId); s.player.hp = 100; }
+    let gaveUp = -1, atGiveUp: number[] = [];
+    for (let i = 0; i < 1100; i++) {
+      s.step(frame()); const a = nowOf(m); if (a) seen.add(a.actionId); s.player.hp = 100;
+      if (gaveUp < 0 && m.alvoda!.retry > 0) { gaveUp = i; atGiveUp = [m.alvoda!.seek, m.alvoda!.limit, m.alvoda!.retry]; }
+    }
     expect(seen.has(DIVE)).toBe(false);
-    expect(m.alvoda!.retry).toBeGreaterThan(0);
+    // あきらめるのは、決めた長さを歩こうとした後（技を出している tick は数えない）。あきらめたら、10 秒は向かわない
+    expect(gaveUp).toBeGreaterThanOrEqual(limit);
+    expect(gaveUp).toBeLessThan(limit + 60);
+    expect(atGiveUp).toEqual([0, 0, AV_DIVE.retryBlocked]);
     // あきらめた後は、ほかの技を出している（水の要らない技か、向き直り）
     expect(seen.size).toBeGreaterThan(0);
     for (const id of seen) expect(alvodaCan({ ...m, alvoda: { ...m.alvoda!, charge: 10 } } as MonsterState, id) || id.includes('turn') || id.includes('pivot'), id).toBe(true);
-    // 水場の無いエリア（エリア 2）
+    // 水場の無いエリア（エリア 4。v0.92.0 までは、エリア 2 と 7 にも無かった）
     const f = new Simulation(c, baseOptions({ questId: q(1), field: true })), fm = f.monsters[0]!;
-    const a2 = c.fields.get('field.copperterrace')!.areas.find((a) => a.id === 'a2')!;
-    fm.pos = { x: a2.center!.x, y: 0, z: a2.center!.z }; fm.prevPos = { ...fm.pos };
+    const a4 = c.fields.get('field.copperterrace')!.areas.find((a) => a.id === 'a4')!;
+    fm.pos = { x: a4.center!.x, y: 0, z: a4.center!.z }; fm.prevPos = { ...fm.pos };
     expect(poolOf(fm, f)).toBeNull();
+    fm.aware = true; fm.aiEnabled = true; fm.cooldown = 0; fm.pendingRoar = false; fm.action = null;
+    fm.roam!.areaId = 'a4'; fm.roam!.state = 'stay'; fm.roam!.ticks = 99999;
+    f.player.pos = { x: a4.center!.x + 8, y: 0, z: a4.center!.z }; f.player.prevPos = { ...f.player.pos };
+    fm.alvoda!.charge = 10;
+    for (let i = 0; i < 600; i++) { f.step(frame()); expect(nowOf(fm)?.actionId, String(i)).not.toBe(DIVE); expect(fm.alvoda!.seek).toBe(0); f.player.hp = 100; }
+  });
+
+  it('水場は、エリアの中心（道しるべ）・出口から中心への道・ほかのエリアから着く所・採取点から離れている（エリア 2・3・7）。岸は、採取点から 5m 以上', () => {
+    const f = c.fields.get('field.copperterrace')!, R = c.monsters.get('monster.alvoda')!.bodyRadius;
+    const seg = (px: number, pz: number, ax: number, az: number, bx: number, bz: number): number => {
+      const dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz, u = L ? Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / L)) : 0;
+      return Math.hypot(px - (ax + dx * u), pz - (az + dz * u));
+    };
+    const nodes = c.regionalGathering!.get('field.copperterrace')!.nodes;
+    for (const area of f.areas.filter((a) => a.pools?.length)) {
+      const p = area.pools![0]!, ctr = area.center!;
+      expect(Math.hypot(ctr.x - p.x, ctr.z - p.z), area.id).toBeGreaterThan(p.r + 8);
+      // 出口から中心への道（大型が、エリアを移る時に通る）は、水場の縁から、体の半径 + 4m より遠い
+      for (const e of area.exits) expect(seg(p.x, p.z, e.x, e.z, ctr.x, ctr.z), `${area.id} ${e.to}`).toBeGreaterThan(p.r + R + 4);
+      // ほかのエリアから着く所（狩人・大型）も、水場の外
+      for (const other of f.areas) for (const e of other.exits) if (e.to === area.id) for (const a of [e.arrive, e.arriveLarge]) if (a) expect(Math.hypot(a.x - p.x, a.z - p.z), `${other.id} → ${area.id}`).toBeGreaterThan(p.r + R + 4);
+      const here = nodes.filter((n) => n.areaId === area.id);
+      expect(here.length, area.id).toBeGreaterThan(0);
+      for (const n of here) {
+        expect(Math.hypot(n.x - p.x, n.z - p.z), n.id).toBeGreaterThan(p.r + 3.5);
+        expect(Math.hypot(n.x - p.shore.x, n.z - p.shore.z), n.id).toBeGreaterThan(5);
+      }
+      // 岸は水場を向く。潜っている間（体が沈み切っている 66〜290 tick）は、水場の円の中
+      expect(Math.cos(p.shore.yaw - Math.atan2(p.x - p.shore.x, p.z - p.shore.z)), area.id).toBeGreaterThan(0.9999);
+      for (let t = 66; t <= 290; t += 7) { const d = divePosition(p, t); expect(Math.hypot(d.x - p.x, d.z - p.z), `${area.id} ${t}`).toBeLessThan(p.r - 1); }
+    }
+  });
+
+  it('フィールドのエリア 2・3・7 の、どこに居ても、水が少なくなると、そのエリアの岸へ歩いて潜り、水が満ちる（歩いてよい長さは、岸までの遠さで決まる = 広いエリアの端からでも着く）', () => {
+    const f = c.fields.get('field.copperterrace')!;
+    const far: Record<string, number> = {};
+    for (const id of ['a2', 'a3', 'a7']) {
+      const def = f.areas.find((a) => a.id === id)!, pool = def.pools![0]!;
+      const probe = new Simulation(c, baseOptions({ questId: q(1), field: true }));
+      const geo = probe.world.areaAt(def.center!.x, def.center!.z), level = probe.world.groundHeight(pool.shore.x, pool.shore.z);
+      const ok = (x: number, z: number): boolean => probe.world.inArea(geo, x, z, 4) && Math.hypot(x - pool.x, z - pool.z) > pool.r + 3 && def.rocks.every((r) => Math.hypot(x - r.x, z - r.z) > r.r + 3) && Math.abs(probe.world.groundHeight(x, z) - level) < 0.01;
+      // 始める所: エリアの中心・ほかのエリアから着く所（大型）・11m おきの格子
+      const starts: { x: number; z: number }[] = [def.center!];
+      for (const other of f.areas) for (const e of other.exits) if (e.to === id) starts.push(e.arriveLarge ?? e.arrive);
+      for (let x = def.bounds.minX; x <= def.bounds.maxX; x += 11) for (let z = def.bounds.minZ; z <= def.bounds.maxZ; z += 11) if (ok(x, z)) starts.push({ x, z });
+      expect(starts.length, id).toBeGreaterThan(20);
+      far[id] = 0;
+      for (const p of starts) {
+        const s = new Simulation(c, baseOptions({ questId: q(1), field: true })), m = s.monsters[0]!;
+        m.pos = { x: p.x, y: s.world.groundHeight(p.x, p.z), z: p.z }; m.prevPos = { ...m.pos };
+        m.aware = true; m.aiEnabled = true; m.cooldown = 0; m.pendingRoar = false; m.action = null;
+        m.roam!.areaId = id; m.roam!.state = 'stay'; m.roam!.ticks = 99999;
+        // 狩人は、同じエリアの、岸と反対の側（大型の 7m 先。エリアの外になるなら、中心の側）
+        const dist = Math.hypot(pool.shore.x - p.x, pool.shore.z - p.z) || 1;
+        let hx = p.x - ((pool.shore.x - p.x) / dist) * 7, hz = p.z - ((pool.shore.z - p.z) / dist) * 7;
+        if (!ok(hx, hz)) { const d = Math.hypot(def.center!.x - p.x, def.center!.z - p.z) || 1; hx = p.x + ((def.center!.x - p.x) / d) * Math.min(7, d); hz = p.z + ((def.center!.z - p.z) / d) * Math.min(7, d); }
+        s.player.pos = { x: hx, y: 0, z: hz }; s.player.prevPos = { ...s.player.pos };
+        m.alvoda!.charge = 10;
+        const label = `${id} (${Math.round(p.x)}, ${Math.round(p.z)}) ${Math.round(dist)}m`, limit = seekTicks(pool, dist);
+        far[id] = Math.max(far[id]!, dist);
+        let n = 0;
+        while (nowOf(m)?.actionId !== DIVE && n <= limit) { s.step(frame()); n++; s.player.hp = 100; }
+        expect(nowOf(m)?.actionId, label).toBe(DIVE);
+        expect([m.pos.x, m.pos.z], label).toEqual([pool.shore.x, pool.shore.z]);
+        expect(poolOf(m, s)?.id, label).toBe(pool.id);
+        // 岸で構えて、水場の中へ入り、同じ岸へ上がる
+        let inside = 0;
+        while (nowOf(m)?.actionId === DIVE) { if (monsterSubmerged(m) && Math.hypot(m.pos.x - pool.x, m.pos.z - pool.z) < pool.r) inside++; s.step(frame()); }
+        expect(inside, label).toBeGreaterThan(200);
+        expect([m.alvoda!.charge, m.pos.x, m.pos.z], label).toEqual([100, pool.shore.x, pool.shore.z]);
+      }
+    }
+    // v0.92.0 までの 6 秒（28.8m）では着けない遠さから、始めている
+    for (const id of ['a2', 'a3', 'a7']) expect(far[id], id).toBeGreaterThan(40);
+    expect(seekTicks(f.areas.find((a) => a.id === 'a3')!.pools![0]!, 0)).toBe(360 + 138);
+    expect(seekTicks(f.areas.find((a) => a.id === 'a2')!.pools![0]!, 60)).toBe(360 + 875);
+  }, 120000);
+
+  it('巡っている時（出口へ向かう・ぶらつく）の向きは、水場を、大きな岩と同じに、脇へ回る（エリアの中の側）', () => {
+    const f = c.fields.get('field.copperterrace')!;
+    for (const id of ['a2', 'a3', 'a7']) {
+      const def = f.areas.find((a) => a.id === id)!, pool = def.pools![0]!;
+      const s = new Simulation(c, baseOptions({ questId: q(1), field: true })), m = s.monsters[0]!, R = m.def.bodyRadius;
+      const geo = s.world.areaAt(def.center!.x, def.center!.z);
+      // 水場をはさんだ 2 点（縁から 6m 外。どちらもエリアの中になる向きを選ぶ）
+      let pair: number[] | null = null;
+      for (let deg = 0; deg < 180 && !pair; deg += 15) {
+        const ux = Math.sin((deg * Math.PI) / 180), uz = Math.cos((deg * Math.PI) / 180), L = pool.r + 6;
+        const a = [pool.x - ux * L, pool.z - uz * L, pool.x + ux * L, pool.z + uz * L];
+        if (s.world.inArea(geo, a[0]!, a[1]!, R + 1) && s.world.inArea(geo, a[2]!, a[3]!, R + 1) && def.rocks.every((r) => Math.hypot(a[0]! - r.x, a[1]! - r.z) > r.r + R + 1 && Math.hypot(a[2]! - r.x, a[3]! - r.z) > r.r + R + 1)) pair = a;
+      }
+      expect(pair, id).not.toBeNull();
+      const [ax, az, bx, bz] = pair as [number, number, number, number];
+      m.pos = { x: ax, y: 0, z: az }; m.prevPos = { ...m.pos };
+      m.roam!.areaId = id;
+      // まっすぐ（水場の真ん中を通る向き）ではなく、脇を目指す
+      const straight = Math.atan2(bx - ax, bz - az), want = headingTo(m, bx, bz, s);
+      expect(Math.abs(Math.atan2(Math.sin(want - straight), Math.cos(want - straight))), id).toBeGreaterThan(0.5);
+      // その向きへ歩き続けると、水場に触れずに（縁から、体の半径より近づかない）、向こう側へ着く。道のりは、まっすぐの 2 倍より短い
+      let near = Infinity, n = 0;
+      const step = 4.8 / 60;
+      while (Math.hypot(bx - m.pos.x, bz - m.pos.z) > 1.5 && n < 3000) {
+        const yaw = headingTo(m, bx, bz, s);
+        s.world.move(m.pos, R, Math.sin(yaw) * step, Math.cos(yaw) * step);
+        near = Math.min(near, Math.hypot(m.pos.x - pool.x, m.pos.z - pool.z) - pool.r);
+        n++;
+      }
+      expect(Math.hypot(bx - m.pos.x, bz - m.pos.z), id).toBeLessThanOrEqual(1.5);
+      expect(near, id).toBeGreaterThan(R);
+      expect(n * step, id).toBeLessThan(Math.hypot(bx - ax, bz - az) * 2);
+    }
   });
 
   it('潜っている間は、罠を踏まない・鎮静玉が当たらない。岸に居る時は、どちらも効く', () => {
@@ -436,5 +559,17 @@ describe('狩りの通し: 初級のアルヴォーダ（体力 2450）', () => 
       hurt += l.hurt;
     }
     expect(hurt).toBeGreaterThan(30);
+  }, 240000);
+
+  // v0.93.0: 銃槍の狩人は、突きの高さ（1.14m の細い線）が掛かる所を狙う（tests/huntBot.ts の lanceSpot・lanceReaches）。
+  // v0.92.0 までは、いちばん近い低い部位（足先・尾の先・伏せた頭）を突いて、7 割が上を通り過ぎていた（乱数の種 12 のうち、狩り切れたのは 4〜5）
+  it('銃槍は、乱数の種を変えても（1・2・3）、力尽きずに狩り切る。出した技の 6 割より多くが当たる', () => {
+    for (const seed of [1, 2, 3]) {
+      const l = hunt(c, 'gunlance', { questId: q(1), seed });
+      expect([l.phase, l.reason, l.faints], String(seed)).toEqual(['success', 'slay', 0]);
+      expect(l.ticks, String(seed)).toBeLessThan(60000);
+      const tried = ['thrust', 'thrust2', 'thrust3', 'shell', 'uppercut', 'shell_up', 'wyvern_fire'].reduce((n, k) => n + (l.started[k] ?? 0), 0);
+      expect(l.hits / tried, String(seed)).toBeGreaterThan(0.6);
+    }
   }, 240000);
 });

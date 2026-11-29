@@ -10,7 +10,7 @@ import { activeControl, ailmentRules, clearAilments, freshAilments, stepAilments
 import { shapeToWorld, type WorldShape } from './combat';
 import { stepHerdMember, type HerdMember } from './herd';
 import type { PlayerState, SimCtx } from './player';
-import { stepRoam, wakeMonster, type RoamState } from './roam';
+import { headingTo, stepRoam, wakeMonster, type RoamState } from './roam';
 import { sampleCurve } from './tracks';
 
 export type StaggerKind = 'break' | 'flinch' | 'topple' | 'sever';
@@ -30,8 +30,11 @@ export interface MonsterState {
   venolka?: { charge:number; capacity:number; rank:number };
   /** ボルガムの帯電（v0.86.0。雷の技で減り、少なくなると溜め直す。背の結晶を壊すと上限が下がる）。 */
   borgam?: { charge:number; capacity:number; rank:number };
-  /** アルヴォーダの貯水（v0.89.0。docs/spec.md の 37 章）。charge = いまの水、retry = 次に潜れるまでの tick、seek = 岸へ向かっている tick */
-  alvoda?: { charge: number; capacity: number; retry: number; seek: number };
+  /**
+   * アルヴォーダの貯水（v0.89.0。docs/spec.md の 37 章）。charge = いまの水、retry = 次に潜れるまでの tick、seek = 岸へ向かっている tick、
+   * limit = いまの給水で、岸へ向かってよい tick（v0.93.0。歩き出した時の岸までの遠さで決める。向かっていない間は 0）
+   */
+  alvoda?: { charge: number; capacity: number; retry: number; seek: number; limit: number };
   /** フィールドでの移動と休息（フィールドでなければ null） */
   roam: RoamState | null;
   /** 巣で眠っている（攻撃されると起きる） */
@@ -113,7 +116,7 @@ export function createMonster(def: MonsterDef, spawn: { x: number; z: number; ya
     ...(def.id === 'monster.frostald' ? { frostald: frostaldState(def.frostaldRank ?? 1) } : {}),
     ...(def.id === 'monster.venolka' ? { venolka: venolkaState(def.venolkaRank ?? 1) } : {}),
     ...(def.id === 'monster.borgam' ? { borgam: borgamState(def.borgamRank ?? 1) } : {}),
-    ...(def.id === 'monster.alvoda' ? { alvoda: { charge: AV_FULL, capacity: AV_FULL, retry: 0, seek: 0 } } : {}),
+    ...(def.id === 'monster.alvoda' ? { alvoda: { charge: AV_FULL, capacity: AV_FULL, retry: 0, seek: 0, limit: 0 } } : {}),
     ...(def.id === 'monster.spinegale' ? { spinegale: spinegaleState(def.spinegaleRank ?? 1) } : {}),
     pos,
     prevPos: { ...pos },
@@ -372,9 +375,17 @@ const AV_LOW = 25;
 /**
  * 潜って給水する技（dive_refill。420 tick）の区切り: 岸で構える [0, enter)・水の中 [enter, shore)（深い所を回るのは [deep, rise)）・
  * 岸へ上がった後の隙 [shore, 420)。水の中に居る区間は、技データの burrow（= 当たらない・押し合わない。monsterSubmerged）と同じ。
- * retry = 上がってから次に潜れるまで、seekLimit = 岸へ向かってよい長さ（届かなければ retryBlocked の間あきらめる）
+ * retry = 上がってから次に潜れるまで、seekLimit = 岸へ向かってよい長さの余裕（向き直りと、水場を回る分。歩く分は、岸までの遠さから足す = seekTicks）。
+ * 届かなければ retryBlocked の間あきらめる
  */
 export const AV_DIVE = { enter: 30, deep: 120, rise: 246, shore: 318, retry: 1200, seekLimit: 360, retryBlocked: 600 } as const;
+/** 岸へ歩く速さ（m/tick） */
+const AV_WALK = 4.8 / 60;
+/**
+ * 岸まで dist（m）の所から歩き出す時に、向かってよい長さ（tick。v0.93.0）: 歩く分（岸までの遠さ + 水場の半径 = 回り込む分）と、seekLimit の余裕。
+ * v0.92.0 までは、どこからでも seekLimit（6 秒 = 28.8m）だったので、広いエリアの遠い所からは、着く前にあきらめていた
+ */
+export const seekTicks = (pool: PoolDef, dist: number): number => AV_DIVE.seekLimit + Math.ceil((dist + pool.r) / AV_WALK);
 const avCost = (id: string): number => AV_COST[id.slice(AV_PREFIX.length)] ?? 0;
 /** いま居るエリアの深い水場（無ければ null）。潜っている間も、同じエリアの中 */
 export function poolOf(m: MonsterState, ctx: SimCtx): PoolDef | null {
@@ -411,34 +422,24 @@ export function divePosition(pool: PoolDef, t: number): { x: number; z: number; 
   if (t < D.shore) { const u = ease01((t - D.rise) / (D.shore - D.rise)); return { x: pool.x + (s.x - pool.x) * u, z: pool.z + (s.z - pool.z) * u, yaw: yawOut }; }
   return { x: s.x, z: s.z, yaw: yawOut };
 }
-/** 岸へ歩く時の目当て: まっすぐ行くと水場を横切る時は、水場の横の点を回る */
-function shoreTarget(pool: PoolDef, x: number, z: number, r: number): { x: number; z: number } {
-  const s = pool.shore, dx = s.x - x, dz = s.z - z, L = dx * dx + dz * dz;
-  const u = L ? Math.max(0, Math.min(1, ((pool.x - x) * dx + (pool.z - z) * dz) / L)) : 0;
-  if (Math.hypot(x + dx * u - pool.x, z + dz * u - pool.z) > pool.r + r + 0.3) return { x: s.x, z: s.z };
-  // 水場の真ん中から見て、岸の右手か左手（自分の居る側）へ出る
-  const d = Math.hypot(pool.x - s.x, pool.z - s.z) || 1, ix = (pool.x - s.x) / d, iz = (pool.z - s.z) / d;
-  const side = (x - pool.x) * iz - (z - pool.z) * ix >= 0 ? 1 : -1, out = pool.r + r + 2.1;
-  // 水場の向こう側に居る時は、まず真横へ。手前側なら、岸の高さの真横へ
-  const far = (x - pool.x) * ix + (z - pool.z) * iz > 2;
-  const cx = far ? pool.x : s.x, cz = far ? pool.z : s.z;
-  return { x: cx + iz * side * out * (far ? 1 : 0.9), z: cz - ix * side * out * (far ? 1 : 0.9) };
-}
 /**
  * 水が少ない時に、同じエリアの水場の岸へ歩き、着いたら潜る。歩いている間は true（ほかの技を選ばない）。
- * seekLimit の間に着けなければ、retryBlocked の間あきらめて、地上の技で戦う（給水へ行こうとし続けて、動けなくならない）
+ * 向きは、巡る時と同じ headingTo（v0.93.0）: 途中の岩・上がれない段は脇を回り、水場をはさんだ向こう側からは、水場の円の接線の向きへ回り込む。
+ * v0.92.0 までは、水場の回り方だけを自分で決めて、まっすぐ歩いていた（途中の岩に当たると、回り方が入れ替わり続けて、着けない所があった）。
+ * 歩き出した時に決めた長さ（seekTicks。岸までの遠さで決まる）の間に着けなければ、retryBlocked の間あきらめて、地上の技で戦う
+ * （給水へ行こうとし続けて、動けなくならない）
  */
 function seekWater(m: MonsterState, ctx: SimCtx): boolean {
   const av = m.alvoda!;
   const pool = av.charge < AV_LOW && av.retry === 0 ? poolOf(m, ctx) : null;
-  if (!pool) { av.seek = 0; return false; }
-  if (++av.seek > AV_DIVE.seekLimit) { av.seek = 0; av.retry = AV_DIVE.retryBlocked; return false; }
+  if (!pool) { av.seek = 0; av.limit = 0; return false; }
   const s = pool.shore, dist = Math.hypot(s.x - m.pos.x, s.z - m.pos.z);
+  if (av.seek === 0) av.limit = seekTicks(pool, dist);
+  if (++av.seek > av.limit) { av.seek = 0; av.limit = 0; av.retry = AV_DIVE.retryBlocked; return false; }
   if (dist > 0.18) {
-    const q = shoreTarget(pool, m.pos.x, m.pos.z, m.def.bodyRadius);
-    const heading = yawOf(q.x - m.pos.x, q.z - m.pos.z);
+    const heading = headingTo(m, s.x, s.z, ctx);
     m.yaw = turnToward(m.yaw, heading, (110 * DEG) / 60);
-    const f = forwardOf(m.yaw), d = Math.min(Math.hypot(q.x - m.pos.x, q.z - m.pos.z), 4.8 / 60);
+    const f = forwardOf(m.yaw), d = Math.min(dist, AV_WALK);
     if (Math.abs(angleDiff(m.yaw, heading)) < 65 * DEG) ctx.world.move(m.pos, m.def.bodyRadius, f.x * d, f.z * d);
     return true;
   }
@@ -446,6 +447,7 @@ function seekWater(m: MonsterState, ctx: SimCtx): boolean {
   if (Math.abs(angleDiff(m.yaw, s.yaw)) > 0.05) return true;
   m.pos.x = s.x; m.pos.z = s.z; m.pos.y = ctx.world.groundHeight(s.x, s.z); m.yaw = s.yaw;
   av.seek = 0;
+  av.limit = 0;
   av.retry = AV_DIVE.retry;
   begin(m, AV_PREFIX + 'dive_refill', ctx);
   return true;

@@ -3507,6 +3507,67 @@ const startTraining = async (page, tap = false) => {
   await ctx.close();
 }
 
+// ---- 銅苔段丘の深い水場（v0.93.0。docs/spec.md の 37.10）: エリア 2・3・7 に水場があり、居るエリアの地図にも出る。エリア 4 には無い ----
+{
+  const { ctx, page } = await open({ width: 844, height: 390 }, false, '?hub=menu');
+  await page.click('#boot-start');
+  await until(page, () => window.__vh && !document.getElementById('base').hidden);
+  await page.evaluate(async () => {
+    const s = window.__vh.save;
+    for (const [i, q] of ['quest.basin.003', 'quest.borgam.r1', 'quest.delvas.r1'].entries()) await s.settle({ runId: 'smoke-pools-' + i, questId: q, money: 0, items: [] });
+  });
+  await page.evaluate(() => window.__vh.startHunt('quest.alvoda.r1'));
+  const started = await until(page, () => { const v = window.__vh; return !!v.sim?.field && v.sim.tick > 5 && v.sim.monsters[0]?.def.id === 'monster.alvoda'; }, 60000);
+  const rows = [];
+  for (const id of ['a2', 'a7', 'a4', 'a3']) {
+    // そのエリアへ移す: 狩人は岸の 8m 手前（水場の無いエリアは中心の 8m 横）、標的はエリアの中心。水は少なく
+    await page.evaluate((areaId) => {
+      const v = window.__vh, s = v.sim, m = s.monsters[0], p = s.player;
+      const def = s.field.areas.find((a) => a.id === areaId), pool = def.pools?.[0];
+      const L = pool ? Math.hypot(pool.shore.x - pool.x, pool.shore.z - pool.z) : 1;
+      const px = pool ? pool.shore.x + ((pool.shore.x - pool.x) / L) * 8 : def.center.x + 8, pz = pool ? pool.shore.z + ((pool.shore.z - pool.z) / L) * 8 : def.center.z;
+      s.areaId = areaId;
+      p.pos = { x: px, y: s.world.groundHeight(px, pz), z: pz }; p.prevPos = { ...p.pos };
+      m.pos = { x: def.center.x, y: 0, z: def.center.z }; m.prevPos = { ...m.pos };
+      m.roam.areaId = areaId; m.roam.state = 'stay'; m.roam.ticks = 99999;
+      m.aware = true; m.aiEnabled = true; m.cooldown = 0; m.pendingRoar = false; m.action = null; m.staggerTicks = 0;
+      m.alvoda.charge = 10; m.alvoda.retry = 0; m.alvoda.seek = 0; m.alvoda.limit = 0;
+    }, id);
+    // 地形と地図が、そのエリアのものになるまで（描画が 1 回りする。地図の出口の数字 = そのエリアの出口の行き先）
+    await until(page, (areaId) => {
+      const v = window.__vh, def = v.sim.field.areas.find((a) => a.id === areaId);
+      const to = [...document.querySelectorAll('.hud-local .exit-label')].map((t) => t.dataset.to).sort().join();
+      return v.view.shownArea === areaId && to === def.exits.map((e) => e.to).sort().join();
+    }, 40000, id);
+    rows.push(await page.evaluate((areaId) => {
+      const v = window.__vh, s = v.sim, m = s.monsters[0], p = s.player;
+      const def = s.field.areas.find((a) => a.id === areaId), pool = def.pools?.[0] ?? null;
+      let meshes = 0;
+      v.view.scene.traverse((o) => { if (o.name !== 'deep-pool') return; for (let q = o; q; q = q.parent) if (!q.visible) return; meshes++; });
+      const map = [...document.querySelectorAll('.hud-local .pool')].map((c) => +c.getAttribute('r'));
+      // 戦闘の計算を直に進める（この検査の環境では、1 フレームに数秒かかる）: 岸へ歩いて潜り、岸へ上がるまで
+      const DIVE = 'monster.alvoda.dive_refill';
+      let walked = 0, dived = false, inside = 0;
+      for (let i = 0; i < 2400; i++) {
+        s.step({ moveX: 0, moveZ: 0, held: 0, pressed: 0, released: 0 });
+        p.hp = 100;
+        const on = m.action?.def.actionId === DIVE;
+        if (!dived && !on) walked++;
+        if (on) { dived = true; if (pool && Math.hypot(m.pos.x - pool.x, m.pos.z - pool.z) < pool.r) inside++; }
+        if (dived && !on) break;
+        if (!pool && i >= 600) break;
+      }
+      return { id: areaId, pool: pool?.id ?? '', meshes, map, walked, dived, inside, charge: m.alvoda.charge, shore: pool ? Math.hypot(m.pos.x - pool.shore.x, m.pos.z - pool.shore.z) < 0.5 : null, seek: m.alvoda.seek };
+    }, id));
+  }
+  await page.screenshot({ path: `${OUT}9z_pools_a3.png` });
+  const by = Object.fromEntries(rows.map((r) => [r.id, r]));
+  check('銅苔段丘: エリア 2・3・7 に深い水場があり（地図にも円が出る）、水の少ないアルヴォーダは、エリアの中心から岸へ歩いて潜り、岸へ上がると水が満ちる。エリア 4 には水場が無く、給水に行かない',
+    started && ['a2', 'a3', 'a7'].every((id) => by[id].pool === `pool.copperterrace.${id}` && by[id].meshes === 1 && by[id].map.length === 1 && by[id].map[0] > 4 && by[id].walked > 60 && by[id].walked < 900 && by[id].dived && by[id].inside > 200 && by[id].charge === 100 && by[id].shore === true)
+      && by.a4.pool === '' && by.a4.meshes === 0 && by.a4.map.length === 0 && !by.a4.dived && by.a4.seek === 0 && by.a4.charge <= 10, JSON.stringify(rows));
+  await ctx.close();
+}
+
 // ---- 依頼の掲示・工房からの支給・里の納品（v0.26.0。ChatGPT のクエスト設計 #9。横向きスマホ相当） ----
 {
   const { ctx, page } = await open({ width: 844, height: 390 }, true, '?hub=menu');

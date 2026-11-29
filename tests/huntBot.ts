@@ -4,7 +4,9 @@
 import { ARMOR_SLOTS, type Content } from '../src/data/schemas';
 import { Btn, type InputFrame } from '../src/game/inputFrame';
 import { AMMO_UNLIMITED } from '../src/game/extraWeapons';
-import { monsterShapes, type MonsterState } from '../src/game/monster';
+import { monsterBlockers, monsterShapes, type MonsterState } from '../src/game/monster';
+import { distPointSeg, distSegSeg, toWorld, v3, type V3 } from '../src/core/math';
+import type { SimEvent } from '../src/game/events';
 import { Simulation } from '../src/game/sim';
 import { frame } from './helpers';
 
@@ -59,6 +61,68 @@ function lowPart(m: MonsterState, px: number, pz: number): { x: number; z: numbe
   return best;
 }
 
+/**
+ * 銃槍の技の、当たっている間の線（狩人から見た座標 m。tools/weapons/extra_classes.mjs の軌道の、当たりの区間を、1 本の線で代表させたもの。v0.93.0）。
+ * 突きは、高さ 1.14m・体の中心から横へ 0.2m・前へ 1.15〜2.85m の、太さ 0.1m の水平の線: 地面に近い細い形（足先・尾の先・伏せた頭）の上を通り過ぎる。
+ * 砲撃は、前へ 2.0〜3.1m・高さ 1.25〜1.4m の、太さ 0.36m: 上の端が 0.9m より高い形に掛かる。斬り上げは、高さ 1.0m から上へ振り上げる
+ */
+const LANCE_LINES = {
+  thrust: { a: v3(-0.2, 1.14, 1.15), b: v3(-0.2, 1.15, 2.85), r: 0.1 },
+  shell: { a: v3(-0.23, 1.25, 2.0), b: v3(-0.23, 1.4, 3.1), r: 0.36 },
+  uppercut: { a: v3(-0.22, 1.25, 1.2), b: v3(-0.22, 2.9, 2.2), r: 0.1 },
+} as const;
+/** 槍の線の、体の中心からの横のずれ（m） */
+const LANCE_SIDE = 0.2;
+/** いまの立つ所から、yaw を向いて出した時に、その技の線が、標的の形に掛かるか（縁をかすめるだけ（5cm より浅い）は、数えない） */
+function lanceReaches(m: MonsterState, pos: V3, yaw: number, kind: keyof typeof LANCE_LINES): boolean {
+  const l = LANCE_LINES[kind], a = toWorld(l.a, pos, yaw), b = toWorld(l.b, pos, yaw);
+  return monsterShapes(m).some((sh) => (sh.b ? distSegSeg(a, b, sh.a, sh.b) : distPointSeg(sh.a, a, b)) < sh.r + l.r - 0.05);
+}
+
+/**
+ * 銃槍（v0.93.0）: 体の前が長い種で、突く点（q）と、そこを突く時に立つ所（s）。無ければ null。
+ * ・突く点は、形の芯のうち、突きの高さ（1.14m）が形に掛かる区間の上。地面に近い細い形（足先・尾の先・伏せた頭 = 上の端が 0.5〜1.0m）は、
+ *   突きが上を通り過ぎるので選ばない（v0.92.0 までは、いちばん近い低い部位を狙い、地を這う種 = アルヴォーダ・デルヴァスで、7 割が空振りだった）
+ * ・立つ所は、突く点から間合い（芯まで reach − 0.25m）だけ離れた、16 方向のうち、体の円（押し合いの円 + 狩人の半径）の外で、歩ける所。
+ *   いちばん近い所を選ぶ（途中で体の円を横切る所は、2.5m 遠いとして数える = 頭の円の向こうの胴は、正面から押さずに、横へ回って突く）
+ */
+function lanceSpot(m: MonsterState, px: number, pz: number, reach: number, pr: number, standable: (x: number, z: number) => boolean): { q: { x: number; z: number }; s: { x: number; z: number } } | null {
+  const H = LANCE_LINES.thrust.a.y;
+  const circles = monsterBlockers(m).map((c) => ({ x: c.x, z: c.z, r: c.r + pr + 0.08 }));
+  const crosses = (ax: number, az: number, bx: number, bz: number): boolean => circles.some((c) => {
+    const dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz, u = L > 0 ? Math.max(0, Math.min(1, ((c.x - ax) * dx + (c.z - az) * dz) / L)) : 0;
+    return Math.hypot(c.x - (ax + dx * u), c.z - (az + dz * u)) < c.r - 0.2;
+  });
+  let best: { q: { x: number; z: number }; s: { x: number; z: number } } | null = null, bc = Infinity;
+  for (const sh of monsterShapes(m)) {
+    const b = sh.b ?? sh.a;
+    // 芯の上の、突きの高さが掛かる区間 [t0, t1]。狙いが横へ 0.3m ずれても掛かる高さの幅で見る
+    const v = Math.sqrt(Math.max(0, (sh.r + 0.1) ** 2 - 0.3 ** 2)) - 0.08;
+    if (v <= 0) continue;
+    const lo = H - v, hi = H + v, dy = b.y - sh.a.y;
+    let t0 = 0, t1 = 1;
+    if (Math.abs(dy) < 1e-6) { if (sh.a.y < lo || sh.a.y > hi) continue; }
+    else {
+      const u0 = (lo - sh.a.y) / dy, u1 = (hi - sh.a.y) / dy;
+      t0 = Math.max(0, Math.min(u0, u1));
+      t1 = Math.min(1, Math.max(u0, u1));
+      if (t0 > t1) continue;
+    }
+    // 区間の真ん中と、長い形（胴）は、その間も
+    const span = Math.hypot(b.x - sh.a.x, b.z - sh.a.z) * (t1 - t0);
+    for (const t of span < 0.6 ? [(t0 + t1) / 2] : [t0 + (t1 - t0) * 0.15, t0 + (t1 - t0) * 0.5, t0 + (t1 - t0) * 0.85]) {
+      const qx = sh.a.x + (b.x - sh.a.x) * t, qz = sh.a.z + (b.z - sh.a.z) * t;
+      for (let k = 0; k < 16; k++) {
+        const a = (k * Math.PI) / 8, sx = qx + Math.sin(a) * (reach - 0.25), sz = qz + Math.cos(a) * (reach - 0.25);
+        if (circles.some((c) => Math.hypot(sx - c.x, sz - c.z) < c.r) || !standable(sx, sz)) continue;
+        const cost = Math.hypot(px - sx, pz - sz) + (crosses(px, pz, sx, sz) ? 2.5 : 0);
+        if (cost < bc) { bc = cost; best = { q: { x: qx, z: qz }, s: { x: sx, z: sz } }; }
+      }
+    }
+  }
+  return best;
+}
+
 interface Bot {
   /** 押した後、次に同じボタンを押せるまでの待ち（連打で先行入力を汚さない） */
   wait: number;
@@ -71,7 +135,7 @@ interface Bot {
 const QUEST = 'quest.basin.003';
 
 /** 依頼「岩場の足音」（初級のガルドロス。訓練場の地図）を、その系統の最初の武器と防具で、終わるまで遊ぶ */
-export function hunt(content: Content, family: string, opts: { seed?: number; maxTicks?: number; armorTier?: string; questId?: string } = {}): HuntLog {
+export function hunt(content: Content, family: string, opts: { seed?: number; maxTicks?: number; armorTier?: string; questId?: string; /** 検査の読み解き用: 毎 tick、その tick の出来事と一緒に呼ぶ（読むだけ） */ probe?: (sim: Simulation, events: readonly SimEvent[]) => void } = {}): HuntLog {
   const sim = new Simulation(content, {
     seed: opts.seed ?? 7,
     mapId: content.quests.get(opts.questId ?? QUEST)!.mapId,
@@ -94,10 +158,32 @@ export function hunt(content: Content, family: string, opts: { seed?: number; ma
   const long = (m: MonsterState): boolean => frontOf(m) > 2.5;
   const reachOf = (m: MonsterState): number => (family === 'gunlance' ? 3.3 : 2.6) - (long(m) ? 1.0 : 0);
 
+  /** 立てる所: エリアの中で、岩・深い水場の外 */
+  const standable = (x: number, z: number): boolean => {
+    const area = sim.world.areaAt(p.pos.x, p.pos.z), r = content.player.radius + 0.1;
+    return sim.world.inArea(area, x, z, r) && area.rocks.every((c) => Math.hypot(x - c.x, z - c.z) >= c.r + r) && (area.pools ?? []).every((c) => Math.hypot(x - c.x, z - c.z) >= c.r + r);
+  };
+
   const decide = (m: MonsterState): InputFrame => {
     if (bot.wait > 0) bot.wait--;
-    const at = melee && long(m) ? lowPart(m, p.pos.x, p.pos.z) : m.pos;
     const reach = reachOf(m);
+    // 銃槍で、体の前が長い種（v0.93.0）: 槍は、体の中心から横へ LANCE_SIDE だけ離れた線を通る。狙う点が、その線の上に来る向き
+    // = 狙う点から横へずらした点を向く（細い部位 = 腕・脚を、正面で外さない）。近すぎる時（1m の内）は、ずらさない
+    const lance = family === 'gunlance' && long(m);
+    const lanceAim = (q: { x: number; z: number }): { x: number; z: number } => {
+      const qx = q.x - p.pos.x, qz = q.z - p.pos.z, qd = Math.hypot(qx, qz);
+      return qd < 1 ? q : { x: q.x + (qz / qd) * LANCE_SIDE, z: q.z - (qx / qd) * LANCE_SIDE };
+    };
+    const low = melee && long(m) ? lowPart(m, p.pos.x, p.pos.z) : m.pos;
+    // いちばん近い低い部位へ、いま届くか（間合いの内で、そちらを向けば、突きか砲撃の線が掛かる）。届くなら、そこを狙う（動かずに打てる）。
+    // 届かなければ、突きの高さが掛かる点と、そこを突く時に立つ所を選ぶ（lanceSpot。無ければ、これまでどおり、いちばん近い低い部位）
+    let spot: ReturnType<typeof lanceSpot> = null;
+    if (lance) {
+      const la = lanceAim(low), yaw = Math.atan2(la.x - p.pos.x, la.z - p.pos.z);
+      const direct = Math.hypot(low.x - p.pos.x, low.z - p.pos.z) <= reach && (lanceReaches(m, p.pos, yaw, 'thrust') || lanceReaches(m, p.pos, yaw, 'shell'));
+      if (!direct) spot = lanceSpot(m, p.pos.x, p.pos.z, reach, content.player.radius, standable);
+    }
+    const at = spot ? lanceAim(spot.q) : lance ? lanceAim(low) : low;
     const dx = at.x - p.pos.x, dz = at.z - p.pos.z;
     const d = Math.hypot(dx, dz), yawTo = Math.atan2(dx, dz), off = wrap(yawTo - p.yaw);
     const toward = (k = 1): Partial<InputFrame> => ({ moveX: (dx / (d || 1)) * k, moveZ: (dz / (d || 1)) * k });
@@ -106,6 +192,12 @@ export function hunt(content: Content, family: string, opts: { seed?: number; ma
     const away = (k = 1): Partial<InputFrame> => ({ moveX: (-cx / cd) * k, moveZ: (-cz / cd) * k });
     /** 横へ（突進の線から外れる向き） */
     const side = (k = 1): Partial<InputFrame> => ({ moveX: (cz / cd) * k, moveZ: (-cx / cd) * k });
+    /** 銃槍: 寄る。立つ所が決まっていれば、そこへ（突く点へまっすぐ、ではなく） */
+    const approach = (): Partial<InputFrame> => {
+      if (!spot) return toward();
+      const sx = spot.s.x - p.pos.x, sz = spot.s.z - p.pos.z, sd = Math.hypot(sx, sz);
+      return sd > 0.05 ? { moveX: sx / sd, moveZ: sz / sd } : {};
+    };
     /** 斬りかかってよい時: モンスターが技の後隙にいる（もう当たりが無く、終わるまで間がある）か、次の当たりまで遠い */
     const rest = restOf(m);
     const danger = dangerOf(m), x = p.extraWeapon;
@@ -188,17 +280,26 @@ export function hunt(content: Content, family: string, opts: { seed?: number; ma
         if (!safe) {
           if (d > 10) return frame(toward());
           if (Math.abs(off) > 0.5 && p.mode === 'free') return frame(toward(0.3));
-          return frame({ held: Btn.Special, ...(d > reach - 0.3 ? toward() : {}) });
+          return frame({ held: Btn.Special, ...(d > reach - 0.3 ? approach() : {}) });
         }
         if (p.mode !== 'free') return frame();
-        if (d > reach) return frame(toward());
-        if (Math.abs(off) > 0.3) return frame(toward(0.3));
+        if (d > reach) return frame(approach());
+        if (Math.abs(off) > (lance ? 0.12 : 0.3)) return frame(toward(0.3));
         // 長い後隙の間に、大砲撃（冷却が明けていれば）
         if (x && x.cooldown === 0 && danger === Infinity && rest > 80 && d < 3.4) {
           bot.script = { kind: 'wyvern', step: 0, t: 0 };
           return frame({ held: Btn.Special });
         }
         bot.engage++;
+        // 体の前が長い種（v0.93.0）: いまの向きで、突きの線が掛かるなら突き（3 回に 1 回は、掛かるなら斬り上げ）。突きが上を通り過ぎる時
+        // （地を這う種の、伏せた頭や足先）は、砲撃が掛かるなら砲撃（砲弾が空なら、装填になる）、斬り上げだけが掛かるなら斬り上げ。
+        // どれも掛からなければ、これまでどおり
+        if (lance) {
+          const hits = (kind: keyof typeof LANCE_LINES): boolean => lanceReaches(m, p.pos, p.yaw, kind);
+          if (hits('thrust')) return tap(bot.engage % 3 === 0 && hits('uppercut') ? Btn.Combo : Btn.Main, 6);
+          if (hits('shell')) return tap(Btn.Sub, 6);
+          if (hits('uppercut')) return tap(Btn.Combo, 6);
+        }
         return tap(bot.engage % 3 === 0 ? Btn.Combo : Btn.Main, 6);
       }
       // 響笛: 斬りかかれない間は、少し離れて横へ回る。当たりが近ければ、横へ転がる
@@ -238,7 +339,9 @@ export function hunt(content: Content, family: string, opts: { seed?: number; ma
     const m = target();
     sim.step(m ? decide(m) : frame());
     log.ticks++;
-    for (const e of sim.drainEvents()) {
+    const events = sim.drainEvents();
+    opts.probe?.(sim, events);
+    for (const e of events) {
       if (e.type === 'hit') {
         log.hits++;
         log.damage += e.damage;

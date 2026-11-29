@@ -74,6 +74,8 @@ export function wakeMonster(m: MonsterState, ctx: SimCtx, byHit: boolean): void 
 /**
  * (tx, tz) へ向かう時の向き。まっすぐ行くと岩に当たるなら、いちばん手前の岩の脇を目指す。
  * 脇がエリアの外になる側は選ばない。自然な形のエリアで、外周に遮られて見えない時は、道しるべを伝う（v0.20.0）。
+ * 深い水場（v0.93.0。歩いては入れない大きな円）も、岩と同じに避ける。水場は大きいので、脇の点ではなく、円（縁 + 体の半径 + 1.4m）の接線の向きへ進む
+ * （脇の点を目指すと、近くから回る時に、体が縁をこする）。岩の脇が水場の中になる側は、選ばない。アルヴォーダが岸へ歩く時も、これを使う
  */
 export function headingTo(m: MonsterState, tx: number, tz: number, ctx: SimCtx): number {
   const area = ctx.world.areaAt(m.pos.x, m.pos.z);
@@ -84,15 +86,16 @@ export function headingTo(m: MonsterState, tx: number, tz: number, ctx: SimCtx):
   const dist = Math.hypot(dx, dz);
   if (dist < 1e-6) return m.yaw;
   const ux = dx / dist, uz = dz / dist;
-  let near: { t: number; lat: number; x: number; z: number; clear: number } | null = null;
-  for (const c of area.rocks) {
+  let near: { t: number; lat: number; x: number; z: number; clear: number; pool: boolean } | null = null;
+  const pools = area.pools ?? [];
+  for (const c of pools.length ? [...area.rocks, ...pools] : area.rocks) {
     const rx = c.x - m.pos.x, rz = c.z - m.pos.z;
     const t = rx * ux + rz * uz;
     if (t <= 0 || t >= dist) continue;
     const lat = rz * ux - rx * uz;
     const clear = c.r + m.def.bodyRadius + 0.6;
     if (Math.abs(lat) >= clear) continue;
-    if (!near || t < near.t) near = { t, lat, x: c.x, z: c.z, clear };
+    if (!near || t < near.t) near = { t, lat, x: c.x, z: c.z, clear, pool: 'shore' in c };
   }
   // 歩いて上がれない段（登攀の棚・低い岩棚。v0.49.0）: 進む線が段（体の半径だけ広げた四角）を横切り、岩より手前なら、段の角（さらに外）を
   // 1 つか、となり合う 2 つを通る道のうち、どの区間も段にかからず、いちばん短い道の、最初の角へ向かう（角の上で迷わない）
@@ -129,13 +132,19 @@ export function headingTo(m: MonsterState, tx: number, tz: number, ctx: SimCtx):
   const pad = m.def.bodyRadius + 0.2;
   const side = (s: number): { x: number; z: number; ok: boolean } => {
     const x = near!.x - uz * s * (near!.clear + 0.8), z = near!.z + ux * s * (near!.clear + 0.8);
-    return { x, z, ok: ctx.world.inArea(area, x, z, pad) };
+    return { x, z, ok: ctx.world.inArea(area, x, z, pad) && !pools.some((p) => Math.hypot(x - p.x, z - p.z) < p.r + pad) };
   };
   // 岩が進む向きの左にあれば右へ、右にあれば左へ
   let w = side(near.lat >= 0 ? -1 : 1);
   if (!w.ok) {
     const o = side(near.lat >= 0 ? 1 : -1);
     if (o.ok) w = o;
+  }
+  if (near.pool) {
+    // 水場: 選んだ脇の側の、接線の向き。円の中（縁のすぐ外）に居る時は、縁に沿って回る
+    const cx = near.x - m.pos.x, cz = near.z - m.pos.z, d = Math.hypot(cx, cz), rho = near.clear + 0.8;
+    const turn = (w.x - m.pos.x) * cz - (w.z - m.pos.z) * cx >= 0 ? 1 : -1;
+    return yawOf(cx, cz) + turn * (d > rho ? Math.asin(rho / d) : Math.PI / 2);
   }
   return yawOf(w.x - m.pos.x, w.z - m.pos.z);
 }
