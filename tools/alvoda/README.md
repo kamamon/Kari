@@ -26,17 +26,33 @@ v0.89.0（2026-11-29）。利用者の指示「アルヴォーダも同じよう
 - `ensure.mjs`・`ensure_assets.py`（Claude。デルヴァスと同じ作り）、`gen_equipment.py`（Claude。届け物に装備は無かった）。
 - 水場と潜水の仕組みは、Claude が本体の作りで書いた（`src/game/monster.ts` の `alvoda`・`src/game/world.ts` の `pools`・`src/render/poolView.ts`・`src/render/alvodaRig.ts`）。量と tick は、ChatGPT の案のまま。
 
+## v0.91.0: 原画に合わせた形と絵（Claude。D-198。docs/spec.md の 37.8）
+
+利用者の指示「アルヴォーダも同じように作り込んで出力して」で、皮の形・細部・絵を、原画（`art-source/monster/concepts/alvoda_concept_d.png`・`alvoda_model_sheet.png`）に合わせて作り直した。
+**骨 106・動き 41 は `build_alvoda.py` のまま**（戦闘データは、骨の動きだけから作るので、変わらない）。
+
+| ファイル | もの |
+| --- | --- |
+| `art_model.py` | 形: 胴と尾（丸い鱗・腹の板・背のとげ）、頭（鰐に似た口・歯・目・とげ・えら・貯水嚢）、背鰭と尾鰭（条と膜）、四肢（鱗・とげ・指・爪・水かき） |
+| `art_textures.py` | 絵: 鱗の図集（2048）・鰭の膜 2 枚・細かい鱗・爪・口・目。色は、設定シートの「配色」から測った値 |
+| `../sculptkit.py` | 共通の道具（デルヴァスと同じ） |
+| `blender_ao.py` | Blender（Cycles）で、陰を頂点へ焼く道具。出力が `blender_ao.npz`（リポジトリに入れてある） |
+
+- 形を変えた時: `python3 tools/alvoda/blender_ao.py` → `npm run alvoda:build` → 出た三角形の数を `ensure_assets.py`・`tests/alvoda.test.ts`・`docs/asset-manifest.json` へ。
+- 材質の名前 `fin`（背鰭の膜）・`finblue`（尾鰭の膜）は変えない（`src/render/alvodaRig.ts` が、壊した鰭をくすませるのに使う）。
+- 背鰭は、原画に合わせて高くした（当たりより高い）。ChatGPT の V1 の形は、`python build_alvoda.py --v1`。
+
 ## 作り方
 
 | コマンド | すること |
 | --- | --- |
-| `npm run alvoda:build` | モデル `public/assets/models/monsters/alvoda_game.glb`（リポジトリに入れない。23MB・268,520 三角形）を確かめ、無ければ作る（数秒）。dev・build・test・assets:validate の前に走る |
+| `npm run alvoda:build` | モデル `public/assets/models/monsters/alvoda_game.glb`（リポジトリに入れない。v0.91.0 から 28.4MB・191,098 三角形）を確かめ、無ければ作る（約 10 秒）。dev・build・test・assets:validate の前に走る |
 | `npm run alvoda:bake` | モデルの動きから、戦闘データ（`public/data/*alvoda*.json` のうち monsters・actions・tracks・curves・follow・items・loot・quests）を作り直す |
 | `npm run alvoda:equipment` | 系列の装備 `public/data/equipment_alvoda.json` を作り直す |
 | `python3 tools/alvoda/field_setup.py` | 銅苔段丘の水場・巡り方・大型の出口を書き直す（何度走らせても同じ） |
 
 ## まだのこと
 
-- **見た目は、計算で作った形と絵のまま**（利用者から「チープ」と言われたデルヴァスと同じ作り）。原画（依頼 12。`art-source/monster/concepts/alvoda_concept_d.png`・`alvoda_model_sheet.png`）に合わせた作り直しは、これから。
+- 見た目は、v0.91.0 で、原画に合わせて作り直した（上）。原画と違う所: 姿勢（脚を立てて尾を巻く姿は、動きの側）・頭のとがった大きな板・ぬれたつやと膜の透け方。
 - 水場は、平らな地面の上に描いた水面（掘っていない。水の底・狩人が泳ぐ仕組みは無い）。水場はエリア 3 だけ（ほかのエリアでは、給水できない）。
 - 壊した鰭は、色がくすむだけ（形は変わらない）。専用の声と水の音は無い（ガルドロスの音と、里の水の音を借りている）。装備の専用の形と絵は無い。

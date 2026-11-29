@@ -238,15 +238,41 @@ class GLB:
         x=np.ascontiguousarray(x);ctype={np.dtype('float32'):5126,np.dtype('uint16'):5123,np.dtype('uint32'):5125}[x.dtype];v={'bufferView':self.view(x.tobytes(),target),'componentType':ctype,'count':len(x),'type':typ}
         if mm:v.update(min=np.atleast_1d(x.min(0)).tolist(),max=np.atleast_1d(x.max(0)).tolist())
         self.g['accessors'].append(v);return len(self.g['accessors'])-1
-    def tex(self,x):
-        b=io.BytesIO();Image.fromarray(x).save(b,format='PNG',optimize=True);self.g['images'].append({'bufferView':self.view(b.getvalue()),'mimeType':'image/png'});self.g['textures'].append({'source':len(self.g['images'])-1,'sampler':0});return len(self.g['textures'])-1
+    def tex(self,x,jpeg=0):
+        # Kari（Claude。v0.91.0）: jpeg = 品質（0 なら PNG）。原画に合わせた絵は大きいので、JPEG で入れる
+        b=io.BytesIO()
+        if jpeg:Image.fromarray(x).save(b,format='JPEG',quality=jpeg,subsampling=0)
+        else:Image.fromarray(x).save(b,format='PNG',optimize=True)
+        self.g['images'].append({'bufferView':self.view(b.getvalue()),'mimeType':'image/jpeg' if jpeg else 'image/png'});self.g['textures'].append({'source':len(self.g['images'])-1,'sampler':0});return len(self.g['textures'])-1
     def write(self,p):
         self.g['buffers'][0]['byteLength']=len(self.bin);j=json.dumps(self.g,separators=(',',':')).encode();j+=b' '*((-len(j))%4);self.bin+=b'\0'*((-len(self.bin))%4);p.write_bytes(struct.pack('<4sII',b'glTF',2,28+len(j)+len(self.bin))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(self.bin),b'BIN\0')+self.bin)
-def build(quality,out):
+AO_FLOOR=.42  # Kari（Claude。v0.91.0）: 焼いた陰の、いちばん暗い所の掛け数
+def build(quality,out,v1=False):
     M.clear()
     global rng
     rng=np.random.default_rng(291126)
-    main_skin(quality);limbs(quality);head_detail();scales(quality);fins(quality);g=GLB();tex=textures();total=0;verts=0
+    # Kari（Claude。v0.91.0。D-198）: 皮の形・細部・絵は、原画（D 案）に合わせて作り直したもの（art_model.py・art_textures.py・../sculptkit.py）。
+    # 骨（106）と動き（41）は、このファイルのまま。--v1 で、ChatGPT の V1 の形（main_skin・limbs・head_detail・scales・fins・textures）を作る。
+    art=None
+    if v1:main_skin(quality);limbs(quality);head_detail();scales(quality);fins(quality);tex=textures()
+    else:
+        import os,types,art_model
+        art=art_model.build(types.SimpleNamespace(J=J,rest=rest,add=add,axial=axial,segment_weight=segment_weight,fixed=fixed));tex={}
+        # Blender（Cycles）で焼いた陰（頂点ごと。tools/alvoda/blender_ao.py の出力）を、頂点の色へ掛ける。形を変えたら、焼き直す
+        allp=np.concatenate([c[0] for arr in M.values() for c in arr])
+        if os.environ.get('ALVODA_DUMP'):np.save(os.environ['ALVODA_DUMP'],allp)
+        aof=P/'blender_ao.npz'
+        if aof.is_file() and not os.environ.get('ALVODA_NO_AO'):
+            ao=np.load(aof)['ao']
+            if len(ao)==len(allp):
+                off=0
+                for mat,arr in M.items():
+                    for c in arr:
+                        k=len(c[0])
+                        if mat not in ('fin','finblue'):c[6][:]=c[6]*(AO_FLOOR+(1-AO_FLOOR)*(ao[off:off+k,None]/255.))
+                        off+=k
+            else:print(f'blender_ao.npz: 頂点の数が合わない（{len(ao)} / {len(allp)}）。陰を掛けずに作る。tools/alvoda/blender_ao.py で焼き直す')
+    g=GLB();total=0;verts=0
     for i,(name,pa,p) in enumerate(B):
         node={'name':name,'translation':(p-(rest[pa] if pa>=0 else 0)).tolist()};kids=[k for k,b in enumerate(parent) if b==i];
         if kids:node['children']=kids
@@ -259,7 +285,16 @@ def build(quality,out):
         for x in arr:fs.append(x[5]+off);off+=len(x[0])
         f=np.concatenate(fs,0);assert np.isfinite(p).all() and np.max(abs(w.sum(1)-1))<1e-5 and j.max()<len(B);total+=len(f);verts+=len(p)
         color,rough=colors.get(mat,([1,1,1,1],.84));m={'name':mat,'pbrMetallicRoughness':{'baseColorFactor':color,'metallicFactor':0.,'roughnessFactor':rough}}
-        if mat in tex:
+        if art is not None:
+            d=art[mat];m['pbrMetallicRoughness'].update(baseColorFactor=d.get('color',[1,1,1,1]),roughnessFactor=d.get('rough',.84),metallicFactor=d.get('metal',0.))
+            if 'emissive' in d:m['emissiveFactor']=d['emissive']
+            if 'tex' in d:
+                a,b,o=g.tex(d['tex'][0],92),g.tex(d['tex'][1],94),g.tex(d['tex'][2],90);m['pbrMetallicRoughness'].update(baseColorTexture={'index':a},metallicRoughnessTexture={'index':o});m['normalTexture']={'index':b,'scale':d.get('nscale',1.)}
+                if d.get('ao',0)>0:m['occlusionTexture']={'index':o,'strength':d['ao']}
+                if d.get('glow',0)>0:m['emissiveTexture']={'index':a};m['emissiveFactor']=[d['glow']]*3
+            if 'iridescence' in d:   # 鱗の干渉色（原画の「干渉光沢」）
+                ir=d['iridescence'];m['extensions']={'KHR_materials_iridescence':{'iridescenceFactor':ir['factor'],'iridescenceIor':ir['ior'],'iridescenceThicknessMinimum':ir['tmin'],'iridescenceThicknessMaximum':ir['tmax']}};g.g['extensionsUsed']=['KHR_materials_iridescence']
+        elif mat in tex:
             a,b,o=[g.tex(v) for v in tex[mat]];m['pbrMetallicRoughness'].update(baseColorTexture={'index':a},metallicRoughnessTexture={'index':o},roughnessFactor=1);m['normalTexture']={'index':b,'scale':.72 if mat=='plate' else .52};m['occlusionTexture']={'index':o,'strength':.62}
         if mat in ('fin','finblue'):m['doubleSided']=True
         g.g['materials'].append(m);attrs={k:g.acc(np.asarray(a,dtype=d),typ,34962,k=='POSITION') for k,a,d,typ in [('POSITION',p,'float32','VEC3'),('NORMAL',n,'float32','VEC3'),('TEXCOORD_0',uv,'float32','VEC2'),('JOINTS_0',j,'uint16','VEC4'),('WEIGHTS_0',w,'float32','VEC4'),('COLOR_0',c,'float32','VEC3')]};prim.append({'attributes':attrs,'indices':g.acc(f.ravel().astype('uint32'),'SCALAR',34963),'material':len(g.g['materials'])-1})
@@ -275,4 +310,4 @@ def build(quality,out):
         g.g['animations'].append(a)
     out.mkdir(parents=True,exist_ok=True);p=out/f'alvoda_{quality}.glb';g.write(p);print(json.dumps({'path':str(p),'vertices':verts,'triangles':total,'bones':len(B),'animations':len(g.g['animations']),'bytes':p.stat().st_size},ensure_ascii=False));return p
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--quality',choices=['mobile','game','master'],default='game');ap.add_argument('--out',type=Path,default=P.parent/'models');a=ap.parse_args();build(a.quality,a.out)
+    ap=argparse.ArgumentParser();ap.add_argument('--quality',choices=['mobile','game','master'],default='game');ap.add_argument('--out',type=Path,default=P.parent/'models');ap.add_argument('--v1',action='store_true');a=ap.parse_args();build(a.quality,a.out,a.v1)

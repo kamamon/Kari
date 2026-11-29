@@ -4,7 +4,9 @@
   → public/assets/models/monsters/alvoda_game.glb    ゲームが読むもの（リポジトリに入れない）
 
 ChatGPT の ensure_assets.py（Pull Request #60）と同じ考え方（作る道具のハッシュで作り直す・技の動きの名前と長さを照合）に、
-形の確かめ（関節 106・動き 41・三角形 268,520・頂点の重み）を足したもの（Claude。v0.89.0）。
+形の確かめ（関節 106・動き 41・三角形・頂点の重み）を足したもの（Claude。v0.89.0）。
+v0.91.0 から、皮の形と絵は、原画に合わせて作り直したもの（art_model.py・art_textures.py・../sculptkit.py と、
+Blender で焼いた陰 blender_ao.npz）。三角形は 191,098（V1 は 268,520）。
 """
 from pathlib import Path
 import hashlib, json, os, shutil, struct, subprocess, sys
@@ -14,8 +16,9 @@ P = Path(__file__).resolve().parent
 ROOT = P.parent.parent
 TARGET = ROOT / 'public/assets/models/monsters'
 CACHE = ROOT / 'tools/out/alvoda'
-JOINTS, CLIPS, TRIANGLES = 106, 41, 268520
-KEY = hashlib.sha256((P / 'build_alvoda.py').read_bytes()).hexdigest()
+JOINTS, CLIPS, TRIANGLES = 106, 41, 191098
+SOURCES = [P / 'build_alvoda.py', P / 'art_model.py', P / 'art_textures.py', P.parent / 'sculptkit.py', P / 'blender_ao.npz']
+KEY = hashlib.sha256(b''.join(p.read_bytes() for p in SOURCES)).hexdigest()
 
 
 def validate(p, stamp):

@@ -136,7 +136,7 @@ def facets(acc, tris, inside, uv, col):
     acc.put(P, np.repeat(n, 3, 0), UV, C, np.arange(len(P)).reshape(-1, 3))
 
 
-def shard(acc, atlas, base, axis, side, length, width, thick, rng, col, n=5, belly=.8, bend=(0, 0, 0), tile=None, dark=.55):
+def shard(acc, atlas, base, axis, side, length, width, thick, rng, col, n=5, belly=.8, bend=(0, 0, 0), tile=None, dark=.55, tip_col=None):
     """割れた岩のような角: つぶれた多角形の根元 → 中ほど → とがった先。絵は鱗板のこまを、根元 → 先へ貼る"""
     axis = unit(np.asarray(axis, float))
     side = unit(np.asarray(side, float) - axis * np.dot(side, axis))
@@ -147,7 +147,7 @@ def shard(acc, atlas, base, axis, side, length, width, thick, rng, col, n=5, bel
     bend = np.asarray(bend, float)
     ring0 = base + r0[:, :1] * side + r0[:, 1:] * up - axis * length * .10
     ring1 = base + (r0[:, :1] * side + r0[:, 1:] * up) * belly * rng.uniform(.85, 1.1, (n, 1)) + axis * length * .40 + bend * .3
-    tip = base + axis * length + bend + (side * rng.normal(0, .04) + up * rng.normal(0, .04)) * width
+    tip = base + axis * length + bend + (side * rng.normal(0, .04) + up * rng.normal(0, .04)) * width      # （引数の tip_col とは別。先の点）
     tris = []
     for i in range(n):
         k = (i + 1) % n
@@ -161,6 +161,8 @@ def shard(acc, atlas, base, axis, side, length, width, thick, rng, col, n=5, bel
 
     def cf(P):
         f = np.clip((P - base) @ axis / length, -.1, 1)
+        if tip_col is not None:                                   # 根元の色 → 先の色（鰭のとげ）
+            return lerp(col[None, :], np.asarray(tip_col, float)[None, :], sstep(.15, .85, f)[:, None])
         return col[None, :] * (dark + (1.12 - dark) * sstep(-.1, .55, f))[:, None]
 
     facets(acc, tris, base + axis * length * .3, uv, cf)
@@ -218,7 +220,7 @@ def base_normal(base, centre, s, a, es=2e-3, ea=2e-3):
 
 
 def shingles(acc, atlas, base, centre, s_edges, patches_of, h0, tint_of, rng, nu=8, nv=12, tt=(0, .14, .30, .48, .66, .84, 1.),
-             scallop=.30, point=1.35, blunt=0., overlap=.12, period=2 * PI, vshade=None):
+             scallop=.30, point=1.35, blunt=0., round_=0., overlap=.12, period=2 * PI, vshade=None, dome=.5):
     """輪になった鱗板。s は、鱗が重なっていく向きへ増える（頭・胴は尾へ、腕は手へ）。
     patches_of(k) → [(a0, a1, kind, keel)]。kind 'd' = 竜骨のある鱗 1 枚、'v' = 腹の板。keel = 竜骨の高さ（段の高さの何倍か）
     鱗の後ろの縁は、真ん中がとがって張り出し、その下へ次の輪の前の縁が潜る（段の壁を張る）。
@@ -235,7 +237,7 @@ def shingles(acc, atlas, base, centre, s_edges, patches_of, h0, tint_of, rng, nu
             a = np.linspace(a0, a1, nc + 1)
             u = np.linspace(-1, 1, nc + 1)
             if kind == 'd':
-                sr = s_edges[k + 1] + L * (scallop * (1 - np.abs(u)) ** point * rng.uniform(.6, 1.4) + blunt * (1 - u ** 4))
+                sr = s_edges[k + 1] + L * (scallop * (1 - np.abs(u)) ** point * rng.uniform(.6, 1.4) + blunt * (1 - u ** 4) + round_ * np.sqrt(1 - u * u))
             else:
                 sr = s_edges[k + 1] + L * .05 * (1 - u * u)
             if prev is None:
@@ -247,7 +249,7 @@ def shingles(acc, atlas, base, centre, s_edges, patches_of, h0, tint_of, rng, nu
             S = sf[None, :] + (sr - sf)[None, :] * tt[:, None]
             A = np.broadcast_to(a, S.shape)
             if kind == 'd':
-                prof = .4 + .6 * (1 - u * u) ** .5 * rng.uniform(.75, 1.3)        # 丸くふくらむ
+                prof = .4 + .6 * (1 - u * u) ** dome * rng.uniform(.75, 1.3)      # 丸くふくらむ
                 kh = keel * (1 - np.abs(u)) ** 2.6 * rng.uniform(.75, 1.25)
                 H = h0[k] * (ramp * prof[None, :] + kh[None, :] * (.10 + .90 * tt[:, None] ** 1.2))
                 tile = atlas.dorsal[int(rng.integers(len(atlas.dorsal)))]

@@ -323,16 +323,16 @@ describe('アルヴォーダの素材とモデル', () => {
     expect(['scale', 'fang', 'claw', 'sail', 'tail_fin', 'sac'].map((k) => itemInfo(c, `mat.alvoda.${k}.r1`).picto)).toEqual(['scale', 'claw', 'claw', 'hide', 'hide', 'sac']);
   });
 
-  it('モデル（npm run alvoda:build の出力）: 106 関節・41 の動き・268,520 三角形。技の動きは、どれもモデルにあって、長さが同じ', () => {
+  it('モデル（npm run alvoda:build の出力）: 106 関節・41 の動き・191,098 三角形（v0.91.0 から、原画に合わせた形）。背鰭と尾鰭の材質の名前は fin・finblue のまま（壊すと、くすむ）。技の動きは、どれもモデルにあって、長さが同じ', () => {
     const g = glb();
     expect(g.skins[0]!.joints).toHaveLength(106);
     expect(g.animations).toHaveLength(41);
-    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(268520);
-    expect(g.materials.map((m) => m.name)).toEqual(['hide', 'plate', 'horn', 'finblue', 'mouth', 'dark', 'eye', 'iris', 'belly', 'fin']);
+    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(191098);
+    expect(g.materials.map((m) => m.name)).toEqual(['plate', 'mouth', 'dark', 'skin', 'tooth', 'eye', 'claw', 'fin', 'finblue']);
     const clips = new Map(g.animations.map((a) => [a.name, a.extras.durationTicks]));
     for (const a of c.actions.values()) if (a.actionId.startsWith('monster.alvoda.')) expect(clips.get(a.clip), a.actionId).toBe(a.durationTicks);
     for (const n of ['idle', 'walk', 'run', 'limp', 'death', 'capture', 'topple', 'flinch_body', 'trap', 'paralysis', 'stun', 'sleep', 'dive_refill']) expect(clips.has('av_' + n), n).toBe(true);
-    for (const f of ['build_alvoda.py', 'bake_alvoda.py', 'gen_equipment.py', 'field_setup.py', 'ensure.mjs', 'ensure_assets.py', 'validate_alvoda.py', 'README.md']) expect(existsSync(new URL('../tools/alvoda/' + f, import.meta.url)), f).toBe(true);
+    for (const f of ['build_alvoda.py', 'art_model.py', 'art_textures.py', 'blender_ao.py', 'blender_ao.npz', '../sculptkit.py', 'bake_alvoda.py', 'gen_equipment.py', 'field_setup.py', 'ensure.mjs', 'ensure_assets.py', 'validate_alvoda.py', 'README.md']) expect(existsSync(new URL('../tools/alvoda/' + f, import.meta.url)), f).toBe(true);
   });
 });
 
