@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hi3D 素材の手引き</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 並べ方: 上に使い方と設定、貼り付く絞り込みの帯、その下に、物の札を 1 列（広い画面は 2 列）で並べる */
+:root {
+  --bg: #eef1ee;
+  --surface: #fbfcfb;
+  --ink: #17211d;
+  --muted: #5a6861;
+  --line: #cdd6d0;
+  --accent: #7a5318;
+  --accent-ink: #ffffff;
+  --done: #2c7a4b;
+  --prompt-bg: #f1f4f1;
+  --display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  --body: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --surface: #1a2320; --ink: #e6ece8; --muted: #97a69e; --line: #2d3934;
+    --accent: #dba65c; --accent-ink: #1b1408; --done: #72c896; --prompt-bg: #141b18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --surface: #1a2320; --ink: #e6ece8; --muted: #97a69e; --line: #2d3934;
+  --accent: #dba65c; --accent-ink: #1b1408; --done: #72c896; --prompt-bg: #141b18;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.65; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header.top { padding: 28px 0 8px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 16px; max-width: 40em; }
+.how { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: step; }
+.how li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.how li::before { content: counter(step); font-family: var(--mono); font-weight: 500; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-size: 13px; }
+.settings { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.settings li { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 4px 10px; font-size: 13px; }
+.settings b { font-family: var(--mono); font-weight: 500; }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; }
+.bar .wrap { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-family: var(--display); font-weight: 500; font-size: 14px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.only { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.count { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { padding: 8px 0 40px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 18px; margin: 28px 0 4px; }
+.batch-note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card.done { border-color: var(--done); }
+.head { display: flex; gap: 10px; align-items: start; justify-content: space-between; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 16px; line-height: 1.35; margin: 0; }
+.id { font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.made { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; color: var(--muted); }
+.card.done .made { color: var(--done); font-weight: 600; }
+.use { margin: 0; font-size: 13px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.chips li { border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+.chips li.art { border-color: var(--accent); color: var(--accent); }
+.pics { display: flex; gap: 8px; flex-wrap: wrap; }
+.pics figure { margin: 0; width: 132px; }
+.pics img { display: block; width: 132px; height: 132px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 4px; max-width: 100%; }
+.pics figcaption { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+.prompt { margin: 0; background: var(--prompt-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.copy { font: inherit; font-family: var(--display); font-weight: 500; font-size: 14px; padding: 9px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; justify-self: start; }
+.copy.ok { background: var(--done); border-color: var(--done); color: #fff; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 13px; }
+footer h2 { margin-top: 0; color: var(--ink); }
+footer ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.empty { color: var(--muted); padding: 24px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Hi3D 素材の手引き</h1>
+    <p class="lead">霧境の狩人の、里・野営地・狩場に置く物を Hi3D で作るための、プロンプトと元の絵の一覧です。</p>
+    <ol class="how">
+      <li><span>元の絵がある物は、ZIP の中の同じ ID のフォルダの絵を Hi3D へ入れます。絵が 2 枚ある物は、Multi-view の Front と Right へ。</span></li>
+      <li><span>絵が無い物は、プロンプトをコピーして Hi3D の「文から絵」へ貼り、出た絵から 3D にします。</span></li>
+      <li><span>できた GLB は、ファイル名を ID にして（例 hub_workshop.glb）、チャットへ添付します。</span></li>
+    </ol>
+    <ul class="settings" aria-label="Hi3D の設定">
+      <li>解像度 <b>1024</b>（札に 1536 とある物だけ 1536）</li>
+      <li>テクスチャ <b>あり</b></li>
+      <li>面数 <b>100,000</b>（最小）</li>
+      <li>形式 <b>GLB</b></li>
+    </ul>
+  </div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <div class="tabs" role="group" aria-label="便で絞る">
+      <button type="button" data-batch="1" aria-pressed="true">第 1 便</button>
+      <button type="button" data-batch="2" aria-pressed="false">第 2 便</button>
+      <button type="button" data-batch="3" aria-pressed="false">第 3 便</button>
+      <button type="button" data-batch="0" aria-pressed="false">すべて</button>
+    </div>
+    <label class="only" for="only-open"><input type="checkbox" id="only-open"> まだの物だけ</label>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</div>
+<main>
+  <div class="wrap" id="list"><p class="empty">一覧を読み込んでいます。</p></div>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>届け方と、その後</h2>
+    <ul>
+      <li>GLB のファイル名は、札の ID と同じにします。大きさは Hi3D の出力のままで構いません（ゲームへ入れる時に、札の大きさへ合わせます）。</li>
+      <li>面数は、ゲームへ入れる時に、札の「三角形」の数まで減らします。</li>
+      <li>「作った」の印は、この端末のこのブラウザにだけ残ります。</li>
+    </ul>
+  </div>
+</footer>
+<script>
+(function () {
+  var GROUPS = { hub_bld: '里の建物', hub_prop: '里の小物', camp: '野営地', node: '採取点', nature: '岩・木・草', region: '狩場ごとの自然物', tool: '狩りの道具' };
+  var NOTES = { 1: 'いま里と野営地に建っている物と、どの狩場でも使う物', 2: '里の施設と暮らしの小物・道具', 3: '狩場ごとの岩・木・採取点' };
+  var KEY = 'hi3d-env-done';
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* 残せない時は、このページの中だけ */ } };
+  var batch = 1, onlyOpen = false, assets = [];
+  var list = document.getElementById('list'), count = document.getElementById('count');
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  function card(a) {
+    var c = el('article', 'card' + (done[a.id] ? ' done' : ''));
+    var head = el('div', 'head');
+    var title = el('div');
+    title.appendChild(el('h3', null, a.jp));
+    title.appendChild(el('div', 'id', a.id));
+    head.appendChild(title);
+    var made = el('label', 'made');
+    var box = el('input'); box.type = 'checkbox'; box.id = 'done-' + a.id; box.checked = !!done[a.id];
+    made.htmlFor = box.id; made.appendChild(box); made.appendChild(document.createTextNode('作った'));
+    box.addEventListener('change', function () { if (box.checked) done[a.id] = 1; else delete done[a.id]; save(); c.classList.toggle('done', box.checked); tally(); if (onlyOpen) render(); });
+    head.appendChild(made);
+    c.appendChild(head);
+    c.appendChild(el('p', 'use', a.use));
+    var chips = el('ul', 'chips');
+    chips.appendChild(el('li', a.images.length ? 'art' : null, a.images.length ? '元の絵あり（' + a.images.length + ' 枚）' : '文から作る'));
+    chips.appendChild(el('li', null, a.size.join(' × ') + ' m'));
+    chips.appendChild(el('li', null, '解像度 ' + a.res));
+    chips.appendChild(el('li', null, '三角形 ' + a.tris.toLocaleString('ja-JP')));
+    c.appendChild(chips);
+    if (a.images.length) {
+      var pics = el('div', 'pics');
+      a.images.forEach(function (im) {
+        var f = el('figure'), img = el('img');
+        img.src = im.src; img.alt = a.jp + '（' + im.slot + '）'; img.loading = 'lazy'; img.width = 132; img.height = 132;
+        f.appendChild(img); f.appendChild(el('figcaption', null, im.slot + '.jpg'));
+        pics.appendChild(f);
+      });
+      c.appendChild(pics);
+    }
+    var p = el('pre', 'prompt', a.prompt);
+    c.appendChild(p);
+    var b = el('button', 'copy', 'プロンプトをコピー'); b.type = 'button';
+    var hint = el('p', 'hint', a.images.length ? '絵を作り直したい時は、このプロンプトを使います。' : '');
+    b.addEventListener('click', function () {
+      var ok = function () { b.textContent = 'コピーしました'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'プロンプトをコピー'; b.classList.remove('ok'); }, 1600); };
+      var manual = function () {
+        var r = document.createRange(); r.selectNodeContents(p);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        hint.textContent = 'コピーできませんでした。文を選んだので、そのままコピーしてください。';
+      };
+      try { navigator.clipboard.writeText(a.prompt).then(ok, manual); } catch (e) { manual(); }
+    });
+    c.appendChild(b);
+    if (hint.textContent) c.appendChild(hint); else { hint.hidden = true; c.appendChild(hint); b.addEventListener('click', function () { hint.hidden = !hint.textContent; }); }
+    return c;
+  }
+
+  function tally() {
+    var scope = assets.filter(function (a) { return !batch || a.batch === batch; });
+    var n = scope.filter(function (a) { return done[a.id]; }).length;
+    count.textContent = scope.length + ' 件のうち ' + n + ' 件を作った';
+  }
+
+  function render() {
+    list.textContent = '';
+    var shown = 0;
+    [1, 2, 3].forEach(function (b) {
+      if (batch && batch !== b) return;
+      Object.keys(GROUPS).forEach(function (g) {
+        var part = assets.filter(function (a) { return a.batch === b && a.group === g && !(onlyOpen && done[a.id]); });
+        if (!part.length) return;
+        list.appendChild(el('h2', null, '第 ' + b + ' 便 ' + GROUPS[g] + '（' + part.length + '）'));
+        list.appendChild(el('p', 'batch-note', NOTES[b]));
+        var grid = el('div', 'grid');
+        part.forEach(function (a) { grid.appendChild(card(a)); shown++; });
+        list.appendChild(grid);
+      });
+    });
+    if (!shown) list.appendChild(el('p', 'empty', 'この便は、全部作り終えています。'));
+    tally();
+  }
+
+  function setBatch(b, fromHash) {
+    batch = b;
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (t) { t.setAttribute('aria-pressed', String(Number(t.dataset.batch) === b)); });
+    if (!fromHash) { try { location.hash = b ? 'batch-' + b : 'all'; } catch (e) { /* 帯だけ変える */ } }
+    render();
+  }
+  function fromHash() { var m = /^#batch-([123])$/.exec(location.hash); return location.hash === '#all' ? 0 : m ? Number(m[1]) : 1; }
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (t) { t.addEventListener('click', function () { setBatch(Number(t.dataset.batch)); }); });
+  document.getElementById('only-open').addEventListener('change', function (e) { onlyOpen = e.target.checked; render(); });
+  window.addEventListener('hashchange', function () { var b = fromHash(); if (b !== batch) setBatch(b, true); });
+
+  fetch('assets.json').then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (rows) { assets = rows; setBatch(fromHash(), true); })
+    .catch(function () { list.textContent = ''; list.appendChild(el('p', 'empty', '一覧を読み込めませんでした。ページを開き直してください。プロンプトは、ZIP の prompts.txt にも入っています。')); });
+})();
+</script>
+</body>
+</html>
