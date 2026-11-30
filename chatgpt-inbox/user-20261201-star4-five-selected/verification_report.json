@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "production_images": 50,
+  "adopted_references": 5,
+  "superseded_images": 6,
+  "total_pngs": 61,
+  "equipment_rows": 80,
+  "weapon_designs": 55,
+  "armor_parts": 25,
+  "dimension_rows": 5,
+  "generation_attempts": 59,
+  "markdown_links_checked": 97,
+  "production_dimensions": [
+    "1536x1024"
+  ],
+  "total_png_bytes": 116803253,
+  "visual_review": "Recorded separately in design/visual_review.md",
+  "hi3d_service_test": "not_performed",
+  "runtime_test": "not_performed"
+}
