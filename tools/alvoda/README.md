@@ -42,11 +42,25 @@ v0.89.0（2026-11-29）。利用者の指示「アルヴォーダも同じよう
 - 材質の名前 `fin`（背鰭の膜）・`finblue`（尾鰭の膜）は変えない（`src/render/alvodaRig.ts` が、壊した鰭をくすませるのに使う）。
 - 背鰭は、原画に合わせて高くした。当たりは、v0.92.0 で同じ高さへ合わせた（`bake_alvoda.py` の PARTS の fin）。壊した部位は、`src/render/alvodaRig.ts` の `BREAK_SCALE` が、骨を縮めて形を変える。ChatGPT の V1 の形は、`python build_alvoda.py --v1`。
 
+## v0.100.0: 利用者の Hi3D のモデル（Claude。D-210。docs/spec.md の 40 章）
+
+利用者の指示「７体目のモンスター実装」（Hi3D-7.glb を添付）で、体を、利用者が Hi3D で作ったモデルにした（既定）。
+
+| ファイル | もの |
+| --- | --- |
+| `../../art-source/monster/alvoda/hi3d/alvoda_hi3d.glb` | 元（届いた 200 万三角形・絵 8K を、gltfpack 0.25 `-si 0.1 -noq` で 199,956 三角形へ減らし、絵を 4096・2048 の JPEG へ） |
+| `hi3d_rig.py` | 骨 106 の基準の位置（モデルの体つきから読んだ表）。名前・親子・動きは `build_alvoda.py` のまま |
+| `hi3d_body.py` | 重み（胴と脚は皮の上の道のりで分ける・背鰭と尾鰭の条・壊す部位の骨・口を上下に分けて中を帯でつなぐ）と材質 |
+
+- 戦闘データは、新しい骨から `npm run alvoda:bake` で作り直す（`bake_alvoda.py` の `HI3D_PARTS`・`HI3D_COLLISION`・`STOP_DIST`）。
+- `ALVODA_BODY=art` で、v0.98.0 までの体（下の v0.91.0 の形）と骨・当たり。
+- モデルを差し替える時: `hi3d_rig.py` の表と、`hi3d_body.py` の `LIP`・`GIRTH` を合わせ直し、`node tools/alvoda/ensure.mjs --bake` → 出た三角形の数を `ensure_assets.py`・`tests/alvoda.test.ts`・`docs/asset-manifest.json` へ。
+
 ## 作り方
 
 | コマンド | すること |
 | --- | --- |
-| `npm run alvoda:build` | モデル `public/assets/models/monsters/alvoda_game.glb`（リポジトリに入れない。v0.91.0 から 28.4MB・191,098 三角形）を確かめ、無ければ作る（約 10 秒）。dev・build・test・assets:validate の前に走る |
+| `npm run alvoda:build` | モデル `public/assets/models/monsters/alvoda_game.glb`（リポジトリに入れない。v0.100.0 から 13.8MB・200,282 三角形。v0.91.0〜v0.98.0 は 28.4MB・191,098）を確かめ、無ければ作る（約 10 秒）。dev・build・test・assets:validate の前に走る |
 | `npm run alvoda:bake` | モデルの動きから、戦闘データ（`public/data/*alvoda*.json` のうち monsters・actions・tracks・curves・follow・items・loot・quests）を作り直す |
 | `npm run alvoda:equipment` | 系列の装備 `public/data/equipment_alvoda.json` を作り直す |
 | `python3 tools/alvoda/field_setup.py` | 銅苔段丘の水場・巡り方・大型の出口を書き直す（何度走らせても同じ） |

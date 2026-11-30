@@ -6,7 +6,7 @@ Kari（Claude。v0.89.0）: ChatGPT の Pull Request #60 の道具。変えた�
 import json, math, argparse
 from pathlib import Path
 import numpy as np
-from build_alvoda import B,J,rest,ATT,OTHER,DURS,world_frames,P
+from build_alvoda import B,J,rest,ATT,OTHER,DURS,world_frames,P,BODY
 ROOT=P.parent.parent; OUT=ROOT/'public/data'; NOTES=P/'data'; BASE='monster.alvoda.'
 def write(out,rel,obj):
  p=out/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
@@ -25,6 +25,19 @@ PARTS=[
  ('tail','尾鰭',(.55,.44,.58),.30,260,'hide',[span('tail_08','tail_12',.42),span('tail_12','tail_17',.33),(a('caudal_04'),a('caudal_07',y=1.25,z=-.85),.35)]),
  ('hind','後脚',(.51,.55,.46),.28,None,'hide',[span('hind_upper_l','hind_elbow_l',.44),span('hind_elbow_l','hind_palm_l',.30),span('hind_upper_r','hind_elbow_r',.44),span('hind_elbow_r','hind_palm_r',.30)]),
  ('body','胴',(.42,.47,.40),.24,None,'hide',[span('chest','body',1.0),span('body','pelvis',1.0),span('pelvis','tail_07',.65)])]
+# Kari（Claude。v0.100.0。D-210）: Hi3D の体（hi3d_body.py）の当たり。骨の位置は hi3d_rig.py。太さは、体の断面を測った値。
+# 背鰭は、条の付け根（背の線）から、膜の上の縁（前 +0.6m・真ん中から後ろ +1.3〜1.7m）まで。尾鰭は、尾の先の 4 節の上下の葉
+HI3D_PARTS=[
+ ('head','頭部',(.62,.74,.58),.28,280,'shell',[span('head','nose',.58)]),
+ ('sac','貯水嚢',(.72,.64,.68),.40,250,'hide',[(a('sac_l'),a('sac_r'),.45)]),
+ ('claw_l','左前脚',(.49,.55,.44),.25,220,'hide',[span('fore_upper_l','fore_elbow_l',.5),span('fore_elbow_l','fore_palm_l',.38),span('fore_palm_l','fore_claw_2_l',.28)]),
+ ('claw_r','右前脚',(.49,.55,.44),.25,220,'hide',[span('fore_upper_r','fore_elbow_r',.5),span('fore_elbow_r','fore_palm_r',.38),span('fore_palm_r','fore_claw_2_r',.28)]),
+ ('fin','背鰭',(.49,.40,.65),.35,240,'hide',[(a('fin_03',y=.3),a('fin_06',y=.45),.38),(a('fin_06',y=.45),a('fin_11',y=.5),.38),(a('fin_04',y=.9,z=-.1),a('fin_07',y=1.3),.38),(a('fin_07',y=1.3),a('fin_10',y=1.3),.38)]),
+ ('tail','尾鰭',(.55,.44,.58),.30,260,'hide',[span('tail_08','tail_13',.40),span('tail_13','tail_17',.30),(a('tail_14',y=.7,z=-.3),a('tail_17',y=.9,z=-.1),.42),(a('tail_14',y=-.6),a('tail_17',y=-1.0),.38)]),
+ ('hind','後脚',(.51,.55,.46),.28,None,'hide',[span('hind_upper_l','hind_elbow_l',.5),span('hind_elbow_l','hind_palm_l',.34),span('hind_upper_r','hind_elbow_r',.5),span('hind_elbow_r','hind_palm_r',.34)]),
+ ('body','胴',(.42,.47,.40),.24,None,'hide',[span('chest','body',.95),span('body','pelvis',.95),span('pelvis','tail_07',.6)])]
+HI3D_COLLISION=[{'z':3.6,'r':.7},{'z':1.8,'r':1.6},{'z':-0.3,'r':1.6},{'z':-2.4,'r':.6},{'z':-4.2,'r':.4},{'z':-6.1,'r':.35}]
+if BODY=='hi3d':PARTS=HI3D_PARTS
 parts=[];anchors=[]
 for pid,name,hz,el,bd,mat,shapes in PARTS:
  part=dict(id=pid,name=name,hitzone=dict(zip(['cut','blunt','shot'],hz)),elementZone=el,breakDurability=bd,material=mat,flinch={'threshold':220 if pid.startswith('claw') else 190,'growth':70,'ticks':196 if pid.startswith('claw') else 56,**({'topple':True} if pid.startswith('claw') else {})},shapes=[{'a':vec(pos(aa)),'b':vec(pos(bb)),'r':r} for aa,bb,r in shapes])
@@ -38,6 +51,11 @@ def follow(f,D):
 TURN={'turn_l':(90,6,78),'turn_r':(-90,6,78),'pivot_l':(180,6,108),'pivot_r':(-180,6,108)}
 AI={'bite':(0,6.5,45,3.4,160),'double_bite':(2.5,7.5,40,2,260),'head_slam':(2,7.0,40,2.6,240),'claw_l':(0,5,115,2.5,210),'claw_r':(0,5,115,2.5,210),'tail_l':(0,7.5,180,2.5,290),'tail_r':(0,7.5,180,2.5,290),'fin_ram':(2,7,40,2,260),'charge':(8,17,25,2,460),'water_jet':(5,14,32,2.4,380),'water_sweep_l':(3,13,65,1.8,440),'water_sweep_r':(3,13,65,1.8,440),'water_burst':(2,9,75,1.3,530),'leap':(5,11,30,1.5,420),'back_splash':(0,7.5,180,1.6,320),'threat':(7,14,60,.5,700),'retreat':(0,3.8,75,.6,470)}
 DEEP=set()
+# Kari（Claude。v0.100.0）: Hi3D の体は、鼻先が 0.8m 後ろ（4.29m。v0.98.0 までは 5.09m）。頭の技の届く遠さと、近寄って止まる遠さを、同じだけ縮める
+STOP_DIST=5.8
+if BODY=='hi3d':
+ for _k in ('bite','double_bite','head_slam'):_v=AI[_k];AI[_k]=(_v[0],round(_v[1]-.8,2))+_v[2:]
+ STOP_DIST=5.0
 def bake(out):
  acts=[];tracks=[];curves=[];follows={};op_report=[];frames={};choices=[]
  names=list(ATT)+list(TURN)+['roar','threat','retreat','dive_refill']
@@ -82,7 +100,7 @@ def bake(out):
    if n=='charge':v['clearAhead']=9.8
    if n=='back_splash':v['minAngleDeg']=100
    choices.append(v)
- mon=dict(schemaVersion=1,id='monster.alvoda',name='瀑鰭獣 アルヴォーダ',rigFamily='quad_aquatic',assetId='model.monster.alvoda',hp=2450,bodyRadius=1.4,turnDegPerSec=58,moveSpeed=2.9,captureAllowed=True,element='water',weak=['thunder','ice'],resist=['water'],lootId='loot.alvoda',lootByRank={'rank.2':'loot.alvoda.r2','rank.3':'loot.alvoda.r3'},capture={'hpRatio':.24,'tranqNeeded':2,'tranqDecayTicks':900},respawnTicks=None,breakStaggerTicks=84,collision=[{'z':3.5,'r':.85},{'z':1.2,'r':1.5},{'z':-1.1,'r':1.4},{'z':-3.0,'r':.7},{'z':-4.7,'r':.35}],approach={'stopDist':5.8,'faceDeg':50},turnSteps={'faceDeg':50,'backDeg':130,'left':BASE+'turn_l','right':BASE+'turn_r','backLeft':BASE+'pivot_l','backRight':BASE+'pivot_r'},discover={'range':22,'fovDeg':130,'closeRange':7,'actionId':BASE+'roar'},rage={'threshold':590,'durationTicks':1800,'actionId':BASE+'roar','speedScale':1.14,'damageScale':1.15,'cooldownScale':.83},parts=parts,ai={'aggroRange':200,'cooldownTicks':[36,68],'choices':choices})
+ mon=dict(schemaVersion=1,id='monster.alvoda',name='瀑鰭獣 アルヴォーダ',rigFamily='quad_aquatic',assetId='model.monster.alvoda',hp=2450,bodyRadius=1.4,turnDegPerSec=58,moveSpeed=2.9,captureAllowed=True,element='water',weak=['thunder','ice'],resist=['water'],lootId='loot.alvoda',lootByRank={'rank.2':'loot.alvoda.r2','rank.3':'loot.alvoda.r3'},capture={'hpRatio':.24,'tranqNeeded':2,'tranqDecayTicks':900},respawnTicks=None,breakStaggerTicks=84,collision=HI3D_COLLISION if BODY=='hi3d' else [{'z':3.5,'r':.85},{'z':1.2,'r':1.5},{'z':-1.1,'r':1.4},{'z':-3.0,'r':.7},{'z':-4.7,'r':.35}],approach={'stopDist':STOP_DIST,'faceDeg':50},turnSteps={'faceDeg':50,'backDeg':130,'left':BASE+'turn_l','right':BASE+'turn_r','backLeft':BASE+'pivot_l','backRight':BASE+'pivot_r'},discover={'range':22,'fovDeg':130,'closeRange':7,'actionId':BASE+'roar'},rage={'threshold':590,'durationTicks':1800,'actionId':BASE+'roar','speedScale':1.14,'damageScale':1.15,'cooldownScale':.83},parts=parts,ai={'aggroRange':200,'cooldownTicks':[36,68],'choices':choices})
  states={k:{'ticks':DURS[cl],**follow(world_frames(cl),DURS[cl])} for k,cl in [('topple','topple'),('flinch','flinch_body'),('stun','stun')]}
  write(out,'monsters/alvoda.json',mon);write(out,'actions/alvoda.json',{'schemaVersion':1,'actions':acts});write(out,'tracks/alvoda.json',{'schemaVersion':1,'tracks':tracks});write(out,'curves_alvoda.json',{'schemaVersion':1,'curves':curves});write(out,'follow/alvoda.json',{'schemaVersion':1,'monsterId':mon['id'],'step':6,'actions':follows,'states':states,'poses':{'sleep':follow(world_frames('sleep'),1)}});write(NOTES,'opening_report.json',op_report)
  # Rank-specific loot / supplies. Six materials per rank; no copied values from another creature.

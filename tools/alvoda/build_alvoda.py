@@ -28,6 +28,12 @@ bone('tongue','jaw',(0,1.19,3.85));FINZ=np.linspace(1.7,-1.6,11)
 for i,z in enumerate(FINZ):bone(f'fin_{i+1:02}','chest' if z>.55 else 'body' if z>-.9 else 'pelvis',(0,2.23-.18*max(0,-z),float(z)))
 for i in range(7):bone(f'caudal_{i+1:02}','tail_13',(0,.70,-4.98))
 rest=np.array([b[2] for b in B]);parent=np.array([b[1] for b in B]);M={}
+# Kari（Claude。v0.100.0。D-210）: 体は、利用者が Hi3D で作ったモデル（hi3d_body.py）。骨の基準の位置を、その体つきへ合わせる（hi3d_rig.py）。
+# 骨の名前・数・親子と、動き（pose）は、このファイルのまま。ALVODA_BODY=art で、v0.91.0〜v0.98.0 の体（art_model.py）と、その骨の位置
+import os as _os
+BODY=_os.environ.get('ALVODA_BODY','hi3d')
+if BODY=='hi3d':
+    import sys as _sys;_sys.path.insert(0,str(P));import hi3d_rig;rest=hi3d_rig.rest_positions(J,rest)
 PROFILE=np.array([[-6.1,.36,.015,.025,.025],[-5.8,.47,.14,.18,.20],[-5.3,.58,.24,.30,.28],[-4.7,.70,.39,.42,.41],[-3.9,.83,.55,.54,.50],[-3.0,1.0,.72,.67,.68],[-2.0,1.2,.98,.80,.83],[-1.1,1.35,1.19,.92,1.0],[0,1.42,1.34,.95,1.06],[1.1,1.48,1.30,.96,1.03],[1.8,1.51,1.03,.77,.78],[2.35,1.53,.82,.60,.52],[2.9,1.49,.82,.57,.33],[3.3,1.48,.83,.52,.23],[3.75,1.45,.72,.42,.15],[4.2,1.42,.56,.29,.13],[4.65,1.40,.40,.19,.09],[4.95,1.40,.19,.075,.065],[5.1,1.40,.025,.025,.025]])
 prof=PchipInterpolator(PROFILE[:,0],PROFILE[:,1:],axis=0)
 AX=sorted([J[x] for x in ['nose','head','neck','chest','body','pelvis']+[f'tail_{i+1:02}' for i in range(17)]],key=lambda i:rest[i,2]);AZ=rest[AX,2]
@@ -157,6 +163,8 @@ OTHER={'idle':180,'walk':90,'run':54,'limp':108,'turn_l':96,'turn_r':96,'pivot_l
 DIVE_DEPTH=[(0,0),(30,0),(66,1),(290,1),(318,0)]
 # Kari（Claude。v0.89.0）: 横倒しの時の、体の軸の下げ（m）と、尾の丸め（節ごとの rad）
 TOPPLE_DROP=-.45;TOPPLE_TAIL=.012
+# Kari（Claude。v0.100.0）: 技の後の隙に、頭を下げる首の曲げ（rad）。Hi3D の体は頭が 0.9m 高いので、深く下げる（狩人の届く高さへ。bake_alvoda.py の後隙の確かめ）
+LOW_NECK=.10 if BODY=='art' else .19
 DURS={k:v[0] for k,v in ATT.items()}|OTHER;LOOPS={'idle','walk','run','limp','sleep','trap','fatigue','paralysis','swim'}
 def interp(t,pts):return float(np.interp(t,[x[0] for x in pts],[x[1] for x in pts]))
 def pose(n,t):
@@ -176,7 +184,7 @@ def pose(n,t):
  if n in ATT:
   _,wins,mv,_,_,_=ATT[n];first=wins[0][0];last=wins[-1][1];h0=math.ceil((last+18)/6)*6;h1=math.floor((D-12)/6)*6
   a=interp(t,[(0,0),(max(1,first-32),.1),(first-8,1),(first,1),(last,.8),(h0,0),(h1,0),(D,0)]);b=interp(t,[(0,0),(first-8,0),(first+4,1),(last,1),(h0,0),(D,0)])
-  low=interp(t,[(0,0),(last,0),(h0,1),(h1,1),(D,0)]);shift('body',y=-.18*low);r('neck',.10*low);r('head',.09*low);side=1 if n.endswith('_l') else -1
+  low=interp(t,[(0,0),(last,0),(h0,1),(h1,1),(D,0)]);shift('body',y=-.18*low);r('neck',LOW_NECK*low);r('head',.09*low);side=1 if n.endswith('_l') else -1
   if n in ('bite','double_bite'):
    for f,e in wins:
     p=interp(t,[(0,0),(max(1,f-24),0),(f-5,1),(f+4,.25),(e,0),(D,0)]);r('jaw',.75*p);r('neck',-.23*p);r('head',-.17*p)
@@ -254,6 +262,7 @@ def build(quality,out,v1=False):
     # Kari（Claude。v0.91.0。D-198）: 皮の形・細部・絵は、原画（D 案）に合わせて作り直したもの（art_model.py・art_textures.py・../sculptkit.py）。
     # 骨（106）と動き（41）は、このファイルのまま。--v1 で、ChatGPT の V1 の形（main_skin・limbs・head_detail・scales・fins・textures）を作る。
     art=None
+    if BODY=='hi3d' and not v1:return build_hi3d(out,quality)
     if v1:main_skin(quality);limbs(quality);head_detail();scales(quality);fins(quality);tex=textures()
     else:
         import os,types,art_model
@@ -309,5 +318,45 @@ def build(quality,out,v1=False):
         if not a['channels']:continue
         g.g['animations'].append(a)
     out.mkdir(parents=True,exist_ok=True);p=out/f'alvoda_{quality}.glb';g.write(p);print(json.dumps({'path':str(p),'vertices':verts,'triangles':total,'bones':len(B),'animations':len(g.g['animations']),'bytes':p.stat().st_size},ensure_ascii=False));return p
+def build_hi3d(out,quality):
+    """Kari（Claude。v0.100.0。D-210）: 体 = 利用者の Hi3D のモデル（hi3d_body.py）。材質は 4 つ（plate = 体・fin = 背鰭の膜・finblue = 尾鰭の膜・mouth = 開いた口の中）。
+    絵は、届いたモデルの色と、金属・粗さ（JPEG のまま入れる）。法線の絵・焼いた陰は無い（Hi3D の色の絵に、陰が描いてある）"""
+    import hi3d_body
+    groups,cjpg,mjpg,stats=hi3d_body.build(J,rest)
+    g=GLB();total=0;verts=0
+    for i,(name,pa,p) in enumerate(B):
+        node={'name':name,'translation':(rest[i]-(rest[pa] if pa>=0 else 0)).tolist()};kids=[k for k,b in enumerate(parent) if b==i]
+        if kids:node['children']=kids
+        g.g['nodes'].append(node)
+    ib=np.tile(np.eye(4,dtype=np.float32),(len(B),1,1));ib[:,3,:3]=-rest;g.g['skins']=[{'name':'Alvoda_deform','joints':list(range(len(B))),'skeleton':0,'inverseBindMatrices':g.acc(ib.reshape(-1,16),'MAT4')}]
+    def raw(b):
+        g.g['images'].append({'bufferView':g.view(b),'mimeType':'image/jpeg'});g.g['textures'].append({'source':len(g.g['images'])-1,'sampler':0});return len(g.g['textures'])-1
+    ct,mt=raw(cjpg),raw(mjpg);prim=[]
+    for mat,(p,f,uv,j,w) in groups.items():
+        if not len(f):continue
+        n=hi3d_body.welded_normals(p,f).astype(np.float32)
+        if mat=='mouth':
+            m={'name':mat,'pbrMetallicRoughness':{'baseColorFactor':[.16,.035,.03,1],'metallicFactor':0.,'roughnessFactor':1.},'doubleSided':True,'extensions':{'KHR_materials_unlit':{}}};g.g.setdefault('extensionsUsed',[]).append('KHR_materials_unlit')
+        else:
+            m={'name':mat,'pbrMetallicRoughness':{'baseColorFactor':[1,1,1,1],'baseColorTexture':{'index':ct},'metallicRoughnessTexture':{'index':mt},'metallicFactor':HI3D_METAL,'roughnessFactor':1.}}
+            if mat in ('fin','finblue'):m['doubleSided']=True
+        g.g['materials'].append(m)
+        attrs={k:g.acc(np.asarray(a,dtype=d),typ,34962,k=='POSITION') for k,a,d,typ in [('POSITION',p,'float32','VEC3'),('NORMAL',n,'float32','VEC3'),('TEXCOORD_0',uv,'float32','VEC2'),('JOINTS_0',j,'uint16','VEC4'),('WEIGHTS_0',w,'float32','VEC4')]}
+        prim.append({'attributes':attrs,'indices':g.acc(np.asarray(f).ravel().astype('uint32'),'SCALAR',34963),'material':len(g.g['materials'])-1});total+=len(f);verts+=len(p)
+    g.g['meshes']=[{'name':'Alvoda_surface','primitives':prim}];g.g['nodes'].append({'name':'Alvoda_mesh','mesh':0,'skin':0});g.g['scenes']=[{'nodes':[0,len(B)]}];g.g['scene']=0
+    g.g['asset']['generator']='Kari Alvoda Hi3D body (user Hi3D model) + FK skin'
+    animations(g)
+    out.mkdir(parents=True,exist_ok=True);p=out/f'alvoda_{quality}.glb';g.write(p);print(json.dumps({'path':str(p),'vertices':verts,'triangles':total,'bones':len(B),'animations':len(g.g['animations']),'bytes':p.stat().st_size,**{'hi3d':stats}},ensure_ascii=False));return p
+HI3D_METAL=1.  # 届いたモデルの金属の度合い（絵の青）に掛ける数
+def animations(g):
+    for name in DURS:
+        ts,tr,q=anim_samples(name);a={'name':'av_'+name,'channels':[],'samplers':[],'extras':{'durationTicks':DURS[name],'hitWindows':ATT[name][1] if name in ATT else [],'loop':name in LOOPS}};ti=g.acc(np.float32(ts/60),'SCALAR',mm=True)
+        for i in range(len(B)):
+            for path,v,typ in [('rotation',q[:,i],'VEC4'),('translation',tr[:,i],'VEC3')]:
+                base=np.array([0,0,0,1]) if path=='rotation' else rest[i]-(rest[parent[i]] if parent[i]>=0 else 0)
+                if np.max(np.abs(v-base))<1e-7:continue
+                a['samplers'].append({'input':ti,'output':g.acc(v.astype('float32'),typ),'interpolation':'LINEAR'});a['channels'].append({'sampler':len(a['samplers'])-1,'target':{'node':i,'path':path}})
+        if not a['channels']:continue
+        g.g['animations'].append(a)
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--quality',choices=['mobile','game','master'],default='game');ap.add_argument('--out',type=Path,default=P.parent/'models');ap.add_argument('--v1',action='store_true');a=ap.parse_args();build(a.quality,a.out,a.v1)

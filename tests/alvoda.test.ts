@@ -96,14 +96,14 @@ describe('瀑鰭獣アルヴォーダ', () => {
     expect([d.element, d.weak, d.resist]).toEqual(['water', ['thunder', 'ice'], ['water']]);
   });
 
-  it('背鰭の当たりは、見た目の背鰭の高さまである（v0.92.0。いちばん高い条は、地面から 約 4.8m。下は、背の上から）', () => {
+  it('背鰭の当たりは、見た目の背鰭の高さまである（v0.92.0。v0.100.0 から Hi3D の体: 膜の上の縁は、地面から 約 3.8m。下は、背の上から）', () => {
     const fin = c.monsters.get('monster.alvoda')!.parts.find((p) => p.id === 'fin')!;
     expect(fin.shapes).toHaveLength(4);
     const tops = fin.shapes.map((s) => Math.max(s.a[1]!, (s.b ?? s.a)[1]!) + s.r), lows = fin.shapes.map((s) => Math.min(s.a[1]!, (s.b ?? s.a)[1]!) - s.r);
-    expect(Math.max(...tops)).toBeGreaterThan(4.6);
-    expect(Math.max(...tops)).toBeLessThan(5.0);
-    expect(Math.min(...lows)).toBeGreaterThan(2.2);
-    expect(Math.min(...lows)).toBeLessThan(2.6);
+    expect(Math.max(...tops)).toBeGreaterThan(3.6);
+    expect(Math.max(...tops)).toBeLessThan(4.0);
+    expect(Math.min(...lows)).toBeGreaterThan(1.9);
+    expect(Math.min(...lows)).toBeLessThan(2.4);
   });
 
   it('部位: 頭・貯水嚢・左右の前脚・背鰭・尾鰭は壊せる。前脚で転倒。転倒・怯み・気絶・眠りの表がある', () => {
@@ -470,16 +470,16 @@ describe('アルヴォーダの素材とモデル', () => {
     }
   });
 
-  it('モデル（npm run alvoda:build の出力）: 106 関節・41 の動き・191,098 三角形（v0.91.0 から、原画に合わせた形）。背鰭と尾鰭の材質の名前は fin・finblue のまま（壊すと、くすむ）。技の動きは、どれもモデルにあって、長さが同じ', () => {
+  it('モデル（npm run alvoda:build の出力）: 106 関節・41 の動き・200,282 三角形（v0.100.0 から、利用者の Hi3D のモデル）。背鰭と尾鰭の材質の名前は fin・finblue のまま（壊すと、くすむ）。技の動きは、どれもモデルにあって、長さが同じ', () => {
     const g = glb();
     expect(g.skins[0]!.joints).toHaveLength(106);
     expect(g.animations).toHaveLength(41);
-    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(191098);
-    expect(g.materials.map((m) => m.name)).toEqual(['plate', 'mouth', 'dark', 'skin', 'tooth', 'eye', 'claw', 'fin', 'finblue']);
+    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(200282);
+    expect(g.materials.map((m) => m.name)).toEqual(['plate', 'fin', 'finblue', 'mouth']);
     const clips = new Map(g.animations.map((a) => [a.name, a.extras.durationTicks]));
     for (const a of c.actions.values()) if (a.actionId.startsWith('monster.alvoda.')) expect(clips.get(a.clip), a.actionId).toBe(a.durationTicks);
     for (const n of ['idle', 'walk', 'run', 'limp', 'death', 'capture', 'topple', 'flinch_body', 'trap', 'paralysis', 'stun', 'sleep', 'dive_refill']) expect(clips.has('av_' + n), n).toBe(true);
-    for (const f of ['build_alvoda.py', 'art_model.py', 'art_textures.py', 'blender_ao.py', 'blender_ao.npz', '../sculptkit.py', 'bake_alvoda.py', 'gen_equipment.py', 'field_setup.py', 'ensure.mjs', 'ensure_assets.py', 'validate_alvoda.py', 'README.md']) expect(existsSync(new URL('../tools/alvoda/' + f, import.meta.url)), f).toBe(true);
+    for (const f of ['build_alvoda.py', 'hi3d_rig.py', 'hi3d_body.py', '../../art-source/monster/alvoda/hi3d/alvoda_hi3d.glb', 'art_model.py', 'art_textures.py', 'blender_ao.py', 'blender_ao.npz', '../sculptkit.py', 'bake_alvoda.py', 'gen_equipment.py', 'field_setup.py', 'ensure.mjs', 'ensure_assets.py', 'validate_alvoda.py', 'README.md']) expect(existsSync(new URL('../tools/alvoda/' + f, import.meta.url)), f).toBe(true);
   });
 });
 
