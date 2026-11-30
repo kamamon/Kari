@@ -117,7 +117,7 @@ export function createMonster(def: MonsterDef, spawn: { x: number; z: number; ya
     ...(def.id === 'monster.venolka' ? { venolka: venolkaState(def.venolkaRank ?? 1) } : {}),
     ...(def.id === 'monster.borgam' ? { borgam: borgamState(def.borgamRank ?? 1) } : {}),
     ...(def.id === 'monster.alvoda' ? { alvoda: { charge: AV_FULL, capacity: AV_FULL, retry: 0, seek: 0, limit: 0 } } : {}),
-    ...(def.id === 'monster.spinegale' ? { spinegale: spinegaleState(def.spinegaleRank ?? 1) } : {}),
+    ...(isSpinegaleKind(def.id) ? { spinegale: spinegaleState(def.spinegaleRank ?? 1) } : {}),
     pos,
     prevPos: { ...pos },
     yaw: spawn.yaw,
@@ -320,7 +320,10 @@ function spinegaleState(rank: number) {
   const max = [100,120,140][i]!;
   return { stamina: max, remaining: 0, max, restTicks: [600,540,480][i]!, rank: i+1 };
 }
-function sgFatigueAction(id: string | undefined): boolean { return !!id && id.startsWith('monster.spinegale.fatigue_'); }
+function sgFatigueAction(id: string | undefined): boolean { return !!id && SPINEGALE_KINDS.some((k) => id.startsWith(`${k}.fatigue_`)); }
+/** スパインゲイルと、その亜種（v0.108.0。霜棘竜リムゲイル）: 同じ専用のスタミナと息切れ。技の id は「種の id.技」 */
+export const SPINEGALE_KINDS = ['monster.spinegale', 'monster.rimegale'] as const;
+export function isSpinegaleKind(id: string): boolean { return (SPINEGALE_KINDS as readonly string[]).includes(id); }
 const FA_PREFIX='monster.frostald.';
 const FA_COST:Record<string,number>={ice_breath:30,ice_sweep_l:35,ice_sweep_r:35,ice_burst:45,slide:8};
 function frostCost(id:string):number { return FA_COST[id.slice(FA_PREFIX.length)]??0; }
@@ -479,7 +482,7 @@ function begin(m: MonsterState, actionId: string, ctx: SimCtx): void {
   if(m.venolka)m.venolka.charge=Math.max(0,m.venolka.charge-venomCost(actionId));
   if(m.frostald)m.frostald.charge=Math.max(0,m.frostald.charge-frostCost(actionId));
   if (m.spinegale) {
-    const cost = SG_COST[actionId.slice('monster.spinegale.'.length)] ?? 0;
+    const cost = SG_COST[actionId.slice(m.def.id.length + 1)] ?? 0;
     m.spinegale.stamina = Math.max(0, m.spinegale.stamina - cost * (m.enraged ? 1.2 : 1));
   }
   m.stall = 0;
@@ -571,7 +574,7 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
 
   // 疲労の残りは罠・怯み・状態異常と同時に進む。新規攻撃・移動は発生しない。
   if (sgResting && sg) {
-    if (!sgFatigueAction(m.action?.def.actionId)) begin(m, 'monster.spinegale.' + (sg.rank === 1 ? 'fatigue_full' : 'fatigue_r' + sg.rank), ctx);
+    if (!sgFatigueAction(m.action?.def.actionId)) begin(m, `${m.def.id}.` + (sg.rank === 1 ? 'fatigue_full' : 'fatigue_r' + sg.rank), ctx);
     if (m.action) { m.action.tick = sgElapsed + 1; m.action.advanced = true; }
     return;
   }

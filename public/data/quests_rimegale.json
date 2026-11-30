@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "id": "quest.rimegale.r2",
+      "name": "霜を纏う疾棘",
+      "kind": "hunt",
+      "summary": "白霧氷谷に、霜をまとった大柄な疾棘竜が現れた。氷を帯びた牙と爪、雪原を駆ける突進に備え、狩猟せよ。",
+      "mapId": "map.whitefrost.survey",
+      "fieldId": "field.whitefrost",
+      "targetMonsterId": "monster.rimegale",
+      "rankId": "rank.2",
+      "requires": [
+        "quest.spinegale.r2"
+      ],
+      "monsterSpawn": {
+        "x": 900,
+        "z": 5.9,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 108000,
+      "fieldTimeLimitTicks": 108000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.rimegale.scale.r2",
+            "count": 2
+          }
+        ]
+      },
+      "monsterAttackScale": 1.2
+    }
+  ]
+}

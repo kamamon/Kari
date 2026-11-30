@@ -401,6 +401,13 @@ export function crossCheck(c: Content, errors: string[]): void {
         if (!q.targets && q.targetMonsterId && !fd.routes[q.targetMonsterId]) errors.push(`quest ${q.id}: field ${q.fieldId} に、標的 ${q.targetMonsterId} の巡り方が無い`);
       }
     }
+    if (q.targetCount !== undefined) {
+      // 大型を何体も狩る依頼（v0.108.0）
+      if (!(isInt(q.targetCount) && q.targetCount >= 2 && q.targetCount <= 3)) errors.push(`quest ${q.id}: targetCount は 2〜3`);
+      if (q.targets !== undefined) errors.push(`quest ${q.id}: targetCount と targets は一緒に使わない`);
+      if (q.kind === 'gather' || !q.targetMonsterId) errors.push(`quest ${q.id}: targetCount は、大型を狩る依頼だけ`);
+      else if (c.monsters.get(q.targetMonsterId)?.herd) errors.push(`quest ${q.id}: targetCount の標的は大型（群れの種は targets）`);
+    }
     if (q.targets !== undefined) {
       // 群れの依頼: 種ごとの頭数。どれも群れで暮らす種で、討伐だけ
       if (!Array.isArray(q.targets) || q.targets.length === 0) errors.push(`quest ${q.id}: targets が空`);

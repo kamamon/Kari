@@ -110,6 +110,8 @@ export class ResultScreen {
       ['力尽きた回数', `${h.faints} / ${h.quest.maxFaints}`],
       ...(sim.errand
         ? [['採ったもの', errandProgress(sim.errand).map((p) => `${sim.content.materials.get(p.itemId)?.name ?? p.itemId} ${p.have}（要る数 ${p.need}）`).join('　')] as [string, string]]
+        : sim.multi
+          ? [['討伐', `${shortName(sim.bigs[0]!.def.name)} ${sim.bigsDone()} ${counterOf(sim.bigs[0]!.def.id)}（目標 ${sim.bigs.length}）`] as [string, string]]
         : sim.pack
           ? [['討伐', sim.targets.map((t) => `${shortName(sim.content.monsters.get(t.monsterId)?.name ?? '')} ${sim.slain(t.monsterId)} ${counterOf(t.monsterId)}（目標 ${t.count}）`).join('　')] as [string, string]]
           : [['部位', parts.length ? parts.join('、') : 'なし'] as [string, string]]),

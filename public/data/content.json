@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.107.0",
+  "contentVersion": "0.108.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -25,6 +25,7 @@
       "actions/galdros.json",
       "actions/galdros_ext.json",
       "actions/spinegale.json",
+      "actions/rimegale.json",
       "actions/frostald.json",
       "actions/venolka.json",
       "actions/borgam.json",
@@ -72,6 +73,7 @@
       "monsters/training_dummy.json",
       "monsters/galdros.json",
       "monsters/spinegale.json",
+      "monsters/rimegale.json",
       "monsters/frostald.json",
       "monsters/venolka.json",
       "monsters/borgam.json",
@@ -131,6 +133,7 @@
       "quests.json",
       "quests_errands.json",
       "quests_spinegale.json",
+      "quests_rimegale.json",
       "quests_frostald.json",
       "quests_venolka.json",
       "quests_borgam.json",
@@ -141,6 +144,7 @@
     "items": [
       "items.json",
       "items_spinegale.json",
+      "items_rimegale.json",
       "items_frostald.json",
       "items_venolka.json",
       "items_borgam.json",
@@ -151,6 +155,7 @@
     "loot": [
       "loot.json",
       "loot_spinegale.json",
+      "loot_rimegale.json",
       "loot_frostald.json",
       "loot_venolka.json",
       "loot_borgam.json",
@@ -185,6 +190,7 @@
     "follow": [
       "follow/galdros.json",
       "follow/spinegale.json",
+      "follow/rimegale.json",
       "follow/frostald.json",
       "follow/venolka.json",
       "follow/borgam.json",

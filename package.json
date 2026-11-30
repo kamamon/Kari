@@ -1,7 +1,7 @@
 {
   "name": "veilbound-hunters",
   "private": true,
-  "version": "0.107.0",
+  "version": "0.108.0",
   "description": "霧境の狩人 - VEILBOUND HUNTERS / 横画面・三人称3Dのオリジナル狩猟アクション",
   "type": "module",
   "engines": {
@@ -52,7 +52,8 @@
     "hi3d:images": "node tools/hi3d-shots.mjs && python3 tools/hi3d-pack.py",
     "hi3d:env": "python3 tools/hi3d-env.py",
     "delvas:build": "node tools/delvas/ensure.mjs",
-    "delvas:bake": "node tools/delvas/ensure.mjs --bake"
+    "delvas:bake": "node tools/delvas/ensure.mjs --bake",
+    "rimegale:gen": "node tools/rimegale/gen.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

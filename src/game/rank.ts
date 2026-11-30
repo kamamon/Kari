@@ -15,14 +15,14 @@ export function scaleMonsterDef(def: MonsterDef, rank: RankDef): MonsterDef {
   const cool = (v: number): number => Math.max(1, Math.round(v * s.cooldownScale));
   return {
     ...def,
-    ...(def.id === 'monster.spinegale' ? { spinegaleRank: rank.order, moveSpeed: [2.8, 3.0, 3.2][Math.min(2,rank.order-1)]! } : {}),
+    ...(def.id === 'monster.spinegale' || def.id === 'monster.rimegale' ? { spinegaleRank: rank.order, moveSpeed: [2.8, 3.0, 3.2][Math.min(2,rank.order-1)]! } : {}),
     ...(def.id === 'monster.frostald' ? { frostaldRank: rank.order, moveSpeed: [2.45,2.65,2.85][Math.min(2,rank.order-1)]! } : {}),
     ...(def.id === 'monster.venolka' ? { venolkaRank: rank.order, moveSpeed: [3,3.2,3.4][Math.min(2,rank.order-1)]! } : {}),
     ...(def.id === 'monster.borgam' ? { borgamRank: rank.order, moveSpeed: [2.9, 3.1, 3.3][Math.min(2, rank.order - 1)]! } : {}),
     ...(def.id === 'monster.delvas' ? { moveSpeed: [2.7, 2.9, 3.1][Math.min(2, rank.order - 1)]! } : {}),
     ...(def.id === 'monster.alvoda' ? { moveSpeed: [2.9, 3.1, 3.3][Math.min(2, rank.order - 1)]! } : {}),
     ...(def.id === 'monster.gravants' ? { moveSpeed: [2.45, 2.6, 2.75][Math.min(2, rank.order - 1)]! } : {}),
-    hp: def.id === 'monster.gravants' ? [2700, 5600, 9400][Math.min(2, rank.order - 1)]! : def.id === 'monster.alvoda' ? [2450, 5100, 8700][Math.min(2, rank.order - 1)]! : def.id === 'monster.delvas' ? [2350, 4900, 8300][Math.min(2, rank.order - 1)]! : def.id === 'monster.borgam' ? [2100, 4400, 7400][Math.min(2, rank.order - 1)]! : def.id === 'monster.venolka' ? [1950,4100,7000][Math.min(2,rank.order-1)]! : def.id === 'monster.frostald' ? [1750,3700,6400][Math.min(2,rank.order-1)]! : def.id === 'monster.spinegale' ? [1450, 3200, 5800][Math.min(2,rank.order-1)]! : Math.max(1, Math.round(def.hp * s.hpScale)),
+    hp: def.id === 'monster.gravants' ? [2700, 5600, 9400][Math.min(2, rank.order - 1)]! : def.id === 'monster.alvoda' ? [2450, 5100, 8700][Math.min(2, rank.order - 1)]! : def.id === 'monster.delvas' ? [2350, 4900, 8300][Math.min(2, rank.order - 1)]! : def.id === 'monster.borgam' ? [2100, 4400, 7400][Math.min(2, rank.order - 1)]! : def.id === 'monster.venolka' ? [1950,4100,7000][Math.min(2,rank.order-1)]! : def.id === 'monster.frostald' ? [1750,3700,6400][Math.min(2,rank.order-1)]! : def.id === 'monster.spinegale' ? [1450, 3200, 5800][Math.min(2,rank.order-1)]! : def.id === 'monster.rimegale' ? [1900, 4200, 7500][Math.min(2, rank.order - 1)]! : Math.max(1, Math.round(def.hp * s.hpScale)),
     rage: def.rage ? { ...def.rage, threshold: Math.max(1, Math.round(def.rage.threshold * s.hpScale)) } : def.rage,
     parts: def.parts.map((p) => ({
       ...p,

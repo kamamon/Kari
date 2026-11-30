@@ -5045,6 +5045,29 @@
       "verification": "ローカル再生成GLBのSHA-256一致。ゲーム実機試験は未実施。"
     },
     {
+      "id": "model.monster.rimegale",
+      "name": "霜棘竜 リムゲイル（スパインゲイルの雪山の亜種）",
+      "type": "model",
+      "use": "中級の狩猟 1 つ（白霧氷谷）。v0.108.0",
+      "owner": "Claude（色替えと組み込み。v0.108.0）。形・骨・動きは、スパインゲイルの体（model.monster.spinegale）のまま",
+      "status": "integrated",
+      "version": 1,
+      "path": "assets/models/monsters/spinegale_hi3d.glb",
+      "sourcePath": "tools/rimegale",
+      "files": [
+        "gen.mjs"
+      ],
+      "source": "スパインゲイルの Hi3D の体を、描画で色替え（src/render/spinegaleRig.ts の rimeTint: 明るさで白・灰青〜紺、暖かい色は氷の青へ）し、ゲームの中で 1.2 倍（monsters/rimegale.json の scale）。専用のモデルは無い",
+      "terms": "本作オリジナル",
+      "dims": "スパインゲイルの 1.2 倍（全長 約 7.6m・高さ 約 2.7m）",
+      "tris": 180000,
+      "bones": "77（スパインゲイルと同じ）",
+      "dependsOn": [
+        "model.monster.spinegale"
+      ],
+      "verification": "v0.108.0: 狩場の静止画（ヘッドレス Chrome）で色と大きさを見た。iPhone では未確認"
+    },
+    {
       "id": "model.monster.frostald",
       "name": "氷冠獣 フロストアルド",
       "type": "model",

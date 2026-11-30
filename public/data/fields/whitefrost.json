@@ -51,6 +51,17 @@
         "a4"
       ],
       "nest": "a8"
+    },
+    "monster.rimegale": {
+      "start": "a6",
+      "roam": [
+        "a6",
+        "a7",
+        "a4",
+        "a3",
+        "a2"
+      ],
+      "nest": "a8"
     }
   },
   "herds": [],

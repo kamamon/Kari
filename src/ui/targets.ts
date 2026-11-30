@@ -14,5 +14,7 @@ export function questGoal(c: Content, q: QuestDef, short = false): string {
   if (q.gather) return `${q.gather.needs.map((s) => `${c.materials.get(s.itemId)?.name ?? s.itemId} ${s.count} ${c.materials.get(s.itemId)?.unit ?? '個'}`).join('と')}を${q.gather.nodes.every((n) => n.kind === 'mine') ? '採掘' : q.gather.nodes.every((n) => n.kind === 'gather') ? '採集' : '集め'}して、${short ? '納品' : '野営地の納品箱へ届ける（この出発で採ったものだけ）'}`;
   if (q.targets) return `${q.targets.map((t) => `${shortName(c.monsters.get(t.monsterId)?.name ?? t.monsterId)} ${t.count} ${counterOf(t.monsterId)}`).join('と')}の討伐`;
   const name = (q.targetMonsterId && c.monsters.get(q.targetMonsterId)?.name) || '';
+  // 大型を何体も狩る依頼（v0.108.0）: 「疾棘竜スパインゲイル 2 頭の狩猟」
+  if (q.targetCount && q.targetCount > 1 && q.targetMonsterId) return `${name} ${q.targetCount} ${counterOf(q.targetMonsterId)}の${q.kind === 'hunt' ? (short ? '狩猟' : '狩猟（討伐か捕獲）') : '討伐'}`;
   return `${name}の${q.kind === 'hunt' ? (short ? '狩猟' : '狩猟（討伐か捕獲）') : '討伐'}`;
 }

@@ -51,6 +51,56 @@
       }
     },
     {
+      "id": "quest.spinegale.r1.twin",
+      "name": "疾棘、二つの影",
+      "kind": "hunt",
+      "summary": "交易路の両側に、疾棘竜が一頭ずつ縄張りを張った。二頭とも狩猟せよ。一頭を相手にしている間に、もう一頭が駆け込んでくることがある。",
+      "mapId": "map.basin.training",
+      "fieldId": "field.basin",
+      "targetMonsterId": "monster.spinegale",
+      "rankId": "rank.1",
+      "requires": [
+        "quest.spinegale.r1"
+      ],
+      "monsterSpawn": {
+        "x": 4,
+        "z": 15,
+        "yaw": 2.6
+      },
+      "timeLimitTicks": 180000,
+      "fieldTimeLimitTicks": 180000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 10
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 2
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 6
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 5
+        }
+      ],
+      "rewards": {
+        "money": 1800,
+        "items": [
+          {
+            "itemId": "mat.spinegale.scale.r1",
+            "count": 2
+          }
+        ]
+      },
+      "targetCount": 2
+    },
+    {
       "id": "quest.spinegale.r2",
       "name": "疾風、岩間を裂く",
       "kind": "hunt",

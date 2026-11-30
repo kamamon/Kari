@@ -1077,6 +1077,11 @@ export interface QuestDef {
    * 無ければ、これまでどおり targetMonsterId を 1 体。あれば targetMonsterId は 1 つ目の種と同じにする。
    */
   targets?: QuestTarget[];
+  /**
+   * 大型を同時に何体も狩る依頼（v0.108.0。2〜3。無ければ 1）: targetMonsterId の大型を、この数だけ出す。全部を倒すか捕獲して達成。
+   * 群れの依頼（targets）とは一緒に使わない。
+   */
+  targetCount?: number;
   /** 段階（ranks.json の id）。標的の強さと、出る素材が決まる。 */
   rankId: string;
   /** フィールド（エリアに分かれた狩場）。あれば、野営地から出発し、標的はエリアを移動する。mapId は、その中の「これまでの狩場」にあたるエリア */

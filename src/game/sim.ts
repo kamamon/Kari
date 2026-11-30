@@ -260,6 +260,12 @@ export class Simulation implements SimCtx {
   readonly pack: boolean = false;
   /** 1 体の標的（大型の依頼の標的、訓練場の標的）。群れの依頼では null */
   main: MonsterState | null = null;
+  /**
+   * 大型を同時に何体も狩る依頼（v0.108.0。依頼の `targetCount`）の標的。1 つ目が main。1 体の依頼では [main]（群れの依頼・訓練では空か main だけ）。
+   */
+  readonly bigs: MonsterState[] = [];
+  /** 大型を 2 体以上狩る依頼 */
+  get multi(): boolean { return this.bigs.length > 1; }
   /** 狩らない依頼（採集・採掘・現地の納品。v0.27.0）の、採った採取点と採集袋。狩りの依頼・訓練場では null */
   errand: ErrandState | null = null;
   fieldGather: FieldGatherState | null = null;
@@ -344,6 +350,33 @@ export class Simulation implements SimCtx {
       }
       this.monsters.push(m);
       this.main = m;
+      this.bigs.push(m);
+      // 大型を同時に何体も狩る依頼（v0.108.0）: 2 体目からは、巡り方の先のエリア（1 つの狩場では、横へ 12m）に出す
+      for (let k = 1; k < (quest?.targetCount ?? 1); k++) {
+        const e = createMonster(def, quest?.monsterSpawn ?? map.monsterSpawn, `monster#${k + 1}`);
+        e.aiEnabled = true;
+        if (field) {
+          e.roam = createRoam(field, base.id, this);
+          const route = field.routes[base.id];
+          if (e.roam && route) {
+            const at = Math.max(0, route.roam.indexOf(e.roam.areaId));
+            const idx = (at + 2 * k) % route.roam.length;
+            e.roam.areaId = route.roam[idx]!;
+            e.roam.routeIndex = idx;
+          }
+          const area = e.roam && field.areas.find((a) => a.id === e.roam!.areaId);
+          if (area) {
+            const c = this.world.centerOf(area);
+            e.pos = { x: c.x, y: 0, z: c.z };
+          }
+        } else {
+          this.world.move(e.pos, def.bodyRadius, 12 * k, 0);
+        }
+        e.pos.y = this.world.groundHeight(e.pos.x, e.pos.z);
+        e.prevPos = { ...e.pos };
+        this.monsters.push(e);
+        this.bigs.push(e);
+      }
     }
     // 狩らない依頼（v0.27.0）: 大型も幼体も出さない（encounters: none）。採取点と採集袋を用意する
     if (quest && field && usesFieldGather(content,quest)) this.fieldGather=new FieldGatherState(gatheringCatalog(content,field.id)!,quest.rankId,options.seed);
@@ -358,7 +391,7 @@ export class Simulation implements SimCtx {
   emit(ev: SimEvent): void {
     if (ev.type === 'player_hurt' || ev.type === 'guard' || ev.type === 'guard_break') this.damageTaken += ev.damage;
     if (ev.type === 'player_dead' && this.hunt?.phase === 'active') this.hunt.faints++;
-    if (ev.type === 'part_sever') this.severedAt[ev.partId] = { x: ev.pos.x, z: ev.pos.z };
+    if (ev.type === 'part_sever') this.severedAt[this.severKey(ev.partId, ev.target)] = { x: ev.pos.x, z: ev.pos.z };
     if (ev.type === 'monster_dead') this.onMonsterDead(ev.target);
     this.events.push(ev);
   }
@@ -445,7 +478,8 @@ export class Simulation implements SimCtx {
   private onMonsterDead(id: string): void {
     const h = this.hunt;
     const m = this.monsters.find((x) => x.id === id);
-    if (!h || h.closed || h.phase === 'failed' || !m?.herd) return;
+    // 大型を何体も狩る依頼では、倒した大型も、その場で剥ぎ取れる（狩りの途中でも）
+    if (!h || h.closed || h.phase === 'failed' || !m || !(m.herd || (this.multi && this.bigs.includes(m)))) return;
     const loot = this.lootOf(m);
     if (loot) h.carves[`body:${m.id}`] = loot.carve.count;
   }
@@ -455,6 +489,16 @@ export class Simulation implements SimCtx {
     let n = 0;
     for (const m of this.monsters) if (m.dead && m.def.id === monsterId) n++;
     return n;
+  }
+
+  /** 大型を何体も狩る依頼で、倒すか捕獲した数 */
+  bigsDone(): number {
+    return this.bigs.filter((m) => m.dead || m.captured).length;
+  }
+
+  /** 切り落とした部位の、剥ぎ取りの鍵（1 体目は部位の id のまま。何体も狩る依頼の 2 体目からは「部位@個体」） */
+  private severKey(partId: string, monsterId: string): string {
+    return this.main && monsterId !== this.main.id && this.bigs.some((m) => m.id === monsterId) ? `${partId}@${monsterId}` : partId;
   }
 
   /** 剥ぎ取りの残り（標的のぶんだけ。周りに居た幼体のぶんは、帰還を早めるかの判断に数えない） */
@@ -468,9 +512,36 @@ export class Simulation implements SimCtx {
         continue;
       }
       const m = this.monsters.find((x) => x.id === k.slice(5));
-      if (m && this.targets.some((t) => t.monsterId === m.def.id)) n += v;
+      if (m && (this.targets.some((t) => t.monsterId === m.def.id) || this.bigs.includes(m))) n += v;
     }
     return n;
+  }
+
+  /**
+   * 大型を何体も狩る依頼（v0.108.0）: 大型どうしが重ならないように、後の個体を押し出す（体の円どうし。倒れた・捕獲された体と、潜っている体は見ない）。
+   */
+  private separateBigs(): void {
+    if (!this.multi) return;
+    const list = this.bigs;
+    for (let j = 1; j < list.length; j++) {
+      const b = list[j]!;
+      if (b.dead || b.captured || monsterInGround(b)) continue;
+      for (let i = 0; i < j; i++) {
+        const a = list[i]!;
+        if (a.dead || a.captured || monsterInGround(a)) continue;
+        if (Math.abs(a.pos.x - b.pos.x) > 12 || Math.abs(a.pos.z - b.pos.z) > 12) continue;
+        for (const ca of monsterBlockers(a)) {
+          for (const cb of monsterBlockers(b)) {
+            const dx = cb.x - ca.x, dz = cb.z - ca.z;
+            const d = Math.hypot(dx, dz);
+            const need = ca.r + cb.r;
+            if (d >= need) continue;
+            const ux = d > 1e-6 ? dx / d : 1, uz = d > 1e-6 ? dz / d : 0;
+            this.world.move(b.pos, b.def.bodyRadius, ux * (need - d), uz * (need - d));
+          }
+        }
+      }
+    }
   }
 
   /** 幼体どうし・幼体と大型が重ならないように、幼体を押し出す（大型は動かさない。大型の動きは、群れが居ても変わらない）。 */
@@ -779,7 +850,7 @@ export class Simulation implements SimCtx {
     let best: string | null = null;
     let bd = Infinity;
     for (const x of this.monsters) {
-      if (!x.dead || !x.herd) continue;
+      if (!x.dead || !(x.herd || (this.multi && this.bigs.includes(x)))) continue;
       const key = `body:${x.id}`;
       if (!((h.carves[key] ?? 0) > 0)) continue;
       const d = Math.hypot(p.pos.x - x.pos.x, p.pos.z - x.pos.z) - x.def.bodyRadius;
@@ -866,16 +937,18 @@ export class Simulation implements SimCtx {
     const h = this.hunt;
     if (!h || h.closed || !((h.carves[source] ?? 0) > 0)) return;
     const juvenile = source.startsWith('body:') ? this.monsters.find((x) => x.id === source.slice(5)) : undefined;
-    const m = juvenile ?? this.main;
+    const at = source.indexOf('@');
+    const piece = at > 0 ? this.monsters.find((x) => x.id === source.slice(at + 1)) : undefined;
+    const m = juvenile ?? piece ?? this.main;
     const loot = m ? this.lootOf(m) : undefined;
     if (!loot) return;
-    const table = juvenile || source === 'body' ? loot.carve : loot.severed?.[source];
+    const table = juvenile || source === 'body' ? loot.carve : loot.severed?.[at > 0 ? source.slice(0, at) : source];
     if (!table) return;
     h.carves[source]!--;
     let total = 0;
     for (const e of table.table) total += e.weight;
     const itemId = this.pick(table, total);
-    const tag = juvenile ? `carve:${juvenile.def.id}` : source === 'body' ? 'carve' : `severed:${source}`;
+    const tag = juvenile ? (juvenile.herd ? `carve:${juvenile.def.id}` : 'carve') : source === 'body' ? 'carve' : `severed:${at > 0 ? source.slice(0, at) : source}`;
     if(this.options.classicBox&&this.fieldPouchRoom(itemId)<=0){this.emit({type:'pouch_full',itemId});return;}
     h.loot.push({ itemId, source: tag });
     this.emit({ type: 'carve', itemId, source: tag, pos: { ...this.player.pos } });
@@ -926,6 +999,23 @@ export class Simulation implements SimCtx {
       if (phase === 'failed') return this.closeHunt(h);
       // 狩らない依頼: 納品で使った数を除いた、余りだけを持ち帰る（使った数を、報酬へ戻さない）
       if (this.errand) for (const s of errandSurplus(this.errand)) for (let i = 0; i < s.count; i++) h.loot.push({ itemId: s.itemId, source: 'gather' });
+      // 大型を何体も狩る依頼: 1 体ずつ、壊した部位・捕獲の報酬と、切り落とした部位の剥ぎ取り（倒した体は、倒した時に剥ぎ取れるようにしてある）
+      if (this.multi) {
+        for (const m of this.bigs) {
+          const loot = this.lootOf(m);
+          if (!loot) continue;
+          m.def.parts.forEach((d, i) => {
+            const r = loot.breaks?.[d.id];
+            if (r && m.parts[i]!.broken) this.roll(r, `break:${d.id}`, h);
+            const sv = loot.severed?.[d.id];
+            const key = this.severKey(d.id, m.id);
+            if (sv && m.parts[i]!.severed && this.severedAt[key]) h.carves[key] = sv.count;
+          });
+          if (m.captured) this.roll(loot.capture, 'capture', h);
+        }
+        h.returnTicks = reason === 'capture' ? CAPTURE_RETURN_TICKS : h.quest.returnTicks ?? 3600;
+        return;
+      }
       const m = this.main;
       const loot = m ? this.lootOf(m) : undefined;
       if (m && loot) {
@@ -953,9 +1043,14 @@ export class Simulation implements SimCtx {
       else if (this.errand.delivered) end('success', 'deliver');
       return;
     }
-    if (this.pack ? this.targets.every((t) => this.slain(t.monsterId) >= t.count) : this.main?.dead) end('success', 'slay');
+    // 大型を何体も狩る依頼: 全部を倒すか捕獲して達成（全部を捕獲した時だけ、捕獲の終わり方）
+    const allDown = this.multi && this.bigs.every((m) => m.dead || m.captured);
+    if (allDown) end('success', this.bigs.every((m) => m.captured) ? 'capture' : 'slay');
+    else if (this.multi) { /* まだ残っている */ }
+    else if (this.pack ? this.targets.every((t) => this.slain(t.monsterId) >= t.count) : this.main?.dead) end('success', 'slay');
     else if (!this.pack && this.main?.captured) end('success', 'capture');
-    else if (input.pressed & Btn.Retire) end('failed', 'retire');
+    if (allDown || (!this.multi && (this.pack ? this.targets.every((t) => this.slain(t.monsterId) >= t.count) : !!this.main?.dead || !!this.main?.captured))) return;
+    if (input.pressed & Btn.Retire) end('failed', 'retire');
     else if (h.faints >= h.quest.maxFaints) end('failed', 'faints');
     else if (h.ticks >= h.timeLimitTicks) end('failed', 'time');
   }
@@ -986,6 +1081,7 @@ export class Simulation implements SimCtx {
       }
     }
     this.separateHerds();
+    this.separateBigs();
     // 歩いてきた大型に重なったら押し出す（プレイヤーが動いていなくても胴を抜けない）。
     // 登攀・乗り越えの間は、その動きが位置を持つので押し出さない（v0.69.0。押し出しが体を地面の高さへ上げ、登り切る・上から取り付く途中で
     // 縁を越えた時に高さが跳んでいた。D-167）
@@ -1076,6 +1172,7 @@ export class Simulation implements SimCtx {
 
   /** まだ倒していない標的（群れの依頼。種ごとに、生きている個体） */
   livingTargets(): MonsterState[] {
+    if (this.multi) return this.bigs.filter((m) => !m.dead && !m.captured);
     if (!this.pack) return this.main && !this.main.dead && !this.main.captured ? [this.main] : [];
     const out: MonsterState[] = [];
     for (const t of this.targets) {

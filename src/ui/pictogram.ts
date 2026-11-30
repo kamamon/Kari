@@ -133,6 +133,7 @@ const ITEM_ID_COLORS: Record<string, string> = { 'item.antidote': '#6fa8f2', 'it
 export const OWNER_COLORS: Record<string, string> = {
   'monster.galdros': '#d2a66a',
   'monster.spinegale': '#e6c43c',
+  'monster.rimegale': '#9cc8e6',
   'monster.frostald': '#7cc2f2',
   'monster.venolka': '#b27ce2',
   'monster.borgam': '#f0a44a',

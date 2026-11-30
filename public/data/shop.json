@@ -170,6 +170,38 @@
       "price": 1950
     },
     {
+      "itemId": "mat.rimegale.scale.r2",
+      "price": 80
+    },
+    {
+      "itemId": "mat.rimegale.claw.r2",
+      "price": 110
+    },
+    {
+      "itemId": "mat.rimegale.spine.r2",
+      "price": 118
+    },
+    {
+      "itemId": "mat.rimegale.dewlap.r2",
+      "price": 148
+    },
+    {
+      "itemId": "mat.rimegale.tail_fan.r2",
+      "price": 180
+    },
+    {
+      "itemId": "mat.rimegale.tendon.r2",
+      "price": 152
+    },
+    {
+      "itemId": "mat.rimegale.crest_bone.r2",
+      "price": 255
+    },
+    {
+      "itemId": "mat.rimegale.frost_core.r2",
+      "price": 420
+    },
+    {
       "itemId": "mat.frostald.scale.r1",
       "price": 55
     },

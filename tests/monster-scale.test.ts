@@ -26,11 +26,12 @@ const own = (c: Content, id: string): ActionDef[] => [...c.actions.values()].fil
 const close = (a: number, b: number, what: string): void => expect(Math.abs(a - b), `${what}: ${a} と ${b}`).toBeLessThan(1e-9);
 
 describe('種の大きさの倍率（読み込み）', () => {
-  it('ガルドロスは 1.4655 倍（図鑑の全長 8.5m ÷ 設定図の体 5.8m）。倍率は 0.5〜3 で、書いていない種は 1', () => {
+  it('ガルドロスは 1.4655 倍（図鑑の全長 8.5m ÷ 設定図の体 5.8m）、霜棘竜リムゲイルは 1.2 倍（v0.108.0）。倍率は 0.5〜3 で、書いていない種は 1', () => {
     expect(S).toBeCloseTo(8.5 / 5.8, 3);
     const entry = scaled.bestiary.species.find((s) => s.id === G) as unknown as { size?: number };
     expect(entry.size).toBe(8.5);
-    for (const m of scaled.monsters.values()) if (m.id !== G) expect(m.scale ?? 1, m.id).toBe(1);
+    expect(scaled.monsters.get('monster.rimegale')!.scale).toBe(1.2);
+    for (const m of scaled.monsters.values()) if (m.id !== G && m.id !== 'monster.rimegale') expect(m.scale ?? 1, m.id).toBe(1);
   });
 
   it('体の長さの値だけに倍率が掛かり、時間・角度・体力・速さ・気づく距離は変わらない', () => {
@@ -131,14 +132,14 @@ describe('種の大きさの倍率（読み込み）', () => {
     expect(hazards).toBe(3);
   });
 
-  it('ほかの種と、狩人・武器の技の値は変わらない', () => {
+  it('ほかの種と、狩人・武器の技の値は変わらない（リムゲイルの技と分け合うスパインゲイルの軌道・曲線も、変わらない）', () => {
     for (const id of ['monster.spinegale', 'monster.frostald', 'monster.venolka', 'monster.borgam', 'monster.delvas', 'monster.alvoda', 'monster.gravants', 'monster.training_dummy']) {
       const a = base.monsters.get(id)!, b = scaled.monsters.get(id)!;
       expect(b.bodyRadius, id).toBe(a.bodyRadius);
       expect(b.parts.map((p) => p.shapes), id).toEqual(a.parts.map((p) => p.shapes));
     }
     for (const a of base.actions.values()) {
-      if (a.actionId.startsWith(`${G}.`)) continue;
+      if (a.actionId.startsWith(`${G}.`) || a.actionId.startsWith('monster.rimegale.')) continue;
       const b = scaled.actions.get(a.actionId)!;
       if (a.rootMotion.curveId) expect(scaled.curves.get(b.rootMotion.curveId!)!.keys, a.actionId).toEqual(base.curves.get(a.rootMotion.curveId)!.keys);
       for (const h of a.hitWindows) expect(scaled.tracks.get(h.shapeTrack), a.actionId).toEqual(base.tracks.get(h.shapeTrack));

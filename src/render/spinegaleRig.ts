@@ -41,8 +41,29 @@ function load(): Promise<Loaded> {
 }
 /** モデルが読めなければ出発を開始しない（Hi3D の体が読めない時は、これまでの体）。 */
 export async function preloadSpinegale(): Promise<void> { await load(); }
+/**
+ * 霜棘竜リムゲイル（スパインゲイルの雪山の亜種。v0.108.0。docs/spec.md の 44 章）の色: 絵の明るさで、白・灰青（明るい所）〜紺（縞の暗い所）へ置き換え、
+ * 暖かい色（橙の縞・赤い喉袋）は、氷の青へ寄せる。形・骨・動きは同じ（色だけ。描画の側）
+ */
+function rimeTint(mat: MeshStandardMaterial): void {
+  mat.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      {
+        vec3 c0 = diffuseColor.rgb;
+        float l = dot(c0, vec3(0.299, 0.587, 0.114));
+        float warm = clamp((c0.r - c0.b) * 3.0, 0.0, 1.0);
+        vec3 ice = mix(vec3(0.035, 0.06, 0.12), vec3(0.72, 0.80, 0.90), smoothstep(0.012, 0.30, l));
+        ice = mix(ice, vec3(0.30, 0.55, 0.80) * (0.55 + l * 1.6), warm * 0.45);
+        diffuseColor.rgb = ice;
+      }`);
+  };
+  mat.customProgramCacheKey = () => 'spinegale-rime-v1';
+  mat.needsUpdate = true;
+}
 export class SpinegaleRig implements MonsterRig {
   readonly root = new Group();
+  /** 種の大きさの倍率（mountMonsterRig が渡す）。歩幅を、ワールドの長さから倍率 1 の長さへ直す */
+  private ws = 1;
   /** 読めた体（検査と素材ビューア用）: 'none' = まだ */
   body: 'none' | 'hi3d' | 'classic' = 'none';
   private readonly pending = new Mesh(new SphereGeometry(.35, 12, 8), new MeshStandardMaterial({color: 0x999999}));
@@ -55,7 +76,8 @@ export class SpinegaleRig implements MonsterRig {
   private flash = 0;
   private tail = false;
   private readonly flashMaterials: MeshStandardMaterial[] = [];
-  constructor() {
+  /** variant: 'rime' = 霜棘竜リムゲイルの色（v0.108.0） */
+  constructor(private readonly variant: 'base' | 'rime' = 'base') {
     this.pending.position.y = 1.2; this.root.add(this.pending);
     void load().then(({ gltf: g, body }) => {
       this.body = body;
@@ -66,7 +88,7 @@ export class SpinegaleRig implements MonsterRig {
         // 個体の破棄・被弾発光がキャッシュ元の材質を変更しないようにする。
         o.geometry = o.geometry.clone();
         const duplicate = (mat: import('three').Material): import('three').Material => {
-          const m = mat.clone(); if (m instanceof MeshStandardMaterial) this.flashMaterials.push(m);
+          const m = mat.clone(); if (m instanceof MeshStandardMaterial) { this.flashMaterials.push(m); if (this.variant === 'rime') rimeTint(m); }
           return m;
         };
         o.material = Array.isArray(o.material) ? o.material.map(duplicate) : duplicate(o.material);
@@ -78,10 +100,11 @@ export class SpinegaleRig implements MonsterRig {
     }).catch(e => { this.root.userData.assetError = String(e); console.error('Spinegale model missing or invalid', e); });
   }
   hitFlash(_partIndex: number): void { this.flash = .12; }
+  setWorldScale(scale: number): void { this.ws = scale; }
   update(m: MonsterState,c: MonsterRigCtx): void {
     const p = new Vector3(m.pos.x, m.pos.y, m.pos.z);
     const moved = this.lastPos ? Math.hypot(p.x-this.lastPos.x,p.z-this.lastPos.z) : 0;
-    this.lastPos = p; this.cycle += moved;
+    this.lastPos = p; this.cycle += moved / this.ws;
     if(!this.mixer || !this.model) return;
     let name='sg_idle', tick=0, loop=true;
     const ail=m.ailments.ticks;

@@ -14,7 +14,7 @@ function buildWhitefrost(template,oldMap,oldGather,oldQuests){
  const point=(id,v)=>({...v,...p(id,v.x,v.z)});
  const bounds=(id,b)=>({minX:p(id,b.minX,b.minZ).x,maxX:p(id,b.maxX,b.maxZ).x,minZ:p(id,b.minX,b.minZ).z,maxZ:p(id,b.maxX,b.maxZ).z});
  field.id='field.whitefrost';field.name='白霧氷谷';field.legacyMapId='map.whitefrost.survey';field.note='氷帆峡谷を参考に拡張した独立寒冷狩場。雪原、氷洞、凍河、高台、巣。大型の通路と採集点を保持する。';
- field.start=point('camp',field.start);field.camp=point('camp',field.camp);field.routes={'monster.frostald':{start:'a3',roam:['a3','a2','a6','a7','a4'],nest:'a8'}};
+ field.start=point('camp',field.start);field.camp=point('camp',field.camp);field.routes={'monster.frostald':{start:'a3',roam:['a3','a2','a6','a7','a4'],nest:'a8'},'monster.rimegale':{start:'a6',roam:['a6','a7','a4','a3','a2'],nest:'a8'}}; // 霜棘竜リムゲイル（v0.108.0。Claude）
  for(const a of field.areas){
   const id=a.id,s=scales[id];a.name=names[id];a.center=p(id,a.center.x,a.center.z);a.shape=a.shape.map(([x,z])=>{const v=p(id,x,z);return [v.x,v.z]});a.bounds=bounds(id,a.bounds);a.nav=a.nav.map(([x,z])=>{const v=p(id,x,z);return [v.x,v.z]});
   a.rocks=a.rocks.map(r=>({...point(id,r),r:rnd(r.r*s),h:rnd(r.h*(id==='a4'?1.25:1.12))}));a.platforms=a.platforms.map(t=>({...t,...bounds(id,t)}));

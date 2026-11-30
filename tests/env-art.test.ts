@@ -245,8 +245,9 @@ describe('図鑑に出す原画', () => {
     // v0.86.0: ボルガムの絵は、モデルをゲームの画面で撮ったもの（concepts/borgam_model_v2.png）
     // v0.89.0: デルヴァスとアルヴォーダは、採用した原画（D 案。依頼 12。concepts/delvas_concept_d.png・alvoda_concept_d.png）
     // v0.106.0: グラバンツは、Hi3D の体をゲームの描画で撮ったもの（concepts/gravants_hi3d_model.png。原画は無い）
-    expect(withArt.length).toBe(8);
-    expect(content.bestiary.species.length).toBe(8);
+    // v0.108.0: 亜種リムゲイルの絵は、モデルを白霧氷谷で撮ったもの（concepts/rimegale_model_v1.png）
+    expect(withArt.length).toBe(9);
+    expect(content.bestiary.species.length).toBe(9);
     for (const s of withArt) {
       const src = s.art!.includes('/') ? join(ROOT, 'art-source/monster', s.art!) : join(ROOT, 'art-source/monster/concepts', s.art!);
       expect(existsSync(src), s.art).toBe(true);

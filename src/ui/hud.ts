@@ -350,6 +350,10 @@ export class Hud {
           const m = byId(e.target);
           if (m?.herd) {
             if (!sim.targets.some((t) => t.monsterId === m.def.id && sim.pack)) this.toast(`${shortName(m.def.name)}を倒した（剥ぎ取れる）`);
+          } else if (m && sim.multi && sim.hunt?.phase === 'active') {
+            // 大型を何体も狩る依頼（v0.108.0）: 残りの数
+            const left = sim.bigs.length - sim.bigsDone();
+            this.toast(left > 0 ? `${shortName(m.def.name)}を討伐（あと ${left} ${counterOf(m.def.id)}。剥ぎ取れる）` : '討伐した');
           } else this.toast(sim.hunt ? '討伐した' : '標的を倒した（しばらくすると復帰）');
           break;
         }
@@ -548,7 +552,7 @@ export class Hud {
     this.set('time', sec, () => (this.time.textContent = sec < 0 ? '' : `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`));
     // 群れの依頼は、種ごとの残りの数も出す（v0.18.0）
     const left = sim.pack ? sim.targets.map((t) => Math.max(0, t.count - sim.slain(t.monsterId))) : [];
-    const rest = sim.pack && h?.phase === 'active' ? `（あと ${sim.targets.map((t, i) => (sim.targets.length > 1 ? `${shortName(sim.content.monsters.get(t.monsterId)?.name ?? '')} ` : '') + `${left[i]} ${counterOf(t.monsterId)}`).join('・')}）` : '';
+    const rest = sim.multi && h?.phase === 'active' ? `（あと ${sim.bigs.length - sim.bigsDone()} ${counterOf(sim.bigs[0]!.def.id)}）` : sim.pack && h?.phase === 'active' ? `（あと ${sim.targets.map((t, i) => (sim.targets.length > 1 ? `${shortName(sim.content.monsters.get(t.monsterId)?.name ?? '')} ` : '') + `${left[i]} ${counterOf(t.monsterId)}`).join('・')}）` : '';
     // 狩らない依頼（v0.27.0）: 目標は、採った数 / 要る数（この出発で採ったものだけ）
     const er = sim.errand;
     const errandGoal = er?.def.fieldGathering?'自由採集・野営地の納品箱で帰還':er ? (errandReady(er) && h?.phase === 'active' ? 'そろった。野営地の納品箱へ' : errandProgress(er).map((x) => `${sim.content.materials.get(x.itemId)?.name ?? x.itemId} ${x.have} / ${x.need}`).join('・')) : '';
@@ -562,7 +566,7 @@ export class Hud {
     const here = sim.area();
     // 標的: 1 体の標的か、群れの依頼では、まだ倒していない標的のうち、同じエリアに居るもの（居なければ、最初の 1 頭）
     const live = sim.livingTargets();
-    const tm = sim.pack ? live.find((m) => sim.monsterArea(m)?.id === sim.areaId) ?? live[0] : sim.main ?? sim.monsters[0];
+    const tm = sim.pack || sim.multi ? live.find((m) => sim.monsterArea(m)?.id === sim.areaId) ?? live[0] : sim.main ?? sim.monsters[0];
     // 標的の居場所（v0.42.0。#19 の F04）: 同じエリアで見えている時か、標識玉の印がある時だけ、いまの居場所。見失ったら、最後に見た所（? で区別）。
     // 眠り・移動中などの中身は、見えている時だけ（地図からは分からない）
     const track = tm && !sim.pack ? sim.trackOf(tm) : null;
@@ -571,7 +575,9 @@ export class Hud {
     const seenArea = track?.state === 'last_seen' && field && track.areaId ? areaOf(field, track.areaId) ?? null : null;
     const visible = !track || track.state === 'visible';
     const tState = !tm || tm.dead ? 'dead' : !visible ? (track?.state ?? '') : tm.asleep ? 'sleep' : tm.roam?.state === 'leave' || tm.herd?.mood === 'travel' ? 'leave' : '';
-    let targetAreas = new Set(sim.pack ? live.map((m) => sim.monsterArea(m)?.id ?? '') : ta && tState !== 'dead' ? [ta.id] : []);
+    // 大型を何体も狩る依頼: 居場所が分かっている（見えている・印の）標的のエリアを全部
+    const multiAreas = sim.multi ? live.flatMap((m) => { const t = sim.trackOf(m); const a = t.state === 'visible' || t.state === 'marked' ? sim.monsterArea(m) : null; return a ? [a.id] : []; }) : [];
+    let targetAreas = new Set(sim.pack ? live.map((m) => sim.monsterArea(m)?.id ?? '') : sim.multi ? multiAreas : ta && tState !== 'dead' ? [ta.id] : []);
     let errandWhere = '';
     if (er && field && h?.phase === 'active') {
       // 採取点の残るエリア（エリア単位で地図に出す。正確な点は、近づくと見える）。そろったら、納品箱の野営地
