@@ -2,6 +2,8 @@
 
   tools/out/borgam/borgam_game.glb                     作ったもの（控え。道具と絵が変わっていなければ、作り直さない）
   → public/assets/models/monsters/borgam_game.glb    ゲームが読むもの（リポジトリに入れない）
+  tools/out/borgam/borgam_hi3d.glb                     Hi3D の体（v0.104.0。上の骨と動きに、利用者の Hi3D のモデルを付けたもの。hi3d_build.py）
+  → public/assets/models/monsters/borgam_hi3d.glb    ゲームが読むもの（リポジトリに入れない。読めなければ、上の体）
 
 作った後で、戦闘データ（public/data/actions/borgam.json。npm run borgam:bake の出力）の技が、モデルの動きと同じ名前・同じ長さかを確かめる。
 """
@@ -60,10 +62,36 @@ out = TARGET / f.name
 if not out.exists() or out.stat().st_size != f.stat().st_size or out.stat().st_mtime < f.stat().st_mtime:
     shutil.copyfile(f, out)
 
+# Hi3D の体（v0.104.0。D-213）: 利用者が Hi3D で作ったモデルを、いまの骨 92 本へ付けたもの（tools/borgam/hi3d_build.py）。
+# 元のモデル・道具・骨と動きの GLB のどれかが変わったら作り直す（出力の extras.hi3dSha256 に控える）
+import hi3d_build  # noqa: E402
+HI3D_TRIANGLES = 180000
+
+
+def validate_hi3d(p):
+    h, b = parse(p)
+    assert h['extras']['hi3dSha256'] == hi3d_build.digest() and h['extras']['quality'] == 'hi3d'
+    assert [h['nodes'][j]['name'] for j in h['skins'][0]['joints']] == [g['nodes'][j]['name'] for j in g['skins'][0]['joints']]
+    assert [a['name'] for a in h['animations']] == [a['name'] for a in g['animations']]
+    pr = h['meshes'][0]['primitives'][0]
+    assert h['accessors'][pr['indices']]['count'] // 3 == HI3D_TRIANGLES
+    return h
+
+
+hf = CACHE / 'borgam_hi3d.glb'
+try:
+    validate_hi3d(hf)
+except Exception:
+    hi3d_build.build()
+    validate_hi3d(hf)
+hout = TARGET / hf.name
+if not hout.exists() or hout.stat().st_size != hf.stat().st_size or hout.stat().st_mtime < hf.stat().st_mtime:
+    shutil.copyfile(hf, hout)
+
 # 戦闘データと、モデルの動きが合っているか（技の clip の名前と長さ）
 clips = {a['name']: a['extras']['durationTicks'] for a in g['animations']}
 acts = json.loads((ROOT / 'public/data/actions/borgam.json').read_text())['actions']
 bad = [(a['actionId'], a['clip'], a['durationTicks'], clips.get(a['clip'])) for a in acts if clips.get(a['clip']) != a['durationTicks']]
 if bad and not os.environ.get('BORGAM_BAKE'):
     raise SystemExit('ボルガムの戦闘データが、モデルの動きと合いません（npm run borgam:bake で作り直す）: ' + json.dumps(bad, ensure_ascii=False))
-print('borgam: ok', json.dumps({'triangles': TRIANGLES, 'joints': JOINTS, 'clips': CLIPS, 'bytes': out.stat().st_size, 'actions': len(acts)}), flush=True)
+print('borgam: ok', json.dumps({'triangles': TRIANGLES, 'joints': JOINTS, 'clips': CLIPS, 'bytes': out.stat().st_size, 'actions': len(acts), 'hi3d': {'triangles': HI3D_TRIANGLES, 'bytes': hout.stat().st_size}}), flush=True)

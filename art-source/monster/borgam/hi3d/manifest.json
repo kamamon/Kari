@@ -1,0 +1,29 @@
+{
+  "source": "Hi3D-5.glb",
+  "source_sha256": "7c0c4492a0dba5ce43b7207abf6d3debb3e123193de2c53802334050a28fa2d2",
+  "source_triangles": 2000000,
+  "source_texture": 8192,
+  "candidates": [
+    {
+      "file": "borgam_hi3d_review.glb",
+      "sha256": "4f7de6cc3c8d648326161a478f596d01956b837cfa5d8364909194879210885f",
+      "bytes": 6957444,
+      "vertices": 103443,
+      "triangles": 180000,
+      "texture_size": 2048,
+      "bounds": [
+        [
+          -2.1169862747192383,
+          6.97389550623484e-05,
+          -4.149594783782959
+        ],
+        [
+          2.119551420211792,
+          3.4754836559295654,
+          4.150239944458008
+        ]
+      ],
+      "static_only": true
+    }
+  ]
+}

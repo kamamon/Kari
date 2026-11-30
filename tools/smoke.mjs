@@ -3479,6 +3479,15 @@ const startTraining = async (page, tap = false) => {
         return { body: r.body, tris, bones, meshes };
       });
       check('スパインゲイル: 体は Hi3D のモデル（形 1 つ・18 万三角形・骨はこれまでの 77 本）', sg.body === 'hi3d' && sg.meshes === 1 && sg.tris === 180000 && sg.bones === 77, JSON.stringify(sg));
+    // ボルガムの体は、利用者が Hi3D で作ったモデル（v0.104.0。D-213）: 骨 92 本・49 の動きは、これまでの体のまま。結晶の値と光る絵を持つ
+    if (key === 'borgam') {
+      const hb = await page.evaluate(() => {
+        const r = window.__vh.view.monsterRig;
+        let tris = 0, bones = 0, crystal = false, glow = false;
+        r.root.traverse((o) => { if (o.isSkinnedMesh) { tris += o.geometry.index.count / 3; bones = o.skeleton.bones.length; crystal = !!o.geometry.getAttribute('aCrystal'); glow = !!o.material.emissiveMap; } });
+        return { body: r.body, tris, bones, crystal, glow };
+      });
+      check('遊べる 7 種: ボルガムの体は Hi3D のモデル（18 万三角形・骨 92 本・結晶の値と光る絵）', hb.body === 'hi3d' && hb.tris === 180000 && hb.bones === 92 && hb.crystal && hb.glow, JSON.stringify(hb));
     }
     // 潜って給水（v0.89.0。アルヴォーダ）: 水を減らすと、岸へ歩いて潜る。水場が描かれていて、潜っている間は、波の輪が出て影が消える。上がると、水が満ちている
     if (key === 'alvoda') {

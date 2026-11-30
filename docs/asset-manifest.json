@@ -5220,10 +5220,10 @@
       "name": "雷腕獣 ボルガム",
       "type": "model",
       "use": "初級〜上級・霧灯樹海",
-      "owner": "ChatGPT（専用メッシュ・絵・35 の動き。V2）／Claude（足した 14 の動き・戦闘データ・組み込み）",
+      "owner": "利用者（Hi3D で作った体の形と絵。Hi3D-5。v0.104.0）／ChatGPT（骨 92 本・35 の動き。V2）／Claude（足した 14 の動き・戦闘データ・Hi3D の体を骨へ付ける道具と組み込み）",
       "status": "integrated",
-      "version": 2,
-      "path": "assets/models/monsters/borgam_game.glb",
+      "version": 3,
+      "path": "assets/models/monsters/borgam_hi3d.glb",
       "sourcePath": "tools/borgam",
       "files": [
         "build_borgam.py",
@@ -5238,12 +5238,14 @@
         "bake_combat.py",
         "ensure_assets.py",
         "ensure.mjs",
-        "README.md"
+        "README.md",
+        "hi3d_prepare.py",
+        "hi3d_build.py"
       ],
-      "source": "ChatGPT の見た目の確認用のモデル V2（ブランチ chatgpt/borgam-v2-blender-20261129。原画から切り出した絵・Blender で面取りした結晶 7 種）。リポジトリには入れず、npm run borgam:build が道具から作る",
+      "source": "利用者が Hi3D で作ったモデル Hi3D-5.glb（200 万三角形・絵 8K。SHA-256 7c0c4492…a2fa2d2。リポジトリには無い）を、tools/borgam/hi3d_prepare.py が 18 万三角形・絵 2048 px × 2 へ減らした静止モデル art-source/monster/borgam/hi3d/borgam_hi3d_review.glb（SHA-256 4f7de6cc…210885f）。ゲームが読む GLB は、リポジトリに入れず、npm run borgam:build（tools/borgam/hi3d_build.py）が、ChatGPT のモデル V2（borgam_game.glb。読めない時と ?borgam=classic の体）の骨 92 本・49 の動きへ付けて作る",
       "terms": "本作オリジナル",
-      "dims": "Y上 +Z前。全長 約 8.3m",
-      "tris": 372178,
+      "dims": "Y上 +Z前。全長 8.26m（口先 +3.45・尾の先 −4.81）/ 全高 3.65m / 全幅 4.85m（前脚の外まで。胴の幅 2.4m）。図鑑の全長 8.3m（v0.99.0。倍率 scale は無し = 1）",
+      "tris": 180000,
       "bones": 92,
       "clips": [
         "bg_idle",
@@ -5296,7 +5298,7 @@
         "bg_retreat",
         "bg_topple"
       ],
-      "verification": "372178 三角形・92 関節・49 の動き（ChatGPT の 35 + Claude の 14）。作る時に、頂点の重み・関節の番号・三角形の数・道具と絵のハッシュを確かめ、技データの動きの名前と長さがモデルと合うことを確かめる。結晶の透過は使わない（描画が 2 度になるため）。高密度版（約 390 万三角形）は作っていない。原画と同じ見た目か・iPhone の実機での速さは未確認。牙の折れた見た目は無い。"
+      "verification": "v0.99.0（D-208）: 180,000 三角形・骨 92 本（並び・基準の位置・49 の動きは V2 と同じことを自動テストで確かめる）。重み 4 本まで・あご（くちびるの線より下）・結晶の部位と濃さ（_CRYSTAL）・光る絵。当たりの形の端点の近くに体があることを確かめる。素材の確認ページと狩場の静止画で、立ち姿・咆哮・叩きつけ・歩き・走り・壊した結晶を見た。動いている様子の通しと、iPhone の実機での見え方・速さは未確認。目は動かない（絵）。尾は骨（3 本）より 1.2m 長く、先は tail_03 と一緒に動く。牙の折れた見た目は無い。V2 の体（読めない時）: 372,178 三角形"
     },
     {
       "id": "model.monster.delvas",

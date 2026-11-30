@@ -2,7 +2,9 @@
 // 体と動きは、ChatGPT のモデル V2（tools/borgam。npm run borgam:build が作る GLB。92 関節）。作りは venolkaRig.ts と同じで、
 // simulation の状態を読んで、動き（clip）と時刻を選ぶだけ（値を書き戻さない）。
 // 足したもの: 帯電の量で結晶の光り方が変わる・壊した結晶が欠ける・命中の光は結晶の光に足す。
-import { AnimationMixer, type AnimationAction, Color, Group, LoopOnce, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, type Object3D, SkinnedMesh, SphereGeometry, Vector3 } from 'three';
+// v0.104.0（D-213。docs/spec.md の 42 章）から、体の形と絵は、利用者が Hi3D で作ったモデル（Hi3D-5）を tools/borgam/hi3d_build.py が
+// いまの骨 92 本へ付けたもの（borgam_hi3d.glb。骨・動きは同じ GLB から写してある）。読めない時と `?borgam=classic` は、これまでの体（ChatGPT の V2）。
+import { AnimationMixer, type AnimationAction, Color, Group, LoopOnce, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, type Object3D, SkinnedMesh, SphereGeometry, SRGBColorSpace, Vector3 } from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
 import { renderTick } from '../game/action';
@@ -11,17 +13,40 @@ import type { MonsterState } from '../game/monster';
 import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 
 export const BORGAM_MODEL = 'assets/models/monsters/borgam_game.glb';
+/** 利用者が Hi3D で作った体（v0.104.0）。骨・動きは BORGAM_MODEL と同じ */
+export const BORGAM_HI3D_MODEL = 'assets/models/monsters/borgam_hi3d.glb';
+/** Hi3D の体の素材の名前（光る所は、絵の琥珀色の結晶） */
+const HI3D_MATERIAL = 'hi3d_body';
+/** Hi3D の体の結晶の部位（頂点の値 _crystal の 1 つ目の番号。tools/borgam/hi3d_build.py の CRYSTAL_PARTS と同じ並び） */
+const HI3D_CRYSTAL_PARTS = ['back', 'arm_l', 'arm_r'] as const;
 /** 歩き・走りの 1 周で進む距離 (m)。動きの歩幅（tools/borgam/build_borgam.py の gait）から。足が滑らないように、進んだ距離で動きを送る */
 const STRIDE: Record<string, number> = { bg_limp: 1.05, bg_walk: 1.52, bg_trot: 2.1, bg_sprint: 2.86 };
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
 const STUN_TICKS = 144;
 
+/** どちらの体を使うか（`?borgam=classic` で、これまでの体）。 */
+export function borgamBody(): 'hi3d' | 'classic' {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return 'classic';
+  return new URLSearchParams(window.location.search).get('borgam') === 'classic' ? 'classic' : 'hi3d';
+}
+/** 読めた体（検査と素材ビューア用） */
+export let borgamLoaded: 'none' | 'hi3d' | 'classic' = 'none';
+
 let cached: Promise<GLTF> | null = null;
 function load(): Promise<GLTF> {
-  if (!cached) cached = new GLTFLoader().loadAsync(assetUrl(BORGAM_MODEL)).catch((err) => { cached = null; throw err; });
+  if (!cached) {
+    const loader = new GLTFLoader();
+    const classic = (): Promise<GLTF> => loader.loadAsync(assetUrl(BORGAM_MODEL)).then((g) => { borgamLoaded = 'classic'; g.userData.kariBody = 'classic'; return g; });
+    cached = (borgamBody() === 'hi3d'
+      ? loader.loadAsync(assetUrl(BORGAM_HI3D_MODEL)).then((g) => { borgamLoaded = 'hi3d'; g.userData.kariBody = 'hi3d'; return g; }).catch((e: unknown) => {
+          console.warn('ボルガムの Hi3D モデルを読めません。これまでの体で続けます:', e);
+          return classic();
+        })
+      : classic()).catch((err) => { cached = null; throw err; });
+  }
   return cached;
 }
-/** モデルが読めなければ出発を始めない。 */
+/** モデルが読めなければ出発を始めない（Hi3D の体が読めなければ、これまでの体）。 */
 export async function preloadBorgam(): Promise<void> { await load(); }
 
 /** 壊すと欠ける結晶の骨（部位の id → 骨の名前） */
@@ -48,6 +73,12 @@ export class BorgamRig implements MonsterRig {
   private crystalBase = new Color();
   private readonly bones = new Map<string, Object3D>();
   private glow = 1;
+  /** Hi3D の体の命中の光（素材が 1 つで、光の絵は結晶だけなので、体全体へ足す） */
+  private readonly flashUniform = { value: 0 };
+  /** Hi3D の体の、壊した結晶（背・左腕・右腕。0〜1）。暗くして、少し縮める */
+  private readonly brokenUniform = { value: [0, 0, 0] };
+  /** 出ている体（検査用。読み込みが済むまで 'none'） */
+  body: 'none' | 'hi3d' | 'classic' = 'none';
 
   constructor() {
     this.pending.position.y = 1.6;
@@ -68,9 +99,31 @@ export class BorgamRig implements MonsterRig {
           // 結晶の透過（KHR_materials_transmission）は、場面をもう 1 度描くので使わない（iPhone で重い）。光と艶は残す
           if (mat instanceof MeshPhysicalMaterial && mat.transmission > 0) { mat.transmission = 0; mat.thickness = 0; }
           this.mats.push({ mat, base: mat.emissive.clone() });
-          if (mat.name === 'crystal') { this.crystal = mat; this.crystalBase.copy(mat.emissive); }
+          if (mat.name === 'crystal' || mat.name === HI3D_MATERIAL) { this.crystal = mat; this.crystalBase.copy(mat.emissive); }
+          if (mat.name === HI3D_MATERIAL) {
+            if (mat.map) { mat.map.colorSpace = SRGBColorSpace; mat.map.anisotropy = 4; }
+            const flash = this.flashUniform, broken = this.brokenUniform;
+            const hasCrystal = o.geometry.getAttribute('_crystal') !== undefined;
+            if (hasCrystal) o.geometry.setAttribute('aCrystal', o.geometry.getAttribute('_crystal'));
+            mat.onBeforeCompile = (shader) => {
+              shader.uniforms.uBorgamFlash = flash;
+              shader.uniforms.uBorgamBroken = broken;
+              if (hasCrystal) {
+                shader.vertexShader = `attribute vec2 aCrystal;\nuniform float uBorgamBroken[3];\nvarying float vCrystalBroken;\n${shader.vertexShader}`
+                  .replace('#include <begin_vertex>', `#include <begin_vertex>
+  float crystalBroken = aCrystal.y * (aCrystal.x < 0.5 ? uBorgamBroken[0] : aCrystal.x < 1.5 ? uBorgamBroken[1] : uBorgamBroken[2]);
+  vCrystalBroken = crystalBroken;
+  transformed -= objectNormal * crystalBroken * 0.09;`);
+              }
+              shader.fragmentShader = `uniform float uBorgamFlash;\n${hasCrystal ? 'varying float vCrystalBroken;\n' : ''}${shader.fragmentShader}`
+                .replace('#include <map_fragment>', `#include <map_fragment>${hasCrystal ? '\n  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.28 + vec3(0.03, 0.025, 0.02), vCrystalBroken);' : ''}`)
+                .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>${hasCrystal ? '\n  totalEmissiveRadiance *= 1.0 - vCrystalBroken;' : ''}\n  totalEmissiveRadiance += vec3(0.9, 0.6, 0.3) * uBorgamFlash;`);
+            };
+            mat.customProgramCacheKey = () => 'borgam-hi3d-flash';
+          }
         }
       });
+      this.body = g.userData.kariBody === 'hi3d' ? 'hi3d' : 'classic';
       this.root.remove(this.pending);
       this.pending.geometry.dispose();
       this.pending.material.dispose();
@@ -127,7 +180,14 @@ export class BorgamRig implements MonsterRig {
     action.time = loop ? (tick / 60) % duration : Math.min(duration - 0.00001, Math.max(0, tick / 60));
     this.mixer.update(0);
 
-    // 壊した結晶は欠ける（骨を縮める。動きは結晶の骨を動かさないので、毎フレーム掛け直す）
+    // 壊した結晶は欠ける（骨を縮める。動きは結晶の骨を動かさないので、毎フレーム掛け直す）。
+    // Hi3D の体は、結晶に骨の重みが無いので、部位ごとに暗くして縮める（シェーダー。0 → 1 へ 0.3 秒で）
+    for (const [k, id] of HI3D_CRYSTAL_PARTS.entries()) {
+      const i = m.def.parts.findIndex((p) => p.id === id);
+      const want = i >= 0 && m.parts[i]?.broken ? 1 : 0;
+      const cur = this.brokenUniform.value[k]!;
+      this.brokenUniform.value[k] = want > cur ? Math.min(want, cur + c.dt / 0.3) : want;
+    }
     for (const [i, part] of m.def.parts.entries()) {
       const names = crystalBones(part.id);
       if (!names.length) continue;
@@ -148,6 +208,7 @@ export class BorgamRig implements MonsterRig {
     if (m.dead) want = 0.08;
     this.glow += (want - this.glow) * Math.min(1, c.dt * 6);
     this.flash = Math.max(0, this.flash - c.dt);
+    this.flashUniform.value = this.flash * 2;
     for (const { mat, base } of this.mats) {
       const k = mat === this.crystal ? this.glow : 1;
       mat.emissive.setRGB(base.r * k + this.flash * 2, base.g * k + this.flash * 0.8, base.b * k + this.flash * 0.35);

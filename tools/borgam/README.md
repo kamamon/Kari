@@ -21,11 +21,22 @@ v0.86.0（2026-11-29）。利用者の指示「ガルドロスとボルガム実
   - 道具と絵のハッシュ（`digest`）に入れるファイルを、モデルを作る 4 つに限った（戦闘データの道具を直しても、モデルを作り直さない）
   - 体の形・絵・骨・ChatGPT の 35 の動きは変えていない。
 
+## Hi3D の体（v0.104.0。D-213。docs/spec.md の 42 章）
+
+利用者の指示（2026-12-01）「５体目のモンスター実装」と、利用者が Hi3D で作ったモデル `Hi3D-5.glb`（200 万三角形・絵 8K。リポジトリに無い）。
+
+| ファイル | すること |
+| --- | --- |
+| `hi3d_prepare.py` | Hi3D-5.glb を 18 万三角形・絵 2K へ減らし、+Z 頭・足の裏 0・全長 8.3m に置く → `art-source/monster/borgam/hi3d/borgam_hi3d_review.glb`（入れてある）。VTK が要る（作り直す時だけ） |
+| `hi3d_build.py` | 上のモデルを、V2 の骨 92 本の基準の姿勢へ合わせ（`LANDMARKS`・`EXTRA`）、重み（V2 の皮から）・口（`LIP`）・結晶（`_CRYSTAL`）・光る絵を付けて、V2 の骨と 49 の動きと一緒に `tools/out/borgam/borgam_hi3d.glb` へ書く。`ensure_assets.py` が走らせる |
+
+骨・動き・戦闘データ（`borgam:bake`）は V2 のまま。ゲームは Hi3D の体を読み、読めない時と `?borgam=classic` は V2 の体。
+
 ## 作り方
 
 | コマンド | すること |
 | --- | --- |
-| `npm run borgam:build` | モデル `public/assets/models/monsters/borgam_game.glb`（リポジトリに入れない。37MB・372,178 三角形）を確かめ、無ければ作る（13 秒ほど）。dev・build・test・assets:validate の前に走る |
+| `npm run borgam:build` | モデル `public/assets/models/monsters/borgam_game.glb`（V2。リポジトリに入れない。37MB・372,178 三角形）と、Hi3D の体 `borgam_hi3d.glb`（12.5MB・180,000 三角形）を確かめ、無ければ作る（15 秒ほど）。dev・build・test・assets:validate の前に走る |
 | `npm run borgam:bake` | モデルの動きから、戦闘データ（`public/data/*borgam*.json` のうち monsters・actions・tracks・curves・follow）を作り直す |
 
 Python の環境は、フロストアルド・ヴェノルカと同じ（`tools/frostald/requirements.txt`）。
