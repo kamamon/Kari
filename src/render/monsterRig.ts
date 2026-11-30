@@ -1,6 +1,6 @@
 // 訓練標的「岩偶」の仮モデル。部位の見た目は当たり形状（public/data/monsters/training_dummy.json）に合わせてある。
 // 破壊した部位は見た目を切り替え、判定側の状態と一致させる。
-import { BoxGeometry, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, Matrix4, Mesh, MeshLambertMaterial, Vector3 } from 'three';
+import { BoxGeometry, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, Matrix4, Mesh, MeshLambertMaterial, type Object3D, Vector3 } from 'three';
 import type { Content } from '../data/schemas';
 import { renderTick } from '../game/action';
 import type { MonsterState } from '../game/monster';
@@ -32,6 +32,34 @@ export interface MonsterRig {
   hitReact?(partIndex: number, wx: number, wz: number, strength?: number): void;
   update(m: MonsterState, c: MonsterRigCtx): void;
   placeSevered?(x: number, y: number, z: number, yaw: number): void;
+  /**
+   * 種の大きさの倍率（MonsterDef.scale。v0.98.0）を受け取る（mountMonsterRig が呼ぶ）。rig の中の計算は倍率 1 の単位のままで、
+   * ワールドの座標と行き来する所（効果の位置・命中の位置・落ちた物・飛ぶ破片）だけを、この倍率で直す。
+   * 持たない rig の種に scale を書くと、その所がずれる（v0.98.0 では、ガルドロスだけが持つ）
+   */
+  setWorldScale?(scale: number): void;
+}
+
+/**
+ * 種の大きさ（MonsterDef.scale。v0.98.0、docs/spec.md の 39.6、D-207）で、体を大きくしてシーンへ置く物を返す。
+ * 骨と体は倍率 1 の大きさで作ってあるので、原点に置いた入れ物（向きなし・大きさ = 倍率）の中へ、体の根元（rig.root）を入れる。
+ * 根元の位置は、ワールドの位置 ÷ 倍率（placeMonsterRig）。rig の中の計算（脚の運び・首の向き・技の振り付け）は、倍率 1 の単位のまま動く。
+ * 倍率 1 なら、入れ物を作らずに根元をそのまま返す（これまでと同じ）
+ */
+export function mountMonsterRig(rig: MonsterRig, scale: number): Object3D {
+  if (scale === 1) return rig.root;
+  const holder = new Group();
+  holder.name = 'monster-scale';
+  holder.scale.setScalar(scale);
+  holder.add(rig.root);
+  holder.updateMatrixWorld(true);
+  rig.setWorldScale?.(scale);
+  return holder;
+}
+
+/** 体の根元を、ワールドの位置へ置く（mountMonsterRig の入れ物の中なので、倍率で割る） */
+export function placeMonsterRig(rig: MonsterRig, scale: number, x: number, y: number, z: number): void {
+  rig.root.position.set(x / scale, y / scale, z / scale);
 }
 
 const lam = (color: number, emissive = 0): MeshLambertMaterial => new MeshLambertMaterial({ color, emissive, flatShading: true });

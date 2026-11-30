@@ -12,7 +12,8 @@ import { loadContent } from './helpers';
 
 let content: Content;
 beforeAll(async () => {
-  content = await loadContent();
+  // 描画の骨（倍率 1 の大きさ）と比べるので、種の大きさの倍率（MonsterDef.scale。v0.98.0）を掛けない値で読む。掛けた値は tests/monster-scale.test.ts
+  content = await loadContent({ unscaled: true });
 });
 
 const mid = (s: { a: { x: number; y: number; z: number }; b: { x: number; y: number; z: number } | null }): [number, number, number] =>

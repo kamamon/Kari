@@ -4,6 +4,7 @@
 
 import { carveGatherPond, gatheringCatalog, fieldGatherMaterials, validateFieldGatherCatalog, type FieldGatherCatalog } from './fieldGathering';
 import { buildFollowTable } from '../game/follow';
+import { applyMonsterScales } from './monsterScale';
 import { AreaShape, NavGraph } from '../game/areaShape';
 import { VAULT_REACH, groundAt } from '../game/world';
 import { VAULT_IN } from '../game/player';
@@ -188,6 +189,7 @@ function validateMonster(m: MonsterDef, errors: string[]): void {
   const w = `monster ${m.id}`;
   checkVersion(w, m.schemaVersion, errors);
   if (!isNum(m.hp) || m.hp <= 0) errors.push(`${w}: hp が不正`);
+  if (m.scale !== undefined && (!isNum(m.scale) || m.scale < 0.5 || m.scale > 3)) errors.push(`${w}: scale（大きさの倍率）は 0.5〜3`);
   if (!Array.isArray(m.parts) || m.parts.length === 0) errors.push(`${w}: parts が空`);
   const ids = new Set<string>();
   for (const p of m.parts ?? []) {
@@ -1244,6 +1246,11 @@ export interface LoadOptions {
    * 技の長さを変えると、作り直す前の表は鍵の数が合わない
    */
   rebake?: boolean;
+  /**
+   * 種の大きさの倍率（MonsterDef.scale）を掛けない（v0.98.0）。描画の骨と比べる検査（追従の表の作り直しと照合）と、倍率 1 の相手で確かめる検査が使う:
+   * 骨は倍率 1 の大きさで作り、描画で大きくするので、比べる時は倍率 1 の値で比べる。scale も外す（倍率 1 の種として読む）。rebake も同じ
+   */
+  unscaled?: boolean;
 }
 
 /**
@@ -1559,6 +1566,10 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
   checkVersion(index.files.appearance, content.appearance.schemaVersion, errors);
   errors.push(...validateAppearanceCatalog(content.appearance));
   if (errors.length > 0) throw new ContentError(errors);
+  // 種の大きさ（v0.98.0。D-207）: 確かめた後に、その種の長さの値へ倍率を掛ける。
+  // 掛けない時（検査の unscaled・rebake）は、倍率 1 の種として読む（scale を外す = 罠の届く分・描画の入れ物も 1 のまま。中の値と食い違わない）
+  if (opts.unscaled || opts.rebake) for (const m of content.monsters.values()) delete m.scale;
+  else applyMonsterScales(content);
   return content;
 }
 

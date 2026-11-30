@@ -38,7 +38,7 @@ import { DelvasRig } from './delvasRig';
 import { AlvodaRig } from './alvodaRig';
 import { makePool, type PoolView } from './poolView';
 import type { HazardLook } from '../data/schemas';
-import { DummyRig, type MonsterRig } from './monsterRig';
+import { DummyRig, mountMonsterRig, placeMonsterRig, type MonsterRig } from './monsterRig';
 import { MOTION_STYLE, blendPose, climbPose, clipPose, deadPose, dropPose, emptyPose, guardPose, hurtPose, landPose, locomotionPose, vaultPose, type BodyPose } from './poses';
 import { TOOL_TRACKS, fishLineAt, toolHoldAt } from './toolMotion';
 import { gatheringCatalog } from '../data/fieldGathering';
@@ -198,7 +198,7 @@ export class GameView {
   /** 飛んでいる矢の形（使い回す） */
   private arrows: Group[] = [];
   /** モンスターの見た目（個体の id → 体と影）。群れの幼体は、居るエリアへ入った時に作る（v0.18.0） */
-  private rigs = new Map<string, { rig: MonsterRig; shadow: Object3D; tilt?: { x: number; z: number }; limp?: { d: number; w: number; x: number; z: number } }>();
+  private rigs = new Map<string, { rig: MonsterRig; shadow: Object3D; scale: number; tilt?: { x: number; z: number }; limp?: { d: number; w: number; x: number; z: number } }>();
   /** 1 体の標的（依頼の標的・訓練の標的。群れの依頼では、最初の 1 頭）の見た目 */
   monsterRig: MonsterRig | null = null;
   /** 草の踏み分け（v0.77.0）で、草の素材へ渡している値（x, z, 半径, 強さ。4 つ）。検査が読む */
@@ -413,15 +413,17 @@ export class GameView {
    * その個体の見た目（無ければ作る）。大型 11 種と幼体 8 種は設計図から作る仮モデル（幼体は群れの仲間で面を分け合う）、
    * ガルドロスは専用の仮モデル、訓練の標的は岩偶。
    */
-  private rigOf(m: MonsterState): { rig: MonsterRig; shadow: Object3D; tilt?: { x: number; z: number }; limp?: { d: number; w: number; x: number; z: number } } {
+  private rigOf(m: MonsterState): { rig: MonsterRig; shadow: Object3D; scale: number; tilt?: { x: number; z: number }; limp?: { d: number; w: number; x: number; z: number } } {
     const had = this.rigs.get(m.id);
     if (had) return had;
     const ids = m.def.parts.map((p) => p.id);
     const rig: MonsterRig = m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
     const shadow = blobShadow(1.7);
-    shadow.scale.setScalar(m.def.id === 'monster.galdros' ? 1.45 : 1);
-    this.scene.add(rig.root, shadow, ...(rig.extras ?? []));
-    const e = { rig, shadow };
+    // 種の大きさ（v0.98.0。D-207）: 体は、倍率だけ大きくした入れ物の中に置く（mountMonsterRig）。影も同じ倍率
+    const scale = m.def.scale ?? 1;
+    shadow.scale.setScalar((m.def.id === 'monster.galdros' ? 1.45 : 1) * scale);
+    this.scene.add(mountMonsterRig(rig, scale), shadow, ...(rig.extras ?? []));
+    const e = { rig, shadow, scale };
     this.rigs.set(m.id, e);
     return e;
   }
@@ -495,8 +497,10 @@ export class GameView {
             const tr = this.content.tracks.get(m.action.def.weaponTrack)!;
             const seg = trackSegment(tr, m.action.tick);
             const tip = toWorld(seg.b, m.pos, m.yaw);
-            this.rings.spawn(tip.x, gy(tip.x, tip.z), tip.z, 2.6, 0.5, 0xe9e2c8);
-            this.dust.emit(22, { x: tip.x, y: gy(tip.x, tip.z) + 0.2, z: tip.z }, 3.6, 1.2, 0.9, [0.62, 0.62, 0.55], 0.5);
+            // 輪と土ぼこりの広がりは、体の大きさ（種の倍率。v0.98.0）に合わせる
+            const k = m.def.scale ?? 1;
+            this.rings.spawn(tip.x, gy(tip.x, tip.z), tip.z, 2.6 * k, 0.5, 0xe9e2c8);
+            this.dust.emit(22, { x: tip.x, y: gy(tip.x, tip.z) + 0.2, z: tip.z }, 3.6 * k, 1.2, 0.9, [0.62, 0.62, 0.55], 0.5);
             this.cam.addShake(0.55);
           }
           break;
@@ -920,7 +924,7 @@ export class GameView {
       e.shadow.visible = here && !m.dead && !monsterSubmerged(m);
       if (!here) continue;
       const mp = lerpV(m.prevPos, m.pos, alpha);
-      e.rig.root.position.set(mp.x, mp.y, mp.z);
+      placeMonsterRig(e.rig, e.scale, mp.x, mp.y, mp.z);
       bodies.push({ x: mp.x, z: mp.z, r: m.def.bodyRadius * MONSTER_PUSH_SCALE, d: Math.hypot(mp.x - pos.x, mp.z - pos.z) });
       const myaw = m.prevYaw + angleDiff(m.prevYaw, m.yaw) * alpha;
       e.rig.root.rotation.y = myaw;

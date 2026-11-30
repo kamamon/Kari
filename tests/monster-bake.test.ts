@@ -14,8 +14,8 @@ const BAKE = process.env.CREATURE_BAKE === '1';
 const ROOT = resolve(__dirname, '..');
 let content: Content;
 beforeAll(async () => {
-  // 作り直す時は、古い表と合わないことを誤りにしない
-  content = await loadContent({ rebake: BAKE });
+  // 作り直す時は、古い表と合わないことを誤りにしない。表は倍率 1 の大きさ（描画の骨）で作る = 種の大きさの倍率を掛けない（v0.98.0）
+  content = await loadContent({ rebake: BAKE, unscaled: true });
 });
 
 /** 追従の表を public/data/follow/ へ書き、content.json の files.follow を合わせる */

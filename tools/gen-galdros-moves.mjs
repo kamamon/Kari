@@ -29,11 +29,14 @@ const SLAM = (tick) => ({ tick, type: 'vfx', id: 'ground_slam' });
 
 // 後隙の反撃（v0.73.0。#19 の M02。D-171）: 後隙の中で、狙える部位が低い所で止まる区間 [部位, 始め, 終わり]（tick。6 の倍数）。
 // ガルドロスは動きを変えていない: いまの動きで、決まり（tests/creature-openings.test.ts）を満たす区間を測って書いた。
-// 横への体当たり（side_bash_l・side_bash_r）は、止まる間が 12 tick しか無いので、書いていない
+// 横への体当たり（side_bash_l・side_bash_r）は、止まる間が 12 tick しか無いので、書いていない。
+// v0.98.0（D-207）: 体を 1.4655 倍にした（モンスターのデータの scale）ので、大きい体で測り直した。背殻と、噛みつきの後の頭は、下の端が 1.6m を超えた
+// （届く高さ）ので、同じ区間の胴（body）へ替えた（噛みつき・岩の叩きつけ・落石・前脚の岩打ち）。のしかかり（大技）と短い突進は、決まりを満たす部位が無くなったので書かない
+// （のしかかり: 護刃は胴・断岳剣は背殻にしか届かない。短い突進: 区間の間、どの低い部位も止まらない）
 const OPEN = {
-  bite: ['head', 48, 84], head_swing: ['foreleg', 54, 90], double_slam: ['foreleg', 72, 114], stomp: ['foreleg', 42, 78], body_press: ['back', 78, 114],
-  charge_short: ['back', 96, 126], tail_slam: ['tail', 90, 114], tail_slam_short: ['tail', 90, 114], tail_sweep_rev: ['hindleg', 60, 96], tail_sweep_rev_short: ['hindleg', 60, 96],
-  rockfall: ['back', 60, 96], rock_stomp: ['back', 60, 96], rock_fling: ['head', 54, 90],
+  bite: ['body', 48, 84], head_swing: ['foreleg', 54, 90], double_slam: ['foreleg', 72, 114], stomp: ['foreleg', 42, 78],
+  tail_slam: ['tail', 90, 114], tail_slam_short: ['tail', 90, 114], tail_sweep_rev: ['hindleg', 60, 96], tail_sweep_rev_short: ['hindleg', 60, 96],
+  rockfall: ['body', 60, 96], rock_stomp: ['body', 60, 96], rock_fling: ['head', 54, 90],
 };
 
 function action(name, o) {

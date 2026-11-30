@@ -1,16 +1,19 @@
 // 狩りの通し（v0.85.0。D-186。docs/spec.md の 33.11）: 足した 4 系統で、初級のガルドロスの依頼を、始めから終わりまで遊ぶ。
-// 利用者の指示（2026-11-29）「まだのこと」の「銃槍は、大型との狩りを通しては試していません」。決まった手順で動く狩人（tests/huntBot.ts）が遊ぶ
+// 利用者の指示（2026-11-29）「まだのこと」の「銃槍は、大型との狩りを通しては試していません」。決まった手順で動く狩人（tests/huntBot.ts）が遊ぶ。
+// v0.98.0（D-207）: ガルドロスの体を 1.4655 倍にした（MonsterDef.scale）。この検査は武器の 4 系統を確かめるもので、相手は、倍率 1 の大きさのガルドロス
+// （読み込みの unscaled。v0.97.0 までと同じ相手）。大きくした体との狩りは、下の「体を大きくしたガルドロス」と docs/spec.md の 39.6（この狩人は、響笛・重弩で多く被弾する）
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Content } from '../src/data/schemas';
 import { loadContent } from './helpers';
 import { hunt, type HuntLog } from './huntBot';
 
 const FAMILIES = ['gunlance', 'hunting_horn', 'light_bowgun', 'heavy_bowgun'] as const;
-let content: Content;
+let content: Content, game: Content;
 const logs = {} as Record<(typeof FAMILIES)[number], HuntLog>;
 
 beforeAll(async () => {
-  content = await loadContent();
+  content = await loadContent({ unscaled: true });
+  game = await loadContent();
   for (const f of FAMILIES) logs[f] = hunt(content, f);
 }, 120000);
 
@@ -72,6 +75,15 @@ describe('狩りの通し: 足した 4 系統の最初の武器で、初級の�
     for (const f of FAMILIES) {
       const l = hunt(content, f, { seed: 3 });
       expect([f, l.phase, l.reason]).toEqual([f, 'success', 'slay']);
+    }
+  }, 120000);
+
+  it('体を大きくしたガルドロス（v0.98.0。ゲームの大きさ）: 銃槍の狩人は、力尽きずに、制限時間の内に狩り切る（2 つの種）', () => {
+    expect(game.monsters.get('monster.galdros')!.scale).toBeCloseTo(1.4655, 4);
+    for (const seed of [7, 3]) {
+      const l = hunt(game, 'gunlance', { seed });
+      expect([seed, l.phase, l.reason, l.faints]).toEqual([seed, 'success', 'slay', 0]);
+      expect(l.ticks).toBeLessThan(60 * 60 * 5);
     }
   }, 120000);
 

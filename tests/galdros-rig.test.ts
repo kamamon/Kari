@@ -23,7 +23,8 @@ const UNIT = 1e-4;
 
 let content: Content;
 beforeAll(async () => {
-  content = await loadContent();
+  // 描画の骨（倍率 1 の大きさ）と比べるので、種の大きさの倍率（v0.98.0）を掛けない値で読む
+  content = await loadContent({ unscaled: true });
 });
 
 const bonesOf = (rig: GaldrosRig): Bone[] => (rig as unknown as { bones: Bone[] }).bones;

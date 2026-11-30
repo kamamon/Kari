@@ -421,12 +421,15 @@ describe('低い岩棚の乗り越え（#19 の H07 の低棚。v0.49.0）', () 
     const area = sim.field!.areas.find((a) => a.id === 'a10')!;
     const m = sim.monsters[0]!;
     const r = m.def.bodyRadius;
-    // 低い岩棚のどれかを、横切る向き（x か z）で、両端がエリアの中に入る 2 点を探す
+    // 低い岩棚のどれかを、横切る向き（x か z）で、両端がエリアの中に入る 2 点を探す（段の縁から 体の半径 + 4m。入らなければ + 2m。
+    // v0.98.0: ガルドロスの体を 1.4655 倍にして、体の半径が 2.2m になり、+ 4m では、どの岩棚の向こうもエリアの外になった）
     let pick: { q: (typeof area.platforms)[number]; from: { x: number; z: number }; to: { x: number; z: number } } | null = null;
-    for (const q of area.platforms.filter((p) => p.h === 1.1)) {
-      const cx = (q.minX + q.maxX) / 2, cz = (q.minZ + q.maxZ) / 2, g = r + 4;
-      for (const [from, to] of [[{ x: cx, z: q.minZ - g }, { x: cx, z: q.maxZ + g }], [{ x: q.minX - g, z: cz }, { x: q.maxX + g, z: cz }]] as const) {
-        if (!pick && sim.world.inArea(area, from.x, from.z, r + 1) && sim.world.inArea(area, to.x, to.z, r + 1)) pick = { q, from, to };
+    for (const gap of [4, 2]) {
+      for (const q of area.platforms.filter((p) => p.h === 1.1)) {
+        const cx = (q.minX + q.maxX) / 2, cz = (q.minZ + q.maxZ) / 2, g = r + gap;
+        for (const [from, to] of [[{ x: cx, z: q.minZ - g }, { x: cx, z: q.maxZ + g }], [{ x: q.minX - g, z: cz }, { x: q.maxX + g, z: cz }]] as const) {
+          if (!pick && sim.world.inArea(area, from.x, from.z, r + 1) && sim.world.inArea(area, to.x, to.z, r + 1)) pick = { q, from, to };
+        }
       }
     }
     expect(pick).not.toBeNull();

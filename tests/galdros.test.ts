@@ -11,8 +11,14 @@ import { Simulation } from '../src/game/sim';
 import { Btn, baseOptions, frame, loadContent, run } from './helpers';
 
 let content: Content;
+/**
+ * ガルドロスの大きさの倍率（v0.98.0。MonsterDef.scale、D-207）。体の長さ（部位・判定・技で進む距離・岩の範囲・AI の間合い）は、読み込みで倍率を掛けてある。
+ * ここで置く狩人の位置と、比べる長さも、倍率 1 の体で決めた値に掛ける（歩く速さ・時間・ダメージは掛けない）
+ */
+let S = 1;
 beforeAll(async () => {
   content = await loadContent();
+  S = content.monsters.get('monster.galdros')!.scale ?? 1;
 });
 
 const QUEST = 'quest.basin.003';
@@ -83,7 +89,7 @@ describe('技の選択と追尾の打ち切り', () => {
     for (const [lx, id] of [[0.6, 'slam_l'], [-0.6, 'slam_r']] as const) {
       // 正面の近くで選べる技は多いので、前脚叩きだけに絞って、脚の選び方を確かめる
       const { sim, m } = arena(['slam_l', 'slam_r']);
-      at(sim, lx, 3.2);
+      at(sim, lx * S, 3.2 * S);
       const ev: SimEvent[] = [];
       let yaw28 = 0;
       for (let i = 0; i < 120; i++) {
@@ -103,7 +109,7 @@ describe('技の選択と追尾の打ち切り', () => {
     const hp = (scale: number | null): number => {
       const { sim } = arena(['slam_l', 'slam_r']);
       if (scale !== null) sim.monsterAttackScale = scale;
-      at(sim, 0.6, 3.2);
+      at(sim, 0.6 * S, 3.2 * S);
       run(sim, 120);
       return sim.player.hp;
     };
@@ -113,17 +119,17 @@ describe('技の選択と追尾の打ち切り', () => {
 
   it('直線突進: 遠い正面で使い、発進後は追尾しない。立ち止まると 1 回だけ轢かれ、横へ避ければ当たらない', () => {
     const still = arena('charge');
-    at(still.sim, 0, 12);
+    at(still.sim, 0, 12 * S);
     const z0 = still.m.pos.z;
     const ev = run(still.sim, 190);
     expect(started(ev, 'charge')).toBe(true);
     expect(ev.filter((e) => e.type === 'player_hurt')).toHaveLength(1);
     expect(still.sim.player.hp).toBe(100 - taken(34));
-    // 技を選ぶ前に 1 tick 歩き（2.6m/s）、その後は移動曲線どおり 16.5m 進む（壁に当たらない配置）
-    expect(z0 - still.m.pos.z).toBeCloseTo(16.5 + 2.6 / 60, 5);
+    // 技を選ぶ前に 1 tick 歩き（2.6m/s。歩く速さは倍率を掛けない）、その後は移動曲線どおり 16.5m × 倍率 進む（壁に当たらない配置）
+    expect(z0 - still.m.pos.z).toBeCloseTo(16.5 * S + 2.6 / 60, 5);
 
     const dodge = arena('charge');
-    at(dodge.sim, 0, 12);
+    at(dodge.sim, 0, 12 * S);
     let yaw40 = 0;
     for (let i = 0; i < 190; i++) {
       // 40 tick（旋回の打ち切り）を過ぎてから横へ歩く
@@ -134,7 +140,7 @@ describe('技の選択と追尾の打ち切り', () => {
     expect(dodge.sim.player.hp).toBe(100);
   });
 
-  it('壁際（正面に 9m の空きが無い）では突進を選ばない', () => {
+  it('壁際（正面に 9m × 倍率 の空きが無い）では突進を選ばない', () => {
     const { sim, m } = arena('charge');
     m.pos = { x: 0, y: 0, z: -22 };
     sim.player.pos = { x: 0, y: 0, z: -29 };
@@ -143,17 +149,17 @@ describe('技の選択と追尾の打ち切り', () => {
   });
 
   it('半円尾払い: 背後に居ると使う。尾を切ると短い尾払いに替わり、届く距離が縮む', () => {
-    // 尾の判定は付け根（z -1.5）から 1.75m + 半径 0.45m（体の中心から 3.7m）。切断後は 0.95m + 0.45m（2.9m）。
-    // 真後ろ 3.6m は、切る前だけ届く距離。
+    // 尾の判定は付け根（z -1.5）から 1.75m + 半径 0.45m（体の中心から 3.7m）。切断後は 0.95m + 0.45m（2.9m）。どれも倍率 1 の体の値（いまは × S）。
+    // 真後ろ 3.6m × S は、切る前だけ届く距離。
     const long = arena('tail_sweep');
-    at(long.sim, 0, -3.6);
+    at(long.sim, 0, -3.6 * S);
     let ev = run(long.sim, 110);
     expect(started(ev, 'tail_sweep')).toBe(true);
     expect(long.sim.player.hp).toBe(100 - taken(26));
 
     const short = arena('tail_sweep');
     short.m.parts[part(short.m, 'tail')]!.severed = true;
-    at(short.sim, 0, -3.6);
+    at(short.sim, 0, -3.6 * S);
     ev = run(short.sim, 110);
     expect(started(ev, 'tail_sweep_short')).toBe(true);
     expect(short.sim.player.hp).toBe(100);
@@ -161,7 +167,7 @@ describe('技の選択と追尾の打ち切り', () => {
 
   it('鉱殻崩落: 尾で地面を叩いた時に岩が打ち上がり、落下地点はその時点で固定。その場に居れば 1 回当たり、離れれば当たらない', () => {
     const stay = arena('rockfall');
-    at(stay.sim, 0, 8);
+    at(stay.sim, 0, 8 * S);
     // 尾が地面を叩く（技の 58 tick 目）までは、岩は出ない
     let ev = run(stay.sim, 50);
     expect(stay.sim.hazards).toHaveLength(0);
@@ -170,9 +176,9 @@ describe('技の選択と追尾の打ち切り', () => {
     expect(stay.sim.hazards).toHaveLength(5);
     expect(ev.filter((e) => e.type === 'hazard_warn')).toHaveLength(5);
     expect([stay.sim.hazards[0]!.x, stay.sim.hazards[0]!.z]).toEqual([stay.sim.player.pos.x, stay.sim.player.pos.z]);
-    // 岩は、尾の先（モンスターの後ろ 3m）から打ち上がる
+    // 岩は、尾の先（モンスターの後ろ 3m × 倍率）から打ち上がる
     const from = stay.sim.hazards[0]!.from!;
-    expect(Math.hypot(from.x - stay.m.pos.x, from.z - stay.m.pos.z)).toBeCloseTo(3.0, 1);
+    expect(Math.hypot(from.x - stay.m.pos.x, from.z - stay.m.pos.z)).toBeCloseTo(3.0 * S, 1);
     ev = run(stay.sim, 80);
     expect(ev.filter((e) => e.type === 'hazard_impact')).toHaveLength(5);
     expect(ev.filter((e) => e.type === 'player_hurt')).toHaveLength(1);
@@ -180,7 +186,7 @@ describe('技の選択と追尾の打ち切り', () => {
     expect(stay.sim.hazards).toHaveLength(0);
 
     const leave = arena('rockfall');
-    at(leave.sim, 0, 8);
+    at(leave.sim, 0, 8 * S);
     run(leave.sim, 62);
     const before = leave.sim.hazards.map((h) => [h.x, h.z]);
     leave.sim.player.pos = { x: 30, y: 0, z: -20 };
@@ -224,11 +230,11 @@ describe('部位・切断・怯み・怒り', () => {
     expect(m.staggerKind).toBe('sever');
     // 切断の怯みの間も、残った尾の形は残った骨で動く（v0.36.0。追従の表の after。切った先の骨には乗らない）
     const during = reach();
-    expect(Math.abs(before - 0.8 - during)).toBeLessThan(0.3);
-    // 怯みが終わった姿で比べる: -Z 向きなので、尾はワールドの +Z 側へ伸びる。切断後は 0.8m 短い（判定の先端が z -2.9 → -2.1）。
+    expect(Math.abs(before - 0.8 * S - during)).toBeLessThan(0.3 * S);
+    // 怯みが終わった姿で比べる: -Z 向きなので、尾はワールドの +Z 側へ伸びる。切断後は 0.8m × 倍率 短い（判定の先端が z -2.9 → -2.1。倍率 1 の体の値）。
     m.staggerTicks = 0;
     m.staggerKind = null;
-    expect(before - reach()).toBeCloseTo(0.8, 5);
+    expect(before - reach()).toBeCloseTo(0.8 * S, 5);
     // 2 回は切れない
     applyDamageToMonster(m, tail, 500, 'cut', sim);
     expect(sim.drainEvents().filter((e) => e.type === 'part_sever')).toHaveLength(0);

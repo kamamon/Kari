@@ -422,9 +422,10 @@ const startTraining = async (page, tap = false) => {
   check('鉱殻崩落で落下地点の予告が 5 か所に出る', await until(page, () => window.__vh.sim.hazards.length === 5, 60000));
   const launch = await page.evaluate(() => {
     const s = window.__vh.sim, m = s.monsters[0];
-    return { all: s.hazards.every((h) => !!h.from), clip: m.action?.def.clip ?? '', behind: s.hazards[0]?.from ? Math.hypot(s.hazards[0].from.x - m.pos.x, s.hazards[0].from.z - m.pos.z) : 0 };
+    return { all: s.hazards.every((h) => !!h.from), clip: m.action?.def.clip ?? '', behind: s.hazards[0]?.from ? Math.hypot(s.hazards[0].from.x - m.pos.x, s.hazards[0].from.z - m.pos.z) : 0, scale: m.def.scale ?? 1 };
   });
-  check('鉱殻崩落: 岩は空からではなく、尾で叩いた地面（体の後ろ約 3m）から打ち上がる', launch.all && launch.clip === 'galdros_rockfall_01' && Math.abs(launch.behind - 3) < 0.3, `尾の先まで ${launch.behind.toFixed(2)}m`);
+  // v0.98.0: ガルドロスの体は 1.4655 倍（モンスターのデータの scale）。尾の先までの 3m（倍率 1 の体の値）にも倍率を掛けて比べる
+  check('鉱殻崩落: 岩は空からではなく、尾で叩いた地面（体の後ろ約 3m × 体の倍率）から打ち上がる', launch.all && launch.clip === 'galdros_rockfall_01' && Math.abs(launch.behind - 3 * launch.scale) < 0.3 * launch.scale, `尾の先まで ${launch.behind.toFixed(2)}m（倍率 ${launch.scale}）`);
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${OUT}54_hunt_rockfall.png` });
   // 転倒の見た目

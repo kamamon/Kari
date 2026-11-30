@@ -606,6 +606,13 @@ export interface MonsterDef {
   hp: number;
   bodyRadius: number;
   turnDegPerSec: number;
+  /**
+   * 全身の大きさの倍率（v0.98.0。docs/spec.md の 39.6、D-207）。無ければ 1。JSON の長さの値は、倍率 1 の時の値のまま書き、
+   * 読み込みの時に、その種の長さ（体の円・押し合いの円・部位の形・追従の表・技の判定の軌道・技で進む距離・岩を打ち上げる所と弧の高さ・AI の間合い）へ掛ける
+   * （src/data/monsterScale.ts）。描画は、骨と体を同じ倍率で大きくする（src/render/monsterRig.ts の mountMonsterRig）。
+   * 時間・角度・体力・ダメージ・歩く速さ・向きを変える速さ・遠くで気づく距離・落ちる岩の散らばりと太さは変えない。罠を踏む距離の 0.9m には掛ける（sim.ts）
+   */
+  scale?: number;
   captureAllowed: boolean;
   /**
    * 属性の印（v0.33.0。登録簿の elements・weak・resist と同じ。docs/spec.md の 30 章）。

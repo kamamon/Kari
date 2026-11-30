@@ -704,7 +704,8 @@ export class Simulation implements SimCtx {
         // 罠は大型だけが踏む（幼体は軽くて作動しない）
         // 潜っている間（砂の下・水の中。v0.89.0）は、罠を踏まない
         if (m.dead || m.captured || m.trapTicks > 0 || m.herd || monsterSubmerged(m)) continue;
-        if (Math.hypot(m.pos.x - t.x, m.pos.z - t.z) > t.radius + TRAP_REACH) continue;
+        // 体の大きさの倍率（v0.98.0。D-207）: 大きな体は、足が体の中心から遠い = 中心が罠から遠くても踏む（届く分に倍率を掛ける。罠の大きさは変えない）
+        if (Math.hypot(m.pos.x - t.x, m.pos.z - t.z) > t.radius + TRAP_REACH * (m.def.scale ?? 1)) continue;
         // 2 回目からは慣れて、止まる時間が 6 割ずつになる
         m.trapTicks = Math.max(60, Math.round(t.holdTicks * Math.pow(0.6, m.trapCount)));
         m.trapCount++;

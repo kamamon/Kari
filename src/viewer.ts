@@ -20,7 +20,7 @@ import { GaldrosRig } from './render/galdrosRig';
 import { buildArrow, buildBow, buildQuiver } from './render/bow';
 import { buildGuardBladeShield, buildGuardBladeSword } from './render/guardBlade';
 import { buildHeavyBlade, type WeaponModel } from './render/heavyBlade';
-import { DummyRig, type MonsterRig } from './render/monsterRig';
+import { DummyRig, mountMonsterRig, type MonsterRig } from './render/monsterRig';
 import { CLIPS, JOINTS, MOTION_STYLE, climbPose, clipPose, deadPose, emptyPose, hurtPose, locomotionPose, vaultPose } from './render/poses';
 import { fishLineAt, toolHoldAt } from './render/toolMotion';
 import { buildGreatShield, buildLance } from './render/lance';
@@ -73,6 +73,8 @@ const hunter = new HunterRig();
 const MONSTER_IDS = { dummy: 'monster.training_dummy', galdros: 'monster.galdros' } as const;
 type MonsterKey = keyof typeof MONSTER_IDS;
 const monsters = {} as Record<MonsterKey, { m: MonsterState; rig: MonsterRig }>;
+/** 種の大きさの倍率（v0.98.0。MonsterDef.scale）。見る距離と高さに使う */
+const monsterScale = (k: MonsterKey): number => monsters[k]?.m.def.scale ?? 1;
 let damaged = false;
 /**
  * 確認用（v0.36.0）: 技以外の姿勢を見る。?pose=topple|flinch|sleep|stun|dead と ?tick=（転倒・怯み・死の経過 tick）。
@@ -191,7 +193,7 @@ canvas.addEventListener('pointermove', (e) => {
 });
 canvas.addEventListener('pointerup', () => (drag = null));
 canvas.addEventListener('pointercancel', () => (drag = null));
-canvas.addEventListener('wheel', (e) => (state.camDist = Math.max(1.5, Math.min(14, state.camDist + e.deltaY * 0.004))));
+canvas.addEventListener('wheel', (e) => (state.camDist = Math.max(1.5, Math.min(22, state.camDist + e.deltaY * 0.004))));
 
 function actionsFor(subject: string): ActionDef[] {
   const all = [...content.actions.values()];
@@ -319,7 +321,8 @@ function setSubject(s: 'hunter' | MonsterKey | 'glb' | 'weapons'): void {
   if (s === 'weapons') for (const ax of socketAxes) ax.visible = false;
   for (const [k, v] of Object.entries(monsters)) v.rig.root.visible = s === k;
   if (glbRoot) glbRoot.visible = s === 'glb';
-  state.camDist = s === 'dummy' ? 9 : s === 'galdros' ? 10 : s === 'weapons' ? 9 : 5.2;
+  // ガルドロスは、種の大きさの倍率（v0.98.0）だけ離れて見る
+  state.camDist = s === 'dummy' ? 9 : s === 'galdros' ? 10 * monsterScale('galdros') : s === 'weapons' ? 9 : 5.2;
   syncActions();
 }
 
@@ -557,7 +560,7 @@ function frame(ts: number): void {
   const text = lines.join('\n');
   if (info.textContent !== text) info.textContent = text;
 
-  const target = new Vector3(state.lookX, Number.isNaN(state.lookY) ? (state.subject === 'dummy' || state.subject === 'galdros' ? 1.2 : 0.95) : state.lookY, state.lookZ);
+  const target = new Vector3(state.lookX, Number.isNaN(state.lookY) ? (state.subject === 'galdros' ? 1.2 * monsterScale('galdros') : state.subject === 'dummy' ? 1.2 : 0.95) : state.lookY, state.lookZ);
   const cp = Math.cos(state.camPitch);
   // 正面 = カメラがキャラクターの前（+Z 側）に立つ
   camera.position.set(target.x + Math.sin(state.camYaw) * cp * state.camDist, target.y + Math.sin(state.camPitch) * state.camDist, target.z + Math.cos(state.camYaw) * cp * state.camDist);
@@ -588,7 +591,8 @@ async function main(): Promise<void> {
     const ids = def.parts.map((p) => p.id);
     const rig: MonsterRig = def.rigFamily === 'quadruped_heavy' ? new GaldrosRig(ids, true) : new DummyRig(ids);
     monsters[key] = { m, rig };
-    scene.add(rig.root);
+    // 種の大きさ（v0.98.0）: ゲームと同じく、倍率だけ大きくした入れ物の中に置く（判定の形は、読み込みで倍率を掛けてある）
+    scene.add(mountMonsterRig(rig, def.scale ?? 1));
   }
   hunter.setPose(emptyPose());
   restHeight = hunter.measureHeight();

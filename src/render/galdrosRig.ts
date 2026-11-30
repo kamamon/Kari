@@ -312,6 +312,14 @@ export class GaldrosRig implements MonsterRig {
   readonly root = new Group();
   /** モンスターに付いて動かない物（切り落とした尾、砕けた岩）。シーンへ直接置く。 */
   readonly extras: Group[] = [];
+  /**
+   * 種の大きさの倍率（v0.98.0。D-207。monsterRig.ts の mountMonsterRig）。体は、原点に置いた入れ物で大きくする。
+   * この rig の中の計算は倍率 1 の単位（根元の位置 root.position も、ワールド ÷ 倍率）: ワールドの座標と行き来する所だけ、この値で直す
+   * （命中の位置・狩人の位置・技の軌道の握り（読み込みで倍率を掛けてある）・足音と土ぼこり・骨のワールドの位置・飛ぶ岩・落ちた尾）
+   */
+  private ws = 1;
+  private center = new Vector3();
+  private slamGrip = new Vector3();
   private bones: Bone[] = [];
   private legs: Leg[] = [];
   /** 皮（hide）のメッシュ。ひじ・ひざの補正形状の強さを毎回書く */
@@ -1094,10 +1102,16 @@ export class GaldrosRig implements MonsterRig {
     if (partIndex >= 0 && partIndex < 8) this.flashUniform.value[partIndex] = 1;
   }
 
+  setWorldScale(scale: number): void {
+    this.ws = scale;
+    // 落ちた尾は、シーンへ直に置く（ワールドの位置）。形は倍率 1 の大きさなので、ここで大きくする
+    this.extras[0]!.scale.setScalar(scale);
+  }
+
   /** 命中した位置（ワールド座標）に応じて、体・頭・尾をのけぞらせる。 */
   hitReact(partIndex: number, wx: number, wz: number, strength = 1): void {
     const yaw = this.root.rotation.y, cy = Math.cos(yaw), sy = Math.sin(yaw);
-    const dx = wx - this.root.position.x, dz = wz - this.root.position.z;
+    const dx = wx / this.ws - this.root.position.x, dz = wz / this.ws - this.root.position.z;
     const lx = dx * cy - dz * sy, lz = dx * sy + dz * cy;
     const len = Math.hypot(lx, lz) || 1;
     const k = Math.min(1.6, strength);
@@ -1131,15 +1145,17 @@ export class GaldrosRig implements MonsterRig {
 
   /** 岩板が砕けて飛ぶ。 */
   private shatter(plates: readonly number[]): void {
-    const center = this.root.position;
+    // 岩はシーンへ直に置く（ワールドの座標）。体の中心も、ワールドで取る。岩の大きさと散らばりは、体の大きさに合わせる（v0.98.0）
+    const center = this.root.getWorldPosition(this.center);
+    const k = this.ws;
     for (const b of plates) {
       const at = this.bones[b]!.getWorldPosition(this.v1);
       for (let j = 0; j < 3; j++) {
         const mesh = new Mesh(this.debrisGeo[Math.floor(this.rnd() * this.debrisGeo.length)]!, this.debrisMat);
         mesh.castShadow = true;
-        mesh.position.copy(at).add(this.v2.set(this.rnd() - 0.5, this.rnd() * 0.3, this.rnd() - 0.5).multiplyScalar(0.5));
+        mesh.position.copy(at).add(this.v2.set(this.rnd() - 0.5, this.rnd() * 0.3, this.rnd() - 0.5).multiplyScalar(0.5 * k));
         mesh.rotation.set(this.rnd() * 6, this.rnd() * 6, this.rnd() * 6);
-        mesh.scale.setScalar(0.7 + this.rnd() * 0.8);
+        mesh.scale.setScalar((0.7 + this.rnd() * 0.8) * k);
         const out = this.v3.set(at.x - center.x, 0, at.z - center.z);
         if (out.lengthSq() < 0.01) out.set(this.rnd() - 0.5, 0, this.rnd() - 0.5);
         out.normalize().multiplyScalar(1.5 + this.rnd() * 3);
@@ -1260,7 +1276,8 @@ export class GaldrosRig implements MonsterRig {
     B[GALDROS_TAIL[CUT]!]!.scale.setScalar(severed ? 0.0001 : 1);
     const flash = this.flashUniform.value;
     for (let i = 0; i < flash.length; i++) flash[i] = Math.max(0, flash[i]! - dt * 5);
-    this.stepDebris(dt, ground);
+    // 飛ぶ岩はワールドの座標（地面の高さも、ワールドへ直す）
+    this.stepDebris(dt, ground * this.ws);
 
     const enraged = m.enraged && !m.dead;
     // 弱っている合図は、捕獲の条件と同じ値（モンスターのデータの capture.hpRatio）を使う
@@ -1420,8 +1437,10 @@ export class GaldrosRig implements MonsterRig {
         const strike = smoothstep((t - 48) / 5);
         const reach = 1.3 + 0.45 * strike;
         const down = sstep(-0.2, -0.55, s.dir.y) * strike;
-        const ty = s.grip.y + s.dir.y * reach;
-        slamTarget.set(s.grip.x + s.dir.x * reach, Math.max(ANKLE_H, ty + (ANKLE_H - ty) * down), s.grip.z + s.dir.z * reach);
+        // 軌道の握りは、読み込みで種の大きさの倍率を掛けてある（体の座標・ワールドの単位）。この rig の単位へ戻す（v0.98.0）
+        const g = this.slamGrip.copy(s.grip).multiplyScalar(1 / this.ws);
+        const ty = g.y + s.dir.y * reach;
+        slamTarget.set(g.x + s.dir.x * reach, Math.max(ANKLE_H, ty + (ANKLE_H - ty) * down), g.z + s.dir.z * reach);
         const side = slamLeg === 0 ? 1 : -1;
         const wind = smoothstep(t / 40) * (1 - strike), after = strike * (1 - smoothstep((t - 58) / 56));
         const hitNow = gauss(t, 55, 3);
@@ -1826,13 +1845,14 @@ export class GaldrosRig implements MonsterRig {
     // ---- 狩人を目で追う（頭の判定からずれないよう、向ける角度は小さくする） ----
     let wantYaw = 0, wantPitch = 0;
     if (c.lookAt && P.look > 0 && m.aware) {
+      // 狩人の位置はワールド。この rig の単位（ワールド ÷ 倍率）へ直して比べる（v0.98.0。頭の高さは、体の根元の高さから）
       const hx = pos.x + 1.9 * sy, hz = pos.z + 1.9 * cy;
-      const dx = c.lookAt.x - hx, dz = c.lookAt.z - hz;
+      const dx = c.lookAt.x / this.ws - hx, dz = c.lookAt.z / this.ws - hz;
       const lx = dx * cy - dz * sy, lz = dx * sy + dz * cy;
       const dist = Math.hypot(lx, lz);
       if (dist > 0.6) {
         wantYaw = clamp(Math.atan2(lx, lz), -0.45, 0.45) * P.look;
-        wantPitch = clamp(Math.atan2(1.6 - (c.lookAt.y + 1.1), dist), -0.22, 0.26) * P.look;
+        wantPitch = clamp(Math.atan2(pos.y + 1.6 - (c.lookAt.y + 1.1) / this.ws, dist), -0.22, 0.26) * P.look;
       }
     } else if (P.look > 0) wantYaw = clamp(this.yawVel * 0.28, -0.4, 0.4) * P.look;
     this.lookYaw += (wantYaw - this.lookYaw) * (1 - Math.exp(-dt * 7));
@@ -1912,7 +1932,8 @@ export class GaldrosRig implements MonsterRig {
     const leadX = this.vel.x * leadK, leadZ = this.vel.z * leadK;
     const airborne = this.legs.map((l) => l.t < 0.55);
     this.legs.forEach((l, i) => {
-      const hipW = l.upper.getWorldPosition(this.v1);
+      // 付け根の位置: ワールドから、この rig の単位（体を大きくする入れ物の中 = ワールド ÷ 倍率）へ（v0.98.0。倍率 1 なら同じ）
+      const hipW = l.upper.getWorldPosition(this.v1).multiplyScalar(1 / this.ws);
       const parentQ = l.upper.parent!.getWorldQuaternion(this.q1);
       // 自然に立った時の足の位置（踏ん張る時は外へ広げる）
       const hxL = l.home.x + l.side * P.spread, hzL = l.home.z;
@@ -1938,7 +1959,7 @@ export class GaldrosRig implements MonsterRig {
         follow = 14;
         l.t = 1;
       } else if (i === slamLeg) {
-        target.copy(slamTarget).applyMatrix4(this.root.matrixWorld);
+        target.copy(slamTarget).applyMatrix4(this.root.matrix);
         follow = 70;
         footPitch = -0.3;
         l.t = 1;
@@ -1951,7 +1972,7 @@ export class GaldrosRig implements MonsterRig {
         l.t = 1;
         l.plant.set(target.x, ground, target.z);
         // 掻いた土が後ろへ飛ぶ
-        if (s < -0.92 && cs < 0 && pawAmp > 0.4) c.fx?.puff(target.x, ground + 0.15, target.z, 1);
+        if (s < -0.92 && cs < 0 && pawAmp > 0.4) c.fx?.puff(target.x * this.ws, (ground + 0.15) * this.ws, target.z * this.ws, 1);
       } else {
         if (this.wasLimp) {
           l.plant.copy(home);
@@ -2012,7 +2033,7 @@ export class GaldrosRig implements MonsterRig {
       if (landed) {
         l.plantYaw = yaw;
         l.splay = 1;
-        c.fx?.footfall(l.plant.x, ground, l.plant.z, clamp(0.45 + speed * 0.09, 0.4, 1.4));
+        c.fx?.footfall(l.plant.x * this.ws, ground * this.ws, l.plant.z * this.ws, clamp(0.45 + speed * 0.09, 0.4, 1.4));
         this.rattle = Math.max(this.rattle, 0.22 + gallop * 0.4);
       }
       if (l.fresh || !this.started) l.cur.copy(target);

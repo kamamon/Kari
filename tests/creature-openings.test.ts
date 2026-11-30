@@ -2,6 +2,7 @@
 //   大型の攻撃の技は、後隙の中に「狙える部位が低い所で止まる区間」（技データの opening）を持つ。
 //   - 区間は後隙の中で、最後の判定が終わった後。20 tick 以上（大技 = その種のいちばん強い一撃の 9 割以上の技は 30 tick 以上）
 //   - 区間の間、その部位の下の端は 1.6m 以下（どの武器の基本の斬り・突きも届く高さ）で、形の端は 1 tick に 2cm より動かない
+//     （v0.98.0: 2cm は、体の大きさの倍率（MonsterDef.scale）を掛けた値。同じ動きを大きな体でしても、止まり方は同じ。高さの 1.6m は狩人の届く所なので、掛けない。D-207）
 //   - 技が選ばれる位置から前転 1 回で届く、当たらない所へ避けた狩人が、区間が終わる前に、その部位へ斬りを当てられる
 //     （護刃の主の斬り。大技は、断岳剣の縦斬りも）
 //   v0.75.0（利用者の指示。D-175）で、生成の体の 19 種を外した。ここで確かめるのは、動きを変えずに、いまの動きで決まりを満たす区間だけを書いた
@@ -22,8 +23,9 @@ beforeAll(async () => {
 
 /** 区間の長さ（tick） */
 const OPEN_MIN = 20, OPEN_HEAVY_MIN = 30;
-/** 部位の下の端の高さの上限（m）と、形の端が 1 tick に動いてよい距離（m） */
+/** 部位の下の端の高さの上限（m）と、形の端が 1 tick に動いてよい距離（m。倍率 1 の体の値。体の大きさの倍率を掛けて使う = stillOf） */
 const LOW_Y = 1.6, STILL = 0.02;
+const stillOf = (m: MonsterDef): number => STILL * (m.scale ?? 1);
 
 /** 動きを変えずに、いまの動きで決まりを満たす区間だけを書いた種（専用の体のガルドロスと、GLB のスパインゲイル） */
 // v0.86.0: ボルガム（区間ごと作った。16 の技の全部）。v0.88.0: デルヴァス（ChatGPT の #59 の動きのまま。16 の技の全部。狙える部位は頭、尾と体の横薙ぎは薙いだ側の前脚 = tools/delvas/bake_delvas.py）
@@ -38,11 +40,15 @@ const isHeavy = (m: MonsterDef, a: ActionDef): boolean => damageOf(a) >= 0.9 * M
 const best = (m: MonsterDef, a: ActionDef, hunter: HunterKind): ReturnType<typeof firstCounter> => firstCounter(content, m.id, a.actionId, a.opening!.partId, a.opening!.to, hunter);
 
 describe('後隙の反撃（v0.73.0。D-171）', () => {
-  it('ガルドロス（専用の体。動きは変えていない）: いまの動きで決まりを満たす区間を 18 の技に書いてある。横への体当たり 2 つは無い', () => {
+  it('ガルドロス（専用の体。動きは変えていない）: いまの動きで決まりを満たす区間を 16 の技に書いてある。横への体当たり 2 つ・のしかかり・短い突進は無い', () => {
     const g = content.monsters.get('monster.galdros')!;
     const atk = attacksOf(g);
     expect(atk.length).toBe(20);
-    expect(atk.filter((a) => !a.opening).map((a) => a.actionId).sort()).toEqual(['monster.galdros.side_bash_l', 'monster.galdros.side_bash_r']);
+    // v0.98.0（D-207）: 体を 1.4655 倍にして、のしかかり（大技。護刃は胴・断岳剣は背殻にしか届かない）と短い突進（区間の間、低い部位が止まらない）は、決まりを満たす部位が無くなった。
+    // 背殻と噛みつきの後の頭は、下の端が 1.6m を超えたので、同じ区間の胴（body）へ替えた（前脚叩き 2・噛みつき・落石・前脚の岩打ち）
+    expect(g.scale).toBeCloseTo(1.4655, 4);
+    expect(atk.filter((a) => !a.opening).map((a) => a.actionId).sort()).toEqual(['monster.galdros.body_press', 'monster.galdros.charge_short', 'monster.galdros.side_bash_l', 'monster.galdros.side_bash_r']);
+    expect(atk.filter((a) => a.opening?.partId === 'body').map((a) => a.actionId.slice('monster.galdros.'.length)).sort()).toEqual(['bite', 'rock_stomp', 'rockfall', 'slam_l', 'slam_r']);
     // 尾を切った後に替わる技も、元の技と同じ区間
     for (const [a, b] of [['tail_sweep', 'tail_sweep_short'], ['tail_slam', 'tail_slam_short'], ['tail_sweep_rev', 'tail_sweep_rev_short']]) {
       expect(content.actions.get(`monster.galdros.${b}`)!.opening).toEqual(content.actions.get(`monster.galdros.${a}`)!.opening);
@@ -100,7 +106,7 @@ describe('後隙の反撃（v0.73.0。D-171）', () => {
         if (len < need) bad.push(`${a.actionId}: 区間 ${len} tick（${need} 以上）`);
         const tr = partTrace(content, m.id, a.actionId, o.partId, o.from, o.to);
         if (tr.low > LOW_Y) bad.push(`${a.actionId}: ${o.partId} の下の端 ${tr.low.toFixed(2)} m（${LOW_Y} 以下）`);
-        if (tr.maxStep > STILL) bad.push(`${a.actionId}: ${o.partId} が 1 tick に ${(tr.maxStep * 100).toFixed(1)} cm 動く（${STILL * 100} まで）`);
+        if (tr.maxStep > stillOf(m)) bad.push(`${a.actionId}: ${o.partId} が 1 tick に ${(tr.maxStep * 100).toFixed(1)} cm 動く（${(stillOf(m) * 100).toFixed(1)} まで）`);
         // 技の移動（移動曲線）は、区間の前に終わっている
         const cid = a.rootMotion.curveId;
         if (cid) {
