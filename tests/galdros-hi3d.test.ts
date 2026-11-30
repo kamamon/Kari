@@ -95,11 +95,17 @@ describe('ガルドロスの Hi3D モデル', () => {
     };
     const pos = doc.accessors[prim.attributes.POSITION!]!;
     const tris = doc.accessors[prim.indices]!.count / 3;
-    // 三角形の数（元は 18 万。口・尾の切り口と、隠れた上腕の分だけ増える）・大きさ（全長 5.6〜5.9m。足は地面）
+    // 三角形の数（元は 18 万。口・尾の切り口と、隠れた上腕の分だけ増える）
     expect(tris).toBeGreaterThan(170000);
     expect(tris).toBeLessThan(200000);
-    expect(pos.max![2]! - pos.min![2]!).toBeGreaterThan(5.5);
-    expect(pos.max![2]! - pos.min![2]!).toBeLessThan(5.95);
+    // 大きさは、設定図 v1（全長 5.8m・全高 2.45m・全幅 3.2m）に合う（v0.97.0。D-206。v0.96.0 は全高 2.23m・全幅 2.68m で、小さすぎた）。足は地面
+    const size = [0, 1, 2].map((k) => pos.max![k]! - pos.min![k]!);
+    expect(size[2]).toBeGreaterThan(5.5);
+    expect(size[2]).toBeLessThan(5.95);
+    expect(pos.max![1]!).toBeGreaterThan(2.38);
+    expect(pos.max![1]!).toBeLessThan(2.6);
+    expect(size[0]).toBeGreaterThan(2.75);
+    expect(size[0]).toBeLessThan(3.4);
     expect(pos.min![1]!).toBeGreaterThan(-0.02);
     expect(pos.min![1]!).toBeLessThan(0.05);
     // 重み: 骨の番号は 79 未満・足して 1

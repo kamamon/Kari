@@ -67,6 +67,20 @@ TAIL_END_Z = -3.40
 RADIUS = {'trunk': 0.78, 'neck': 0.55, 'head': 0.42, 'jaw': 0.30, 'tail': (0.42, 0.24), 'club': 0.36, 'upper': 0.36, 'lower': 0.27, 'foot': 0.24, 'toe': 0.20}
 POWER = 6.0
 VOXEL = 0.03
+# ---- 大きさ（v0.97.0。利用者の指示 2026-11-30「モンスター小さくなりすぎ。ちゃんと原画やモデルと同じ大きさにして」。docs/spec.md の 39.5、D-206）
+# 届いたモデルは、全長を 5.8m に合わせて縮めてある。首と尾が長い分、胴が小さく、設定図 v1（全長 5.8m・全高 2.45m・全幅 3.2m）に比べて、
+# 胴の幅は 6 割、背の高さは 0.25m 低く、頭は 0.4m 低かった。骨の位置は変えずに、骨ごとの動きに、大きさの合わせを足す（全長は変わらない）。
+SIZE = dict(
+    trunk_widen=1.50,           # 胴の横幅（x）。肩と腰の付け根が、骨の付け根（±1.0・±0.95）の所へ来る
+    trunk_raise=0.25,           # 胴を持ち上げる高さ（背の頂 2.48m。設定図は 2.46m）
+    neck_widen=(1.30, 1.15),    # 首の横幅（neck_01・neck_02）
+    neck_lift=(0.20, 0.30),     # 首を、骨の高さから上げる量（neck_01・neck_02）
+    head_scale=1.20,            # 頭とあごの大きさ（設定図の頭は、モデルの頭の約 1.2 倍）
+    head_lift=0.18,             # 頭を、骨の高さから上げる量（頭の岩の上端 約 2.1m。設定図と同じ）
+    head_back=0.22,             # 頭を、骨より後ろへ置く量（大きくした頭の口先が、設定図の口先 +2.4m より前へ出ないように）
+    leg_thick=1.30,             # 脚の太さ（節の向きに直交する向き）と、足の大きさ
+    tail_thick=(1.30, 1.00),    # 尾の太さ（付け根 → 先）
+)
 # 口（モデルの座標）: くちびるの線は、口の角 (z = MOUTH_END) から前へ、少し下がる。前は、上のくちばしの鉤の後ろで下へ折れる
 MOUTH_END, MOUTH_FRONT = 1.78, 2.17
 LIP_Y, LIP_SLOPE = 0.975, -0.125
@@ -415,50 +429,66 @@ def prune(W, keep=4):
 
 
 # ---------------------------------------------------------------- 骨の基準の姿勢へ合わせる
-def fit_transforms(J, names, rest):
-    """骨ごとの、モデルの座標 → 骨の基準の姿勢の座標の動き（4×4）。無い骨は、親と同じ。"""
+def thick(u, k):
+    """向き u に直交する向きだけを、k 倍にする（3×3）。"""
+    a = u / np.linalg.norm(u)
+    A = np.outer(a, a)
+    return A + k * (np.eye(3) - A)
+
+
+def fit_transforms(J, names, rest, size=True, quiet=False):
+    """骨ごとの、モデルの座標 → 骨の基準の姿勢の座標の動き（4×4）。無い骨は、親と同じ。
+    size = 大きさの合わせ（SIZE）を入れる。False は v0.96.0 の合わせ（壊した岩の範囲を決める時に使う）。"""
     idx = {n: i for i, n in enumerate(names)}
     K = {n: rest[idx[n]] for n in names}
     T: dict[str, np.ndarray] = {}
-    # 胴: 前後だけ動かす（少し伸びる）
+    z = SIZE if size else dict(trunk_widen=1.0, trunk_raise=0.0, neck_widen=(1.0, 1.0), neck_lift=(-HEAD_DROP['neck_01'], -HEAD_DROP['neck_02']),
+                               head_scale=1.0, head_lift=-HEAD_DROP['head'], head_back=0.0, leg_thick=1.0, tail_thick=(1.0, 1.0))
+    # 胴: 前後は骨の位置へ（少し伸びる）。横に広げ、上げる
+    widen = np.diag([z['trunk_widen'], 1.0, 1.0])
     for n in TRUNK_Z:
-        T[n] = affine(np.eye(3), J[n], [0, TRUNK_Y, K[n][2]])
-    # 首と頭: 上と前へ運ぶ（回さない）。骨の高さより少し下げておく
-    for n in ('neck_01', 'neck_02', 'head'):
-        T[n] = affine(np.eye(3), J[n], K[n] - [0, HEAD_DROP[n], 0])
+        T[n] = affine(widen, J[n], [0, TRUNK_Y + z['trunk_raise'], K[n][2]])
+    # 首と頭: 上と前へ運ぶ（回さない）。首は横に広げ、頭は大きくする
+    for k, n in enumerate(('neck_01', 'neck_02')):
+        T[n] = affine(np.diag([z['neck_widen'][k], 1.0, 1.0]), J[n], K[n] + [0, z['neck_lift'][k], 0])
+    T['head'] = affine(np.eye(3) * z['head_scale'], J['head'], K['head'] + [0, z['head_lift'], -z['head_back']])
     T['jaw'] = T['head'].copy()
     T['ribs_l'] = T['ribs_r'] = T['body']
-    # 尾: 節ごとに、モデルの向きを骨の向きへ回して、節の位置へ運ぶ（左への曲がりを伸ばし、少し下げる）
+    # 尾: 節ごとに、モデルの向きを骨の向きへ回して、節の位置へ運ぶ（左への曲がりを伸ばし、少し下げる）。太さは、付け根ほど太く
     for i in range(8):
         a = f'tail_0{i + 1}'
         if i < 7:
             b = f'tail_0{i + 2}'
-            R = rot_between(J[b] - J[a], K[b] - K[a])
+            u, R = J[b] - J[a], rot_between(J[b] - J[a], K[b] - K[a])
         else:
-            R = rot_between(J[a] - J['tail_07'], K[a] - K['tail_07'])
-        T[a] = affine(R, J[a], K[a])
-    # 脚: 足は、横と前後へ運ぶだけ。下の節は、足首を骨の足首へ、ひじ／ひざを骨のひじ／ひざの向きへ（長さは 2 割まで合わせる）。
-    # 付け根の節は、回る点を胴に付けたまま、ひじ／ひざを下の節へつなぐ（歩いている途中の脚を、立った姿へ戻す回転）
+            u, R = J[a] - J['tail_07'], rot_between(J[a] - J['tail_07'], K[a] - K['tail_07'])
+        k = z['tail_thick'][0] + (z['tail_thick'][1] - z['tail_thick'][0]) * i / 7
+        T[a] = affine(R @ thick(u, k), J[a], K[a])
+    # 脚: 足は、横と前後へ運ぶだけ（大きさは、地面に着く所を中心に）。下の節は、足首を骨の足首へ、ひじ／ひざを骨のひじ／ひざの向きへ（長さは 2 割まで合わせる）。
+    # 付け根の節は、回る点を胴に付けたまま、ひじ／ひざを下の節へつなぐ（歩いている途中の脚を、立った姿へ戻す回転）。どの節も、太さを leg_thick 倍に
+    lt = z['leg_thick']
     for leg, L in LEGS.items():
         up, lo, foot, toe = LEG_BONES[leg]
         fore = leg.startswith('fore')
         pivot, knee, ankle = J[up], J[lo], J[foot]
         dx = L['side'] * FOOT_X['fore' if fore else 'hind'] - (L['ankle'][0] + L['toe'][0]) / 2
         ankle_to = np.array([ankle[0] + dx, K[foot][1], K[foot][2]])
-        T[foot] = affine(np.eye(3), ankle, ankle_to)
+        sole = np.array([ankle[0], 0.0, ankle[2]])
+        T[foot] = affine(np.eye(3) * lt, sole, ankle_to - [0, K[foot][1], 0])
         T[toe] = T[foot].copy()
         knee_want = np.array([knee[0] + dx, K[lo][1], K[lo][2]])
         M_lo, s_lo = along(ankle - knee, ankle_to - knee_want, 0.9, 1.2)
-        T[lo] = affine(M_lo, ankle, ankle_to)
+        T[lo] = affine(M_lo @ thick(ankle - knee, lt), ankle, ankle_to)
         knee_to = (T[lo] @ np.append(knee, 1))[:3]
         trunk = T['chest' if fore else 'pelvis']
         pivot_to = (trunk @ np.append(pivot, 1))[:3]
         M_up, s_up = along(knee - pivot, knee_to - pivot_to, 0.8, 1.25)
-        T[up] = affine(M_up, knee, knee_to)
+        T[up] = affine(M_up @ thick(knee - pivot, lt), knee, knee_to)
         if fore:
             # 肩甲は、胴と付け根の節の間（描画が、付け根の節の回りの半分で回す）
             T['scapula_' + leg[-1]] = (trunk + T[up]) / 2
-        print(f'  {leg}: 横 {dx:+.2f}  下の節 ×{s_lo:.2f}  付け根 ×{s_up:.2f}  ひじ／ひざ → ({knee_to[1]:.2f}, {knee_to[2]:.2f})  骨 ({K[lo][1]:.2f}, {K[lo][2]:.2f})')
+        if not quiet:
+            print(f'  {leg}: 横 {dx:+.2f}  下の節 ×{s_lo:.2f}  付け根 ×{s_up:.2f}  ひじ／ひざ → ({knee_to[1]:.2f}, {knee_to[2]:.2f})  骨 ({K[lo][1]:.2f}, {K[lo][2]:.2f})')
     return T
 
 
@@ -593,8 +623,9 @@ def head_line(z):
     return 1.52 + 0.24 * np.clip((2.54 - z) / 0.8, 0, 1.2)
 
 
-def break_morphs(V, W, names):
-    """壊した形（頂点ごとの、ずれ）と、岩の印。頭の岩 = 1 + 強さ、背の岩 = 3 + 強さ（強さ 0〜1。色を暗くする割合）。"""
+def break_morphs(V, W, names, head_scale=1.0):
+    """壊した形（頂点ごとの、ずれ）と、岩の印。頭の岩 = 1 + 強さ、背の岩 = 3 + 強さ（強さ 0〜1。色を暗くする割合）。
+    V は、大きさを合わせる前の位置（範囲の線は、その位置で決めてある）。頭のずれは、頭の大きさの倍だけ大きくする（胴は高さを変えていない）。"""
     idx = {n: i for i, n in enumerate(names)}
     x, y, z = V.T
     rock = np.zeros(len(V))
@@ -607,7 +638,7 @@ def break_morphs(V, W, names):
     h = y - head_line(z)
     k = np.clip(h / 0.08, 0, 1) * np.clip((headw - 0.5) / 0.3, 0, 1)
     d_head = np.zeros_like(V)
-    d_head[:, 1] = -k * np.maximum(h, 0) * (HEAD_BREAK + 0.25 * noise(9, 3.1))
+    d_head[:, 1] = -k * np.maximum(h, 0) * (HEAD_BREAK + 0.25 * noise(9, 3.1)) * head_scale
     rock = np.where(k > 0.02, 1 + k, rock)
     # 背の岩: 胴の皮の殻（z ごとの楕円）より上
     trunk = sum(W[:, idx[n]] for n in ('body', 'lumbar', 'pelvis', 'thorax', 'chest'))
@@ -827,13 +858,15 @@ def main():
     print('骨の基準の姿勢へ合わせる', flush=True)
     T = fit_transforms(J, names, rest)
     Qw = deform(Pw, W, T, names)
+    # 大きさを合わせる前の位置（壊した岩の範囲は、この位置で決める = v0.96.0 と同じ範囲）
+    Q0 = deform(Pw, W, fit_transforms(J, names, rest, size=False, quiet=True), names)
     idx = {n: i for i, n in enumerate(names)}
-    mesh = Mesh(Qw[inv], F.copy(), {'UV': UV.copy(), 'W': W[inv]})
+    # P0 = モデルの座標（口の線は、モデルの座標で決める）
+    mesh = Mesh(Qw[inv], F.copy(), {'UV': UV.copy(), 'W': W[inv], 'P0': Pw[inv], 'Q0': Q0[inv]})
     flesh = Flesh(len(names))
 
-    # ---- 口: くちびるの線で上下に分ける（頭は、合わせる時に回していないので、モデルの座標の線を、そのまま運ぶ）
-    head_shift = T['head'][:3, 3]
-    Vm = mesh.V - head_shift                      # 頭の所の、モデルの座標
+    # ---- 口: くちびるの線で上下に分ける（線は、モデルの座標で決める）
+    Vm = mesh.attrs['P0']                         # モデルの座標
     lower = np.minimum(LIP_Y + LIP_SLOPE * (Vm[:, 2] - MOUTH_END) - Vm[:, 1], MOUTH_FRONT - Vm[:, 2])
     # 口の角より前は、頭（とあご）だけで動かす（顔が、首や胴の骨に引かれて伸びないように）
     g = np.clip((Vm[:, 2] - (MOUTH_END - 0.12)) / 0.14, 0, 1) * (np.abs(Vm[:, 0]) < 0.75) * (Vm[:, 1] > 0.6)
@@ -845,7 +878,7 @@ def main():
     inbox = (Vm[:, 2] > MOUTH_END) & (np.abs(Vm[:, 0]) < 0.55) & (Vm[:, 1] > 0.6) & (Vm[:, 1] < 1.2)
     side, segs = mesh.cut(lower, inbox[mesh.F].all(1))
     Wm = mesh.attrs['W']
-    Vm = mesh.V - head_shift
+    Vm = mesh.attrs['P0']
     lower = np.minimum(LIP_Y + LIP_SLOPE * (Vm[:, 2] - MOUTH_END) - Vm[:, 1], MOUTH_FRONT - Vm[:, 2])
     # 切り口の頂点は、面の側で決める（値が 0 なので、符号では決まらない）。ほかの頂点は、線より下なら下あご
     is_low = (lower > 0) & (np.abs(Vm[:, 0]) < 0.55) & (Vm[:, 1] > 0.6)
@@ -908,7 +941,9 @@ def main():
     for side in ('l', 'r'):
         up, lo, eye = f'fore_upper_{side}', f'fore_lower_{side}', idx[f'eye_{side}']
         Wm = mesh.attrs['W']
+        # 肩 = 胴の動きで運んだ付け根。高さは、骨の付け根（腕は、そこを中心に回る。胴を上げた分は入れない）
         p0 = (T['chest'] @ np.append(J[up], 1))[:3]
+        p0[1] = rest[idx[up]][1]
         elbow = (T[lo] @ np.append(J[lo], 1))[:3]
         ankle = (T[lo] @ np.append(J[f'{"wrist"}_{side}'], 1))[:3]
         sel_v = Wm[:, idx[lo]] > 0.55
@@ -926,6 +961,8 @@ def main():
         mesh.V = np.concatenate([mesh.V, V2])
         mesh.attrs['UV'] = np.concatenate([mesh.attrs['UV'], mesh.attrs['UV'][used]])
         mesh.attrs['W'] = np.concatenate([Wm, w2])
+        for key in ('P0', 'Q0'):
+            mesh.attrs[key] = np.concatenate([mesh.attrs[key], mesh.attrs[key][used]])
         mesh.F = np.concatenate([mesh.F, base + remap.reshape(-1, 3)])
         d = dst_axis / np.linalg.norm(dst_axis)
         sleeves[side] = {'origin': [round(float(v), 5) for v in p0], 'axis': [round(float(v), 5) for v in d], 'bone': f'eye_{side}', 'triangles': int(sel_f.sum())}
@@ -934,7 +971,7 @@ def main():
     tip_f = np.concatenate([tip_f, np.zeros(len(mesh.F) - len(tip_f), dtype=bool)])
 
     # ---- 体: 壊した形・部位の番号・法線
-    morphs, rock = break_morphs(mesh.V, Wm, names)
+    morphs, rock = break_morphs(mesh.attrs['Q0'], Wm, names, SIZE['head_scale'])
     part = part_ids(Wm, rock, names)
     for side in ('l', 'r'):
         part[Wm[:, idx[f'eye_{side}']] > 0.5] = PARTS['foreleg']
