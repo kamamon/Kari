@@ -8,7 +8,7 @@ ChatGPT の ensure_assets.py（Pull Request #60）と同じ考え方（作る道
 v0.91.0 から、皮の形と絵は、原画に合わせて作り直したもの（art_model.py・art_textures.py・../sculptkit.py と、
 Blender で焼いた陰 blender_ao.npz）。三角形は 191,098（V1 は 268,520）。
 v0.100.0（D-210）から、体は、利用者が Hi3D で作ったモデル（hi3d_body.py・hi3d_rig.py と、art-source/monster/alvoda/hi3d/alvoda_hi3d.glb）。
-三角形は 200,282（元の 199,956 と、開いた口の中の帯 326）。v0.98.0 までの体は ALVODA_BODY=art。
+三角形は 201,262（元の 199,956 と、口の中 1,306。v0.100.0 は口の中が暗い帯で 200,282）。v0.98.0 までの体は ALVODA_BODY=art。
 """
 from pathlib import Path
 import hashlib, json, os, shutil, struct, subprocess, sys
@@ -18,7 +18,7 @@ P = Path(__file__).resolve().parent
 ROOT = P.parent.parent
 TARGET = ROOT / 'public/assets/models/monsters'
 CACHE = ROOT / 'tools/out/alvoda'
-JOINTS, CLIPS, TRIANGLES = 106, 41, 200282
+JOINTS, CLIPS, TRIANGLES = 106, 41, 201262
 SOURCES = [P / 'build_alvoda.py', P / 'art_model.py', P / 'art_textures.py', P.parent / 'sculptkit.py', P / 'blender_ao.npz',
            P / 'hi3d_rig.py', P / 'hi3d_body.py', ROOT / 'art-source/monster/alvoda/hi3d/alvoda_hi3d.glb']
 KEY = hashlib.sha256(b''.join(p.read_bytes() for p in SOURCES)).hexdigest()

@@ -470,11 +470,11 @@ describe('アルヴォーダの素材とモデル', () => {
     }
   });
 
-  it('モデル（npm run alvoda:build の出力）: 106 関節・41 の動き・200,282 三角形（v0.100.0 から、利用者の Hi3D のモデル）。背鰭と尾鰭の材質の名前は fin・finblue のまま（壊すと、くすむ）。技の動きは、どれもモデルにあって、長さが同じ', () => {
+  it('モデル（npm run alvoda:build の出力）: 106 関節・41 の動き・201,262 三角形（v0.100.0 から、利用者の Hi3D のモデル。v0.102.0 から口の中）。背鰭と尾鰭の材質の名前は fin・finblue のまま（壊すと、くすむ）。技の動きは、どれもモデルにあって、長さが同じ', () => {
     const g = glb();
     expect(g.skins[0]!.joints).toHaveLength(106);
     expect(g.animations).toHaveLength(41);
-    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(200282);
+    expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(201262);
     expect(g.materials.map((m) => m.name)).toEqual(['plate', 'fin', 'finblue', 'mouth']);
     const clips = new Map(g.animations.map((a) => [a.name, a.extras.durationTicks]));
     for (const a of c.actions.values()) if (a.actionId.startsWith('monster.alvoda.')) expect(clips.get(a.clip), a.actionId).toBe(a.durationTicks);

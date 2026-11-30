@@ -332,16 +332,17 @@ def build_hi3d(out,quality):
     def raw(b):
         g.g['images'].append({'bufferView':g.view(b),'mimeType':'image/jpeg'});g.g['textures'].append({'source':len(g.g['images'])-1,'sampler':0});return len(g.g['textures'])-1
     ct,mt=raw(cjpg),raw(mjpg);prim=[]
-    for mat,(p,f,uv,j,w) in groups.items():
+    for mat,(p,f,uv,j,w,col) in groups.items():
         if not len(f):continue
         n=hi3d_body.welded_normals(p,f).astype(np.float32)
         if mat=='mouth':
-            m={'name':mat,'pbrMetallicRoughness':{'baseColorFactor':[.16,.035,.03,1],'metallicFactor':0.,'roughnessFactor':1.},'doubleSided':True,'extensions':{'KHR_materials_unlit':{}}};g.g.setdefault('extensionsUsed',[]).append('KHR_materials_unlit')
+            m={'name':mat,'pbrMetallicRoughness':{'baseColorFactor':[1,1,1,1],'metallicFactor':0.,'roughnessFactor':.42},'doubleSided':True}   # 口の中（v0.102.0）: 色は頂点の色。ぬれたつや
         else:
             m={'name':mat,'pbrMetallicRoughness':{'baseColorFactor':[1,1,1,1],'baseColorTexture':{'index':ct},'metallicRoughnessTexture':{'index':mt},'metallicFactor':HI3D_METAL,'roughnessFactor':1.}}
             if mat in ('fin','finblue'):m['doubleSided']=True
         g.g['materials'].append(m)
         attrs={k:g.acc(np.asarray(a,dtype=d),typ,34962,k=='POSITION') for k,a,d,typ in [('POSITION',p,'float32','VEC3'),('NORMAL',n,'float32','VEC3'),('TEXCOORD_0',uv,'float32','VEC2'),('JOINTS_0',j,'uint16','VEC4'),('WEIGHTS_0',w,'float32','VEC4')]}
+        if col is not None:attrs['COLOR_0']=g.acc(np.asarray(col,dtype='float32'),'VEC3',34962)
         prim.append({'attributes':attrs,'indices':g.acc(np.asarray(f).ravel().astype('uint32'),'SCALAR',34963),'material':len(g.g['materials'])-1});total+=len(f);verts+=len(p)
     g.g['meshes']=[{'name':'Alvoda_surface','primitives':prim}];g.g['nodes'].append({'name':'Alvoda_mesh','mesh':0,'skin':0});g.g['scenes']=[{'nodes':[0,len(B)]}];g.g['scene']=0
     g.g['asset']['generator']='Kari Alvoda Hi3D body (user Hi3D model) + FK skin'

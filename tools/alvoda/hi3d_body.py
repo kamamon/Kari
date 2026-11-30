@@ -288,7 +288,17 @@ def build(J, rest):
     aj, bj = new_index[a], new_index[b]
     ok = (aj >= 0) & (bj >= 0)
     a, b, aj, bj = a[ok], b[ok], aj[ok], bj[ok]
-    strip = np.concatenate([np.stack([a, b, bj], 1), np.stack([a, bj, aj], 1)])
+    seam_h = np.stack([a, b], 1)
+    seam_j = np.stack([aj, bj], 1)
+    # 口の中（上あご・舌の床と舌・のどの奥・歯）。ふちは、分けた切り口の頂点そのものへ付ける（皮との間に隙間が無い）
+    mp, mf, mw, mc = mouth_interior(p2, W2, seam_h, seam_j, J)
+    base = len(p2)
+    p2 = np.concatenate([p2, mp])
+    uv2 = np.concatenate([uv2, np.zeros((len(mp), 2))])
+    W2 = np.concatenate([W2, mw])
+    col2 = np.ones((len(p2), 3))
+    col2[base:] = mc
+    strip = np.where(mf < 0, -mf - 1, mf + base)       # 負の番号 = 切り口の頂点（p2 の番号）
 
     # --- 4 本まで ---
     order = np.argsort(-W2, axis=1)[:, :4]
@@ -310,11 +320,140 @@ def build(J, rest):
         used = np.unique(f)
         remap = np.full(len(p2), -1)
         remap[used] = np.arange(len(used))
-        out[mat] = (p2[used], remap[f], uv2[used], jj[used], ww[used])
+        out[mat] = (p2[used], remap[f], uv2[used], jj[used], ww[used], col2[used] if mat == 'mouth' else None)
     stats = {'triangles': int(sum(len(f) for f in groups.values())), 'vertices': int(sum(len(v[0]) for v in out.values())),
-             'mouthStrip': int(len(strip)), 'fin': int(face_fin.sum()), 'caudal': int((face_cau & ~face_fin).sum()),
+             'mouth': int(len(strip)), 'fin': int(face_fin.sum()), 'caudal': int((face_cau & ~face_fin).sum()),
              'size': np.round(p.max(0) - p.min(0), 3).tolist()}
     return out, color_jpg, mr_jpg, stats
+
+
+# 口の中の色（頂点の色。線形）
+FLESH = np.array([0.19, 0.040, 0.038])       # 上あご・頬の奥
+GUM = np.array([0.28, 0.075, 0.068])          # ふち（歯ぐき）
+FLOOR = np.array([0.24, 0.055, 0.050])       # 舌の床
+TONGUE = np.array([0.38, 0.11, 0.10])       # 舌
+THROAT = np.array([0.05, 0.012, 0.012])     # のどの奥
+TOOTH = np.array([0.66, 0.60, 0.47])        # 歯
+
+
+def mouth_interior(p2, W2, seam_h, seam_j, J):
+    """開いた口の中（v0.102.0。利用者の指示 2026-12-01「口の間が黒いの不自然」）。
+    上あごの丸天井（頭）・舌の床と舌（あご・舌の骨）・のどの奥（頭とあごの間で伸びる）・上下の歯（円錐）。
+    閉じている時は、頭とあごの中へ隠れる（上あごは上へ、床は下へくぼむ）。ふちは、くちびるの切り口の頂点へ付ける。
+    返す: 位置・面（負の番号 = 切り口の頂点 −1−i）・重み・色"""
+    B = W2.shape[1]
+    V, C, Wl = [], [], []
+
+    def add(pt, col, w):
+        V.append(np.asarray(pt, float))
+        C.append(col)
+        Wl.append(w)
+        return len(V) - 1
+
+    def wbone(name, k=1.0, other=None):
+        w = np.zeros(B)
+        w[J[name]] = k
+        if other:
+            w[J[other]] += 1 - k
+        return w
+    hv = np.unique(seam_h)
+    hp = p2[hv]
+    z0, z1 = hp[:, 2].min(), hp[:, 2].max()
+    zs = np.linspace(z0 + 0.03, z1 - 0.06, 14)
+    half, ys = [], []
+    for z in zs:
+        m = hp[np.abs(hp[:, 2] - z) < 0.05]
+        half.append(np.abs(m[:, 0]).max() * 0.92 if len(m) >= 2 else np.nan)
+        ys.append(np.median(m[:, 1]) if len(m) else np.nan)
+    half, ys = np.array(half), np.array(ys)
+    ok = ~np.isnan(half)
+    half = np.interp(zs, zs[ok], half[ok])
+    ys = np.interp(zs, zs[ok], ys[ok])
+    us = np.linspace(-1, 1, 13)
+    grid = {}
+    for side in ('h', 'j'):
+        rows = []
+        for i, z in enumerate(zs):
+            front = np.clip((z1 - z) / 0.35, 0.3, 1)            # 口先は浅い
+            back = 0.45 + 0.55 * i / (len(zs) - 1)               # 奥ほど暗い
+            row = []
+            for u in us:
+                if side == 'h':
+                    d = (1 - u * u) * 0.16 * front
+                    pt = (u * half[i], ys[i] + 0.012 + d, z)
+                    col = (GUM if abs(u) > 0.82 else FLESH) * back
+                    w = wbone('head')
+                else:
+                    d = (1 - u * u) * 0.10 * front
+                    tongue = max(0, 1 - (u / 0.55) ** 2) * front
+                    pt = (u * half[i] * 0.97, ys[i] - 0.012 - d + 0.075 * tongue, z)
+                    col = (GUM if abs(u) > 0.82 else FLOOR * (1 - tongue) + TONGUE * tongue) * back
+                    w = wbone('tongue', 0.7, 'jaw') if tongue > 0.3 and z < z1 - 0.15 else wbone('jaw')
+                row.append(add(pt, col, w))
+            rows.append(row)
+        grid[side] = rows
+    T = []
+    for side in ('h', 'j'):
+        g = grid[side]
+        for r0, r1 in zip(g[:-1], g[1:]):
+            for k in range(len(us) - 1):
+                T += [(r0[k], r1[k], r1[k + 1]), (r0[k], r1[k + 1], r0[k + 1])]
+    # のどの奥: 上あごの最後の列と、床の最後の列（口の角の側）を、後ろへ下がりながら暗くなる 3 列でつなぐ（頭とあごの間で伸びる）
+    rows = [grid['h'][0]]
+    for t in (0.33, 0.66):
+        row = []
+        for k, u in enumerate(us):
+            a_, b_ = V[grid['h'][0][k]], V[grid['j'][0][k]]
+            pt = a_ * (1 - t) + b_ * t
+            pt = pt + np.array([0, 0, -0.18 * (1 - u * u)])
+            row.append(add(pt, THROAT, wbone('head', 1 - t, 'jaw')))
+        rows.append(row)
+    rows.append(grid['j'][0])
+    for r0, r1 in zip(rows[:-1], rows[1:]):
+        for k in range(len(us) - 1):
+            T += [(r0[k], r1[k], r1[k + 1]), (r0[k], r1[k + 1], r0[k + 1])]
+    # ふち: 切り口の辺ごとに、その z に近い列の、同じ側の端の点へ三角形（並べた辺の間で受け持ちが変わる所も埋める）
+    for side, seam in (('h', seam_h), ('j', seam_j)):
+        g = grid[side]
+        for sx in (1, -1):
+            es = [e for e in seam.tolist() if np.sign(p2[e[0], 0] + p2[e[1], 0]) == sx]
+            es.sort(key=lambda e: p2[e[0], 2] + p2[e[1], 2])
+            col = len(us) - 1 if sx > 0 else 0
+            last = None
+            for a, b in es:
+                zm = (p2[a, 2] + p2[b, 2]) / 2
+                gv = g[int(np.argmin(np.abs(zs - zm)))][col]
+                T.append((-1 - a, -1 - b, gv))
+                if last is not None and last[1] != gv:
+                    T.append((last[0], last[1], gv))
+                last = (-1 - b, gv)
+        # 口の先: 前の列の左右の端の間は、真ん中の切り口の点へ扇
+        tip = [e for e in seam.tolist() if abs(p2[e[0], 0] + p2[e[1], 0]) < 0.12 and (p2[e[0], 2] + p2[e[1], 2]) / 2 > zs[-1]]
+        front = g[-1]
+        for a, b in tip:
+            ka = int(np.argmin(np.abs(us * half[-1] - p2[a, 0])))
+            kb = int(np.argmin(np.abs(us * half[-1] - p2[b, 0])))
+            T.append((-1 - a, -1 - b, front[kb]))
+            if ka != kb:
+                T.append((-1 - a, front[kb], front[ka]))
+        # 前の列そのものを、真ん中の点でふさぐ
+        mid = add(((V[front[0]] + V[front[-1]]) / 2) + np.array([0, 0, 0.03]), GUM, wbone('head' if side == 'h' else 'jaw'))
+        for k in range(len(us) - 1):
+            T.append((front[k], front[k + 1], mid))
+    # 歯: 上は頭、下はあご。ふちから少し内側に、向かい合って生える円錐
+    for side, sgn, bone in (('h', -1, 'head'), ('j', 1, 'jaw')):
+        for sx in (1, -1):
+            for i, z in enumerate(np.arange(zs[1], zs[-1] - 0.02, 0.12)):
+                r = int(np.argmin(np.abs(zs - z)))
+                x = sx * (half[r] - 0.05)
+                y = ys[r] + (0.02 if side == 'h' else -0.02)
+                ln = (0.10 + 0.07 * np.sin(i * 1.7 + (0.5 if side == 'j' else 0)) ** 2) * (0.8 + 0.2 * (z - zs[0]) / (zs[-1] - zs[0]))
+                rad = 0.032
+                base_i = [add((x + rad * np.cos(t), y, z + rad * np.sin(t)), TOOTH * 0.8, wbone(bone)) for t in np.linspace(0, 2 * np.pi, 7)[:-1]]
+                tipv = add((x - sx * 0.015, y + sgn * ln, z + 0.01), TOOTH, wbone(bone))
+                for k in range(6):
+                    T.append((base_i[k], base_i[(k + 1) % 6], tipv))
+    return np.array(V), np.array(T, np.int64), np.array(Wl), np.array(C)
 
 
 def welded_normals(p, f):
