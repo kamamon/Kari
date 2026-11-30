@@ -19,7 +19,21 @@
 - 緊急は `kind: "slay"`。捕獲では達成できません。
 - 既存の各クエストの前提条件は保ち、★4以上の受注条件へ緊急2件をANDで追加する案です。これにより旧セーブの高い星の達成履歴でも迂回できません。星と `rankId` の対応は別です。
 
-## 返したもの
+## 追加：本体と装備の設定原画
+
+利用者の追加依頼「設定や装備も考えた設定原画を出して」により、以下の4枚と装備解説を追加しました。本体は採用済みの四足＋双翼を維持し、装備は今回の新しい提案です。
+
+| 種 | 本体・部位・素材 | 防具前後・代表武器3種 |
+| --- | --- | --- |
+| ヴァルケド | [valkedo_setting_sheet_v1.png](valkedo/valkedo_setting_sheet_v1.png) | [valkedo_equipment_sheet_v1.png](valkedo/valkedo_equipment_sheet_v1.png) |
+| ネルヴィカ | [nelvika_setting_sheet_v1.png](nelvika/nelvika_setting_sheet_v1.png) | [nelvika_equipment_sheet_v2.png](nelvika/nelvika_equipment_sheet_v2.png) |
+
+- **炉衛シリーズ**：厚鱗・放熱板・胸殻・尾板を使う重装。火への備え、部位破壊、ガード後の反撃を支える。代表武器は断岳剣・大槌・銃槍と大盾。
+- **白帷シリーズ**：白鱗・氷稜・帷膜・尾鰭を使う軽装。氷への備え、回避の余力、スタミナ回復を支える。代表武器は太刀・双剣・環弓と矢筒。
+- 防具各5部位と武器各3種の名前、素材との対応、既存技能の意味は [EQUIPMENT.md](EQUIPMENT.md) に記載しました。性能値、レシピ、3Dモデル、ゲームへの登録は未確定・未実装です。
+- 追加画像の情報は [settings_manifest_v1.json](settings_manifest_v1.json)、生成時の指示は [PROMPTS_settings_v1.md](PROMPTS_settings_v1.md) に記録しています。
+
+## 初回に返したもの
 
 | ファイル | 内容 |
 | --- | --- |
