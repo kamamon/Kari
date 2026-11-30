@@ -3514,6 +3514,14 @@ const startTraining = async (page, tap = false) => {
     }
     // 砂に潜る技（v0.88.0。デルヴァス）: 砂中突進を始めさせて、潜っている tick（50〜91）で、砂の盛り上がりの筋が出て、体の下の影が消える。出ると、影が戻る
     if (key === 'delvas') {
+      // 体は、利用者の Hi3D のモデル（D-212。docs/spec.md の 36.9）: 材質 hi3d・shell・mouth・tooth で、約 20 万三角形
+      const body = await page.evaluate(() => {
+        const r = window.__vh.view.monsterRig, mats = new Set();
+        let tris = 0, morph = 0;
+        r.root.traverse((c) => { if (c.isSkinnedMesh) { tris += c.geometry.index.count / 3; [].concat(c.material).forEach((x) => mats.add(x.name)); if (c.morphTargetDictionary?.back_broken !== undefined) morph++; } });
+        return { mats: [...mats].sort().join(), tris, morph, bones: [...r.bones.keys()].length };
+      });
+      check('デルヴァス: 体は Hi3D のモデル（材質 hi3d・shell・mouth・tooth・約 20 万三角形・背殻を壊した形のモーフ）', body.mats === 'hi3d,mouth,shell,tooth' && body.tris > 195000 && body.tris < 206000 && body.morph > 0, JSON.stringify(body));
       const burrow = await page.evaluate(async () => {
         const v = window.__vh, s = v.sim, m = s.monsters[0], p = s.player;
         const def = s.content.actions.get('monster.delvas.sand_rush');

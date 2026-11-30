@@ -5374,6 +5374,33 @@
       "verification": "v0.92.0: 171714 三角形（背殻の上の鱗板を材質 shell、稜のとげを crest へ分け、壊した時の折れた切り株 crest_broken を足した。材質 11。絵は plate と共有）。v0.90.0（D-197）: 171651 三角形・67 関節・42 の動き。皮の形と絵は、原画（art.monster.concepts.012 の delvas_concept_d.png・delvas_model_sheet.png）に合わせて、Claude が作り直した（tools/delvas/art_model.py・art_textures.py と tools/sculptkit.py。陰は、Blender の Cycles で頂点へ焼いたもの tools/delvas/blender_ao.npz）。材質 8（plate・mouth・dark・skin・tooth・eye・crystal・claw）、絵は JPEG で 15 枚、27.1MB。骨・動き・戦闘データは v0.88.0 と同じ（戦闘データは、骨の動きだけから作る = 形を変えても変わらない）。原画と並べて、Blender の描画とゲームの画面で見比べた。V1 の形は build_delvas.py --v1 で作れる（184096 三角形）。その前の記録: 184096 三角形・67 関節・42 の動き。届いたままの道具で作ったモデルは、ChatGPT の出力と SHA-256 が同じだった（81292b65…a81877a7）。v0.88.0 で、転倒・討伐・捕獲の動きの尾（地面の 3.2m 下へ沈んでいた）を直したので、いまの値は f78e8dee…a2ff787e（形・骨・絵・ほかの 39 の動きは同じ）。作る時に、頂点の重み・関節の番号・三角形の数を確かめ、技データの動きの名前と長さがモデルと合うことを確かめる。軽い版・高密度版は使っていない。原画と同じ見た目か・iPhone の実機での速さは未確認。背殻の壊れた見た目は無い。"
     },
     {
+      "id": "model.monster.delvas.hi3d",
+      "name": "砂潜蛇 デルヴァス（Hi3D の体）",
+      "type": "model",
+      "use": "デルヴァスの体の形と絵（通常。?delvas=classic で model.monster.delvas）",
+      "owner": "利用者（Hi3D で作ったモデル）→ Claude（20 万三角形へ減らし、骨 67 本へ付ける道具と、組み込み。D-212）",
+      "status": "integrated",
+      "version": 1,
+      "path": "assets/models/monsters/delvas_hi3d.glb",
+      "sourcePath": "art-source/monster/delvas/hi3d",
+      "files": [
+        "delvas_hi3d_review.glb",
+        "manifest.json",
+        "prepare_hi3d.py",
+        "README.md"
+      ],
+      "source": "利用者が Hi3D で作ったモデル Hi3D-6.glb（2026-12-01 にチャットへ添付。200 万三角形・絵 8K。SHA-256 6fdbd83d…48c365。リポジトリに無い）を、prepare_hi3d.py が 20 万三角形・絵 4096 と 2048 へ減らした delvas_hi3d_review.glb（SHA-256 e2b1da77…127e09）。ゲームが読む GLB は、リポジトリに入れず、npm run delvas:build（tools/delvas/hi3d_build.py）が、model.monster.delvas の骨と動きへ付けて作る",
+      "terms": "本作オリジナル",
+      "dims": "Y上 +Z前。尾の先 −8.07 〜 鼻先 +5.32（全長 13.4m）・背の鱗板の頂 2.61m・全幅 4.34m（手の爪まで）",
+      "tris": 201168,
+      "bones": "67（model.monster.delvas のまま。名前・並び・基準の姿勢を変えていない）",
+      "clips": [],
+      "dependsOn": [
+        "model.monster.delvas"
+      ],
+      "verification": "D-212（v0.103.0。docs/spec.md の 36.9）: 201,168 三角形（体 180,723・背殻の鱗板 shell 19,277・口の中 544・歯 624）・頂点 122,949・14.3MB。材質 4（hi3d・shell・mouth・tooth）。モーフ back_broken（鱗板を 4 割下げる）。tests/delvas-hi3d.test.ts（骨 67・動き 42 の名前と長さ・動かす骨が、これまでの体と同じ）。gltf-validator で誤り 0。狩場の画面で、待機・咆哮・噛みつき・前脚・尾・突き上げ・転倒・歩き・壊した姿を確かめた。iPhone 実機は未確認"
+    },
+    {
       "id": "model.monster.alvoda",
       "name": "瀑鰭獣 アルヴォーダ",
       "type": "model",

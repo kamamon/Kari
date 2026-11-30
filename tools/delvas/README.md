@@ -63,3 +63,17 @@ v0.88.0（2026-11-29）。利用者の指示「次のモンスター登録した
 - 背殻の壊れた見た目は無い（目の上の角と掘爪は、壊すと縮む）。装備の専用の形と絵は無い。原画は v0.89.0 で届いた（図鑑の絵は原画。以前は、モデルを狩場で撮ったもの）。
 - 狩場は、採取ツアー用の硝砂海岸（戦闘用に作った地形ではない。砂のエリアと、洞の床・岩棚の区別は、エリアの名前から決めた）。
 - 音は、ガルドロスの音を借りている（専用の声・砂の音は無い）。
+
+## Hi3D の体（D-212。docs/spec.md の 36.9）
+
+利用者の指示（2026-12-01）「６体目のモンスター実装」（Hi3D-6.glb を添付）。体の形と絵を、利用者が Hi3D で作ったモデルへ替えた。
+**骨 67・動き 42・戦闘データは、`delvas_game.glb`（上の道具の出力）のまま**。
+
+| ファイル | もの |
+| --- | --- |
+| `hi3d_build.py` | `art-source/monster/delvas/hi3d/delvas_hi3d_review.glb` を、`delvas_game.glb` の骨と動きへ付けて、`public/assets/models/monsters/delvas_hi3d.glb`（リポジトリに入れない）を作る。`--debug <npz>` で途中の値 |
+| `ensure.mjs` | `delvas_game.glb` の後に、元・道具・`delvas_game.glb` のハッシュ（`tools/out/delvas/hi3d_stamp.json`）が変わった時だけ `hi3d_build.py` を走らせる（`--force` で必ず） |
+
+- 元のモデルを差し替える時: `art-source/monster/delvas/hi3d/prepare_hi3d.py`（VTK が要る）で減らし、`hi3d_build.py` の `SRC_SHA` と点の表（`Z_BODY`・`CORNER_H`・`SNOUT_H`・`JAW_FRONT`・`HEAD_HALF`・`ARM_H`）を合わせ直す。
+  点は、Hi3D の座標（長い向きを 13.38 倍・左右の中心 0・最も低い所 0）で測る。`tests/delvas-hi3d.test.ts` のハッシュ・三角形の範囲、素材台帳、`tools/smoke.mjs` の三角形の範囲も合わせる。
+- 骨や動きを変えた時（`build_delvas.py`）: `delvas_game.glb` が変わるので、Hi3D の体も作り直される（骨の位置を大きく変えたら、`ARM_R`・`CORNER_R`・`SNOUT_R` も合わせる）。

@@ -3,6 +3,8 @@
 // もとは ChatGPT の integration/delvasRig.ts（borgamRig.ts と同じ作り）。simulation の状態を読んで、動きと時刻を選ぶだけ（値を書き戻さない）。
 // 足したもの（Claude）: 砂に潜る技（技データの burrow）の間の砂煙・砂の盛り上がりの筋（体が見えない間も、どこを進んでいるかが分かる）と、
 // 地面を割って出る時の土ぼこり。どれも描画だけ（当たりは変えない）。
+// v0.103.0（D-212。docs/spec.md の 36.9）から、体の形と絵は、利用者が Hi3D で作ったモデル（delvas_hi3d.glb。tools/delvas/hi3d_build.py が、
+// 同じ骨 67・動き 42 へ付けたもの）。読めなければ、これまでの体（delvas_game.glb）で続ける。`?delvas=classic` で、これまでの体。
 import { AnimationMixer, type AnimationAction, Color, Group, InstancedMesh, LoopOnce, Matrix4, Mesh, MeshStandardMaterial, type Object3D, Quaternion, SkinnedMesh, SphereGeometry, Vector3 } from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
@@ -12,6 +14,8 @@ import type { MonsterState } from '../game/monster';
 import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 
 export const DELVAS_MODEL = 'assets/models/monsters/delvas_game.glb';
+/** 利用者の Hi3D のモデルを、同じ骨と動きへ付けたもの（npm run delvas:build が作る。v0.99.0） */
+export const DELVAS_HI3D_MODEL = 'assets/models/monsters/delvas_hi3d.glb';
 /** 歩き・走りの 1 周で進む距離 (m)。足が滑らないように、進んだ距離で動きを送る（ChatGPT の値） */
 const STRIDE: Record<string, number> = { dv_walk: 1.35, dv_run: 2.45, dv_limp: 0.93 };
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
@@ -26,9 +30,26 @@ const MOUND_EVERY = 0.08;
 /** 潜る前・出た後の、盛り上がりを足す tick（潜る少し前から盛り上がり、出た後は足さない） */
 const MOUND_LEAD = 8;
 
+/** どちらの体を使うか。`?delvas=classic` で、これまでの体（コードで作った形）。 */
+export function delvasBody(): 'hi3d' | 'classic' {
+  if (typeof window === 'undefined') return 'classic';
+  return new URLSearchParams(window.location.search).get('delvas') === 'classic' ? 'classic' : 'hi3d';
+}
+/** 読めた体（検査と素材ビューア用）: 'none' = まだ */
+export let delvasBodyLoaded: 'none' | 'hi3d' | 'classic' = 'none';
+
 let cached: Promise<GLTF> | null = null;
 function load(): Promise<GLTF> {
-  if (!cached) cached = new GLTFLoader().loadAsync(assetUrl(DELVAS_MODEL)).catch((e) => { cached = null; throw e; });
+  if (!cached) {
+    const loader = new GLTFLoader();
+    const classic = (): Promise<GLTF> => loader.loadAsync(assetUrl(DELVAS_MODEL)).then((g) => { delvasBodyLoaded = 'classic'; return g; });
+    cached = (delvasBody() === 'hi3d'
+      ? loader.loadAsync(assetUrl(DELVAS_HI3D_MODEL)).then((g) => { delvasBodyLoaded = 'hi3d'; return g; }).catch((e: unknown) => {
+        console.warn('デルヴァスの Hi3D モデルを読めません。これまでの体で続けます:', e);
+        return classic();
+      })
+      : classic()).catch((e) => { cached = null; throw e; });
+  }
   return cached;
 }
 /** モデルが読めなければ出発を始めない。 */
@@ -63,6 +84,8 @@ export class DelvasRig implements MonsterRig {
   private readonly crestBroken: Object3D[] = [];
   /** 背殻の上の鱗板（材質 shell）と、もとの色。壊すと、暗くする */
   private shell: { mat: MeshStandardMaterial; color: Color } | null = null;
+  /** Hi3D の体: 背殻を壊した形のモーフ（back_broken。鱗板を下げる）を持つ形と、その番号 */
+  private readonly backMorph: { mesh: Mesh; index: number }[] = [];
   private last: Vector3 | null = null;
   private cycle = 0;
   private flash = 0;
@@ -97,6 +120,8 @@ export class DelvasRig implements MonsterRig {
         o.castShadow = true;
         o.receiveShadow = true;
         if (o instanceof SkinnedMesh) o.frustumCulled = false;
+        const bm = o.morphTargetDictionary?.back_broken;
+        if (bm !== undefined && o.morphTargetInfluences) this.backMorph.push({ mesh: o, index: bm });
         for (const mat of Array.isArray(o.material) ? o.material : [o.material]) {
           if (mat instanceof MeshStandardMaterial && !this.mats.has(mat)) this.mats.set(mat, mat.emissive.clone());
           if (mat.name === 'shell' && mat instanceof MeshStandardMaterial && !this.shell) this.shell = { mat, color: mat.color.clone() };
@@ -168,6 +193,7 @@ export class DelvasRig implements MonsterRig {
         for (const o of this.crest) o.visible = !on;
         for (const o of this.crestBroken) o.visible = on;
         if (this.shell) this.shell.mat.color.copy(this.shell.color).multiplyScalar(on ? BACK_BROKEN_TINT : 1);
+        for (const b of this.backMorph) b.mesh.morphTargetInfluences![b.index] = on ? 1 : 0;
       }
     }
 
