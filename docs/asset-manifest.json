@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "note": "素材台帳の正本。path は実行時に読む素材（public/ からの相対）、sourcePath は原画などの編集原本（リポジトリの先頭からの相対、配信物には含めない）。3D は planned→concept→modeled→rigged→animated→integrated→approved、2D と音は planned→generated→validated→integrated→approved。path が null の素材はまだファイルが無い。placeholder がある素材は、ゲーム内で仮素材（コードで生成）を使っている。",
   "assets": [
     {
@@ -4968,10 +4968,10 @@
       "name": "氷冠獣 フロストアルド",
       "type": "model",
       "use": "初級〜上級・白霧氷谷",
-      "owner": "ChatGPT（専用メッシュ・リグ・動作・統合）",
+      "owner": "ChatGPT（骨・動作・統合。これまでの体 organic-v6）→ 利用者（Hi3D で作った体）→ Claude（骨 79 本と 56 の動きへ付ける道具と、組み込み。v0.99.0）",
       "status": "integrated",
-      "version": 6,
-      "path": "assets/models/monsters/frostald_hd/frostald.gltf",
+      "version": 7,
+      "path": "assets/models/monsters/frostald_hi3d.glb",
       "sourcePath": "tools/frostald",
       "files": [
         "build_frostald.py",
@@ -4979,15 +4979,16 @@
         "model_manifest_game.json",
         "build_master.py",
         "ensure_assets.py",
+        "hi3d_build.py",
         "material_atlas.py",
         "material_source/provenance.json",
         "organic_sculpt.py",
         "requirements.txt"
       ],
-      "source": "採用原画の肌・氷晶の素材と連続SDFによる実体再造形",
+      "source": "v0.99.0 から、体は利用者が Hi3D（画像から 3D を作る道具）で作ったモデル art-source/monster/frostald/hi3d/frostald_hi3d_source.glb（利用者がチャットへ添付した Hi3D-3.glb のまま。SHA-256 80f5f850…0c681。2,000,000 三角形・絵 8192 px × 2）と、それを 40 万三角形へ減らした形 frostald_hi3d_game_mesh.npz。ゲームが読む GLB（高密度版 frostald_hi3d.glb・軽い版 frostald_hi3d_game.glb）は、リポジトリに入れず、npm run frostald:build（tools/frostald/hi3d_build.py）が、これまでの体の GLB の骨・動きへ付けて作る。これまでの体（採用原画の肌・氷晶の素材と連続SDFによる実体再造形）は ?frostald=classic",
       "terms": "本作オリジナル",
-      "dims": "Y上 +Z前",
-      "tris": 2606400,
+      "dims": "全長 7.91m（口先 +3.17・尾の先 −4.74。これまでの体と同じ）/ 全高 2.98m / 全幅 3.24m。Y上 +Z前",
+      "tris": 2000000,
       "bones": 79,
       "clips": [
         "fa_idle",
@@ -5047,7 +5048,7 @@
         "fa_pant",
         "fa_recharge"
       ],
-      "verification": "ローカルで2606400/386612三角形・79関節・56モーション、V5とのノード・逆バインド・全キーフレームバイト一致を確認。配信側は実測数と全バッファ・PBRロードを検査する。原画同等の視覚品質とiPhone実機性能は未確認。"
+      "verification": "v0.99.0: 骨 79 本・56 の動きの名前と並び・動きの行き先が、これまでの体の GLB と同じことを tests/frostald-hi3d.test.ts が確かめる。ヘッドレス Chrome で、基準の姿勢と咬みつき・咆哮・歩き・転倒・討伐・睡眠・尾の切断・たてがみを壊した形を撮って見た。iPhone 実機での重さと見え方は未確認。（これまでの体: ローカルで2606400/386612三角形・79関節・56モーション、V5とのノード・逆バインド・全キーフレームバイト一致を確認）"
     },
     {
       "id": "model.monster.venolka",

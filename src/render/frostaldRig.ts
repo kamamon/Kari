@@ -6,12 +6,20 @@ import { activeControl } from '../game/ailment';
 import type { MonsterState } from '../game/monster';
 import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 let cached: Promise<GLTF> | null = null;
-function load(): Promise<GLTF> {
-  // The full 2.28M-triangle model is the default, also on the public Pages build.
-  // Explicit ?frostaldQuality=game (or low) retains the lighter model for devices that need it.
-  const quality = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('frostaldQuality') : null;
+/**
+ * 体の GLB（骨 79 本・56 の動きは、どれも同じ）。
+ * 通常は、利用者が Hi3D で作ったモデルを骨へ付けた体（v0.99.0。tools/frostald/hi3d_build.py。高密度版 200 万三角形）。
+ * `?frostaldQuality=game`（または low）で軽い版（40 万三角形）。`?frostald=classic` で、これまでの体（ChatGPT の organic-v6）。
+ */
+export function frostaldModelPath(search: string): string {
+  const q = new URLSearchParams(search);
+  const quality = q.get('frostaldQuality');
   const low = quality === 'game' || quality === 'low';
-  const path = low ? 'assets/models/monsters/frostald_game.glb' : 'assets/models/monsters/frostald_hd/frostald.gltf';
+  if (q.get('frostald') === 'classic') return low ? 'assets/models/monsters/frostald_game.glb' : 'assets/models/monsters/frostald_hd/frostald.gltf';
+  return low ? 'assets/models/monsters/frostald_hi3d_game.glb' : 'assets/models/monsters/frostald_hi3d.glb';
+}
+function load(): Promise<GLTF> {
+  const path = frostaldModelPath(typeof window !== 'undefined' ? window.location.search : '');
   if (!cached) cached = new GLTFLoader().loadAsync(assetUrl(path)).catch(err => { cached = null; throw err; });
   return cached;
 }

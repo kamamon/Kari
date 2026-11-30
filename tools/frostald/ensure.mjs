@@ -1,5 +1,6 @@
 import {spawnSync} from 'node:child_process';
-import {mkdirSync,existsSync} from 'node:fs';
+import {mkdirSync,existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const p=dirname(fileURLToPath(import.meta.url));const root=join(p,'../..');
@@ -12,4 +13,14 @@ if(process.argv.includes('--master'))run(py,[join(p,'build_master.py'),...proces
 else {
   run(py,[join(p,'ensure_assets.py')]);
   run(py,[join(p,'build_master.py'),'--install']);
+  // Hi3D の体（v0.99.0。利用者が Hi3D で作ったモデルを、上の GLB の骨 79 本と 56 の動きへ付ける。tools/frostald/hi3d_build.py）。
+  // 作り直すのは、出力が無い時と、元のモデル・減らした形・道具・骨と動きの GLB のどれかが変わった時（tools/out/frostald_hi3d/stamp.json）。
+  const outs=['public/assets/models/monsters/frostald_hi3d.glb','public/assets/models/monsters/frostald_hi3d_game.glb'].map(f=>join(root,f));
+  const ins=['art-source/monster/frostald/hi3d/frostald_hi3d_source.glb','art-source/monster/frostald/hi3d/frostald_hi3d_game_mesh.npz','tools/frostald/hi3d_build.py','public/assets/models/monsters/frostald_game.glb'];
+  const h=createHash('sha256');for(const f of ins)h.update(readFileSync(join(root,f)));const want=h.digest('hex');
+  const stamp=join(root,'tools/out/frostald_hi3d/stamp.json');let have='';try{have=JSON.parse(readFileSync(stamp,'utf8')).inputs}catch{}
+  if(process.argv.includes('--force')||have!==want||!outs.every(existsSync)){
+    run(py,['-I',join(p,'hi3d_build.py')],{env:{...process.env,OPENBLAS_NUM_THREADS:'1'}});
+    mkdirSync(dirname(stamp),{recursive:true});writeFileSync(stamp,JSON.stringify({inputs:want})+'\n');
+  }
 }
