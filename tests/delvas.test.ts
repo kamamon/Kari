@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { ActionDef, Content } from '../src/data/schemas';
 import { newRun } from '../src/game/action';
 import type { SimEvent } from '../src/game/events';
-import { applyDamageToMonster, burrowOk, monsterBlockers, monsterShapes, monsterSubmerged, stepMonster, type MonsterState } from '../src/game/monster';
+import { applyDamageToMonster, burrowOk, monsterBlockers, monsterBuried, monsterInGround, monsterShapes, monsterSubmerged, stepMonster, type MonsterState } from '../src/game/monster';
 import { Simulation } from '../src/game/sim';
 import { craft, craftRankOpen, newSave, questUnlocked, type SaveDoc } from '../src/save/profile';
 import { gearRarity, itemInfo } from '../src/data/itemInfo';
@@ -90,8 +90,8 @@ describe('砂潜蛇デルヴァス', () => {
     expect(attacks).toHaveLength(16);
     for (const a of attacks) {
       expect(a.opening, a.actionId).toBeTruthy();
-      // 狙える部位は頭。尾と体の横薙ぎの後は、薙いだ側の前脚（掘爪）
-      expect(a.opening!.partId, a.actionId).toBe(/\.(tail|body)_[lr]$/.test(a.actionId) ? `claw_${a.actionId.at(-1)}` : 'head');
+      // 狙える部位は頭。尾と体の横薙ぎの後は、薙いだ側の前脚（掘爪）。砂に潜る 2 つの技の後は、砂から出した背殻（v0.107.0。D-216）
+      expect(a.opening!.partId, a.actionId).toBe(a.buried ? 'back' : /\.(tail|body)_[lr]$/.test(a.actionId) ? `claw_${a.actionId.at(-1)}` : 'head');
       expect(a.opening!.to - a.opening!.from, a.actionId).toBeGreaterThanOrEqual(42);
       expect(a.opening!.from, a.actionId).toBeGreaterThan(a.hitWindows.at(-1)!.to);
       // 威力は、ChatGPT の値（20〜33）の 0.9 倍
@@ -170,6 +170,43 @@ describe('砂に潜る技（技データの burrow。docs/spec.md の 36.3）', 
     const e = start('emerge');
     run(e.s, 45);
     expect([e.m.action!.tick, monsterSubmerged(e.m), monsterShapes(e.m).length > 0, monsterBlockers(e.m).length]).toEqual([45, false, true, 5]);
+  });
+
+  it('砂中突進・突き上げの後は、砂に体を沈めて休む（v0.107.0。D-216）: 3 秒あまり、背殻だけが砂から出ていて、攻撃を受けるのは背殻だけ。押し合いは背の 2 つの円だけ。後隙の反撃は、その間の背殻', () => {
+    const back = c.monsters.get('monster.delvas')!.parts.findIndex((p) => p.id === 'back');
+    for (const [n, D, from, to] of [['sand_rush', 396, 151, 362], ['emerge', 368, 123, 334]] as const) {
+      const a = c.actions.get(A(n))!;
+      expect([a.durationTicks, a.buried?.from, a.buried?.to, a.buried?.parts, a.opening?.partId], n).toEqual([D, from, to, ['back'], 'back']);
+      // 休む間は、判定がすべて終わった後で、後隙の反撃の区間を含む（2.5 秒以上）
+      expect(a.buried!.from > a.hitWindows.at(-1)!.to && a.opening!.from >= a.buried!.from && a.opening!.to <= a.buried!.to && a.opening!.to - a.opening!.from >= 150, n).toBe(true);
+      const { s, m } = start(n);
+      const seen: [number, number[], number, number][] = [];
+      for (let i = 0; i < D - 1; i++) {
+        s.step(frame());
+        const t = m.action!.tick;
+        if ([from - 1, from, (from + to) >> 1, to - 1, to].includes(t)) {
+          const sh = monsterShapes(m);
+          seen.push([t, [...new Set(sh.map((x) => x.partIndex))], monsterBlockers(m).length, +(Math.max(...sh.filter((x) => x.partIndex === back).map((x) => Math.max(x.a.y, x.b?.y ?? x.a.y))) - m.pos.y).toFixed(1)]);
+        }
+      }
+      const all = m.def.parts.map((_, i) => i);
+      // 休む間の背殻の形（真ん中の時）: 芯は砂（地面）から 0.3〜0.5m（太さ 0.4m = 上の端は 0.7〜0.9m）。区間の始めと終わりは、沈む途中・出る途中。休む前後は、体の全部と 5 つの円
+      expect(seen.map(([t, p, b]) => [t, p, b]), n).toEqual([[from - 1, all, 5], [from, [back], 2], [(from + to) >> 1, [back], 2], [to - 1, [back], 2], [to, all, 5]]);
+      const mid = seen[2]![3];
+      expect(mid >= 0.25 && mid <= 0.55, `${n}: ${mid}`).toBe(true);
+    }
+  });
+
+  it('砂に沈めて休む間は、罠を踏まず、鎮静玉と捕獲が効かず、影も出ない扱い。背殻への攻撃は通る（部位の耐久が減る・壊れる）。技が途切れると、すぐ地上の扱いへ戻る', () => {
+    const { s, m } = start('sand_rush');
+    run(s, 200);
+    expect([monsterInGround(m), monsterSubmerged(m), monsterBuried(m)?.parts]).toEqual([true, false, ['back']]);
+    const bi = m.def.parts.findIndex((p) => p.id === 'back');
+    const before = m.parts[bi]!.durability;
+    applyDamageToMonster(m, bi, 50, 'blunt', s);
+    expect(m.parts[bi]!.durability).toBeLessThan(before);
+    m.action = null;
+    expect([monsterInGround(m), monsterShapes(m).length > 2, monsterBlockers(m).length]).toEqual([false, true, 5]);
   });
 
   it('潜っている体の上は歩ける（押し出されない）。地上の体には、押し出される', () => {
@@ -290,7 +327,8 @@ describe('デルヴァスの素材とモデル', () => {
     const sounds = (n: string): [number, string][] => c.actions.get(A(n))!.events.filter((e) => e.type === 'sound').map((e) => [e.tick, e.id]);
     expect(sounds('roar')).toEqual([[25, 'delvas_roar']]);
     const rush = c.actions.get(A('sand_rush'))!;
-    expect(sounds('sand_rush').filter(([, id]) => id === 'sand_burst').map(([t]) => t)).toEqual([rush.burrow!.from, rush.burrow!.to]);
+    // v0.107.0 から、砂に沈む時（休む前）と、休み終わって出る時にも
+    expect(sounds('sand_rush').filter(([, id]) => id === 'sand_burst').map(([t]) => t)).toEqual([rush.burrow!.from, rush.burrow!.to, 138, 344]);
     expect(sounds('sand_rush').some(([t, id]) => id === 'sand_slide' && t > rush.burrow!.from && t < rush.burrow!.to)).toBe(true);
     for (const a of c.actions.values()) {
       if (!a.actionId.startsWith('monster.delvas.')) continue;

@@ -109,6 +109,14 @@ export function validateAction(a: ActionDef, errors: string[]): void {
     if (!inRange(a.burrow.from, a.burrow.to)) errors.push(`${w}: burrow が不正`);
     else if ((a.hitWindows ?? []).some((h) => h.from < a.burrow!.to)) errors.push(`${w}: burrow は、最初の判定が始まる前に終わる`);
   }
+  // 砂に沈めて休む（v0.107.0）: 技の中で、判定がすべて終わった後。出ている部位が 1 つ以上
+  if (a.buried) {
+    const b = a.buried;
+    if (!inRange(b.from, b.to)) errors.push(`${w}: buried が不正`);
+    else if ((a.hitWindows ?? []).some((h) => h.to > b.from)) errors.push(`${w}: buried は、最後の判定が終わった後に置く`);
+    if (!Array.isArray(b.parts) || b.parts.length === 0 || !b.parts.every(isStr)) errors.push(`${w}: buried の parts が無い`);
+    for (const c of b.collision ?? []) if (!(c.r > 0) || !Number.isFinite(c.z)) errors.push(`${w}: buried の collision が不正`);
+  }
   const ids = new Set<string>();
   for (const h of a.hitWindows ?? []) {
     if (!inRange(h.from, h.to)) errors.push(`${w}: hitWindow ${h.id} の区間が範囲外`);
@@ -370,6 +378,8 @@ export function crossCheck(c: Content, errors: string[]): void {
       if (aid === undefined ? !fld && !c.maps.has(g) : !fld?.areas.some((ar) => ar.id === aid)) errors.push(`monster ${m.id}: burrowGrounds の ${g} が無い（フィールド・「フィールド/エリア」・地図の id）`);
     }
     if (!m.burrowGrounds?.length && m.ai.choices.some((ch) => c.actions.get(ch.actionId)?.burrow)) errors.push(`monster ${m.id}: 潜る技を選ぶのに、burrowGrounds が無い`);
+    // 砂に沈めて休む技（v0.107.0）: 出ている部位は、その種の部位
+    for (const ch of m.ai.choices) for (const pid of c.actions.get(ch.actionId)?.buried?.parts ?? []) if (!m.parts.some((p) => p.id === pid)) errors.push(`monster ${m.id}: ${ch.actionId} の buried の部位 ${pid} が無い`);
     // 後隙の反撃（v0.73.0）: 狙える部位は、その種の部位
     for (const a of c.actions.values()) {
       if (a.opening && a.actionId.startsWith(`${m.id}.`) && !partIds.has(a.opening.partId)) errors.push(`action ${a.actionId}: opening の部位 ${a.opening.partId} が ${m.id} に無い`);

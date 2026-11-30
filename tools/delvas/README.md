@@ -77,3 +77,10 @@ v0.88.0（2026-11-29）。利用者の指示「次のモンスター登録した
 - 元のモデルを差し替える時: `art-source/monster/delvas/hi3d/prepare_hi3d.py`（VTK が要る）で減らし、`hi3d_build.py` の `SRC_SHA` と点の表（`Z_BODY`・`CORNER_H`・`SNOUT_H`・`JAW_FRONT`・`HEAD_HALF`・`ARM_H`）を合わせ直す。
   点は、Hi3D の座標（長い向きを 13.38 倍・左右の中心 0・最も低い所 0）で測る。`tests/delvas-hi3d.test.ts` のハッシュ・三角形の範囲、素材台帳、`tools/smoke.mjs` の三角形の範囲も合わせる。
 - 骨や動きを変えた時（`build_delvas.py`）: `delvas_game.glb` が変わるので、Hi3D の体も作り直される（骨の位置を大きく変えたら、`ARM_R`・`CORNER_R`・`SNOUT_R` も合わせる）。
+
+## 砂に潜る技の後の、背を出して休む隙（v0.107.0。D-216。docs/spec.md の 36.10）
+
+- `build_delvas.py` の `REST`（沈み始め・休む始め・休む終わり・出終わりの tick）と `REST_DEPTH`: 砂中突進・突き上げの動きの最後に、砂へ沈めて背を出して休む姿。技の長さ（`ATT` の最初の値）も、それに合わせて 396・368。
+- `bake_delvas.py` の `BURIED_PARTS`・`BURIED_COLLISION`: 技データの `buried`（出ている部位・押し合いの円）。後隙の反撃は、休む間の背殻（`REST` から決める）。
+- 休む長さを変える時は `REST` と `ATT` の長さを直して `npm run delvas:bake`（モデル・Hi3D の体・戦闘データが作り直される）。`tests/delvas.test.ts` の区間の数も合わせる。
+

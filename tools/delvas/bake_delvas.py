@@ -3,7 +3,7 @@ Baked files are candidate inputs. Never edit generated files by hand."""
 import json, math, argparse
 from pathlib import Path
 import numpy as np
-from build_delvas import B,J,rest,ATT,OTHER,DURS,world_frames,P
+from build_delvas import B,J,rest,ATT,OTHER,DURS,REST,world_frames,P
 # Kari（Claude。v0.88.0）: ゲームのデータは public/data へ、図鑑の案と後隙の測った値は tools/delvas/data へ（ゲームが読まない物を public に置かない）
 ROOT=P.parent.parent; OUT=ROOT/'public/data'; NOTES=P/'data'; BASE='monster.delvas.'
 def write(out,rel,obj):
@@ -44,6 +44,11 @@ BURROW={'sand_rush':dict(submerged=(50,91),warn=85,clear=8),'emerge':dict(submer
 # Kari（Claude。v0.88.0）: 技の威力は、ChatGPT の値（tools/delvas/build_delvas.py の ATT。20〜33）の 0.9 倍（18〜30）。
 # ChatGPT は試遊していない。狩りの通しの検査（tests/huntBot.ts の狩人）で、正面に立ち続ける近接が 3 度力尽きたため、ボルガム（17〜29）のすぐ上へ下げた
 DAMAGE_SCALE=.9
+# Kari（Claude。v0.107.0。D-216）: 砂に潜る 2 つの技の後に、砂へ体を沈めて休む（build_delvas.py の REST）。その間は、背殻だけが砂から出ていて、攻撃を受ける形は背殻だけ。
+# 区間（buried）は、頭が砂に入ってから（沈み始めと休む始めの間の半ば）、頭が砂から出るまで（休む終わりと出終わりの半ば）。
+# 押し合いの円は、砂から出ている背の 2 つ（胸の上・胴の上）。後隙の反撃（opening）は、休む間の背殻（頭の区間の代わり）
+BURIED_PARTS=['back']
+BURIED_COLLISION=[{'z':1.6,'r':1.0},{'z':-.5,'r':.9}]
 BURROW_GROUNDS=['field.coast/a2','field.coast/a3','field.coast/a4','field.coast/a8','field.coast/a9','map.coast.survey']
 def bake(out):
  acts=[];tracks=[];curves=[];follows={};op_report=[];frames={};choices=[]
@@ -69,11 +74,20 @@ def bake(out):
    if n in BURROW:ac['burrow']={'from':BURROW[n]['submerged'][0],'to':BURROW[n]['submerged'][1],**({'exposed':True} if BURROW[n].get('exposed') else {})}
    # Kari（Claude。v0.92.0）: 専用の音。潜る時と出る時に sand_burst、砂の下を進む間に sand_slide（1 秒ごと）、予告は delvas_warn
    ac['events']=([{'tick':BURROW[n]['submerged'][0],'type':'sound','id':'sand_burst'},{'tick':BURROW[n]['submerged'][1],'type':'sound','id':'sand_burst'}]+[{'tick':t,'type':'sound','id':'sand_slide'} for t in range(BURROW[n]['submerged'][0]+4,BURROW[n]['submerged'][1]-20,54)] if n in BURROW else [])+[{'tick':max(0,wins[0][0]-16),'type':'sound','id':'delvas_warn'}]+[{'tick':s,'type':'sound','id':'ground_slam' if n in ('head_slam','rear_crash','emerge','sand_rush') else 'galdros_swing'} for s,e in wins]
-   st=math.ceil((wins[-1][1]+18)/6)*6;en=math.floor((D-12)/6)*6
-   pts=np.array([[pos(a('head'),f,t),pos(a('nose'),f,t)] for t in range(st,en+1)]);step=float(np.linalg.norm(np.diff(pts,axis=0),axis=-1).max());low=float(np.max(np.min(pts[:,:,1],axis=1))-.44);assert en-st>=30 and step<.02 and low<=1.6,(n,st,en,step,low)
+   if n in REST:
+    # 砂に沈めて休む: 背殻（2 つの形）が、休む始めから終わりまで、ほとんど動かずに低い所にある
+    s0,s1,r1,u=REST[n];ac['buried']={'from':round((s0+s1)/2),'to':round((r1+u)/2),'parts':BURIED_PARTS,'collision':BURIED_COLLISION}
+    ac['events']+=[{'tick':s0,'type':'sound','id':'sand_burst'},{'tick':r1,'type':'sound','id':'sand_burst'}];ac['events'].sort(key=lambda e:e['tick'])
+    st=math.ceil((s1+6)/6)*6;en=math.floor((r1-6)/6)*6
+    back=[sh for sh in next(p for p in PARTS if p[0]=='back')[6]]
+    pts=np.array([[pos(sh[0],f,t),pos(sh[1],f,t)] for t in range(st,en+1) for sh in back]).reshape(en-st+1,len(back)*2,3);step=float(np.linalg.norm(np.diff(pts,axis=0),axis=-1).max());low=float(np.max(np.min(pts[:,:,1],axis=1))-.40)
+    assert en-st>=150 and step<.02 and low<=1.6,(n,st,en,step,low)
+   else:
+    st=math.ceil((wins[-1][1]+18)/6)*6;en=math.floor((D-12)/6)*6
+    pts=np.array([[pos(a('head'),f,t),pos(a('nose'),f,t)] for t in range(st,en+1)]);step=float(np.linalg.norm(np.diff(pts,axis=0),axis=-1).max());low=float(np.max(np.min(pts[:,:,1],axis=1))-.44);assert en-st>=30 and step<.02 and low<=1.6,(n,st,en,step,low)
    # Kari（Claude。v0.88.0）: 尾と体の横薙ぎの後は、薙いだ側の前脚（掘爪）が狙える部位。頭は、避けた狩人から遠い（右へ薙ぐ 2 つは、区間の内に届かない。
    # tests/creature-openings.test.ts）。区間の間は、体の全部が止まっている（前脚も動かない）
-   ac['opening']={'partId':'claw_'+n[-1] if n.startswith(('tail_','body_')) else 'head','from':st,'to':en};op_report.append({'clip':'dv_'+n,'from':st,'to':en,'ticks':en-st,'maxEndpointMotionMPerTick':round(step,6),'lowestSurfaceM':round(low,4),'attackSegmentMaxLengthDeviationM':round(err,5)})
+   ac['opening']={'partId':'back' if n in REST else 'claw_'+n[-1] if n.startswith(('tail_','body_')) else 'head','from':st,'to':en};op_report.append({'clip':'dv_'+n,'from':st,'to':en,'ticks':en-st,'maxEndpointMotionMPerTick':round(step,6),'lowestSurfaceM':round(low,4),'attackSegmentMaxLengthDeviationM':round(err,5)})
   acts.append(ac);follows[ac['actionId']]=follow(f,D)
   if n in AI:
    lo,hi,ang,wt,cd=AI[n];v=dict(actionId=BASE+n,minDist=lo,maxDist=hi,maxAngleDeg=ang,weight=wt,cooldownTicks=cd)

@@ -4,7 +4,7 @@
 import { followShape, staggerFollowTick } from './follow';
 import { DEG, angleDiff, forwardOf, fromArr, toWorld, turnToward, v3, yawOf, type V3 } from '../core/math';
 import type { SeededRng } from '../core/seededRng';
-import type { DamageType, MonsterAiChoice, MonsterDef, PoolDef } from '../data/schemas';
+import type { ActionDef, DamageType, MonsterAiChoice, MonsterDef, PoolDef } from '../data/schemas';
 import { newRun, type ActionRun } from './action';
 import { activeControl, ailmentRules, clearAilments, freshAilments, stepAilments, type MonsterAilments } from './ailment';
 import { shapeToWorld, type WorldShape } from './combat';
@@ -172,6 +172,20 @@ export function monsterSubmerged(m: MonsterState): boolean {
 }
 
 /**
+ * 砂に体を沈めて休んでいるか（v0.107.0。D-216）: 技データの buried の from〜to の間。返すのは、その区間の定め（出ている部位・押し合いの円）。
+ * 技が途切れれば（怯み・討伐・捕獲）、すぐ地上の扱いへ戻る
+ */
+export function monsterBuried(m: MonsterState): NonNullable<ActionDef['buried']> | null {
+  const b = m.action?.def.buried;
+  return b && !m.dead && m.action!.tick >= b.from && m.action!.tick < b.to ? b : null;
+}
+
+/** 砂・水の中に居るか（潜っている・砂に沈めて休んでいる）: 罠・鎮静玉・捕獲が効かず、体の下の影を出さない（v0.107.0） */
+export function monsterInGround(m: MonsterState): boolean {
+  return monsterSubmerged(m) || monsterBuried(m) !== null;
+}
+
+/**
  * 長く潜っているか（v0.89.0）: 潜っている区間が 2 秒（120 tick）以上の技（アルヴォーダの潜水 = 4.8 秒）の、潜っている間。
  * ロックオンは、この間だけ外れる。短い潜行（デルヴァスの砂中突進 = 0.7 秒）では外さない（出てくるたびに、ロックし直させない）
  */
@@ -210,7 +224,10 @@ export function monsterShapes(m: MonsterState): WorldShape[] {
       tick = m.ailments.ticks.stun % st.stun.ticks;
     }
   }
+  // 砂に沈めて休んでいる間（技データの buried）は、砂から出ている部位（背殻）だけが攻撃を受ける
+  const buried = monsterBuried(m);
   m.def.parts.forEach((part, i) => {
+    if (buried && !buried.parts.includes(part.id)) return;
     const severed = m.parts[i]!.severed && part.sever;
     const shapes = severed ? part.sever!.shapesAfter : part.shapes;
     shapes.forEach((s, j) => {
@@ -225,7 +242,8 @@ export function monsterShapes(m: MonsterState): WorldShape[] {
 export function monsterBlockers(m: MonsterState): { x: number; z: number; r: number }[] {
   // 砂に潜っている間は、押し合わない（上を歩ける）
   if (monsterSubmerged(m)) return [];
-  const list = m.def.collision ?? [{ z: 0, r: m.def.bodyRadius }];
+  // 砂に沈めて休んでいる間は、砂から出ている背の分だけ
+  const list = monsterBuried(m)?.collision ?? (monsterBuried(m) ? [] : m.def.collision ?? [{ z: 0, r: m.def.bodyRadius }]);
   const f = forwardOf(m.yaw);
   return list.map((c) => ({ x: m.pos.x + f.x * c.z, z: m.pos.z + f.z * c.z, r: c.r }));
 }

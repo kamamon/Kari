@@ -10,7 +10,7 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { assetUrl } from '../core/assets';
 import { renderTick } from '../game/action';
 import { activeControl } from '../game/ailment';
-import type { MonsterState } from '../game/monster';
+import { monsterBuried, type MonsterState } from '../game/monster';
 import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 
 export const DELVAS_MODEL = 'assets/models/monsters/delvas_game.glb';
@@ -29,6 +29,21 @@ const MOUND_HEIGHT = 0.36;
 const MOUND_EVERY = 0.08;
 /** 潜る前・出た後の、盛り上がりを足す tick（潜る少し前から盛り上がり、出た後は足さない） */
 const MOUND_LEAD = 8;
+/**
+ * 砂に体を沈めて休む間（技データの buried。v0.107.0。D-216）の、背のまわりに積もった砂（体の座標: 横・前・大きさ）。
+ * 休む間は沈まずに残り、休み終わると、ふつうの盛り上がりと同じように沈む
+ */
+const REST_PILES: readonly (readonly [number, number, number])[] = [
+  [0, 4.1, 1.0], [0.6, 3.3, 0.75], [-0.6, 3.3, 0.75],
+  ...[2.6, 1.85, 1.1, 0.35, -0.4, -1.15, -1.9, -2.65].flatMap((z, i) => [[1.0 + 0.08 * (i % 2), z, 0.62], [-1.0 - 0.08 * ((i + 1) % 2), z, 0.62]] as [number, number, number][]),
+  [0, -3.4, 0.8], [0.25, -4.3, 0.65], [-0.2, -5.1, 0.55],
+];
+/** 積もった砂の高さ（太さに掛ける）: 潜って進む時の盛り上がり（MOUND_HEIGHT）より平たい */
+const PILE_HEIGHT = 0.2;
+/** 積もった砂を保つ年齢（秒）: 盛り上がりきって、まだ沈み始めない所 */
+const PILE_HOLD = 0.3;
+/** 休む間から、技が途切れて（怯み・討伐）地上の姿へ移る時に、前の姿から混ぜる秒（一瞬で砂から跳ね出さない） */
+const UNBURY_BLEND = 0.3;
 
 /** どちらの体を使うか。`?delvas=classic` で、これまでの体（コードで作った形）。 */
 export function delvasBody(): 'hi3d' | 'classic' {
@@ -94,7 +109,10 @@ export class DelvasRig implements MonsterRig {
   /** 砂の盛り上がり。体に付いて動かないので、シーンへ直に置く */
   readonly extras: Group[] = [];
   private readonly moundMesh: InstancedMesh;
-  private readonly mounds: { x: number; y: number; z: number; r: number; age: number }[] = [];
+  private readonly mounds: { x: number; y: number; z: number; r: number; age: number; hold?: boolean; h?: number }[] = [];
+  /** 砂に沈めて休んでいたか（前のフレーム）と、休む間から外れた時に混ぜる前の動き */
+  private wasBuried = false;
+  private fadeFrom: { action: AnimationAction; left: number } | null = null;
   private moundClock = 0;
   private moundSeed = 0;
 
@@ -102,7 +120,7 @@ export class DelvasRig implements MonsterRig {
     this.pending.position.y = 1;
     this.root.add(this.pending);
     // 砂の盛り上がり: 半球を平たくしたもの。1 回で描く
-    this.moundMesh = new InstancedMesh(new SphereGeometry(1, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2), new MeshStandardMaterial({ color: 0xb49b68, roughness: 1, metalness: 0 }), MOUNDS);
+    this.moundMesh = new InstancedMesh(new SphereGeometry(1, 20, 7, 0, Math.PI * 2, 0, Math.PI / 2), new MeshStandardMaterial({ color: 0xb49b68, roughness: 1, metalness: 0 }), MOUNDS);
     this.moundMesh.name = 'delvas-sand-mound';
     this.moundMesh.count = 0;
     this.moundMesh.frustumCulled = false;
@@ -172,7 +190,11 @@ export class DelvasRig implements MonsterRig {
     const action = this.clips.get(name) ?? this.clips.get('dv_idle');
     if (!action) return;
     if (this.current !== action) {
-      this.current?.stop();
+      // 砂に沈めて休む間に、技が途切れた（怯み・転倒・討伐）: 前の姿から、少しの間で混ぜる
+      if (this.wasBuried && this.current && !monsterBuried(m)) {
+        this.fadeFrom?.action.stop();
+        this.fadeFrom = { action: this.current, left: UNBURY_BLEND };
+      } else this.current?.stop();
       this.current = action;
       action.reset().setLoop(LoopOnce, 1);
       action.clampWhenFinished = true;
@@ -182,6 +204,16 @@ export class DelvasRig implements MonsterRig {
     action.enabled = true;
     action.paused = false;
     action.time = loop ? (tick / 60) % duration : Math.min(duration - 0.00001, Math.max(0, tick / 60));
+    if (this.fadeFrom) {
+      this.fadeFrom.left -= c.dt;
+      if (this.fadeFrom.left <= 0) { this.fadeFrom.action.stop(); this.fadeFrom = null; action.setEffectiveWeight(1); }
+      else {
+        const w = this.fadeFrom.left / UNBURY_BLEND;
+        this.fadeFrom.action.enabled = true;
+        this.fadeFrom.action.setEffectiveWeight(w);
+        action.setEffectiveWeight(1 - w);
+      }
+    } else action.setEffectiveWeight(1);
     this.mixer.update(0);
 
     // 壊した所は縮む（骨。動きは、この骨の大きさを動かさないので、毎フレーム掛け直す）
@@ -216,6 +248,26 @@ export class DelvasRig implements MonsterRig {
       c.fx.footfall(m.pos.x + fx * 4, m.pos.y, m.pos.z + fz * 4, 1.6);
     }
     this.wasUnder = under;
+    // 砂に沈めて休む（v0.107.0）: 沈む時と出る時に砂煙。休む間は、背のまわりに砂が積もっている
+    const bu = m.action?.def.buried;
+    const buried = monsterBuried(m) !== null;
+    if (bu && c.fx && (Math.abs(t - bu.from) < 14 || Math.abs(t - bu.to) < 14)) {
+      this.sandClock += c.dt;
+      if (this.sandClock >= SAND_EVERY) {
+        this.sandClock = 0;
+        const fx = Math.sin(m.yaw), fz = Math.cos(m.yaw), lx = Math.cos(m.yaw), lz = -Math.sin(m.yaw);
+        for (const [x, z] of [[0, 3.6], [1.2, 1], [-1.2, 1], [0, -2]] as const) c.fx.puff(m.pos.x + lx * x + fx * z, m.pos.y + 0.15, m.pos.z + lz * x + fz * z, 2);
+      }
+    }
+    if (buried && !this.wasBuried) {
+      const fx = Math.sin(m.yaw), fz = Math.cos(m.yaw), lx = Math.cos(m.yaw), lz = -Math.sin(m.yaw);
+      for (const [x, z, r] of REST_PILES) {
+        if (this.mounds.length >= MOUNDS) this.mounds.shift();
+        this.mounds.push({ x: m.pos.x + lx * x + fx * z, y: m.pos.y, z: m.pos.z + lz * x + fz * z, r, age: 0, hold: true, h: PILE_HEIGHT });
+      }
+    }
+    if (!buried) for (const q of this.mounds) q.hold = false;
+    this.wasBuried = buried;
     this.updateMounds(m, c.dt, !!b && t >= Math.max(0, b.from - MOUND_LEAD) && t < b.to);
 
     this.flash = Math.max(0, this.flash - c.dt);
@@ -239,15 +291,15 @@ export class DelvasRig implements MonsterRig {
     } else this.moundClock = MOUND_EVERY;
     let n = 0;
     for (const q of this.mounds) {
-      q.age += dt;
+      q.age = q.hold ? Math.min(q.age + dt, PILE_HOLD) : q.age + dt;
       if (q.age >= MOUND_LIFE) continue;
       // すぐ盛り上がって、ゆっくり沈む
       const up = Math.min(1, q.age / 0.16);
       const down = 1 - Math.max(0, (q.age / MOUND_LIFE - 0.3) / 0.7);
-      MOUND_M.compose(MOUND_P.set(q.x, q.y - 0.04, q.z), MOUND_Q, MOUND_S.set(q.r * (0.7 + 0.3 * up), MOUND_HEIGHT * q.r * up * down, q.r * (0.7 + 0.3 * up)));
+      MOUND_M.compose(MOUND_P.set(q.x, q.y - 0.04, q.z), MOUND_Q, MOUND_S.set(q.r * (0.7 + 0.3 * up), (q.h ?? MOUND_HEIGHT) * q.r * up * down, q.r * (0.7 + 0.3 * up)));
       this.moundMesh.setMatrixAt(n++, MOUND_M);
     }
-    while (this.mounds.length && this.mounds[0]!.age >= MOUND_LIFE) this.mounds.shift();
+    for (let i = this.mounds.length - 1; i >= 0; i--) if (this.mounds[i]!.age >= MOUND_LIFE) this.mounds.splice(i, 1);
     this.moundMesh.count = n;
     this.moundMesh.visible = n > 0;
     if (n > 0) this.moundMesh.instanceMatrix.needsUpdate = true;

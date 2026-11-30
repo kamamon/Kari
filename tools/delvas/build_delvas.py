@@ -147,12 +147,19 @@ ATT={
  'claw_l':(142,[(47,62)],(.35,38,60),22,('wrist_l','claw_2_l'),.30),'claw_r':(142,[(47,62)],(.35,38,60),22,('wrist_r','claw_2_r'),.30),
  'tail_l':(168,[(54,90)],None,25,('tail_18','tail_24'),.45),'tail_r':(168,[(54,90)],None,25,('tail_18','tail_24'),.45),
  'body_l':(174,[(55,91)],None,25,('tail_04','tail_10'),.78),'body_r':(174,[(55,91)],None,25,('tail_04','tail_10'),.78),
- 'charge':(174,[(44,100)],(10.5,38,104),29,('head','nose'),.67),'sand_rush':(216,[(105,124)],(7.8,42,112),33,('head','nose'),.68),
- 'emerge':(192,[(77,96)],(1.3,65,92),30,('head','nose'),.68),'rear_crash':(190,[(72,88)],(.6,61,84),31,('head','nose'),.60),
+ 'charge':(174,[(44,100)],(10.5,38,104),29,('head','nose'),.67),'sand_rush':(396,[(105,124)],(7.8,42,112),33,('head','nose'),.68),
+ 'emerge':(368,[(77,96)],(1.3,65,92),30,('head','nose'),.68),'rear_crash':(190,[(72,88)],(.6,61,84),31,('head','nose'),.60),
  'sand_throw':(162,[(54,68)],None,21,('head','nose'),.45), 'coil_snap':(186,[(67,88)],None,27,('head','nose'),.54),
 }
 OTHER={'idle':180,'walk':90,'run':54,'limp':108,'turn_l':96,'turn_r':96,'pivot_l':132,'pivot_r':132,'roar':120,'threat':132,'dig':108,'burrow':90,'tunnel':96,'surface':96,'retreat':102,'flinch_head':56,'flinch_body':56,'topple':196,'stun':144,'sleep':180,'wake':96,'trap':120,'death':210,'fatigue':180,'capture':140,'paralysis':108}
 DURS={k:v[0] for k,v in ATT.items()}|OTHER
+# Kari（Claude。v0.107.0。D-216）: 砂に潜る 2 つの技（砂中突進・突き上げ）の後に、砂へ体を沈めて、背中だけを出して休む（隙）。
+# 長さは、届いた 216・192 tick から 396・368 tick へ（休む 3 秒と、沈む・出る間）。値は、沈み始め・休む始め・休む終わり・出終わりの tick
+REST={'sand_rush':(138,164,344,380),'emerge':(110,136,316,352)}
+REST_DEPTH=.5     # 休む間の沈み（2.25m の何割 = 1.125m）。背の鱗板が出て、頭・前脚・尾は砂の下
+def rest_weight(n,t):
+    if n not in REST:return 0.
+    s0,s1,r1,u=REST[n];return interp(t,[(0,0),(s0,0),(s1,1),(r1,1),(u,0),(DURS[n],0)])
 TAIL_DROOP=-.034  # Kari（Claude。v0.88.0）: 横倒しの時の、尾の付け根の下げ（rad）
 LOOPS={'idle','walk','run','limp','tunnel','sleep','trap','fatigue','paralysis'}
 def interp(t,pts):return float(np.interp(t,[x[0] for x in pts],[x[1] for x in pts]))
@@ -187,7 +194,10 @@ def pose(n,t):
         elif n in ('sand_rush','emerge'):
             if n=='sand_rush':depth=interp(t,[(0,0),(28,.25),(50,1),(85,1),(105,.1),(120,0),(D,0)])
             else:depth=interp(t,[(0,0),(34,.72),(58,.72),(77,0),(D,0)])
-            shift('root',y=-2.25*depth);r('chest',.36*depth-.36*b);r('neck',.35*depth-.38*b);r('head',.24*depth-.18*b);r('jaw',.45*b);tail(wave=.075*depth,phase=t*.19);gait(depth*.7,t*.26)
+            # Kari（Claude。v0.107.0）: 休む間（sunk）は、根元を沈めて、頭を下げ（鼻先から砂へ）、尾も少し沈める。背は、ゆっくり息をする（1.6 秒で 3cm）
+            sunk=rest_weight(n,t)
+            shift('root',y=-2.25*(depth+REST_DEPTH*sunk));r('chest',.36*depth-.36*b+.12*sunk);r('neck',.35*depth-.38*b+.32*sunk);r('head',.24*depth-.18*b+.28*sunk);r('jaw',.45*b);tail(wave=.075*depth,phase=t*.19);gait(depth*.7,t*.26)
+            tail(0,-.006*sunk);shift('body',y=.03*sunk*np.sin(2*PI*t/96))
         elif n=='coil_snap':tail(.09*a-.10*b);r('neck',0,-.42*a+.36*b);r('head',0,-.25*a+.30*b);r('jaw',.5*a-.2*b)
     elif n in ('walk','run','limp','tunnel'):
         gait({'walk':1,'run':1.6,'limp':.52,'tunnel':1.2}[n],2*PI*u);shift('body',y=.035*np.sin(4*PI*u));

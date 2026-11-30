@@ -2,7 +2,7 @@
 //
 // 掛けるもの: 体の円（bodyRadius）・押し合いの円（collision）・間合い取り（approach.stopDist）・近くで気づく距離（discover.closeRange）・
 //   部位の形（parts の shapes と、切断の後の形）・追従の表（follow。cm の整数）・AI の間合い（choices の minDist・maxDist・clearAhead）、
-//   その種の技（id が「種の id.」で始まる技）の、進む距離（移動曲線）・判定の軌道（握り・太さ・長さ）・岩を打ち上げる所（体の座標）と弧の高さ。
+//   その種の技（id が「種の id.」で始まる技）の、砂に沈めて休む間の押し合いの円（buried.collision）・進む距離（移動曲線）・判定の軌道（握り・太さ・長さ）・岩を打ち上げる所（体の座標）と弧の高さ。
 // 掛けないもの: 時間（tick）・角度・体力・ダメージ・歩く速さ・向きを変える速さ・遠くで気づく距離（discover.range）・追う距離（ai.aggroRange）、
 //   落ちる岩の散らばり（spread）と太さ（radius）: 岩は体から離れた物で、狙った所のまわりの広さは技の決まり（体に合わせて広げると、避ける所の広さが 2 倍を越える）。
 // 技で進む距離を掛けるのは、追従の表（描画の骨で、倍率 1 の距離を進めて作った表）と、描画の脚の運びを合わせるため（体が大きいので、同じ動きで大きく進む）。
@@ -77,6 +77,8 @@ function scaleMonster(content: Content, m: MonsterDef, s: number): void {
     a.hitWindows = a.hitWindows.map((h) => ({ ...h, shapeTrack: track(h.shapeTrack) }));
     if (a.weaponTrack) a.weaponTrack = track(a.weaponTrack);
     if (a.offhandTrack) a.offhandTrack = track(a.offhandTrack);
+    // 砂に沈めて休む間の押し合いの円（v0.107.0）
+    if (a.buried?.collision) a.buried = { ...a.buried, collision: a.buried.collision.map((c) => ({ z: L(c.z), r: L(c.r) })) };
     if (a.hazards) {
       a.hazards = a.hazards.map((z) => ({ ...z, peak: L(z.peak ?? 6), ...(z.origin ? { origin: P(z.origin) } : {}) }));
     }

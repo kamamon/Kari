@@ -162,6 +162,12 @@ export interface ActionDef {
    `exposed` があれば、半分だけ潜る技（背が出たまま。当たりと押し合いは残り、砂地でだけ出す・掘爪を壊すと出ないのは同じ）。*/
   burrow?: { from: number; to: number; exposed?: boolean };
   /**
+   * 砂に体を沈めて休む（v0.107.0。D-216。デルヴァスの砂中突進・突き上げの後。docs/spec.md の 36.10。モンスターの技）: from〜to の tick は、
+   * 体の大半が砂の下で、`parts` の部位（背殻）だけが砂から出ている = 攻撃を受ける形は、その部位だけ。押し合いの円は `collision`（無ければ無い）。
+   * 罠・鎮静玉・捕獲は効かない（潜っている時と同じ）。体の下の影も出さない。技が途切れれば（怯み・討伐・捕獲）、すぐ地上の扱いへ戻る
+   */
+  buried?: { from: number; to: number; parts: string[]; collision?: { z: number; r: number }[] };
+  /**
    * 後隙の反撃（v0.73.0。#19 の M02。D-171。モンスターの技）: 後隙の中の from〜to の間、部位 partId が低い所（下の端が 1.3m 以下）でほとんど動かずに止まり、
    * 技を避けた狩人が斬りに行ける。戦闘の計算は読まない（決まりを tests/creature-openings.test.ts が確かめる。当たりの表示で色を変える）。
    * ガルドロスは tools/gen-galdros-moves.mjs の `OPEN` と actions/galdros.json、スパインゲイルは tools/gen-openings.py の `SPINEGALE_OPEN`（npm run monsters:gen）

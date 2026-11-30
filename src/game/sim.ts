@@ -11,7 +11,7 @@ import { Btn, type InputFrame } from './inputFrame';
 import { defenseScale, scaleMonsterDef, totalDefense } from './rank';
 import { computeGear, skillValue, critChance, incomingElementScale, weaponElementZone, type GearEffects } from './gear';
 import { addAilment, ailmentAmount, ailmentRules, activeControl, clearAilments, startPoison, wakeFromSleep } from './ailment';
-import { applyDamageToMonster, createMonster, monsterBlockers, monsterShapes, monsterSubmerged, stepMonster, type MonsterState } from './monster';
+import { applyDamageToMonster, createMonster, monsterBlockers, monsterInGround, monsterShapes, stepMonster, type MonsterState } from './monster';
 import { questTimeLimitTicks } from './field';
 import { addMember, createHerdGroup, herdArea, herdHurt, livingMembers, slotOf, stepHerdGroup, type HerdGroup } from './herd';
 import { createRoam } from './roam';
@@ -638,8 +638,8 @@ export class Simulation implements SimCtx {
     let best: MonsterState | null = null;
     let bestDist = Infinity;
     for (const m of this.monsters) {
-      // 潜っている相手（砂の下・水の中。v0.89.0）には、当たらない
-      if (m.dead || m.captured || m.herd || monsterSubmerged(m)) continue;
+      // 潜っている相手（砂の下・水の中。v0.89.0）と、砂に体を沈めて休んでいる相手（v0.107.0）には、当たらない
+      if (m.dead || m.captured || m.herd || monsterInGround(m)) continue;
       const dx = m.pos.x - p.pos.x, dz = m.pos.z - p.pos.z;
       const dist = Math.max(0, Math.hypot(dx, dz) - m.def.bodyRadius);
       if (dist > q.range || dist >= bestDist) continue;
@@ -702,8 +702,8 @@ export class Simulation implements SimCtx {
       }
       for (const m of this.monsters) {
         // 罠は大型だけが踏む（幼体は軽くて作動しない）
-        // 潜っている間（砂の下・水の中。v0.89.0）は、罠を踏まない
-        if (m.dead || m.captured || m.trapTicks > 0 || m.herd || monsterSubmerged(m)) continue;
+        // 潜っている間（砂の下・水の中。v0.89.0）と、砂に体を沈めて休んでいる間（v0.107.0）は、罠を踏まない
+        if (m.dead || m.captured || m.trapTicks > 0 || m.herd || monsterInGround(m)) continue;
         // 体の大きさの倍率（v0.98.0。D-207）: 大きな体は、足が体の中心から遠い = 中心が罠から遠くても踏む（届く分に倍率を掛ける。罠の大きさは変えない）
         if (Math.hypot(m.pos.x - t.x, m.pos.z - t.z) > t.radius + TRAP_REACH * (m.def.scale ?? 1)) continue;
         // 2 回目からは慣れて、止まる時間が 6 割ずつになる
@@ -730,7 +730,7 @@ export class Simulation implements SimCtx {
     if (!h || h.phase !== 'active' || h.quest.kind !== 'hunt') return;
     for (const m of this.monsters) {
       const c = m.def.capture;
-      if (m.dead || m.captured || !m.def.captureAllowed || !c || monsterSubmerged(m)) continue;
+      if (m.dead || m.captured || !m.def.captureAllowed || !c || monsterInGround(m)) continue;
       if (m.hp > m.def.hp * c.hpRatio || m.trapTicks <= 0 || m.tranq < c.tranqNeeded) continue;
       m.captured = true;
       m.action = null;

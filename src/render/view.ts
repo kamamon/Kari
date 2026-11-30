@@ -6,7 +6,7 @@ import { STATUS_KINDS, type Content, type ElementId, type MonsterDef, type Statu
 import { inWindow, renderTick } from '../game/action';
 import { aimDir, aimEye } from '../game/aim';
 import type { SimEvent } from '../game/events';
-import { monsterBlockers, monsterHidden, monsterShapes, monsterSubmerged, type MonsterState } from '../game/monster';
+import { monsterBlockers, monsterHidden, monsterInGround, monsterShapes, type MonsterState } from '../game/monster';
 import { CLIMB_DOWN_TICKS, CLIMB_EXIT_TICKS, CLIMB_MOUNT_TICKS, VAULT_TICKS, familyOf, isGuarding, playerHurtCapsule } from '../game/player';
 import type { Simulation } from '../game/sim';
 import { sampleTrack, sampleTrackNormal, trackSegment } from '../game/tracks';
@@ -922,7 +922,7 @@ export class GameView {
       if (!e) continue;
       e.rig.root.visible = here;
       // 砂に潜っている間は、体の下の影を消す（v0.88.0）
-      e.shadow.visible = here && !m.dead && !monsterSubmerged(m);
+      e.shadow.visible = here && !m.dead && !monsterInGround(m);
       if (!here) continue;
       const mp = lerpV(m.prevPos, m.pos, alpha);
       placeMonsterRig(e.rig, e.scale, mp.x, mp.y, mp.z);
