@@ -6,12 +6,20 @@ import { activeControl } from '../game/ailment';
 import type { MonsterState } from '../game/monster';
 import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 let cached: Promise<GLTF> | null = null;
-function load(): Promise<GLTF> {
-  // The full 2.28M-triangle model is the default, also on the public Pages build.
-  // Explicit ?venolkaQuality=game (or low) retains the lighter model for devices that need it.
-  const quality = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('venolkaQuality') : null;
+/**
+ * 体の GLB（骨 111 本・56 の動きは、どれも同じ）。
+ * 通常は、利用者が Hi3D で作ったモデルを骨へ付けた体（tools/venolka/hi3d_build.py。24 万三角形。軽い版と同じくらいなので、`?venolkaQuality=game` でも同じ）。
+ * `?venolka=classic` で、これまでの体（ChatGPT の V2。高密度版、`?venolkaQuality=game` で軽い版）。
+ */
+export function venolkaModelPath(search: string): string {
+  const q = new URLSearchParams(search);
+  const quality = q.get('venolkaQuality');
   const low = quality === 'game' || quality === 'low';
-  const path = low ? 'assets/models/monsters/venolka_game.glb' : 'assets/models/monsters/venolka_hd/venolka.gltf';
+  if (q.get('venolka') === 'classic') return low ? 'assets/models/monsters/venolka_game.glb' : 'assets/models/monsters/venolka_hd/venolka.gltf';
+  return 'assets/models/monsters/venolka_hi3d.glb';
+}
+function load(): Promise<GLTF> {
+  const path = venolkaModelPath(typeof window !== 'undefined' ? window.location.search : '');
   if (!cached) cached = new GLTFLoader().loadAsync(assetUrl(path)).catch(err => { cached = null; throw err; });
   return cached;
 }

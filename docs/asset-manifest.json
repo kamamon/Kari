@@ -5135,10 +5135,10 @@
       "name": "毒羽竜 ヴェノルカ",
       "type": "model",
       "use": "初級〜上級・根絡み湿原",
-      "owner": "ChatGPT（専用メッシュ・動作・統合）",
+      "owner": "ChatGPT（骨・動作・統合。これまでの体 V2）→ 利用者（Hi3D で作った体）→ Claude（骨 111 本と 56 の動きへ付ける道具と、組み込み。v0.104.0）",
       "status": "integrated",
-      "version": 2,
-      "path": "assets/models/monsters/venolka_hd/venolka.gltf",
+      "version": 3,
+      "path": "assets/models/monsters/venolka_hi3d.glb",
       "sourcePath": "tools/venolka",
       "files": [
         "build_venolka.py",
@@ -5148,12 +5148,16 @@
         "bake_combat.py",
         "ensure_assets.py",
         "ensure.mjs",
+        "hi3d_build.py",
+        "hi3d_fit.json",
+        "hi3d_source/prepare.py",
+        "hi3d_source/fit.py",
         "material_source/hide_relief_v1.webp"
       ],
-      "source": "利用者承認済みV2原画投影テクスチャと解剖別UV（同じ骨格付きメッシュ）",
+      "source": "v0.105.0 から、体は利用者が Hi3D（画像から 3D を作る道具）で作ったモデル（利用者がチャットへ添付した Hi3D-4.glb。SHA-256 4466d046…d737a8。2,000,000 三角形・絵 8192 px × 2）を 240,000 三角形・絵 2048 px × 2 へ減らした art-source/monster/venolka/hi3d/venolka_hi3d_review.glb（SHA-256 ba484d66…22ae16）。ゲームが読む GLB venolka_hi3d.glb は、リポジトリに入れず、npm run venolka:build（tools/venolka/hi3d_build.py）が、これまでの体の軽い版の骨・動きへ付けて作る。これまでの体（利用者承認済みV2原画投影テクスチャと解剖別UV）は ?venolka=classic",
       "terms": "本作オリジナル",
-      "dims": "Y上 +Z前",
-      "tris": 2298702,
+      "dims": "全長 10.33m（口先 +3.54・尾の先 −6.79）/ 全高 4.58m / 全幅 10.13m。Y上 +Z前",
+      "tris": 240000,
       "bones": 111,
       "clips": [
         "vn_idle",
@@ -5213,7 +5217,7 @@
         "vn_sever_tail",
         "vn_pant"
       ],
-      "verification": "高密度2298702・軽量285404三角形、111関節・56クリップ。原画V2の素材ハッシュ・両解像度・UVアトラスレイアウト・分割バッファを検査。原画同等の写実品質とiPhone実機性能は未確認。"
+      "verification": "v0.105.0: 骨 111 本・56 の動きの名前と並び・行き先・逆バインドが、これまでの体の GLB と同じことを tests/venolka-hi3d.test.ts が確かめる。ヘッドレス Chrome で、基準の姿勢と立ち・空中・咆哮・毒吐き・つつき・翼打ち・滑空を撮って見た。iPhone 実機での重さと見え方は未確認。（これまでの体: 高密度2298702・軽量285404三角形、111関節・56クリップ。原画V2の素材ハッシュ・両解像度・UVアトラスレイアウト・分割バッファを検査。原画同等の写実品質とiPhone実機性能は未確認。）"
     },
     {
       "id": "model.monster.borgam",

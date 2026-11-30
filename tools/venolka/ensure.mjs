@@ -1,2 +1,9 @@
-import {spawnSync} from 'node:child_process';import {mkdirSync,existsSync} from 'node:fs';import {join,dirname} from 'node:path';import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';import {mkdirSync,existsSync,readFileSync,writeFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {join,dirname} from 'node:path';import {fileURLToPath} from 'node:url';
 const p=dirname(fileURLToPath(import.meta.url)),root=join(p,'../..');const run=(exe,args)=>{const r=spawnSync(exe,args,{stdio:'inherit',env:{...process.env,OPENBLAS_NUM_THREADS:'1'}});if(r.error||r.status!==0)throw r.error??Error(exe+' failed '+r.status)};let py=process.env.PYTHON||(process.platform==='win32'?'python':'python3');const probe='import numpy,scipy,PIL,skimage';const valid=exe=>spawnSync(exe,['-c',probe],{stdio:'ignore'}).status===0;const v=join(root,'tools/out/spinegale-venv'),exe=join(v,process.platform==='win32'?'Scripts/python.exe':'bin/python');if(existsSync(exe)&&valid(exe))py=exe;else if(!valid(py)){if(!existsSync(exe)){mkdirSync(dirname(v),{recursive:true});run(py,['-m','venv',v])}py=exe;run(py,['-m','pip','install','-r',join(root,'tools/frostald/requirements.txt')]);run(py,['-c',probe]);}run(py,[join(p,'ensure_assets.py')]);
+// Hi3D の体（利用者が Hi3D で作ったモデルを、上の軽い版の骨 111 本と 56 の動きへ付ける。tools/venolka/hi3d_build.py。docs/spec.md の 39.8）。
+// 作り直すのは、出力が無い時と、元のモデル・姿勢の合わせ・道具・骨と動きの GLB のどれかが変わった時（tools/out/venolka_hi3d/stamp.json）。
+const out=join(root,'public/assets/models/monsters/venolka_hi3d.glb');
+const ins=['art-source/monster/venolka/hi3d/venolka_hi3d_review.glb','tools/venolka/hi3d_fit.json','tools/venolka/hi3d_build.py','public/assets/models/monsters/venolka_game.glb'];
+const h=createHash('sha256');for(const f of ins)h.update(readFileSync(join(root,f)));const want=h.digest('hex');
+const stamp=join(root,'tools/out/venolka_hi3d/stamp.json');let have='';try{have=JSON.parse(readFileSync(stamp,'utf8')).inputs}catch{}
+if(process.argv.includes('--force')||have!==want||!existsSync(out)){run(py,['-I',join(p,'hi3d_build.py')]);mkdirSync(dirname(stamp),{recursive:true});writeFileSync(stamp,JSON.stringify({inputs:want})+'\n');}
