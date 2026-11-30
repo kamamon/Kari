@@ -1,14 +1,14 @@
 {
   "name": "veilbound-hunters",
   "private": true,
-  "version": "0.100.0",
+  "version": "0.101.0",
   "description": "霧境の狩人 - VEILBOUND HUNTERS / 横画面・三人称3Dのオリジナル狩猟アクション",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "spinegale:build": "node tools/spinegale/ensure.mjs",
+    "spinegale:build": "node tools/spinegale/ensure.mjs && node tools/spinegale/hi3d_ensure.mjs",
     "predev": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build",
     "prebuild": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build",
     "pretest": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build",

@@ -3465,6 +3465,21 @@ const startTraining = async (page, tap = false) => {
       return '';
     });
     rows.push({ key, ready, acted, calls: info.calls, tris: info.triangles, herds: info.herds });
+    // v0.101.0（D-211）: スパインゲイルの体は、利用者が Hi3D で作ったモデル（節・骨 77 本・53 の動きは、これまでの体のまま）
+    if (key === 'spinegale') {
+      const sg = await page.evaluate(() => {
+        const r = window.__vh.view.monsterRig;
+        let tris = 0, bones = 0, meshes = 0;
+        r.root.traverse((o) => {
+          if (!o.isSkinnedMesh || !o.visible) return;
+          meshes++;
+          tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+          bones = o.skeleton.bones.length;
+        });
+        return { body: r.body, tris, bones, meshes };
+      });
+      check('スパインゲイル: 体は Hi3D のモデル（形 1 つ・18 万三角形・骨はこれまでの 77 本）', sg.body === 'hi3d' && sg.meshes === 1 && sg.tris === 180000 && sg.bones === 77, JSON.stringify(sg));
+    }
     // 潜って給水（v0.89.0。アルヴォーダ）: 水を減らすと、岸へ歩いて潜る。水場が描かれていて、潜っている間は、波の輪が出て影が消える。上がると、水が満ちている
     if (key === 'alvoda') {
       const dive = await page.evaluate(async () => {

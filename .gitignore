@@ -5,6 +5,8 @@ dist
 tools/out
 __pycache__/
 public/assets/models/monsters/spinegale_v3_game.glb
+public/assets/models/monsters/spinegale_hi3d.glb
+public/assets/models/monsters/spinegale_hi3d.tmp
 
 public/assets/models/monsters/frostald_game.glb
 public/assets/icons/frostald/

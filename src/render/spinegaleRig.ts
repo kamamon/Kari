@@ -6,16 +6,45 @@ import { renderTick } from '../game/action';
 import { activeControl } from '../game/ailment';
 import type { MonsterState } from '../game/monster';
 import type { MonsterRig, MonsterRigCtx } from './monsterRig';
-let cached: Promise<GLTF> | null = null;
-function load(): Promise<GLTF> {
-  const path = 'assets/models/monsters/spinegale_v3_game.glb';
-  if (!cached) cached = new GLTFLoader().loadAsync(assetUrl(path)).catch(err => { cached = null; throw err; });
+// 体の形（v0.101.0。docs/spec.md の 41 章、D-211）: 利用者が Hi3D で作ったモデル（Hi3D-2.glb）を、tools/spinegale/hi3d_build.py が、
+// これまでの体（spinegale_v3_game.glb。ChatGPT の #50）の骨 77 本と 53 の動きへ付けた GLB（npm run spinegale:build。リポジトリに入れない）。
+// 骨・動き・技・当たり判定・追従の表は、これまでのまま（節と動きは、これまでの体の GLB から写してある）。
+// 読めない時（ファイルが無い・骨や動きの数が違う）は、これまでの体で続ける。`?spinegale=classic` で、これまでの体。
+export const SPINEGALE_HI3D_MODEL = 'assets/models/monsters/spinegale_hi3d.glb';
+export const SPINEGALE_CLASSIC_MODEL = 'assets/models/monsters/spinegale_v3_game.glb';
+/** どちらの体を使うか。画面の無い所（Node の検査）は、これまでの体。 */
+export function spinegaleBody(): 'hi3d' | 'classic' {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return 'classic';
+  return new URLSearchParams(window.location.search).get('spinegale') === 'classic' ? 'classic' : 'hi3d';
+}
+interface Loaded { gltf: GLTF; body: 'hi3d' | 'classic' }
+/** Hi3D の体が、これまでの体と同じ骨（77 本）・動き（53）と、尾を切る節を持つこと。 */
+function sameRig(g: GLTF): boolean {
+  let bones = 0;
+  g.scene.traverse(o => { if (o instanceof SkinnedMesh) bones = Math.max(bones, o.skeleton.bones.length); });
+  return bones === 77 && g.animations.length === 53 && !!g.scene.getObjectByName('tail_05');
+}
+let cached: Promise<Loaded> | null = null;
+function load(): Promise<Loaded> {
+  if (!cached) {
+    const loader = new GLTFLoader();
+    const classic = (): Promise<Loaded> => loader.loadAsync(assetUrl(SPINEGALE_CLASSIC_MODEL)).then(gltf => ({ gltf, body: 'classic' as const }));
+    const first: Promise<Loaded> = spinegaleBody() === 'hi3d'
+      ? loader.loadAsync(assetUrl(SPINEGALE_HI3D_MODEL)).then(gltf => {
+        if (!sameRig(gltf)) throw new Error('骨・動きの数が、これまでの体と違う');
+        return { gltf, body: 'hi3d' as const };
+      }).catch((e: unknown) => { console.warn('スパインゲイルの Hi3D モデルを読めません。これまでの体で続けます:', e); return classic(); })
+      : classic();
+    cached = first.catch(err => { cached = null; throw err; });
+  }
   return cached;
 }
-/** モデルが読めなければ出発を開始しない。 */
+/** モデルが読めなければ出発を開始しない（Hi3D の体が読めない時は、これまでの体）。 */
 export async function preloadSpinegale(): Promise<void> { await load(); }
 export class SpinegaleRig implements MonsterRig {
   readonly root = new Group();
+  /** 読めた体（検査と素材ビューア用）: 'none' = まだ */
+  body: 'none' | 'hi3d' | 'classic' = 'none';
   private readonly pending = new Mesh(new SphereGeometry(.35, 12, 8), new MeshStandardMaterial({color: 0x999999}));
   private model: Group | null = null;
   private mixer: AnimationMixer | null = null;
@@ -28,7 +57,8 @@ export class SpinegaleRig implements MonsterRig {
   private readonly flashMaterials: MeshStandardMaterial[] = [];
   constructor() {
     this.pending.position.y = 1.2; this.root.add(this.pending);
-    void load().then(g => {
+    void load().then(({ gltf: g, body }) => {
+      this.body = body;
       const model = clone(g.scene) as Group;
       model.traverse(o => {
         if (!(o instanceof Mesh)) return;
