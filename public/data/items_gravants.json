@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "items": [],
+  "materials": [
+    {
+      "id": "mat.gravants.hide.r1",
+      "name": "石鎧獣の厚皮",
+      "rarity": 2
+    },
+    {
+      "id": "mat.gravants.plate.r1",
+      "name": "石鎧獣の石鎧甲",
+      "rarity": 2
+    },
+    {
+      "id": "mat.gravants.hoof.r1",
+      "name": "石鎧獣の蹄",
+      "rarity": 2
+    },
+    {
+      "id": "mat.gravants.bone.r1",
+      "name": "石鎧獣の硬骨",
+      "rarity": 2
+    },
+    {
+      "id": "mat.gravants.horn.r1",
+      "name": "石鎧獣の石角",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.hide.r2",
+      "name": "石鎧獣の上厚皮",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.plate.r2",
+      "name": "石鎧獣の上石鎧甲",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.hoof.r2",
+      "name": "石鎧獣の重蹄",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.bone.r2",
+      "name": "石鎧獣の上硬骨",
+      "rarity": 3
+    },
+    {
+      "id": "mat.gravants.horn.r2",
+      "name": "石鎧獣の大石角",
+      "rarity": 4
+    },
+    {
+      "id": "mat.gravants.hide.r3",
+      "name": "石鎧獣の剛厚皮",
+      "rarity": 4
+    },
+    {
+      "id": "mat.gravants.plate.r3",
+      "name": "石鎧獣の剛石鎧甲",
+      "rarity": 4
+    },
+    {
+      "id": "mat.gravants.hoof.r3",
+      "name": "石鎧獣の剛蹄",
+      "rarity": 4
+    },
+    {
+      "id": "mat.gravants.bone.r3",
+      "name": "石鎧獣の剛骨",
+      "rarity": 4
+    },
+    {
+      "id": "mat.gravants.horn.r3",
+      "name": "石鎧獣の巌角",
+      "rarity": 5
+    }
+  ]
+}

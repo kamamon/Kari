@@ -122,6 +122,20 @@
 | `rock_stomp` | 胴（`body`） | 60〜96 | 36 |  |
 | `rock_fling` | 頭（`head`） | 54〜90 | 36 |  |
 
+## 石鎧獣 グラバンツ（`monster.gravants`。9 / 9）
+
+| 技 | 狙える部位 | 区間（tick） | 長さ | 大技 |
+| --- | --- | --- | --- | --- |
+| `horn_upper` | 左前脚（`fore_l`） | 84〜162 | 78 |  |
+| `horn_sweep_l` | 左前脚（`fore_l`） | 96〜168 | 72 |  |
+| `horn_sweep_r` | 左前脚（`fore_l`） | 96〜168 | 72 |  |
+| `charge` | 左前脚（`fore_l`） | 144〜210 | 66 | 大技 |
+| `stomp_l` | 左前脚（`fore_l`） | 90〜162 | 72 |  |
+| `stomp_r` | 右前脚（`fore_r`） | 90〜162 | 72 |  |
+| `kick_l` | 後脚（`hind`） | 78〜150 | 72 |  |
+| `kick_r` | 後脚（`hind`） | 78〜150 | 72 |  |
+| `shoulder_ram` | 左前脚（`fore_l`） | 102〜168 | 66 |  |
+
 ## 疾棘竜 スパインゲイル（`monster.spinegale`。12 / 13）
 
 | 技 | 狙える部位 | 区間（tick） | 長さ | 大技 |

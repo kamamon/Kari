@@ -42,7 +42,7 @@ interface Design {
 }
 const design = (): Design => JSON.parse(readFileSync(root('docs/source/chatgpt-equipment-20261125/data/all-equipment.json'), 'utf8')) as Design;
 /** いま作れる系列（v0.75.0。どちらも ChatGPT のデータ） */
-const SERIES = ['series.spinegale', 'series.frostald', 'series.venolka', 'series.borgam', 'series.delvas', 'series.alvoda']; // v0.87.0: ボルガムの系列（tools/borgam/gen_equipment.py の出力）。v0.88.0: デルヴァスの系列（tools/delvas/gen_equipment.py）
+const SERIES = ['series.spinegale', 'series.frostald', 'series.venolka', 'series.borgam', 'series.delvas', 'series.alvoda', 'series.gravants']; // v0.87.0: ボルガムの系列（tools/borgam/gen_equipment.py の出力）。v0.88.0: デルヴァスの系列（tools/delvas/gen_equipment.py）
 const STATUS_ID: Record<string, string> = { poison: 'poison', paralysis: 'para', sleep: 'sleep' };
 /** 設計の防具の耐性（0 でないもの）と技能を、ゲームの形に */
 const traitsOf = (a: Design['armorCandidates'][number]): { resist?: Record<string, number>; skill?: Record<string, unknown> } => {
@@ -71,9 +71,9 @@ describe('系列の装備のデータ', () => {
     expect(new Set(weapons.map((w) => w.series))).toEqual(new Set(SERIES));
     expect(new Set(armor.map((a) => a.series))).toEqual(new Set(SERIES));
     // 6 系列 × 3 級 × （11 系統の武器 + 防具 5）。初級は作る、上の級は 1 つ下からの強化。v0.80.0 で響笛・銃槍・軽弩・重弩が入って、届いていた 4 系統の武器も読み込まれるようになった
-    expect(weapons).toHaveLength(6 * 3 * 11);
-    expect(armor).toHaveLength(6 * 3 * 5);
-    expect(crafts()).toHaveLength(6 * 16);
+    expect(weapons).toHaveLength(7 * 3 * 11);
+    expect(armor).toHaveLength(7 * 3 * 5);
+    expect(crafts()).toHaveLength(7 * 16);
     for (const w of weapons) expect(content.families.has(w.family), w.id).toBe(true);
     expect([...content.weapons.values()].filter((w) => !w.series)).toHaveLength(55);
     expect([...content.armor.values()].filter((a) => !a.series)).toHaveLength(25);

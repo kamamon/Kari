@@ -9,7 +9,7 @@
   "camp": {"x": -249.0, "z": -236.0, "r": 3.5},
   "timeLimitScale": 2,
   "roam": {"note": "大型の移動と休息。stayTicks の間エリアに居て、次のエリアへ出ていく。出ていく速さ leaveSpeed（弱っていれば limpLeaveSpeed。m/s）は、狩人が走っても追いつけない速さ（v0.20.0）。体力が limpHpRatio 以下になると、巣（nest）へ向かい、sleepTicks の間眠って、体力を sleepHealCap まで戻す。攻撃されると起きる。机上の値", "stayTicks": [5400, 9000], "leaveSpeed": 9.0, "limpLeaveSpeed": 7.6, "leaveTurnScale": 4, "limpSpeedScale": 0.7, "limpHpRatio": 0.25, "sleepTicks": 3600, "sleepHealPerSec": 0.004, "sleepHealCap": 0.4, "wakeStayTicks": 1800, "wanderSpeedScale": 0.55, "wanderIdleTicks": [240, 540], "wanderInset": 10, "loseSightTicks": 600},
-  "routes": {"monster.galdros": {"start": "a3", "roam": ["a3", "a7", "a4", "a2"], "nest": "a10"}, "monster.spinegale": {"start": "a3", "roam": ["a3", "a7", "a4", "a2"], "nest": "a10"}},
+  "routes": {"monster.galdros": {"start": "a3", "roam": ["a3", "a7", "a4", "a2"], "nest": "a10"}, "monster.spinegale": {"start": "a3", "roam": ["a3", "a7", "a4", "a2"], "nest": "a10"}, "monster.gravants": {"start": "a3", "roam": ["a3", "a7", "a4", "a2"], "nest": "a10"}},
   "herds": [],
   "areas": [
     {

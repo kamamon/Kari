@@ -1,0 +1,1930 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.gravants.r1",
+      "name": "石鎧断剣",
+      "family": "heavy_blade",
+      "attack": 90,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.guard_blade.gravants.r1",
+      "name": "石鎧護刃",
+      "family": "guard_blade",
+      "attack": 87,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.twin_blades.gravants.r1",
+      "name": "双石爪",
+      "family": "twin_blades",
+      "attack": 85,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_blade.gravants.r1",
+      "name": "石角刀",
+      "family": "long_blade",
+      "attack": 89,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.war_maul.gravants.r1",
+      "name": "石鎧砕槌",
+      "family": "war_maul",
+      "attack": 91,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_lance.gravants.r1",
+      "name": "石角尖槍",
+      "family": "long_lance",
+      "attack": 90,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.ring_bow.gravants.r1",
+      "name": "石鎧環弓",
+      "family": "ring_bow",
+      "attack": 87,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.hunting_horn.gravants.r1",
+      "name": "石鎧響笛",
+      "family": "hunting_horn",
+      "attack": 90,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.gunlance.gravants.r1",
+      "name": "石鎧銃槍",
+      "family": "gunlance",
+      "attack": 90,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.light_bowgun.gravants.r1",
+      "name": "石鎧軽弩",
+      "family": "light_bowgun",
+      "attack": 86,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_bowgun.gravants.r1",
+      "name": "石鎧重弩",
+      "family": "heavy_bowgun",
+      "attack": 92,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_blade.gravants.r2",
+      "name": "岩鎧断剣",
+      "family": "heavy_blade",
+      "attack": 104,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.gravants.r2",
+      "name": "岩鎧護刃",
+      "family": "guard_blade",
+      "attack": 101,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.gravants.r2",
+      "name": "双岩爪",
+      "family": "twin_blades",
+      "attack": 99,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.gravants.r2",
+      "name": "岩角刀",
+      "family": "long_blade",
+      "attack": 103,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.gravants.r2",
+      "name": "岩鎧重槌",
+      "family": "war_maul",
+      "attack": 105,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.gravants.r2",
+      "name": "岩角穿槍",
+      "family": "long_lance",
+      "attack": 104,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.gravants.r2",
+      "name": "岩鎧環弓",
+      "family": "ring_bow",
+      "attack": 101,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.gravants.r2",
+      "name": "岩鳴奏笛",
+      "family": "hunting_horn",
+      "attack": 104,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.gravants.r2",
+      "name": "岩鎧砲槍",
+      "family": "gunlance",
+      "attack": 104,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.gravants.r2",
+      "name": "岩鎧速弩",
+      "family": "light_bowgun",
+      "attack": 100,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.gravants.r2",
+      "name": "岩鎧重砲",
+      "family": "heavy_bowgun",
+      "attack": 106,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": -5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.gravants.r3",
+      "name": "巌鎧絶断",
+      "family": "heavy_blade",
+      "attack": 120,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.gravants.r3",
+      "name": "巌鎧護刃",
+      "family": "guard_blade",
+      "attack": 116,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.gravants.r3",
+      "name": "巌鎧双牙",
+      "family": "twin_blades",
+      "attack": 114,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.gravants.r3",
+      "name": "巌角閃刀",
+      "family": "long_blade",
+      "attack": 118,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.gravants.r3",
+      "name": "巌鎧轟槌",
+      "family": "war_maul",
+      "attack": 121,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.gravants.r3",
+      "name": "巌角天槍",
+      "family": "long_lance",
+      "attack": 120,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.gravants.r3",
+      "name": "巌鎧天弓",
+      "family": "ring_bow",
+      "attack": 116,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.gravants.r3",
+      "name": "巌鎧響奏",
+      "family": "hunting_horn",
+      "attack": 120,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.gravants.r3",
+      "name": "巌鎧轟槍",
+      "family": "gunlance",
+      "attack": 120,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.gravants.r3",
+      "name": "巌鎧閃弩",
+      "family": "light_bowgun",
+      "attack": 115,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.gravants.r3",
+      "name": "巌鎧轟弩",
+      "family": "heavy_bowgun",
+      "attack": 122,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.gravants.r1",
+      "slot": "head",
+      "name": "石鎧頭冠",
+      "defense": 14,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.gravants.r1",
+      "slot": "chest",
+      "name": "石鎧胴鎧",
+      "defense": 15,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "guard_economy",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.gravants.r1",
+      "slot": "arms",
+      "name": "石鎧腕甲",
+      "defense": 14,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "edge_keep",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.gravants.r1",
+      "slot": "waist",
+      "name": "石鎧腰甲",
+      "defense": 13,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.gravants.r1",
+      "slot": "legs",
+      "name": "石鎧脚甲",
+      "defense": 14,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "guard_economy",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.gravants.r2",
+      "slot": "head",
+      "name": "岩鎧頭冠",
+      "defense": 25,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.gravants.r2",
+      "slot": "chest",
+      "name": "岩鎧胴鎧",
+      "defense": 25,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "guard_economy",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.gravants.r2",
+      "slot": "arms",
+      "name": "岩鎧腕甲",
+      "defense": 25,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "edge_keep",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.gravants.r2",
+      "slot": "waist",
+      "name": "岩鎧腰甲",
+      "defense": 25,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.gravants.r2",
+      "slot": "legs",
+      "name": "岩鎧脚甲",
+      "defense": 25,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "guard_economy",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.gravants.r3",
+      "slot": "head",
+      "name": "巌鎧天冠",
+      "defense": 43,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.gravants.r3",
+      "slot": "chest",
+      "name": "巌鎧重鎧",
+      "defense": 43,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "guard_economy",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.gravants.r3",
+      "slot": "arms",
+      "name": "巌鎧剛腕",
+      "defense": 43,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "edge_keep",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.gravants.r3",
+      "slot": "waist",
+      "name": "巌鎧腰甲",
+      "defense": 43,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.gravants.r3",
+      "slot": "legs",
+      "name": "巌鎧踏脚",
+      "defense": 43,
+      "resist": {
+        "ice": -2,
+        "water": -2,
+        "fire": 1,
+        "thunder": 1
+      },
+      "skill": {
+        "id": "guard_economy",
+        "points": 1
+      },
+      "series": "series.gravants",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.gravants.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.hoof.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.hoof.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.gravants.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.gravants.r1",
+      "cost": {
+        "money": 1100,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.gravants.r1",
+      "cost": {
+        "money": 560,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.gravants.r1",
+      "cost": {
+        "money": 560,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.gravants.r1",
+      "cost": {
+        "money": 560,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.hoof.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.gravants.r1",
+      "cost": {
+        "money": 560,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.gravants.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.gravants.r1",
+      "cost": {
+        "money": 560,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.hoof.r1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.heavy_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.guard_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.twin_blades.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.long_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.war_maul.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.long_lance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.ring_bow.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.hunting_horn.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.gunlance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.light_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.heavy_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.gravants.r2",
+      "cost": {
+        "money": 2200,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.head.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.gravants.r2",
+      "cost": {
+        "money": 1300,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.chest.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.gravants.r2",
+      "cost": {
+        "money": 1300,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.arms.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.gravants.r2",
+      "cost": {
+        "money": 1300,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.waist.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.gravants.r2",
+      "cost": {
+        "money": 1300,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.legs.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.gravants.r2",
+      "cost": {
+        "money": 1300,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.gravants.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.gravants.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.gravants.r3",
+      "cost": {
+        "money": 4400,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.gravants.r3",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.gravants.r3",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.gravants.r3",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.gravants.r3",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.gravants.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.gravants.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.gravants.r3",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.gravants.r2"
+    }
+  ]
+}

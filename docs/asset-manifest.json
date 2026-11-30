@@ -2326,7 +2326,7 @@
     },
     {
       "id": "art.monster.bestiary",
-      "name": "図鑑に出す絵（いま居る 7 種のうち、ガルドロス・スパインゲイル・フロストアルド・ボルガム・デルヴァス・アルヴォーダ。ヴェノルカの絵は、その種の道具が置く）",
+      "name": "図鑑に出す絵（いま居る 8 種のうち、ガルドロス・スパインゲイル・フロストアルド・ボルガム・デルヴァス・アルヴォーダ・グラバンツ。ヴェノルカの絵は、その種の道具が置く）",
       "type": "image",
       "use": "登録簿（public/data/bestiary.json）の art。ゲームのモンスター図鑑と、依頼の受付の標的の小さな絵に出す",
       "owner": "ChatGPT（原画）→ Claude（小さな絵）",
@@ -2340,9 +2340,10 @@
         "concepts/frostald_concept.webp",
         "concepts/borgam_model_v2.png",
         "concepts/delvas_concept_d.png",
-        "concepts/alvoda_concept_d.png"
+        "concepts/alvoda_concept_d.png",
+        "concepts/gravants_hi3d_model.png"
       ],
-      "source": "ガルドロスは採用した設定図（左の側面）。スパインゲイルとフロストアルドは ChatGPT の原画（Pull Request #50・#51。利用者がマージ）。小さな絵（幅 720px）は tools/concept-thumbs.py（npm run bestiary:thumbs）が、登録簿の art から作る v0.86.0: ボルガムは、原画がリポジトリに無いので、ゲームの中のモデルを狩場（霧灯樹海）で撮った絵（concepts/borgam_model_v2.png。1440×960。Claude が撮影）。v0.88.0: デルヴァスも同じ（硝砂海岸で撮った concepts/delvas_model_v1.png。1440×960。原画は Pull Request #59 に無い）。 v0.89.0: デルヴァスとアルヴォーダは、採用した原画（D 案。依頼 12 = Pull Request #61。concepts/delvas_concept_d.png・alvoda_concept_d.png）。v0.88.0 で使っていた「モデルを狩場で撮った絵」（delvas_model_v1.png）は外した。",
+      "source": "ガルドロスは採用した設定図（左の側面）。スパインゲイルとフロストアルドは ChatGPT の原画（Pull Request #50・#51。利用者がマージ）。小さな絵（幅 720px）は tools/concept-thumbs.py（npm run bestiary:thumbs）が、登録簿の art から作る v0.86.0: ボルガムは、原画がリポジトリに無いので、ゲームの中のモデルを狩場（霧灯樹海）で撮った絵（concepts/borgam_model_v2.png。1440×960。Claude が撮影）。v0.88.0: デルヴァスも同じ（硝砂海岸で撮った concepts/delvas_model_v1.png。1440×960。原画は Pull Request #59 に無い）。 v0.89.0: デルヴァスとアルヴォーダは、採用した原画（D 案。依頼 12 = Pull Request #61。concepts/delvas_concept_d.png・alvoda_concept_d.png）。v0.88.0 で使っていた「モデルを狩場で撮った絵」（delvas_model_v1.png）は外した。 グラバンツ（v0.106.0）は、Hi3D の体をゲームの描画で斜め前から撮ったもの（tools/hi3d-shots.mjs の quarter を切り抜き、背景を付けた）。",
       "terms": "本作オリジナル",
       "dims": "幅 720px の WebP（ガルドロス・スパインゲイル・ボルガム・デルヴァス・アルヴォーダの 5 枚はリポジトリにある。フロストアルド・ヴェノルカは、その種の道具が置く）",
       "clips": [],
@@ -5481,6 +5482,57 @@
         "av_drink"
       ],
       "verification": "v0.102.0: 口の中を作った（上あご・舌の床と舌・のどの奥・上下の歯 56 本。くちびるの切り口へじかに付ける。頂点の色）。201262 三角形。v0.100.0（D-210）: 200282 三角形（元の 199956 と、開いた口の中の帯 326）・106 関節・41 の動き・13.8MB。体の形と絵は、利用者の Hi3D のモデルのまま（向きと大きさだけを合わせた）。骨の基準の位置を、その体つきへ合わせ（tools/alvoda/hi3d_rig.py。名前・数・親子・動きは同じ）、重みは tools/alvoda/hi3d_body.py が付ける。材質 4（plate・fin・finblue・mouth。絵は届いたモデルの色と金属・粗さ）。戦闘データ（部位の当たり・技の軌道・追従の表・後隙の反撃）は、新しい骨から作り直した（npm run alvoda:bake）。動き 41 のうち、噛みつき・爪・尾・転倒・水流・潜る・歩きなどを、静止画（ヘッドレス Chrome）と、皮の伸び（辺の長さの変わり）の計算で確かめた。ゲームの画面（初級の狩り）で見た。動いている様子を通して見てはいない。iPhone の実機での見え方と速さは未確認。　その前（v0.91.0〜v0.98.0）: v0.91.0（D-198）: 191098 三角形・106 関節・41 の動き。皮の形と絵は、原画（art.monster.concepts.012 の alvoda_concept_d.png・alvoda_model_sheet.png）に合わせて、Claude が作り直した（tools/alvoda/art_model.py・art_textures.py と tools/sculptkit.py。陰は、Blender の Cycles で頂点へ焼いたもの tools/alvoda/blender_ao.npz）。材質 9（plate・mouth・dark・skin・tooth・eye・claw・fin・finblue。鱗は KHR_materials_iridescence の干渉色）、絵は JPEG で 21 枚、28.4MB。骨・動き・戦闘データは v0.89.0 と同じ。原画と並べて、Blender の描画とゲームの画面で見比べた。V1 の形は build_alvoda.py --v1 で作れる（268520 三角形）。その前の記録: 268520 三角形・106 関節・41 の動き。届いたままの道具で作ったモデルは、ChatGPT の出力と SHA-256 が同じ（23e27c96…c637e536）。作る時に、頂点の重み・関節の番号・三角形の数を確かめ、技データの動きの名前と長さがモデルと合うことを確かめる。軽い版・高密度版は使っていない。利用者から「見た目がチープ」と言われたデルヴァスと同じ作り（計算の形と絵）で、原画に合わせた作り直しは、原画が届いてから（依頼 12）。iPhone の実機での速さは未確認。"
+    },
+    {
+      "id": "model.monster.gravants",
+      "name": "石鎧獣 グラバンツ",
+      "type": "model",
+      "use": "初級〜上級・風礫盆地",
+      "owner": "利用者（Hi3D で作った体）／ChatGPT（骨 44・27 の動き・技の組み立ての案。Pull Request #62 の断角獣）／Claude（体を骨へ付ける道具・骨の位置の合わせ直し・組み込み・級 3 つと装備。v0.106.0）",
+      "status": "integrated",
+      "version": 1,
+      "path": "assets/models/monsters/gravants_hi3d.glb",
+      "sourcePath": "art-source/monster/gravants/hi3d",
+      "files": [
+        "gravants_hi3d_source.glb",
+        "gravants_hi3d_mesh.npz",
+        "gravants_hi3d_game_mesh.npz"
+      ],
+      "source": "利用者がチャットへ添付した Hi3D_8石鎧獣.glb のまま（gravants_hi3d_source.glb。SHA-256 b12025a0…4615026。骨なしの静止モデル・2,000,000 三角形・絵 8192 px × 2）と、それを 50 万・20 万三角形へ減らした形。ゲームが読む GLB（通常 gravants_hi3d.glb・軽い版 gravants_hi3d_game.glb = ?gravantsQuality=game）は、リポジトリに入れず、npm run gravants:build（tools/gravants/build.py）が作る",
+      "terms": "本作オリジナル",
+      "dims": "全長 7.5m / 全高 4.77m（角の先）/ 全幅 4.59m。Y上 +Z前",
+      "tris": 500000,
+      "bones": 44,
+      "clips": [
+        "gv_idle",
+        "gv_walk",
+        "gv_run",
+        "gv_limp",
+        "gv_turn_l",
+        "gv_turn_r",
+        "gv_pivot_l",
+        "gv_pivot_r",
+        "gv_roar",
+        "gv_flinch_body",
+        "gv_topple",
+        "gv_stun",
+        "gv_sleep",
+        "gv_trap",
+        "gv_paralysis",
+        "gv_death",
+        "gv_capture",
+        "gv_fatigue",
+        "gv_horn_upper",
+        "gv_horn_sweep_l",
+        "gv_horn_sweep_r",
+        "gv_charge",
+        "gv_stomp_l",
+        "gv_stomp_r",
+        "gv_kick_l",
+        "gv_kick_r",
+        "gv_shoulder_ram"
+      ],
+      "verification": "v0.106.0: 通常 500,000・軽い版 200,000 三角形、骨 44・動き 27。tests/gravants.test.ts（骨と動きの名前・長さが技データと同じ・三角形の数・大きさ・重みの合計・角の材質）"
     }
   ]
 }

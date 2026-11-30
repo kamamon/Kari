@@ -12,7 +12,7 @@ const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--$
 const OUT = arg('out', new URL('./out/hi3d/', import.meta.url).pathname).replace(/\/?$/, '/');
 const SIZE = Number(arg('size', 2048)), ONLY = arg('only', ''), LIST = arg('list', '').split(',').filter(Boolean), POSE = arg('pose', 'idle');
 const PORT = 4188, BASE = '/Kari/';
-const MONSTERS = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka', 'quest.venolka.r1'], ['borgam', 'quest.borgam.r1'], ['delvas', 'quest.delvas.r1'], ['alvoda', 'quest.alvoda.r1']];
+const MONSTERS = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka', 'quest.venolka.r1'], ['borgam', 'quest.borgam.r1'], ['delvas', 'quest.delvas.r1'], ['alvoda', 'quest.alvoda.r1'], ['gravants', 'quest.gravants.r1']];
 // 素材ビューアの一覧の鍵 → 出力の名前。front = どちらの面を正面にするか（+1 / −1。薄い向きの、どちら側から見るか）
 const WEAPONS = [
   ['heavyBlade', 'heavy_blade', 1], ['guardSword', 'guard_blade_sword', 1], ['guardShield', 'guard_blade_shield', 1], ['warMaul', 'war_maul', 1], ['twinBladeR', 'twin_blades', 1],

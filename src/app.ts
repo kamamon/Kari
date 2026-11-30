@@ -26,6 +26,7 @@ import { preloadVenolka } from './render/venolkaRig';
 import { preloadBorgam } from './render/borgamRig';
 import { preloadDelvas } from './render/delvasRig';
 import { preloadAlvoda } from './render/alvodaRig';
+import { preloadGravants } from './render/gravantsRig';
 import { preloadGaldros } from './render/galdrosHi3d';
 import { armorTierOf } from './render/hunterArmor';
 import { defenseOf, playWeaponId, pouchOf, questUnlocked, wornArmor, type RunRewards } from './save/profile';
@@ -657,10 +658,10 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
     const start=()=>{this.huntPrep=prep;this.createSession(questId);this.huntPrep=undefined;this.setOverlay(null);this.audio.play('ui');};
     // ガルドロスの体（Hi3D のモデル。v0.96.0）は、出発を待たせずに、裏で読む（読めるまで・読めない時は、これまでの体。出発の流れは、これまでと同じ）
     if (quest.targetMonsterId === 'monster.galdros') void preloadGaldros();
-    if (quest.targetMonsterId === 'monster.spinegale' || quest.targetMonsterId === 'monster.frostald' || quest.targetMonsterId === 'monster.venolka' || quest.targetMonsterId === 'monster.borgam' || quest.targetMonsterId === 'monster.delvas' || quest.targetMonsterId === 'monster.alvoda') {
+    if (quest.targetMonsterId === 'monster.spinegale' || quest.targetMonsterId === 'monster.frostald' || quest.targetMonsterId === 'monster.venolka' || quest.targetMonsterId === 'monster.borgam' || quest.targetMonsterId === 'monster.delvas' || quest.targetMonsterId === 'monster.alvoda' || quest.targetMonsterId === 'monster.gravants') {
       this.departing=true;
       this.base.notify('大型モンスターのモデルを読み込んでいます…',false);
-      void (quest.targetMonsterId==='monster.alvoda'?preloadAlvoda():quest.targetMonsterId==='monster.delvas'?preloadDelvas():quest.targetMonsterId==='monster.borgam'?preloadBorgam():quest.targetMonsterId==='monster.venolka'?preloadVenolka():quest.targetMonsterId==='monster.frostald'?preloadFrostald():preloadSpinegale()).then(async()=>{
+      void (quest.targetMonsterId==='monster.gravants'?preloadGravants():quest.targetMonsterId==='monster.alvoda'?preloadAlvoda():quest.targetMonsterId==='monster.delvas'?preloadDelvas():quest.targetMonsterId==='monster.borgam'?preloadBorgam():quest.targetMonsterId==='monster.venolka'?preloadVenolka():quest.targetMonsterId==='monster.frostald'?preloadFrostald():preloadSpinegale()).then(async()=>{
         if(hasPrep(prep)){
           const r=await this.save.hubLife({kind:'consumePrep'},this.save.doc.revision);
           if(!r.ok){this.base.notify(r.message,true);return;}

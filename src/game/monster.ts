@@ -277,6 +277,8 @@ function chooseAction(m: MonsterState, player: PlayerState, ctx: SimCtx): Monste
       ang >= (c.minAngleDeg ?? 0) &&
       (!c.side || (c.side === 'left' ? rel > 0 : rel <= 0)) &&
       !(m.moveCooldowns[c.actionId]! > 0) &&
+      // 石鎧獣グラバンツ: 石角を壊すと、角の技（突き上げ・薙ぎ払い）を出さない（v0.106.0。ChatGPT の #62 の決まり）
+      !(m.def.id === 'monster.gravants' && c.actionId.includes('.horn_') && borgamBroken(m, 'horn')) &&
       (!c.clearAhead || clearAhead(m, c.clearAhead, ctx)),
   );
   if (cands.length === 0) return null;

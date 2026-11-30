@@ -132,7 +132,7 @@ describe('種の大きさの倍率（読み込み）', () => {
   });
 
   it('ほかの種と、狩人・武器の技の値は変わらない', () => {
-    for (const id of ['monster.spinegale', 'monster.frostald', 'monster.venolka', 'monster.borgam', 'monster.delvas', 'monster.alvoda', 'monster.training_dummy']) {
+    for (const id of ['monster.spinegale', 'monster.frostald', 'monster.venolka', 'monster.borgam', 'monster.delvas', 'monster.alvoda', 'monster.gravants', 'monster.training_dummy']) {
       const a = base.monsters.get(id)!, b = scaled.monsters.get(id)!;
       expect(b.bodyRadius, id).toBe(a.bodyRadius);
       expect(b.parts.map((p) => p.shapes), id).toEqual(a.parts.map((p) => p.shapes));

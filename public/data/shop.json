@@ -564,6 +564,66 @@
     {
       "itemId": "mat.alvoda.sac.r3",
       "price": 271
+    },
+    {
+      "itemId": "mat.gravants.hide.r1",
+      "price": 40
+    },
+    {
+      "itemId": "mat.gravants.plate.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.gravants.hoof.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.gravants.bone.r1",
+      "price": 46
+    },
+    {
+      "itemId": "mat.gravants.horn.r1",
+      "price": 120
+    },
+    {
+      "itemId": "mat.gravants.hide.r2",
+      "price": 88
+    },
+    {
+      "itemId": "mat.gravants.plate.r2",
+      "price": 106
+    },
+    {
+      "itemId": "mat.gravants.hoof.r2",
+      "price": 110
+    },
+    {
+      "itemId": "mat.gravants.bone.r2",
+      "price": 101
+    },
+    {
+      "itemId": "mat.gravants.horn.r2",
+      "price": 264
+    },
+    {
+      "itemId": "mat.gravants.hide.r3",
+      "price": 176
+    },
+    {
+      "itemId": "mat.gravants.plate.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.gravants.hoof.r3",
+      "price": 220
+    },
+    {
+      "itemId": "mat.gravants.bone.r3",
+      "price": 202
+    },
+    {
+      "itemId": "mat.gravants.horn.r3",
+      "price": 528
     }
   ]
 }

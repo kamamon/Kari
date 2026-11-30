@@ -29,7 +29,8 @@
       "actions/venolka.json",
       "actions/borgam.json",
       "actions/delvas.json",
-      "actions/alvoda.json"
+      "actions/alvoda.json",
+      "actions/gravants.json"
     ],
     "tracks": [
       "tracks/heavy_blade.json",
@@ -51,7 +52,8 @@
       "tracks/venolka.json",
       "tracks/borgam.json",
       "tracks/delvas.json",
-      "tracks/alvoda.json"
+      "tracks/alvoda.json",
+      "tracks/gravants.json"
     ],
     "curves": [
       "curves.json",
@@ -62,7 +64,8 @@
       "curves_venolka.json",
       "curves_borgam.json",
       "curves_delvas.json",
-      "curves_alvoda.json"
+      "curves_alvoda.json",
+      "curves_gravants.json"
     ],
     "weapons": "weapons.json",
     "monsters": [
@@ -73,7 +76,8 @@
       "monsters/venolka.json",
       "monsters/borgam.json",
       "monsters/delvas.json",
-      "monsters/alvoda.json"
+      "monsters/alvoda.json",
+      "monsters/gravants.json"
     ],
     "maps": [
       "maps/basin_training.json",
@@ -131,7 +135,8 @@
       "quests_venolka.json",
       "quests_borgam.json",
       "quests_delvas.json",
-      "quests_alvoda.json"
+      "quests_alvoda.json",
+      "quests_gravants.json"
     ],
     "items": [
       "items.json",
@@ -140,7 +145,8 @@
       "items_venolka.json",
       "items_borgam.json",
       "items_delvas.json",
-      "items_alvoda.json"
+      "items_alvoda.json",
+      "items_gravants.json"
     ],
     "loot": [
       "loot.json",
@@ -149,7 +155,8 @@
       "loot_venolka.json",
       "loot_borgam.json",
       "loot_delvas.json",
-      "loot_alvoda.json"
+      "loot_alvoda.json",
+      "loot_gravants.json"
     ],
     "recipes": "recipes.json",
     "ranks": "ranks.json",
@@ -172,7 +179,8 @@
       "equipment_venolka.json",
       "equipment_borgam.json",
       "equipment_delvas.json",
-      "equipment_alvoda.json"
+      "equipment_alvoda.json",
+      "equipment_gravants.json"
     ],
     "follow": [
       "follow/galdros.json",
@@ -181,7 +189,8 @@
       "follow/venolka.json",
       "follow/borgam.json",
       "follow/delvas.json",
-      "follow/alvoda.json"
+      "follow/alvoda.json",
+      "follow/gravants.json"
     ],
     "fieldGathering": "field_gathering.json",
     "regionalGathering": "regional_gathering.json"
