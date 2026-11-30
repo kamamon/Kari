@@ -73,7 +73,6 @@ JAW_FROM = 2.12          # これより後ろは、あごに付けない（の�
 JAW_HALF_WIDTH = 0.62
 # 重みを写さない骨（これまでの体の目・まぶた・舌の位置は、このモデルと違う）→ 頭へ
 TO_HEAD = ('eye_l', 'eye_r', 'lid_l', 'lid_r', 'tongue')
-MOUTH_COLOR = (0.075, 0.016, 0.016)
 
 
 # ---------------------------------------------------------------- GLB の読み書き
@@ -340,6 +339,12 @@ def split_lips(P, F, UV, W, ix):
     fj = np.flatnonzero(jawface)
     sub = F[fj]
     F[fj] = np.where(dup[sub] >= 0, dup[sub], sub)  # あごの面は、写しの頂点を使う
+    # 切り口の辺（頭の面とあごの面が分け合っていた辺）。頭の側は元の番号、あごの側は写しの番号
+    def edges(fs):
+        e = np.sort(np.concatenate([fs[:, [0, 1]], fs[:, [1, 2]], fs[:, [2, 0]]]), 1)
+        return {tuple(x) for x in e.tolist()}
+    cut = np.array(sorted(edges(sub) & edges(F[np.flatnonzero(headface)])), np.int64).reshape(-1, 2)
+    rims = (cut, dup[cut])
     P = np.concatenate([P, P[both]])
     UV = np.concatenate([UV, UV[both]])
     W = np.concatenate([W, W[both]])
@@ -358,7 +363,7 @@ def split_lips(P, F, UV, W, ix):
     W[only_h, ix['head']] += mv * np.where(hs > 0, W[only_h, ix['head']] / np.maximum(hs, 1e-9), 1)
     W[only_h, ix['snout']] += mv * np.where(hs > 0, W[only_h, ix['snout']] / np.maximum(hs, 1e-9), 0)
     W[only_h, ix['jaw']] = 0
-    return P, F, UV, W, both
+    return P, F, UV, W, both, rims
 
 
 def top4(W):
@@ -372,38 +377,142 @@ def top4(W):
 
 
 # ---------------------------------------------------------------- 4. 口の中
-def mouth_mesh(Pb, ix):
-    """上あご（頭）・舌の床（あご）・頬（頭とあごの間で伸びる）の袋。閉じている時は、くちびるの線に重なって見えない。"""
-    zs = np.linspace(MOUTH_BACK, MOUTH_FRONT - 0.12, 18)
-    near = Pb[(np.abs(Pb[:, 1] - lip_y(Pb[:, 2])) < 0.03)]
-    half = []
-    for z in zs:
-        m = near[np.abs(near[:, 2] - z) < 0.03]
-        w = np.percentile(np.abs(m[:, 0]), 90) if len(m) > 10 else 0.2
-        half.append(max(0.05, w - 0.06))
-    V, Jn, F = [], [], []
+def mouth_mesh(P, J, Wq, rims, ix):
+    """口の中（v0.99.1。利用者の指示 2026-12-01「口を開いた時の口の隙間が不自然」）。
+    上あごの丸天井（頭）・舌の床と舌（あご）・のどの奥（頭とあごの間で伸びる）。
+    ふちは、くちびるの切り口の辺そのもの（同じ位置・同じ重みの頂点）へ付ける = 皮との間に隙間が無い。色は頂点の色。"""
+    head_rim, jaw_rim = rims
+    V, C, JW = [], [], []
 
-    def add(p, bone):
-        V.append(p)
-        Jn.append(bone)
+    def add(p, color, w):
+        V.append(np.asarray(p, float))
+        C.append(color)
+        JW.append(w)
         return len(V) - 1
 
-    rows = []
-    for z, w in zip(zs, half):
-        y = lip_y(z) - 0.01
-        rows.append({k: (add((s * w, y + dy, z), ix[b])) for k, (s, dy, b) in {
-            'hl': (1, 0.0, 'head'), 'hc': (0, 0.05, 'head'), 'hr': (-1, 0.0, 'head'),
-            'jl': (1, 0.0, 'jaw'), 'jc': (0, -0.04, 'jaw'), 'jr': (-1, 0.0, 'jaw')}.items()})
-    for r0, r1 in zip(rows[:-1], rows[1:]):
-        for a, b in (('hl', 'hc'), ('hc', 'hr')):  # 上あご（下を向く）
-            F += [(r0[a], r1[a], r1[b]), (r0[a], r1[b], r0[b])]
-        for a, b in (('jl', 'jc'), ('jc', 'jr')):  # 舌の床（上を向く）
-            F += [(r0[a], r0[b], r1[b]), (r0[a], r1[b], r1[a])]
-        for h, j in (('hl', 'jl'), ('hr', 'jr')):  # 頬
-            F += [(r0[h], r0[j], r1[j]), (r0[h], r1[j], r1[h]), (r0[h], r1[h], r1[j]), (r0[h], r1[j], r0[j])]
-    r = rows[0]  # のどの奥
-    F += [(r['hl'], r['jl'], r['jc']), (r['hl'], r['jc'], r['hc']), (r['hc'], r['jc'], r['jr']), (r['hc'], r['jr'], r['hr'])]
-    return np.array(V), np.array(Jn), np.array(F, np.int64)
+    def wsrc(k):
+        return {int(J[k, m]): float(Wq[k, m]) / 255 for m in range(4) if Wq[k, m] > 0}
+
+    def mix(a, b, t):
+        out = {}
+        for d, f in ((a, 1 - t), (b, t)):
+            for kk, vv in d.items():
+                out[kk] = out.get(kk, 0) + vv * f
+        return out
+
+    cutv = np.unique(head_rim)
+    cp = P[cutv]
+    zs = np.linspace(MOUTH_BACK + 0.02, MOUTH_FRONT - 0.13, 16)
+    half, ys = [], []
+    for z in zs:
+        m = cp[np.abs(cp[:, 2] - z) < 0.035]
+        half.append(np.percentile(np.abs(m[:, 0]), 85) if len(m) > 4 else np.nan)
+        ys.append(np.median(m[:, 1]) if len(m) > 4 else lip_y(z))
+    half = np.array(half)
+    ok = ~np.isnan(half)
+    half = np.interp(zs, zs[ok], half[ok]) * 0.97
+    half *= np.sqrt(np.clip((zs[-1] + 0.03 - zs) / 0.16, 0.25, 1))  # 口先へ向かって、丸くすぼまる
+    ys = np.array(ys)
+    us = np.linspace(-1, 1, 11)
+    # 重み: 上は、そのあたりの切り口の頭の側、下はあごの側（くちびるの皮と同じ動き）
+    def rim_w(side_rim, z):
+        k = np.unique(side_rim)
+        q = k[np.argmin(np.abs(P[k, 2] - z) + 0.3 * np.abs(np.abs(P[k, 0]) - 0.0))]
+        return wsrc(q)
+    GUM, ROOF, DEEP, FLOOR, TONGUE, THROAT = (0.012, 0.006, 0.007), (0.042, 0.010, 0.013), (0.016, 0.006, 0.008), (0.050, 0.012, 0.015), (0.11, 0.038, 0.042), (0.004, 0.0015, 0.0015)
+    grid = {}
+    for side, sign, rim in (('h', 1, head_rim), ('j', -1, jaw_rim)):
+        rows = []
+        for i, z in enumerate(zs):
+            w = rim_w(rim, z)
+            taper = min(1.0, (MOUTH_FRONT - z) / 0.30)
+            row = []
+            for u in us:
+                depth = (1 - u * u) * (0.12 if side == 'h' else 0.07) * (0.35 + 0.65 * taper)
+                p = (u * half[i], ys[i] + sign * (0.008 + depth), z)
+                col = GUM if abs(u) > 0.8 else (ROOF if side == 'h' else FLOOR)
+                shade = 0.45 + 0.55 * i / (len(zs) - 1)  # 奥ほど暗い
+                row.append(add(p, tuple(c * shade for c in col), w))
+            rows.append(row)
+        grid[side] = rows
+    T = []
+    for side in ('h', 'j'):
+        g = grid[side]
+        for r0, r1 in zip(g[:-1], g[1:]):
+            for a in range(len(us) - 1):
+                T += [(r0[a], r1[a], r1[a + 1]), (r0[a], r1[a + 1], r0[a + 1])]
+    # 切り口の辺 → いちばん近い列のふち（左右の端）。並べた辺の間で受け持ちの列が変わる所は、三角形で埋める
+    for side, rim in (('h', head_rim), ('j', jaw_rim)):
+        g = grid[side]
+        for sx in (1, -1):
+            es = [e for e in rim.tolist() if np.sign(P[e[0], 0] + P[e[1], 0]) == sx]
+            es.sort(key=lambda e: P[e[0], 2] + P[e[1], 2])
+            col = len(us) - 1 if sx > 0 else 0
+            last = None
+            for a, b in es:
+                zm = (P[a, 2] + P[b, 2]) / 2
+                r = int(np.clip(np.argmin(np.abs(zs - zm)), 0, len(zs) - 1))
+                gv = g[r][col]
+                ia = add(P[a], GUM, wsrc(a))
+                ib = add(P[b], GUM, wsrc(b))
+                T.append((ia, ib, gv))
+                if last is not None and last[1] != gv:
+                    T.append((last[0], last[1], gv))
+                last = (ib, gv)
+        # 口の先: 左右の端の列の間（前のふち）は、切り口の前の辺へ
+    # 頬の膜は付けない（v0.99.1 で試した: 口の角に、縦の帯や壁が立って見えた。口の角の後ろは、のどの奥が埋める）
+    # のどの奥: 口の角の後ろへ、細くなって暗く沈む
+    back = []
+    for t in (0.0, 0.5, 1.0):
+        row = []
+        for k, u in enumerate(us):
+            h, j = grid['h'][0][k], grid['j'][0][k]
+            hp, jp = V[h], V[j]
+            p = (u * half[0] * (0.85 - 0.25 * t), (hp[1] * (1 - t * 0.5) + jp[1] * t * 0.5) if t < 1 else (hp[1] + jp[1]) / 2, zs[0] - 0.08 - 0.14 * t)
+            row.append(add(p, THROAT if t > 0 else DEEP, mix(JW[h], JW[j], 0.5 * t + (0 if t < 1 else 0))))
+        back.append(row)
+    first = [grid['h'][0], back[0], back[1], back[2]]
+    for r0, r1 in zip(first[:-1], first[1:]):
+        for a in range(len(us) - 1):
+            T += [(r0[a], r1[a], r1[a + 1]), (r0[a], r1[a + 1], r0[a + 1])]
+    low = []
+    for k, u in enumerate(us):
+        h, j = grid['h'][0][k], grid['j'][0][k]
+        low.append(add((u * half[0] * 0.6, (V[h][1] + V[j][1]) / 2 - 0.02, zs[0] - 0.22), THROAT, mix(JW[h], JW[j], 0.5)))
+    for r0, r1 in ((grid['j'][0], low), (back[2], low)):
+        for a in range(len(us) - 1):
+            T += [(r0[a], r1[a], r1[a + 1]), (r0[a], r1[a + 1], r0[a + 1])]
+    # 舌: 床の上に寝た、平たい楕円体（あごに付く）
+    jw = {ix['jaw']: 1.0}
+    nz, nu = 14, 10
+    zc0, zc1 = MOUTH_BACK + 0.04, MOUTH_FRONT - 0.20
+    ring = []
+    for a in range(nz + 1):
+        t = a / nz
+        z = zc0 + (zc1 - zc0) * t
+        i = int(np.argmin(np.abs(zs - z)))
+        floor_y = V[grid['j'][i][len(us) // 2]][1]
+        r = (min(1.0, t / 0.15) ** 0.5) * (1 - t) ** 0.45 if t < 1 else 0.0  # 根元は丸く、先は細くとがる
+        row = []
+        for b in range(nu):
+            th = 2 * np.pi * b / nu
+            row.append(add((np.cos(th) * 0.15 * r * min(1, half[i] / 0.25), floor_y + 0.03 + np.sin(th) * 0.035 * r, z), TONGUE, jw))
+        ring.append(row)
+    for r0, r1 in zip(ring[:-1], ring[1:]):
+        for b in range(nu):
+            c = (b + 1) % nu
+            T += [(r0[b], r1[b], r1[c]), (r0[b], r1[c], r0[c])]
+    Jm = np.zeros((len(V), 4), np.uint8)
+    Wm = np.zeros((len(V), 4), np.uint8)
+    for k, w in enumerate(JW):
+        items = sorted(w.items(), key=lambda x: -x[1])[:4]
+        tot = sum(v for _, v in items) or 1
+        q = [int(round(v / tot * 255)) for _, v in items]
+        q[0] += 255 - sum(q)
+        for m, ((jj, _), qq) in enumerate(zip(items, q)):
+            Jm[k, m] = jj
+            Wm[k, m] = qq
+    return np.array(V), np.array(C, np.float32), Jm, Wm, np.array(T, np.int64)
 
 
 # ---------------------------------------------------------------- 書き出し
@@ -433,15 +542,12 @@ def write(path, rig: Glb, body, mouth, base_jpg, mr_jpg, stats):
         'JOINTS_0': w.acc(J, 'VEC4', 5121, 34962),
         'WEIGHTS_0': w.acc(Wt, 'VEC4', 5121, 34962, normalized=True)},
         'indices': w.acc(F.astype('<u4').reshape(-1, 1), 'SCALAR', 5125, 34963), 'material': 0})
-    mP, mJ, mF = mouth
+    mP, mC, jj, ww, mF = mouth
     mN = normals(mP, mF)
-    jj = np.zeros((len(mP), 4), np.uint8)
-    jj[:, 0] = mJ
-    ww = np.zeros((len(mP), 4), np.uint8)
-    ww[:, 0] = 255
     prims.append({'attributes': {
         'POSITION': w.acc(mP.astype('<f4'), 'VEC3', 5126, 34962, minmax=True),
         'NORMAL': w.acc(mN.astype('<f4'), 'VEC3', 5126, 34962),
+        'COLOR_0': w.acc(mC.astype('<f4'), 'VEC3', 5126, 34962),
         'JOINTS_0': w.acc(jj, 'VEC4', 5121, 34962),
         'WEIGHTS_0': w.acc(ww, 'VEC4', 5121, 34962, normalized=True)},
         'indices': w.acc(mF.astype('<u4').reshape(-1, 1), 'SCALAR', 5125, 34963), 'material': 1})
@@ -467,7 +573,7 @@ def write(path, rig: Glb, body, mouth, base_jpg, mr_jpg, stats):
         'materials': [
             {'name': 'frostald_hi3d', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicRoughnessTexture': {'index': 1},
                                                                'metallicFactor': 0.25, 'roughnessFactor': 1.0}},
-            {'name': 'frostald_mouth', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [*MOUTH_COLOR, 1], 'metallicFactor': 0, 'roughnessFactor': 0.55}}],
+            {'name': 'frostald_mouth', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': 0.62}}],
         'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 33071, 'wrapT': 33071}],
         'textures': [{'source': 0, 'sampler': 0}, {'source': 1, 'sampler': 0}],
         'images': [{'bufferView': img0, 'mimeType': 'image/jpeg'}, {'bufferView': img1, 'mimeType': 'image/jpeg'}],
@@ -499,13 +605,13 @@ def build(kind, src: Glb, rig, names, pos, rigP, rigJ, rigW, images):
     Wd, jm = transfer_weights(Pb[first], shift[first], rigP, rigJ, rigW, names, A, deg)
     Wd = Wd[inv]
     ix = {n: k for k, n in enumerate(names)}
-    mouth = mouth_mesh(Pb, ix)
     N = normals(Pb, F)
-    Pb, F, UV, Wd, both = split_lips(Pb, F, UV, Wd, ix)
+    Pb, F, UV, Wd, both, rims = split_lips(Pb, F, UV, Wd, ix)
     N = np.concatenate([N, N[both]])
     J, Wq = top4(Wd)
+    mouth = mouth_mesh(Pb, J, Wq, rims, ix)
     stats = {'triangles': int(len(F)), 'vertices': int(len(Pb)), 'joints': len(names), 'animationClips': len(rig.doc['animations']),
-             'mouthTriangles': int(len(mouth[2])), 'lipSplitVertices': int(len(both)), 'scale': round(float(s), 5),
+             'mouthTriangles': int(len(mouth[4])), 'lipSplitVertices': int(len(both)), 'scale': round(float(s), 5),
              'bounds': [Pb.min(0).round(3).tolist(), Pb.max(0).round(3).tolist()]}
     base, mr = images
     write(path, rig, (Pb, N, UV, F, J, Wq), mouth, jpeg(base, tex), jpeg(mr, mr_tex, 90), stats)
