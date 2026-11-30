@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "title": "★3→★4 緊急2件 B/F 採用画像",
+  "createdOn": "2026-12-01",
+  "version": 1,
+  "status": "adopted_reference_art",
+  "generator": "OpenAI image generation",
+  "runtimeImplemented": false,
+  "anatomy": {
+    "forelegs": 2,
+    "hindlegs": 2,
+    "walkingLegs": 4,
+    "wings": 2,
+    "totalLimbs": 6
+  },
+  "reviewScope": "PNG4枚の目視・完全性・寸法・ハッシュ。Hi3D出力モデルは未作成・未検証。",
+  "assets": [
+    {
+      "path": "valkedo/valkedo_hi3d_v1.png",
+      "monsterId": "monster.valkedo",
+      "name": "炉翼竜 ヴァルケド",
+      "role": "image_to_3d_input",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2350081,
+      "sha256": "2a665409be9bef289526ffc6799f9441fe73e0518b04bdc14c1bddf8f9aa731a",
+      "background": "neutral_studio",
+      "visualReview": {
+        "walkingFeetVisible": 4,
+        "independentWings": 2,
+        "fullBodyInFrame": true,
+        "identityMatchesPairedImage": true
+      }
+    },
+    {
+      "path": "valkedo/valkedo_concept_v1.png",
+      "monsterId": "monster.valkedo",
+      "name": "炉翼竜 ヴァルケド",
+      "role": "original_concept_art",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3004406,
+      "sha256": "4c8fb67a47b9859ca3ae17614af601a37fe870772adaf66ad0a8c0f6dd5b8982",
+      "background": "habitat",
+      "visualReview": {
+        "walkingFeetVisible": 4,
+        "independentWings": 2,
+        "fullBodyInFrame": true,
+        "identityMatchesPairedImage": true
+      }
+    },
+    {
+      "path": "nelvika/nelvika_hi3d_v1.png",
+      "monsterId": "monster.nelvika",
+      "name": "霜帷竜 ネルヴィカ",
+      "role": "image_to_3d_input",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2246106,
+      "sha256": "e3a7c8104fa5105fc597f138dc61ca4024bdbc97b821a84b02a04d8553e2db44",
+      "background": "neutral_studio",
+      "visualReview": {
+        "walkingFeetVisible": 4,
+        "independentWings": 2,
+        "fullBodyInFrame": true,
+        "identityMatchesPairedImage": true
+      }
+    },
+    {
+      "path": "nelvika/nelvika_concept_v1.png",
+      "monsterId": "monster.nelvika",
+      "name": "霜帷竜 ネルヴィカ",
+      "role": "original_concept_art",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3091645,
+      "sha256": "f873a22a3023e4286812b23b7867fae0f2f81b53628d664dadd1b80289291434",
+      "background": "habitat",
+      "visualReview": {
+        "walkingFeetVisible": 4,
+        "independentWings": 2,
+        "fullBodyInFrame": true,
+        "identityMatchesPairedImage": true
+      }
+    }
+  ]
+}
