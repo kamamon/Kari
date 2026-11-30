@@ -34,6 +34,7 @@ import { SpinegaleRig } from './spinegaleRig';
 import { FrostaldRig } from './frostaldRig';
 import { VenolkaRig } from './venolkaRig';
 import { BorgamRig } from './borgamRig';
+import { GrabogRig } from './grabogRig';
 import { DelvasRig } from './delvasRig';
 import { AlvodaRig } from './alvodaRig';
 import { GravantsRig } from './gravantsRig';
@@ -418,7 +419,7 @@ export class GameView {
     const had = this.rigs.get(m.id);
     if (had) return had;
     const ids = m.def.parts.map((p) => p.id);
-    const rig: MonsterRig = m.def.id === 'monster.gravants' ? new GravantsRig() : m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.rimegale' ? new SpinegaleRig('rime') : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
+    const rig: MonsterRig = m.def.id === 'monster.grabog' ? new GrabogRig() : m.def.id === 'monster.gravants' ? new GravantsRig() : m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.rimegale' ? new SpinegaleRig('rime') : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
     const shadow = blobShadow(1.7);
     // 種の大きさ（v0.98.0。D-207）: 体は、倍率だけ大きくした入れ物の中に置く（mountMonsterRig）。影も同じ倍率
     const scale = m.def.scale ?? 1;

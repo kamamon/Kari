@@ -137,6 +137,7 @@ export const OWNER_COLORS: Record<string, string> = {
   'monster.frostald': '#7cc2f2',
   'monster.venolka': '#b27ce2',
   'monster.borgam': '#f0a44a',
+  'monster.grabog': '#7fa45a',
   'monster.delvas': '#d8c48a',
   'monster.alvoda': '#5fb6c8',
   'monster.gravants': '#a89a86',

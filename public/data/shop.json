@@ -656,6 +656,78 @@
     {
       "itemId": "mat.gravants.horn.r3",
       "price": 528
+    },
+    {
+      "itemId": "mat.grabog.hide.r1",
+      "price": 40
+    },
+    {
+      "itemId": "mat.grabog.horn.r1",
+      "price": 56
+    },
+    {
+      "itemId": "mat.grabog.tongue.r1",
+      "price": 52
+    },
+    {
+      "itemId": "mat.grabog.sac.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.grabog.web.r1",
+      "price": 46
+    },
+    {
+      "itemId": "mat.grabog.gland.r1",
+      "price": 72
+    },
+    {
+      "itemId": "mat.grabog.hide.r2",
+      "price": 80
+    },
+    {
+      "itemId": "mat.grabog.horn.r2",
+      "price": 112
+    },
+    {
+      "itemId": "mat.grabog.tongue.r2",
+      "price": 104
+    },
+    {
+      "itemId": "mat.grabog.sac.r2",
+      "price": 120
+    },
+    {
+      "itemId": "mat.grabog.web.r2",
+      "price": 92
+    },
+    {
+      "itemId": "mat.grabog.gland.r2",
+      "price": 144
+    },
+    {
+      "itemId": "mat.grabog.hide.r3",
+      "price": 128
+    },
+    {
+      "itemId": "mat.grabog.horn.r3",
+      "price": 179
+    },
+    {
+      "itemId": "mat.grabog.tongue.r3",
+      "price": 166
+    },
+    {
+      "itemId": "mat.grabog.sac.r3",
+      "price": 192
+    },
+    {
+      "itemId": "mat.grabog.web.r3",
+      "price": 147
+    },
+    {
+      "itemId": "mat.grabog.gland.r3",
+      "price": 230
     }
   ]
 }

@@ -31,6 +31,7 @@ MONSTERS = [
     ('06_delvas', 'delvas', '砂潜蛇デルヴァス', [(C / 'delvas_concept_d.png', 'concept_d'), (C / 'delvas_model_sheet.png', 'model_sheet')]),
     ('07_alvoda', 'alvoda', '瀑鰭獣アルヴォーダ', [(C / 'alvoda_concept_d.png', 'concept_d'), (C / 'alvoda_model_sheet.png', 'model_sheet')]),
     ('08_gravants', 'gravants', '石鎧獣グラバンツ', [(C / 'gravants_hi3d_model.png', 'hi3d_model')]),  # v0.106.0: 体はもう Hi3D のモデル（原画は無い）
+    ('10_grabog', 'grabog', '沼呑蛙グラボッグ', [(C / 'grabog_model_v1.png', 'model_v1')]),
 ]
 # 系統: (フォルダ, 表示名, [(撮った名前, 部品のフォルダ)], 設定図 [(元, 名前)], 仮の形か)
 W = ART / 'weapon'

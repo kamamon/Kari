@@ -38,3 +38,4 @@ public/assets/models/monsters/frostald_hd/
 # 石鎧獣グラバンツの Hi3D の体（npm run gravants:build が作る。v0.106.0）
 /public/assets/models/monsters/gravants_hi3d.glb
 /public/assets/models/monsters/gravants_hi3d_game.glb
+/public/assets/models/monsters/grabog_game.glb
