@@ -36,14 +36,14 @@ const arena = (over: { attacks?: boolean; rank?: number } = {}): { s: Simulation
 const breakPart = (m: MonsterState, id: string): void => { m.parts[m.def.parts.findIndex((p) => p.id === id)]!.broken = true; };
 
 describe('瀑鰭獣アルヴォーダ', () => {
-  it('初級〜上級の 3 件: デルヴァスの初級の後に開き、上の級は、ガルドロスの段の道と自分の 1 つ下で開く。銅苔段丘のエリア 3 に居て、巣はエリア 9', () => {
+  it('初級〜上級の 3 件: 初級は ★3（ボルガムの緊急の後。v0.118.0）、上の級は、ガルドロスの段の道と自分の 1 つ下で開く。銅苔段丘のエリア 3 に居て、巣はエリア 9', () => {
     const doc = newSave(c, { now: '2026-11-29T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
-    expect([1, 2, 3].map((r) => c.quests.get(q(r))!.requires)).toEqual([['quest.delvas.r1'], ['quest.basin.003', q(1), 'quest.veilarn.r1', 'quest.ignavorg.r1'], ['quest.basin.r2.001', q(2)]]); // v0.110.0: ★4 は ★3 の緊急 2 件の後
+    expect([1, 2, 3].map((r) => c.quests.get(q(r))!.requires)).toEqual([['quest.borgam.r1'], ['quest.basin.003', q(1)], ['quest.basin.r2.001', q(2)]]); // v0.118.0: 初級は星の進め方の表（tests/progression.test.ts）。中級は、ガルドロスの初級と自分の初級の後（星の関所を外した）
     for (const r of [1, 2, 3]) {
       const d = c.quests.get(q(r))!;
       expect([d.fieldId, d.mapId, d.targetMonsterId, d.rankId]).toEqual(['field.copperterrace', 'map.copperterrace.survey', 'monster.alvoda', `rank.${r}`]);
       // 星は 2・4・6（ChatGPT の案は 3・5・7）。制限時間は 25・35・45 分
-      expect([d.board?.stars, d.fieldTimeLimitTicks]).toEqual([[2, 4, 6][r - 1], [25, 35, 45][r - 1]! * 3600]);
+      expect([d.board?.stars, d.fieldTimeLimitTicks]).toEqual([[3, 4, 6][r - 1], [25, 35, 45][r - 1]! * 3600]);
       expect(questUnlocked(doc, d)).toBe(false);
       for (const x of d.requires ?? []) doc.progress.questClears[x] = 1;
       expect(questUnlocked(doc, d)).toBe(true);

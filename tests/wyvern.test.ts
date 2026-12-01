@@ -21,21 +21,20 @@ const SPECIES = [
 const ATTACKS = ['bite', 'tail_spin', 'wing_l', 'wing_r', 'charge', 'breath', 'breath_triple', 'hover_rain', 'dive', 'stomp', 'backstep_breath'];
 const URGENT = ['quest.veilarn.r1', 'quest.ignavorg.r1'];
 
-describe('★3 から ★4 へ上がる緊急（星の関所）', () => {
-  it('緊急は 2 件（★3・初級の受付）。グラボッグの初級と ★3 の 2 頭の狩猟の後に開く', () => {
+describe('★3 から ★4 へ上がる緊急（v0.118.0 から、★4 の一覧に出る。D-227。全体は tests/progression.test.ts）', () => {
+  it('緊急は 2 件（★4・初級の受付）。★3 の狩りと ★3 の緊急（ボルガム）の全部の後に開く', () => {
     for (const id of URGENT) {
       const q = c.quests.get(id)!;
-      expect([q.board?.stars, q.board?.lane, q.rankId]).toEqual([3, 'urgent', 'rank.1']);
-      expect(q.requires).toEqual(['quest.grabog.r1', 'quest.spinegale.r1.twin']);
+      expect([q.board?.stars, q.board?.lane, q.rankId]).toEqual([4, 'urgent', 'rank.1']);
+      expect(q.requires).toEqual(['quest.borgam.r1', 'quest.delvas.r1', 'quest.alvoda.r1', 'quest.gravants.r1', 'quest.grabog.r1', 'quest.spinegale.r1.twin']);
     }
-    expect(c.board.starGates).toEqual([expect.objectContaining({ stars: 4, requires: URGENT })]);
   });
 
-  it('★4 の依頼は、どれも 2 つの緊急の両方を条件に持つ（片方だけでは開かない）。★5 から上は、★4 の依頼を経て開く', () => {
-    const four = [...c.quests.values()].filter((q) => q.board?.stars === 4);
-    expect(four.length).toBeGreaterThanOrEqual(11);
+  it('初級の ★4 のほかの依頼は、どれも 2 つの緊急の両方を条件に持つ（片方だけでは開かない）', () => {
+    const four = [...c.quests.values()].filter((q) => q.rankId === 'rank.1' && q.board?.stars === 4 && q.board.lane !== 'urgent');
+    expect(four.map((q) => q.id).sort()).toEqual(['quest.aragnel.r1', 'quest.narvarg.r1', 'quest.rimegale.r1']);
     for (const q of four) {
-      expect(q.requires, q.id).toEqual(expect.arrayContaining(URGENT));
+      expect(q.requires, q.id).toEqual(URGENT);
       const doc = newSave(c, { now: '2026-12-01T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
       for (const id of q.requires ?? []) doc.progress.questClears[id] = 1;
       expect(questUnlocked(doc, q), q.id).toBe(true);
@@ -45,10 +44,6 @@ describe('★3 から ★4 へ上がる緊急（星の関所）', () => {
       doc.progress.questClears['quest.veilarn.r1'] = 0;
       expect(questUnlocked(doc, q), q.id).toBe(false);
     }
-    for (const q of c.quests.values()) {
-      if ((q.board?.stars ?? 0) <= 4) continue;
-      expect((q.requires ?? []).some((id) => (c.quests.get(id)?.board?.stars ?? 0) >= 4), q.id).toBe(true);
-    }
   });
 });
 
@@ -56,11 +51,11 @@ for (const S of SPECIES) {
   const q = (r: number): string => `quest.${S.key}.r${r}`;
   const A = (n: string): string => `monster.${S.key}.${n}`;
   describe(`${S.key}`, () => {
-    it('依頼 3 件: 緊急（★3）・中級（★4）・上級（★6）。体力・速さは級ごと。狩場のエリアから出て、巡り方のとおり', () => {
+    it('依頼 3 件: 緊急（★4。v0.118.0）・中級（★4）・上級（★6）。体力・速さは級ごと。狩場のエリアから出て、巡り方のとおり', () => {
       for (const r of [1, 2, 3]) {
         const d = c.quests.get(q(r))!;
         expect([d.fieldId, d.mapId, d.targetMonsterId, d.rankId]).toEqual([`field.${S.field}`, `map.${S.field}.survey`, `monster.${S.key}`, `rank.${r}`]);
-        expect(d.board?.stars).toBe([3, 4, 6][r - 1]);
+        expect(d.board?.stars).toBe([4, 4, 6][r - 1]);
         const sim = new Simulation(c, baseOptions({ questId: q(r), field: true }));
         const m = sim.monsters[0]!;
         expect(m.hp).toBe(S.hp[r - 1]);

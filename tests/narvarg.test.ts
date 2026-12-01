@@ -19,17 +19,16 @@ const q = (r: number): string => `quest.${KEY}.r${r}`;
 const A = (n: string): string => `monster.${KEY}.${n}`;
 const ATTACKS = ['bite', 'fluke_sweep', 'shoulder_l', 'shoulder_r', 'charge', 'breath', 'breath_triple', 'fluke_slam', 'belly_slide', 'body_press', 'backstep_breath'];
 const URGENT = ['quest.veilarn.r1', 'quest.ignavorg.r1'];
-const HP: Record<number, number> = { 2: 6000, 3: 9800 };
-const SPEED: Record<number, number> = { 2: 2.7, 3: 2.9 };
+const HP: Record<number, number> = { 1: 3600, 2: 6000, 3: 9800 };
+const SPEED: Record<number, number> = { 1: 2.5, 2: 2.7, 3: 2.9 };
 const MONEY: Record<number, number> = { 2: 3600, 3: 5200 };
 
 describe('氷鬚獣ナルヴァーグ', () => {
-  it('依頼 2 件: 中級（★4。初めての狩り）・上級（★6）。初級の依頼は無い。体力・速さは級ごと。鉛雲高地のエリア 3 から出て、巡り方のとおり', () => {
-    expect(c.quests.has(q(1))).toBe(false);
-    for (const r of [2, 3]) {
+  it('依頼 3 件: 初級の ★4（v0.118.0。★4 の緊急 2 件の後）・中級・上級（中級・上級は、いま受付から隠している）。体力・速さは級ごと。鉛雲高地のエリア 3 から出て、巡り方のとおり', () => {
+    for (const r of [1, 2, 3]) {
       const d = c.quests.get(q(r))!;
       expect([d.fieldId, d.mapId, d.targetMonsterId, d.rankId]).toEqual(['field.leadcloud', 'map.leadcloud.survey', `monster.${KEY}`, `rank.${r}`]);
-      expect([d.board?.stars, d.board?.lane]).toEqual([r === 2 ? 4 : 6, 'free']);
+      expect([d.board?.stars, d.board?.lane, !!d.hidden]).toEqual([r === 3 ? 6 : 4, 'free', r > 1]);
       const sim = new Simulation(c, baseOptions({ questId: q(r), field: true }));
       const m = sim.monsters[0]!;
       expect(m.hp).toBe(HP[r]);
@@ -39,11 +38,12 @@ describe('氷鬚獣ナルヴァーグ', () => {
     expect(c.fields.get('field.leadcloud')!.routes[`monster.${KEY}`]).toEqual({ start: 'a3', roam: ['a3', 'a2', 'a6', 'a7', 'a4'], nest: 'a8' });
   });
 
-  it('★4 の依頼なので、ガルドロスの段の道の初級と、★3 の緊急 2 件の両方の後に開く。上級は段の道の中級と自分の中級の後', () => {
-    expect([...(c.quests.get(q(2))!.requires ?? [])].sort()).toEqual(['quest.basin.003', ...URGENT].sort());
+  it('初級の ★4 の依頼は、★4 へ上がる緊急 2 件の両方の後に開く（v0.118.0）。中級は段の道の初級の後・上級は段の道の中級と自分の中級の後', () => {
+    expect(c.quests.get(q(1))!.requires).toEqual(URGENT);
+    expect(c.quests.get(q(2))!.requires).toEqual(['quest.basin.003']);
     expect(c.quests.get(q(3))!.requires).toEqual(['quest.basin.r2.001', q(2)]);
     const doc = newSave(c, { now: '2026-12-01T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
-    const d = c.quests.get(q(2))!;
+    const d = c.quests.get(q(1))!;
     expect(questUnlocked(doc, d)).toBe(false);
     for (const id of d.requires ?? []) doc.progress.questClears[id] = 1;
     expect(questUnlocked(doc, d)).toBe(true);
@@ -116,7 +116,7 @@ describe('氷鬚獣ナルヴァーグ', () => {
       expect(s.hunt?.rewards?.money).toBe(MONEY[r]);
     }
     const mats = [...c.materials.keys()].filter((id) => id.startsWith(`mat.${KEY}.`));
-    expect(mats).toHaveLength(12);
+    expect(mats).toHaveLength(18); // 初級 6（v0.118.0。tools/rank1/gen.mjs）・中級 6・上級 6
     for (const id of mats) {
       const info = itemInfo(c, id);
       expect(info.picto, id).not.toBe('unknown');

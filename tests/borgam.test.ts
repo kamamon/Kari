@@ -24,9 +24,9 @@ const glb = (): { skins: { joints: number[] }[]; animations: { name: string; ext
 };
 
 describe('雷腕獣ボルガム', () => {
-  it('初級〜上級の 3 件: ヴェノルカの初級の後に開き、上の級は、ガルドロスの段の道と自分の 1 つ下で開く。霧灯樹海のエリア 3 に居て、巣はエリア 10', () => {
+  it('初級〜上級の 3 件: 初級は ★3 へ上がる緊急（★2 の狩りの全部の後。v0.118.0）、上の級は、ガルドロスの段の道と自分の 1 つ下で開く。霧灯樹海のエリア 3 に居て、巣はエリア 10', () => {
     const doc = newSave(c, { now: '2026-11-29T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
-    expect(c.quests.get(q(1))!.requires).toEqual(['quest.venolka.r1']);
+    expect(c.quests.get(q(1))!.requires).toEqual(['quest.basin.003', 'quest.spinegale_juv.r1', 'quest.spinegale.r1', 'quest.frostald.r1', 'quest.venolka.r1']); // v0.118.0: ★3 へ上がる緊急（★2 の狩りの全部の後）
     for (const r of [1, 2, 3]) {
       const d = c.quests.get(q(r))!;
       expect([d.fieldId, d.targetMonsterId, d.rankId]).toEqual(['field.mistforest', 'monster.borgam', `rank.${r}`]);

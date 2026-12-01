@@ -697,11 +697,13 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
     const prep={...lifeOf(this.save.doc).prep};
     const start=()=>{this.huntPrep=prep;this.createSession(questId);this.huntPrep=undefined;this.setOverlay(null);this.audio.play('ui');};
     // ガルドロスの体（Hi3D のモデル。v0.96.0）は、出発を待たせずに、裏で読む（読めるまで・読めない時は、これまでの体。出発の流れは、これまでと同じ）
-    if (quest.targetMonsterId === 'monster.galdros') void preloadGaldros();
-    if (quest.targetMonsterId === 'monster.narvarg' || WYVERN_IDS[quest.targetMonsterId ?? ''] || quest.targetMonsterId === 'monster.grabog' || quest.targetMonsterId === 'monster.spinegale' || quest.targetMonsterId === 'monster.rimegale' || quest.targetMonsterId === 'monster.frostald' || quest.targetMonsterId === 'monster.venolka' || quest.targetMonsterId === 'monster.borgam' || quest.targetMonsterId === 'monster.delvas' || quest.targetMonsterId === 'monster.alvoda' || quest.targetMonsterId === 'monster.gravants') {
+    // 幼体（群れ。v0.118.0）は、親の体を小さくして描く: 読み込むモデルは親のもの
+    const lookId = ((d) => (d?.herd && d.parentId ? d.parentId : quest.targetMonsterId))(this.content.monsters.get(quest.targetMonsterId ?? ''));
+    if (lookId === 'monster.galdros') void preloadGaldros();
+    if (lookId === 'monster.narvarg' || WYVERN_IDS[lookId ?? ''] || lookId === 'monster.grabog' || lookId === 'monster.spinegale' || lookId === 'monster.rimegale' || lookId === 'monster.frostald' || lookId === 'monster.venolka' || lookId === 'monster.borgam' || lookId === 'monster.delvas' || lookId === 'monster.alvoda' || lookId === 'monster.gravants') {
       this.departing=true;
       this.base.notify('大型モンスターのモデルを読み込んでいます…',false);
-      void (quest.targetMonsterId==='monster.narvarg'?preloadNarvarg():WYVERN_IDS[quest.targetMonsterId ?? '']?preloadWyvern(quest.targetMonsterId ?? ''):quest.targetMonsterId==='monster.grabog'?preloadGrabog():quest.targetMonsterId==='monster.gravants'?preloadGravants():quest.targetMonsterId==='monster.alvoda'?preloadAlvoda():quest.targetMonsterId==='monster.delvas'?preloadDelvas():quest.targetMonsterId==='monster.borgam'?preloadBorgam():quest.targetMonsterId==='monster.venolka'?preloadVenolka():quest.targetMonsterId==='monster.frostald'?preloadFrostald():preloadSpinegale()).then(async()=>{
+      void (lookId==='monster.narvarg'?preloadNarvarg():WYVERN_IDS[lookId ?? '']?preloadWyvern(lookId ?? ''):lookId==='monster.grabog'?preloadGrabog():lookId==='monster.gravants'?preloadGravants():lookId==='monster.alvoda'?preloadAlvoda():lookId==='monster.delvas'?preloadDelvas():lookId==='monster.borgam'?preloadBorgam():lookId==='monster.venolka'?preloadVenolka():lookId==='monster.frostald'?preloadFrostald():preloadSpinegale()).then(async()=>{
         if(hasPrep(prep)){
           const r=await this.save.hubLife({kind:'consumePrep'},this.save.doc.revision);
           if(!r.ok){this.base.notify(r.message,true);return;}

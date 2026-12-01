@@ -283,7 +283,7 @@ monster = dict(
     schemaVersion=1, id=sp['id'], name=f"{sp['title']} {sp['name']}", rigFamily='quad_narvarg', assetId='model.monster.narvarg',
     hp=sp['hp'][1], bodyRadius=round(R_BODY * 1.6, 2), turnDegPerSec=65, moveSpeed=sp['speed'][1], captureAllowed=True,
     element=sp['element'], weak=sp['weak'], resist=sp['resist'],
-    lootId=f'loot.{KEY}', lootByRank={'rank.3': f'loot.{KEY}.r3'},
+    lootId=f'loot.{KEY}', lootByRank={'rank.1': f'loot.{KEY}.r1', 'rank.3': f'loot.{KEY}.r3'},  # rank.1 = 初級の ★4（v0.118.0。D-227。tools/rank1/gen.mjs の表）
     capture={'hpRatio': .22, 'tranqNeeded': 2, 'tranqDecayTicks': 900}, respawnTicks=None, breakStaggerTicks=84,
     collision=[{'z': round(float(ch), 2), 'r': round(R_BODY * 1.15, 2)}, {'z': round(float(pe), 2), 'r': round(R_BODY * 1.2, 2)}],
     approach={'stopDist': 6.0, 'faceDeg': 50},

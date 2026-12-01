@@ -1,7 +1,7 @@
 {
   "name": "veilbound-hunters",
   "private": true,
-  "version": "0.117.0",
+  "version": "0.118.0",
   "description": "霧境の狩人 - VEILBOUND HUNTERS / 横画面・三人称3Dのオリジナル狩猟アクション",
   "type": "module",
   "engines": {
@@ -60,6 +60,7 @@
     "aragnel:build": "node tools/aragnel/ensure.mjs",
     "aragnel:bake": "node tools/aragnel/ensure.mjs --bake",
     "aragnel:equipment": "python3 tools/aragnel/gen_equipment.py",
+    "rank1:gen": "node tools/rank1/gen.mjs",
     "narvarg:build": "node tools/narvarg/ensure.mjs",
     "galdrosgear:build": "node tools/galdros_gear/ensure.mjs",
     "narvarg:bake": "node tools/narvarg/ensure.mjs --bake",

@@ -53,31 +53,42 @@ describe('段階のデータ', () => {
     expect(ranks[0]!.monster).toEqual({ hpScale: 1, partScale: 1, attackScale: 1, cooldownScale: 1 });
   });
 
-  it('ガルドロスの依頼は段階ごとに 1 件。上の段階は、1 つ下の依頼の達成が条件。スパインゲイルとフロストアルドは初級〜上級で、ガルドロスの段の道と、自分の 1 つ下の依頼で開く（v0.75.0 で、白紙にした 19 種の依頼を外した。D-175）', () => {
+  it('ガルドロスの依頼は段階ごとに 1 件。上の段階は、1 つ下の依頼の達成が条件。初級の狩りは、星の進め方（v0.118.0。D-227）の表で開く', () => {
     expect(QUESTS.map((id) => content.quests.get(id)!.rankId)).toEqual(['rank.1', 'rank.2', 'rank.3', 'rank.4']);
-    expect(QUESTS.map((id) => content.quests.get(id)!.requires ?? [])).toEqual([[], ['quest.basin.003', ...URGENT], ['quest.basin.r2.001'], ['quest.basin.r3.001']]); // v0.110.0: ★4 は ★3 の緊急 2 件の後（D-219）
+    // 初級の「岩場の足音」は ★2 へ上がる緊急（★1 の幼体の群れの後）。上の級は、1 つ下の段（v0.118.0 で星の関所 starGates を外した）
+    expect(QUESTS.map((id) => content.quests.get(id)!.requires ?? [])).toEqual([['quest.galdros_juv.r1'], ['quest.basin.003'], ['quest.basin.r2.001'], ['quest.basin.r3.001']]);
+    // 初級の狩り: 星 N の緊急は、星 N-1 の狩りと緊急の全部の後。星 N のほかの依頼は、星 N の緊急の後
+    const R1: Record<string, string[]> = {
+      'quest.galdros_juv.r1': [],
+      'quest.basin.003': ['quest.galdros_juv.r1'],
+      'quest.spinegale_juv.r1': ['quest.basin.003'], 'quest.spinegale.r1': ['quest.basin.003'], 'quest.frostald.r1': ['quest.basin.003'], 'quest.venolka.r1': ['quest.basin.003'],
+      'quest.borgam.r1': ['quest.basin.003', 'quest.spinegale_juv.r1', 'quest.spinegale.r1', 'quest.frostald.r1', 'quest.venolka.r1'],
+      'quest.delvas.r1': ['quest.borgam.r1'], 'quest.alvoda.r1': ['quest.borgam.r1'], 'quest.gravants.r1': ['quest.borgam.r1'], 'quest.grabog.r1': ['quest.borgam.r1'], 'quest.spinegale.r1.twin': ['quest.borgam.r1'],
+      'quest.veilarn.r1': ['quest.borgam.r1', 'quest.delvas.r1', 'quest.alvoda.r1', 'quest.gravants.r1', 'quest.grabog.r1', 'quest.spinegale.r1.twin'],
+      'quest.ignavorg.r1': ['quest.borgam.r1', 'quest.delvas.r1', 'quest.alvoda.r1', 'quest.gravants.r1', 'quest.grabog.r1', 'quest.spinegale.r1.twin'],
+      'quest.rimegale.r1': URGENT, 'quest.aragnel.r1': URGENT, 'quest.narvarg.r1': URGENT,
+    };
+    const hunts1 = [...content.quests.values()].filter((q) => q.kind !== 'gather' && q.rankId === 'rank.1');
+    expect(hunts1.map((q) => q.id).sort()).toEqual(Object.keys(R1).sort());
+    for (const q of hunts1) expect(q.requires ?? [], q.id).toEqual(R1[q.id]);
+    // 群れの依頼（targets）は、幼体 2 種（v0.118.0）
+    expect(hunts1.filter((q) => q.targets).map((q) => [q.id, q.targets])).toEqual([
+      ['quest.galdros_juv.r1', [{ monsterId: 'monster.galdros_juv', count: 3 }]],
+      ['quest.spinegale_juv.r1', [{ monsterId: 'monster.spinegale_juv', count: 4 }]],
+    ]);
+    // 上の級（いまは受付から隠している）: 級を開く依頼は、ガルドロスの 1 つ下の段の依頼と、自分の 1 つ下の依頼
     const others = [...content.quests.values()].filter((q) => q.kind !== 'gather' && q.targetMonsterId !== 'monster.galdros');
-    // 大型を 2 体狩る依頼（v0.108.0。★3 のスパインゲイル 2 頭）は、スパインゲイルの初級の後
-    expect(content.quests.get('quest.spinegale.r1.twin')!.requires).toEqual(['quest.spinegale.r1']);
-    const first = others.filter((q) => q.rankId === 'rank.1' && !q.targetCount && q.board?.lane !== 'urgent');
-    // ★3 の緊急（v0.110.0。D-219）: グラボッグの初級と ★3 の 2 頭の狩猟の後
-    for (const id of URGENT) expect(content.quests.get(id)!.requires).toEqual(['quest.grabog.r1', 'quest.spinegale.r1.twin']);
-    expect(first.map((q) => q.id).sort()).toEqual(['quest.alvoda.r1', 'quest.borgam.r1', 'quest.delvas.r1', 'quest.frostald.r1', 'quest.grabog.r1', 'quest.gravants.r1', 'quest.spinegale.r1', 'quest.venolka.r1']);
-    // 群れの依頼（targets）は、いまは無い
-    expect(others.filter((q) => q.targets)).toEqual([]);
-    for (const q of first) expect(q.requires ?? []).toEqual(q.id === 'quest.grabog.r1' ? ['quest.gravants.r1'] : q.id === 'quest.gravants.r1' ? ['quest.alvoda.r1'] : q.id === 'quest.alvoda.r1' ? ['quest.delvas.r1'] : q.id === 'quest.delvas.r1' ? ['quest.borgam.r1'] : q.id === 'quest.borgam.r1' ? ['quest.venolka.r1'] : q.id === 'quest.venolka.r1' ? ['quest.frostald.r1'] : q.id === 'quest.frostald.r1' ? ['quest.spinegale.r1'] : ['quest.basin.003']);
-    // 上の級: 級を開く依頼は、ガルドロスの 1 つ下の段の依頼
-    // 亜種（v0.108.0。霜棘竜リムゲイル）は、もとの種の中級の後
     expect(content.quests.get('quest.rimegale.r2')!.requires).toEqual(['quest.spinegale.r2']);
     const upper = others.filter((q) => q.rankId !== 'rank.1' && q.targetMonsterId !== 'monster.rimegale');
-    const four = (q: { id: string; rankId: string }): string[] => (q.rankId === 'rank.2' ? URGENT : []);
+    expect(upper.every((q) => q.hidden)).toBe(true);
     expect(upper.map((q) => q.id).sort()).toEqual(['quest.alvoda.r2', 'quest.alvoda.r3', 'quest.aragnel.r2', 'quest.aragnel.r3', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.ignavorg.r2', 'quest.ignavorg.r3', 'quest.narvarg.r2', 'quest.narvarg.r3', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.veilarn.r2', 'quest.veilarn.r3', 'quest.venolka.r2', 'quest.venolka.r3']);
     const gate: Record<string, string> = { 'rank.2': 'quest.basin.003', 'rank.3': 'quest.basin.r2.001', 'rank.4': 'quest.basin.r3.001' };
-    for (const q of upper) expect([...new Set(q.requires)].sort(), q.id).toEqual([gate[q.rankId], ...(q.id.startsWith('quest.veilarn.') || q.id.startsWith('quest.ignavorg.') || q.id.startsWith('quest.aragnel.') || q.id.startsWith('quest.narvarg.')) && q.rankId === 'rank.2' ? [] : [`${q.id.slice(0, q.id.lastIndexOf('.r'))}.r${Number(q.rankId.split('.')[1]) - 1}`], ...four(q)].filter((x, i, a) => a.indexOf(x) === i).sort());
-    // 狩りの依頼 10 件と、狩らない依頼（盆地の 5 件は、初級・最初から受けられる。v0.27.0。ほかは地域の採取）
+    const wyvern = (q: { id: string; rankId: string }): string[] => ((q.id.startsWith('quest.veilarn.') || q.id.startsWith('quest.ignavorg.')) && q.rankId === 'rank.2' ? URGENT : []);
+    for (const q of upper) expect([...new Set(q.requires)].sort(), q.id).toEqual([gate[q.rankId], ...(q.id.startsWith('quest.veilarn.') || q.id.startsWith('quest.ignavorg.') || q.id.startsWith('quest.aragnel.') || q.id.startsWith('quest.narvarg.')) && q.rankId === 'rank.2' ? [] : [`${q.id.slice(0, q.id.lastIndexOf('.r'))}.r${Number(q.rankId.split('.')[1]) - 1}`], ...wyvern(q)].filter((x, i, a) => a.indexOf(x) === i).sort());
+    // 狩らない依頼（盆地の 5 件は、初級・最初から受けられる。v0.27.0。ほかは地域の採取）
     const errands = [...content.quests.values()].filter((q) => q.kind === 'gather' && !q.gather?.fieldGathering);
     for (const q of errands) expect([q.rankId, q.requires ?? []]).toEqual(['rank.1', []]);
-    expect([content.quests.size, errands.length]).toEqual([129, 5]); // v0.112.0: ★4 のアラグネルの 2 件。v0.113.0: ナルヴァーグの 2 件
+    expect([content.quests.size, errands.length]).toEqual([134, 5]); // v0.112.0: ★4 のアラグネルの 2 件。v0.118.0: ナルヴァーグの 2 件。v0.118.0: 幼体 2・リムゲイルとアラグネルとナルヴァーグの初級
   });
 
   it('段階ごとに、その段階からしか出ない素材が 2 つずつある。初級の 4 種は初級から出る', () => {
@@ -86,7 +97,7 @@ describe('段階のデータ', () => {
     const from = (order: number): string[] => [...rankOf].filter(([id, o]) => o === order && id.startsWith('mat.galdros.')).map(([id]) => content.materials.get(id)!.name).sort();
     // ガルドロスのほかで、初級から出る素材: 127（採集と採掘・地域の採取・スパインゲイルとフロストアルドの初級の素材。
     // v0.75.0 で、白紙にした 19 種の素材 67（大型 11 種 44・幼体 23）を外した）
-    expect([...rankOf].filter(([id, o]) => !id.startsWith('mat.galdros.') && o === 1)).toHaveLength(15 + 19 * 5 + 6 + 11 + 6 + 6 + 6 + 6 + 5 + 6 + 6 + 6); // 最後の 6 + 6 は、★3 の緊急の 2 種（v0.110.0） // 最後の 6 は、ボルガム（v0.86.0）・デルヴァス（v0.88.0）・アルヴォーダ（v0.89.0）の初級の素材。5 はグラバンツ（v0.106.0）
+    expect([...rankOf].filter(([id, o]) => !id.startsWith('mat.galdros.') && o === 1)).toHaveLength(15 + 19 * 5 + 6 + 11 + 6 + 6 + 6 + 6 + 5 + 6 + 6 + 6 + 6 + 6 + 6); // 最後の 6 + 6 + 6 は、初級の ★4 のリムゲイル・アラグネル・ナルヴァーグ（v0.118.0） // 最後の 6 + 6 は、★3 の緊急の 2 種（v0.110.0） // 最後の 6 は、ボルガム（v0.86.0）・デルヴァス（v0.88.0）・アルヴォーダ（v0.89.0）の初級の素材。5 はグラバンツ（v0.106.0）
     expect([...content.materials.keys()].filter((id) => /^mat\.(selvark|numeradon|bornakel|ashreia|lumisca|orglass|tengaro|verito|razmer|kirisave|velgait|kordopil|palseit|numaporon|chilumicana|kohalgis|mitogaron|yurtepica|hinasalv)\./.test(id))).toEqual([]);
     expect(from(1)).toEqual(['前脚甲', '岩殻片', '硬骨', '青銅晶脈'].sort());
     expect(from(2)).toEqual(['尾端晶', '脈岩殻'].sort());

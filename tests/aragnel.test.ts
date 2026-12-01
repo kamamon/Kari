@@ -18,32 +18,32 @@ const ATTACKS = ['bite', 'leg_l', 'leg_r', 'pounce', 'abd_slam', 'gust', 'silk_t
 const URGENT = ['quest.veilarn.r1', 'quest.ignavorg.r1'];
 const q = (r: number): string => `quest.${KEY}.r${r}`;
 const A = (n: string): string => `monster.${KEY}.${n}`;
-const HP = { 2: 5600, 3: 9200 } as Record<number, number>;
-const SPEED = { 2: 3.2, 3: 3.4 } as Record<number, number>;
+const HP = { 1: 4200, 2: 5600, 3: 9200 } as Record<number, number>;
+const SPEED = { 1: 3.0, 2: 3.2, 3: 3.4 } as Record<number, number>;
 const MONEY = { 2: 3600, 3: 5200 } as Record<number, number>;
 
 describe('紡嵐蛛アラグネル（★4 から出る種）', () => {
-  it('依頼 2 件: 中級（★4）・上級（★6）。初級の依頼は無い。★4 は ★3 の緊急 2 件の後。体力・速さは級ごと。狩場は灰繭窪地のエリア 3 から', () => {
-    expect(c.quests.has(q(1))).toBe(false);
-    for (const r of [2, 3]) {
+  it('依頼 3 件: 初級の ★4（v0.118.0。★4 の緊急 2 件の後）・中級・上級（中級・上級は、いま受付から隠している）。体力・速さは級ごと。狩場は灰繭窪地のエリア 3 から', () => {
+    for (const r of [1, 2, 3]) {
       const d = c.quests.get(q(r))!;
       expect([d.fieldId, d.mapId, d.targetMonsterId, d.rankId]).toEqual(['field.ashcocoon', 'map.ashcocoon.survey', `monster.${KEY}`, `rank.${r}`]);
-      expect([d.board?.stars, d.board?.lane]).toEqual([{ 2: 4, 3: 6 }[r], 'free']);
+      expect([d.board?.stars, d.board?.lane, !!d.hidden]).toEqual([{ 1: 4, 2: 4, 3: 6 }[r], 'free', r > 1]);
       const sim = new Simulation(c, baseOptions({ questId: q(r), field: true }));
       const m = sim.monsters[0]!;
       expect(m.hp).toBe(HP[r]);
       expect(m.def.moveSpeed).toBe(SPEED[r]);
       expect(sim.monsterArea(m)?.id).toBe('a3');
     }
-    expect([...new Set(c.quests.get(q(2))!.requires)].sort()).toEqual(['quest.basin.003', ...URGENT].sort());
+    expect([...new Set(c.quests.get(q(1))!.requires)].sort()).toEqual([...URGENT].sort());
+    expect(c.quests.get(q(2))!.requires).toEqual(['quest.basin.003']);
     expect(c.quests.get(q(3))!.requires).toEqual(['quest.basin.r2.001', q(2)]);
     expect(c.fields.get('field.ashcocoon')!.routes[`monster.${KEY}`]).toEqual({ start: 'a3', roam: ['a3', 'a7', 'a6', 'a2'], nest: 'a10' });
     // ★4 は、緊急の片方だけでは開かない
     const doc = newSave(c, { now: '2026-12-01T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
-    for (const id of c.quests.get(q(2))!.requires ?? []) doc.progress.questClears[id] = 1;
-    expect(questUnlocked(doc, c.quests.get(q(2))!)).toBe(true);
+    for (const id of c.quests.get(q(1))!.requires ?? []) doc.progress.questClears[id] = 1;
+    expect(questUnlocked(doc, c.quests.get(q(1))!)).toBe(true);
     doc.progress.questClears['quest.veilarn.r1'] = 0;
-    expect(questUnlocked(doc, c.quests.get(q(2))!)).toBe(false);
+    expect(questUnlocked(doc, c.quests.get(q(1))!)).toBe(false);
   });
 
   it('大型の基準: 技 19（攻撃 12・咆哮・威嚇・退き・向き直り 4）。攻撃の全部に後隙の反撃。突進は制動を持つ。風属性で、弱点は火と雷。噛みつきは毒', () => {
@@ -86,7 +86,7 @@ describe('紡嵐蛛アラグネル（★4 から出る種）', () => {
       expect(s.hunt?.rewards?.money).toBe(MONEY[r]);
     }
     const mats = [...c.materials.keys()].filter((id) => id.startsWith(`mat.${KEY}.`));
-    expect(mats).toHaveLength(12);
+    expect(mats).toHaveLength(18); // 初級 6（v0.118.0。tools/rank1/gen.mjs）・中級 6・上級 6
     const name = c.monsters.get(`monster.${KEY}`)!.name.split(' ')[1]!;
     for (const id of mats) {
       const info = itemInfo(c, id);

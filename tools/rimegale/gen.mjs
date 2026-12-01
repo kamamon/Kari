@@ -65,7 +65,8 @@ m.element = 'ice'; // 攻撃の一部（elements.json の monsterElementShare）
 m.weak = ['fire', 'thunder'];
 m.resist = ['ice'];
 m.lootId = 'loot.rimegale';
-delete m.lootByRank;
+// 初級（★4。v0.118.0。D-227）の素材は、tools/rank1/gen.mjs の表（loot.rimegale.r1）
+m.lootByRank = { 'rank.1': 'loot.rimegale.r1' };
 const keys = Object.keys(m);
 const out = {};
 for (const k of keys) { if (k === 'scale' || k === 'element') continue; out[k] = m[k]; if (k === 'assetId') out.scale = SCALE; if (k === 'captureAllowed') out.element = m.element; }

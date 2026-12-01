@@ -29,15 +29,15 @@ const start = (name: string): { s: Simulation; m: MonsterState } => {
 };
 
 describe('沼呑蛙グラボッグ', () => {
-  it('初級〜上級の 3 件: グラバンツの初級の後に開き、上の級は、ガルドロスの段の道と自分の 1 つ下で開く。沈根沢地のエリア 3 に居て、巣はエリア 9', () => {
+  it('初級〜上級の 3 件: 初級は ★3（ボルガムの緊急の後。v0.118.0）、上の級は、ガルドロスの段の道と自分の 1 つ下で開く。沈根沢地のエリア 3 に居て、巣はエリア 9', () => {
     const doc = newSave(c, { now: '2026-12-01T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
-    expect(c.quests.get(q(1))!.requires).toEqual(['quest.gravants.r1']);
-    expect(c.quests.get(q(2))!.requires).toEqual(['quest.basin.003', q(1), 'quest.veilarn.r1', 'quest.ignavorg.r1']); // v0.110.0: ★4 は ★3 の緊急 2 件の後
+    expect(c.quests.get(q(1))!.requires).toEqual(['quest.borgam.r1']); // v0.118.0: ★3（ボルガムの緊急の後）
+    expect(c.quests.get(q(2))!.requires).toEqual(['quest.basin.003', q(1)]); // v0.118.0: 初級は星の進め方の表（tests/progression.test.ts）。中級は、ガルドロスの初級と自分の初級の後（星の関所を外した）
     expect(c.quests.get(q(3))!.requires).toEqual(['quest.basin.r2.001', q(2)]);
     for (const r of [1, 2, 3]) {
       const d = c.quests.get(q(r))!;
       expect([d.fieldId, d.mapId, d.targetMonsterId, d.rankId]).toEqual(['field.sunkenroot', 'map.sunkenroot.survey', 'monster.grabog', `rank.${r}`]);
-      expect([d.board?.stars, d.fieldTimeLimitTicks]).toEqual([[2, 4, 6][r - 1], [25, 35, 45][r - 1]! * 3600]);
+      expect([d.board?.stars, d.fieldTimeLimitTicks]).toEqual([[3, 4, 6][r - 1], [25, 35, 45][r - 1]! * 3600]);
       expect(questUnlocked(doc, d)).toBe(false);
       for (const x of d.requires ?? []) doc.progress.questClears[x] = 1;
       expect(questUnlocked(doc, d)).toBe(true);

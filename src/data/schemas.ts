@@ -1116,6 +1116,8 @@ export interface QuestDef {
   maxFaints: number;
   /** 依頼の掲示（v0.26.0。public/data/quest_board.json。読み込みの時に付ける。JSON には書かない） */
   board?: QuestBoardEntry;
+  /** 受付に出さない（級の進め方の hiddenRanks。読み込みの時に付ける。JSON には書かない）。受けられる条件と、工房の級の解放（craftRankOpen）は変えない */
+  hidden?: boolean;
   /** この依頼でモンスターの攻撃・落石が与えるダメージの倍率（省略時 1）。 */
   monsterAttackScale?: number;
   /** 達成してから拠点へ戻るまでの時間（剥ぎ取りに使える時間）。省略時 3600。 */
@@ -1210,7 +1212,7 @@ export interface AppearanceCatalog {
 /** 依頼の分類（v0.26.0）。main: 物語の主線 / free: 自由 / promotion: 段階を上げる確認 / challenge: 任意の挑戦 */
 export type QuestLane = 'main' | 'free' | 'promotion' | 'challenge' | 'urgent';
 export const QUEST_LANES: readonly QuestLane[] = ['main', 'free', 'promotion', 'challenge', 'urgent'];
-/** urgent = 緊急（v0.110.0。D-219）: 星を上げるために狩らなければならない依頼。★3 の緊急 2 件（霧翼竜・焔殻竜）の両方を達成するまで、★4 の依頼は開かない */
+/** urgent = 緊急（v0.110.0。D-219。v0.118.0 から級の進め方 ProgressionDef が決める）: 狩人の星を上げるために狩らなければならない依頼。上がった先の星の一覧に出る */
 export const QUEST_LANE_NAMES: Record<QuestLane, string> = { main: '主線', free: '自由', promotion: '昇級確認', challenge: '挑戦', urgent: '緊急' };
 
 /**
@@ -1235,11 +1237,42 @@ export interface QuestBoardDef {
   /** はじめての人へのおすすめの順（表示だけ。依頼の受けられる条件は変えない） */
   recommend: { text: string; questIds: string[] };
   quests: QuestBoardEntry[];
-  /**
-   * 星の関所（v0.110.0。D-219）: 星 stars 以上の依頼は、requires の依頼をどれも 1 回は達成するまで開かない（緊急の依頼）。
-   * 読み込みの時に、その星の依頼の requires へ足す。ただし、すでに星 stars 以上の依頼を条件に持つ依頼（その先の依頼）には足さない（その条件の方で止まる）
-   */
-  starGates?: { stars: number; requires: string[]; note?: string }[];
+  /** 級の中の星の進め方（v0.118.0。D-227。docs/spec.md の 52 章）。src/data/progression.ts */
+  progression?: ProgressionDef;
+}
+
+/**
+ * 級の中の星の進め方（v0.118.0。D-227。docs/spec.md の 52 章）。いまは初級（rank.1）だけ。
+ * 星 stars の緊急（urgent）を全部達成すると、狩人の星がその星へ上がる。緊急は、1 つ下の星の狩りの依頼（と緊急）を全部達成すると開く。
+ * その星のほかの依頼（quests）は、その星の緊急を全部達成すると、まとめて開く。
+ * 読み込みの時に、この表から依頼の星・分類（緊急）・requires を決める（依頼の JSON の requires と掲示の星は使わない）。
+ */
+export interface ProgressionDef {
+  /** この進め方を使う級 */
+  rankId: string;
+  /** 受付に出さない級（作り直すまで、いったん隠す。データは残す。工房の級の解放は変えない） */
+  hiddenRanks: string[];
+  steps: ProgressionStep[];
+  /** 準備中の依頼（モンスターがまだ無い）。受付に「準備中」の行として出すだけで、受けられない */
+  plans: ProgressionPlan[];
+}
+
+export interface ProgressionStep {
+  stars: number;
+  /** この星へ上がる緊急（依頼の id か、準備中の plans の id）。★1 は空 */
+  urgent: string[];
+  /** この星の依頼（緊急の後に開く） */
+  quests: string[];
+  note?: string;
+}
+
+export interface ProgressionPlan {
+  id: string;
+  name: string;
+  /** 標的の名前（表示だけ） */
+  target: string;
+  client: string;
+  text: string;
 }
 
 /** 工房からの支給（public/data/support.json。v0.26.0）。物語の依頼を達成すると、1 つの保存で 1 度だけ受け取れる材料 */

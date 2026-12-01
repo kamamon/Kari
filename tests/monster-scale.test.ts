@@ -31,7 +31,10 @@ describe('種の大きさの倍率（読み込み）', () => {
     const entry = scaled.bestiary.species.find((s) => s.id === G) as unknown as { size?: number };
     expect(entry.size).toBe(8.5);
     expect(scaled.monsters.get('monster.rimegale')!.scale).toBe(1.2);
-    for (const m of scaled.monsters.values()) if (m.id !== G && m.id !== 'monster.rimegale') expect(m.scale ?? 1, m.id).toBe(1);
+    // 幼体（v0.118.0。D-227）: ガルドロスの幼体 0.6・スパインゲイルの幼体 0.5（親の体を小さくして描く）
+    expect(scaled.monsters.get('monster.galdros_juv')!.scale).toBe(0.6);
+    expect(scaled.monsters.get('monster.spinegale_juv')!.scale).toBe(0.5);
+    for (const m of scaled.monsters.values()) if (m.id !== G && m.id !== 'monster.rimegale' && !m.herd) expect(m.scale ?? 1, m.id).toBe(1);
   });
 
   it('体の長さの値だけに倍率が掛かり、時間・角度・体力・速さ・気づく距離は変わらない', () => {
@@ -139,7 +142,7 @@ describe('種の大きさの倍率（読み込み）', () => {
       expect(b.parts.map((p) => p.shapes), id).toEqual(a.parts.map((p) => p.shapes));
     }
     for (const a of base.actions.values()) {
-      if (a.actionId.startsWith(`${G}.`) || a.actionId.startsWith('monster.rimegale.')) continue;
+      if (a.actionId.startsWith(`${G}.`) || a.actionId.startsWith('monster.rimegale.') || a.actionId.startsWith('monster.galdros_juv.') || a.actionId.startsWith('monster.spinegale_juv.')) continue;
       const b = scaled.actions.get(a.actionId)!;
       if (a.rootMotion.curveId) expect(scaled.curves.get(b.rootMotion.curveId!)!.keys, a.actionId).toEqual(base.curves.get(a.rootMotion.curveId)!.keys);
       for (const h of a.hitWindows) expect(scaled.tracks.get(h.shapeTrack), a.actionId).toEqual(base.tracks.get(h.shapeTrack));

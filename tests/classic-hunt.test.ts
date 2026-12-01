@@ -283,7 +283,8 @@ describe('ガルドロスの動き（#19 の M01・M02。v0.41.0）', () => {
         expect(d.ai.choices.some((c) => c.actionId === id), id).toBe(false);
       }
     }
-    for (const d of content.monsters.values()) if (!d.captureAllowed) expect(d.turnSteps, d.id).toBeUndefined();
+    // 幼体（v0.118.0。群れ）は、親の向き直りを写して持つ（捕獲はできない）
+    for (const d of content.monsters.values()) if (!d.captureAllowed && !d.herd) expect(d.turnSteps, d.id).toBeUndefined();
   });
 
   it('スパインゲイルも、待ち時間の間に横へ回り込まれると、左へ 90° 回り、回り終わるまで狩人を追わない', () => {
@@ -648,14 +649,14 @@ describe('ほかの種の転倒・気絶の、攻撃を受ける部位の追従�
   const species = (): string[] => [...content.monsters.values()].filter((d) => d.id !== 'monster.training_dummy' && d.id !== 'monster.galdros').map((d) => d.id);
 
   it('どの種も、転倒・怯み・気絶の表を持つ（ガルドロスのほかの 7 種。気絶の表の長さは、種の動きの長さ）', () => {
-    expect(species().sort()).toEqual(['monster.alvoda', 'monster.aragnel', 'monster.borgam', 'monster.delvas', 'monster.frostald', 'monster.grabog', 'monster.gravants', 'monster.ignavorg', 'monster.narvarg', 'monster.rimegale', 'monster.spinegale', 'monster.veilarn', 'monster.venolka']);
+    expect(species().sort()).toEqual(['monster.alvoda', 'monster.aragnel', 'monster.borgam', 'monster.delvas', 'monster.frostald', 'monster.galdros_juv', 'monster.grabog', 'monster.gravants', 'monster.ignavorg', 'monster.narvarg', 'monster.rimegale', 'monster.spinegale', 'monster.spinegale_juv', 'monster.veilarn', 'monster.venolka']); // v0.118.0: 幼体 2 種（親の表を写す）
     for (const id of species()) {
       const d = content.monsters.get(id)!;
       const st = d.follow!.states;
       const topples = d.parts.some((p) => p.flinch?.topple);
       expect(!!st.topple, id).toBe(topples);
       expect(st.flinch, id).toBeTruthy();
-      expect(st.stun?.ticks, id).toBe(id === 'monster.borgam' || id === 'monster.delvas' || id === 'monster.alvoda' || id === 'monster.gravants' || id === 'monster.grabog' || id === 'monster.veilarn' || id === 'monster.ignavorg' || id === 'monster.aragnel' || id === 'monster.narvarg' ? 144 : id === 'monster.venolka' ? 150 : 164);
+      expect(st.stun?.ticks, id).toBe(id === 'monster.galdros_juv' ? content.monsters.get('monster.galdros')!.follow!.states.stun?.ticks : id === 'monster.borgam' || id === 'monster.delvas' || id === 'monster.alvoda' || id === 'monster.gravants' || id === 'monster.grabog' || id === 'monster.veilarn' || id === 'monster.ignavorg' || id === 'monster.aragnel' || id === 'monster.narvarg' ? 144 : id === 'monster.venolka' ? 150 : 164);
     }
   });
 

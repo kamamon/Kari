@@ -283,7 +283,7 @@ monster = dict(
     schemaVersion=1, id=sp['id'], name=f"{sp['title']} {sp['name']}", rigFamily='arachnid_aragnel', assetId=f'model.monster.{KEY}',
     hp=sp['hp'][1], bodyRadius=round(R_BODY * 2.4, 2), turnDegPerSec=85, moveSpeed=sp['speed'][1], captureAllowed=True,
     element=sp['element'], weak=sp['weak'], resist=sp['resist'],
-    lootId=f'loot.{KEY}', lootByRank={'rank.3': f'loot.{KEY}.r3'},
+    lootId=f'loot.{KEY}', lootByRank={'rank.1': f'loot.{KEY}.r1', 'rank.3': f'loot.{KEY}.r3'},  # rank.1 = 初級の ★4（v0.118.0。D-227。tools/rank1/gen.mjs の表）
     capture={'hpRatio': .22, 'tranqNeeded': 2, 'tranqDecayTicks': 900}, respawnTicks=None, breakStaggerTicks=84,
     collision=[{'z': round(float(hz_), 2), 'r': round(R_BODY * 1.2, 2)}, {'z': round(float(bz - .2 * S), 2), 'r': round(R_BODY * 1.6, 2)}],
     approach={'stopDist': 5.5, 'faceDeg': 50},

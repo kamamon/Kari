@@ -1,11 +1,14 @@
 // 級ごとの受付・星ごとの一覧と、小さな標的画像。表示だけを扱い、解禁条件と保存は変えない。
 import { assetUrl } from '../core/assets';
-import { questTargets, type Content, type DeliveryDef, type QuestDef } from '../data/schemas';
+import { questTargets, type Content, type DeliveryDef, type ProgressionPlan, type QuestDef } from '../data/schemas';
+import { planStars } from '../data/progression';
 import { shortName } from './targets';
 
 export type ReceptionEntry =
   | { kind: 'quest'; id: string; rankId: string; stars: number | null; quest: QuestDef }
-  | { kind: 'delivery'; id: string; rankId: string; stars: number | null; delivery: DeliveryDef };
+  | { kind: 'delivery'; id: string; rankId: string; stars: number | null; delivery: DeliveryDef }
+  /** 準備中の依頼（v0.118.0。級の進め方の plans）。受けられない */
+  | { kind: 'plan'; id: string; rankId: string; stars: number | null; plan: ProgressionPlan };
 
 export interface ReceptionStarGroup {
   /** 掲示が欠けた場合も仕事を消さず、null を末尾の「星未設定」へ出す。 */
@@ -45,14 +48,18 @@ export function receptionGroups(
     else groups.set(entry.stars, [entry]);
   };
   for (const quest of content.quests.values()) {
-    if (quest.rankId !== rankId || (!fieldHunts && quest.kind === 'gather')) continue;
+    if (quest.rankId !== rankId || quest.hidden || (!fieldHunts && quest.kind === 'gather')) continue;
     const stars = validStars(quest.board?.stars ?? boardById.get(quest.id)?.stars);
     add({ kind: 'quest', id: quest.id, rankId: quest.rankId, stars, quest });
   }
   for (const delivery of content.deliveries.values()) {
     const receptionRank = deliveryReceptionRank(delivery);
-    if (receptionRank !== rankId) continue;
+    if (receptionRank !== rankId || content.board.progression?.hiddenRanks.includes(receptionRank)) continue;
     add({ kind: 'delivery', id: delivery.id, rankId: receptionRank, stars: validStars(delivery.stars), delivery });
+  }
+  const prog = content.board.progression;
+  if (prog && prog.rankId === rankId) {
+    for (const plan of prog.plans) add({ kind: 'plan', id: plan.id, rankId, stars: validStars(planStars(prog, plan.id) ?? undefined), plan });
   }
   return [...groups].sort(([a], [b]) => (a ?? Infinity) - (b ?? Infinity))
     .map(([stars, entries]) => ({ stars, entries }));
@@ -163,6 +170,11 @@ export function questIconStrip(content: MonsterContent, quest: QuestDef): HTMLSp
     root.appendChild(missing);
   }
   return root;
+}
+
+/** 準備中の依頼（モンスターがまだ居ない）。 */
+export function planIconStrip(plan: ProgressionPlan): HTMLSpanElement {
+  return categoryIcon(`${plan.target}（準備中）`, '？', 'plan');
 }
 
 /** 里の倉庫から渡す仕事。モンスターの狩猟と混同しないよう別の文を出す。 */

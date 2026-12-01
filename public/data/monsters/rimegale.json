@@ -19,6 +19,9 @@
     "ice"
   ],
   "lootId": "loot.rimegale",
+  "lootByRank": {
+    "rank.1": "loot.rimegale.r1"
+  },
   "capture": {
     "hpRatio": 0.25,
     "tranqNeeded": 2,

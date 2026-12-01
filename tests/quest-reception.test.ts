@@ -18,6 +18,11 @@ const RANKS = ['rank.1', 'rank.2', 'rank.3', 'rank.4'];
 const DELIVERY = 'quest.delivery.009';
 const idsAt = (c: Content, rank: string, field = true): string[] =>
   receptionGroups(c, rank, field).flatMap((group) => group.entries.map((entry) => entry.id));
+/** 級の進め方（v0.118.0）の「隠す級」と準備中の行を外した内容（受付の振り分けだけを見る検査用） */
+const unhidden = (c: Content): Content => {
+  const { progression: _p, ...board } = c.board;
+  return { ...c, board, quests: new Map([...c.quests].map(([id, q]) => [id, { ...q, hidden: undefined }])) };
+};
 
 /** 位置を代入せず、入力だけで目的地まで歩く。900 tickで着かなければ不通。 */
 function walkTo(sim: Simulation, x: number, z: number): boolean {
@@ -31,42 +36,41 @@ function walkTo(sim: Simulation, x: number, z: number): boolean {
 }
 
 describe('級ごとの受付と、星ごとの依頼', () => {
-  it('現在の130件が4受付へ一度ずつ届き、初級27+9+3件、中級21+13+1件、上級21+13件、極級21+1件になる（v0.113.0 で ★4 のナルヴァーグの 2 件。v0.112.0 で ★4 のアラグネルの 2 件（★4・★6）。v0.110.0 で ★3 の緊急の 2 種の 3 件ずつ。v0.86.0 でボルガム、v0.88.0 でデルヴァス、v0.89.0 でアルヴォーダ、v0.106.0 でグラバンツの 3 件ずつ。v0.108.0 で ★3 のスパインゲイル 2 頭と ★5 のリムゲイル）。ロック中の仕事も消えない', () => {
+  it('初級の受付に、初級の依頼 43・里納品 1・準備中 2 が星ごとに届く。中級・上級・極級は、いま隠している（v0.118.0。D-227）。隠さなければ、135 件が 4 受付へ一度ずつ届く', () => {
     const groups = RANKS.map((rank) => receptionGroups(content, rank));
-    const actual = groups.flatMap((list) => list.flatMap((group) => group.entries.map((entry) => entry.id)));
-    const expected = [...content.quests.keys(), ...content.deliveries.keys()];
-    expect(expected).toHaveLength(130);
-    expect(actual).toHaveLength(130);
-    expect(new Set(actual).size).toBe(130);
-    expect([...actual].sort()).toEqual([...expected].sort());
     expect(groups.map((list) => list.map((group) => [group.stars, group.entries.length]))).toEqual([
-      [[1, 27], [2, 9], [3, 3]], [[3, 21], [4, 13], [5, 1]], [[5, 21], [6, 13]], [[7, 21], [8, 1]],
+      [[1, 28], [2, 5], [3, 6], [4, 5], [5, 1], [6, 1]], [], [], [],
     ]);
-    for (let i = 0; i < RANKS.length; i++) {
-      for (const group of groups[i]!) {
-        expect(group.entries.every((entry) => entry.rankId === RANKS[i])).toBe(true);
-      }
-    }
-    expect(idsAt(content, 'rank.4')).toContain('quest.basin.r4.001');
+    expect(groups[0]!.flatMap((g) => g.entries).filter((e) => e.kind === 'plan').map((e) => [e.id, e.stars])).toEqual([['plan.murgant.urgent', 5], ['plan.flagship.repel', 6]]);
     expect(idsAt(content, 'rank.1')).toContain(DELIVERY);
-    expect(RANKS.slice(1).flatMap((rank) => idsAt(content, rank))).not.toContain(DELIVERY);
+    // 隠さなければ（データは残してある）
+    const all = unhidden(content);
+    const shown = RANKS.map((rank) => idsAt(all, rank));
+    const expected = [...content.quests.keys(), ...content.deliveries.keys()];
+    expect(expected).toHaveLength(135);
+    expect(shown.flat()).toHaveLength(135);
+    expect([...shown.flat()].sort()).toEqual([...expected].sort());
+    expect(idsAt(all, 'rank.4')).toContain('quest.basin.r4.001');
+    expect(RANKS.slice(1).flatMap((rank) => idsAt(all, rank))).not.toContain(DELIVERY);
   });
 
-  it('arenaではフィールド専用の採取89件だけを除き、里納品D09と全狩猟（38件）を残す', () => {
-    const fieldIds = RANKS.flatMap((rank) => idsAt(content, rank));
-    const arenaIds = RANKS.flatMap((rank) => idsAt(content, rank, false));
+  it('arenaではフィールド専用の採取だけを除き、里納品D09と全狩猟を残す', () => {
+    const all = unhidden(content);
+    const fieldIds = RANKS.flatMap((rank) => idsAt(all, rank));
+    const arenaIds = RANKS.flatMap((rank) => idsAt(all, rank, false));
     const excluded = fieldIds.filter((id) => !arenaIds.includes(id)).sort();
     expect(excluded).toEqual([...content.quests.values()].filter(q=>q.kind==='gather').map(q=>q.id).sort());
     expect(excluded).toHaveLength(89);
-    expect(arenaIds).toHaveLength(41);
+    expect(arenaIds).toHaveLength(46);
     expect(arenaIds).toContain(DELIVERY);
-    expect(arenaIds.filter((id) => content.quests.get(id)?.kind !== 'gather')).toHaveLength(41);
+    expect(arenaIds.filter((id) => content.quests.get(id)?.kind !== 'gather')).toHaveLength(46);
   });
 
   it('上級の星が1でも上級に留まり、掲示が欠けても星未設定の末尾に残る。入力データは変わらない', () => {
-    const original = content.quests.get('quest.basin.r3.001')!;
+    const base = unhidden(content);
+    const original = base.quests.get('quest.basin.r3.001')!;
     const unusual = { ...original, board: { ...original.board!, stars: 1 } };
-    const changed: Content = { ...content, quests: new Map(content.quests) };
+    const changed: Content = { ...base, quests: new Map(base.quests) };
     changed.quests.set(unusual.id, unusual);
     expect(receptionGroups(changed, 'rank.3')[0]!.stars).toBe(1);
     expect(receptionGroups(changed, 'rank.3')[0]!.entries.map((entry) => entry.id)).toEqual([original.id]);
@@ -74,16 +78,16 @@ describe('級ごとの受付と、星ごとの依頼', () => {
     expect(original.board!.stars).toBe(6);
 
     const unposted: Content = {
-      ...content,
-      quests: new Map(content.quests),
-      board: { ...content.board, quests: content.board.quests.filter((board) => board.questId !== original.id) },
+      ...base,
+      quests: new Map(base.quests),
+      board: { ...base.board, quests: base.board.quests.filter((board) => board.questId !== original.id) },
     };
     unposted.quests.set(original.id, { ...original, board: undefined });
     const groups = receptionGroups(unposted, 'rank.3');
     expect(groups.at(-1)!.stars).toBeNull();
     expect(groups.at(-1)!.entries.map((entry) => entry.id)).toEqual([original.id]);
     expect(groups.flatMap((group) => group.entries)).toHaveLength(34);
-    expect(content.quests.get(original.id)).toBe(original);
+    expect(base.quests.get(original.id)).toBe(original);
     expect(content.board.quests.some((board) => board.questId === original.id)).toBe(true);
   });
 });
@@ -91,7 +95,7 @@ describe('級ごとの受付と、星ごとの依頼', () => {
 describe('対象の小画像と、非狩猟の区別', () => {
   it('現行3標的種のURLが実在する図鑑WebPを指す。絵の無い種・知らない種は null', () => {
     const targetIds = new Set([...content.quests.values()].flatMap((quest) => questTargets(quest).map((target) => target.monsterId)));
-    expect([...targetIds].sort()).toEqual(['monster.alvoda', 'monster.aragnel', 'monster.borgam', 'monster.delvas', 'monster.frostald', 'monster.galdros', 'monster.grabog', 'monster.gravants', 'monster.ignavorg', 'monster.narvarg', 'monster.rimegale', 'monster.spinegale', 'monster.veilarn', 'monster.venolka']);
+    expect([...targetIds].sort()).toEqual(['monster.alvoda', 'monster.aragnel', 'monster.borgam', 'monster.delvas', 'monster.frostald', 'monster.galdros', 'monster.galdros_juv', 'monster.grabog', 'monster.gravants', 'monster.ignavorg', 'monster.narvarg', 'monster.rimegale', 'monster.spinegale', 'monster.spinegale_juv', 'monster.veilarn', 'monster.venolka']);
     for (const id of targetIds) {
       const species = content.bestiary.species.find((entry) => entry.id === id)!;
       const url = monsterQuestImageUrl(content, id);
@@ -193,7 +197,7 @@ describe('級別の受付へ実際に到達でき、壊れた割当は読み込�
     const implicit = { ...original };
     delete implicit.rankId;
     expect(validateDeliveries({ schemaVersion: 1, deliveries: [implicit] }, content, supportIds)).toEqual([]);
-    const moved: Content = { ...content, deliveries: new Map([[DELIVERY, { ...original, rankId: 'rank.3' }]]) };
+    const moved: Content = { ...unhidden(content), deliveries: new Map([[DELIVERY, { ...original, rankId: 'rank.3' }]]) };
     expect(idsAt(moved, 'rank.1')).not.toContain(DELIVERY);
     expect(idsAt(moved, 'rank.3')).toContain(DELIVERY);
     const broken = { ...original, rankId: 'rank.unknown' };

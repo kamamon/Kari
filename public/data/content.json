@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.117.0",
+  "contentVersion": "0.118.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -36,7 +36,9 @@
       "actions/ignavorg.json",
       "actions/aragnel.json",
       "actions/narvarg.json",
-      "actions/gravants.json"
+      "actions/gravants.json",
+      "actions/galdros_juv.json",
+      "actions/spinegale_juv.json"
     ],
     "tracks": [
       "tracks/heavy_blade.json",
@@ -99,7 +101,9 @@
       "monsters/ignavorg.json",
       "monsters/aragnel.json",
       "monsters/narvarg.json",
-      "monsters/gravants.json"
+      "monsters/gravants.json",
+      "monsters/galdros_juv.json",
+      "monsters/spinegale_juv.json"
     ],
     "maps": [
       "maps/basin_training.json",
@@ -164,7 +168,8 @@
       "quests_ignavorg.json",
       "quests_aragnel.json",
       "quests_narvarg.json",
-      "quests_gravants.json"
+      "quests_gravants.json",
+      "quests_rank1.json"
     ],
     "items": [
       "items.json",
@@ -180,7 +185,9 @@
       "items_ignavorg.json",
       "items_aragnel.json",
       "items_narvarg.json",
-      "items_gravants.json", "items_aldoid.json"
+      "items_gravants.json",
+      "items_aldoid.json",
+      "items_rank1.json"
     ],
     "loot": [
       "loot.json",
@@ -196,7 +203,8 @@
       "loot_ignavorg.json",
       "loot_aragnel.json",
       "loot_narvarg.json",
-      "loot_gravants.json"
+      "loot_gravants.json",
+      "loot_rank1.json"
     ],
     "recipes": "recipes.json",
     "ranks": "ranks.json",
@@ -226,7 +234,8 @@
       "equipment_ignavorg.json",
       "equipment_aragnel.json",
       "equipment_narvarg.json",
-      "equipment_gravants.json", "equipment_aldoid.json"
+      "equipment_gravants.json",
+      "equipment_aldoid.json"
     ],
     "follow": [
       "follow/galdros.json",
@@ -242,7 +251,9 @@
       "follow/ignavorg.json",
       "follow/aragnel.json",
       "follow/narvarg.json",
-      "follow/gravants.json"
+      "follow/gravants.json",
+      "follow/galdros_juv.json",
+      "follow/spinegale_juv.json"
     ],
     "fieldGathering": "field_gathering.json",
     "regionalGathering": "regional_gathering.json",

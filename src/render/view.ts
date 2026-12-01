@@ -430,11 +430,13 @@ export class GameView {
     const had = this.rigs.get(m.id);
     if (had) return had;
     const ids = m.def.parts.map((p) => p.id);
-    const rig: MonsterRig = m.def.id === 'monster.narvarg' ? new NarvargRig() : WYVERN_IDS[m.def.id] ? new WyvernRig(WYVERN_IDS[m.def.id]!) : m.def.id === 'monster.grabog' ? new GrabogRig() : m.def.id === 'monster.gravants' ? new GravantsRig() : m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.rimegale' ? new SpinegaleRig('rime') : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
+    // 幼体（群れ。v0.118.0。D-227）は、親の体（parentId）を、種の大きさの倍率 scale で小さくして描く
+    const look = m.def.herd && m.def.parentId ? m.def.parentId : m.def.id;
+    const rig: MonsterRig = look === 'monster.narvarg' ? new NarvargRig() : WYVERN_IDS[look] ? new WyvernRig(WYVERN_IDS[look]!) : look === 'monster.grabog' ? new GrabogRig() : look === 'monster.gravants' ? new GravantsRig() : look === 'monster.alvoda' ? new AlvodaRig() : look === 'monster.delvas' ? new DelvasRig() : look === 'monster.borgam' ? new BorgamRig() : look === 'monster.venolka' ? new VenolkaRig() : look === 'monster.frostald' ? new FrostaldRig() : look === 'monster.spinegale' ? new SpinegaleRig() : look === 'monster.rimegale' ? new SpinegaleRig('rime') : look === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
     const shadow = blobShadow(1.7);
     // 種の大きさ（v0.98.0。D-207）: 体は、倍率だけ大きくした入れ物の中に置く（mountMonsterRig）。影も同じ倍率
     const scale = m.def.scale ?? 1;
-    shadow.scale.setScalar((m.def.id === 'monster.galdros' ? 1.45 : WYVERN_IDS[m.def.id] ? 1.9 : m.def.id === 'monster.narvarg' ? 1.7 : 1) * scale);
+    shadow.scale.setScalar((look === 'monster.galdros' ? 1.45 : WYVERN_IDS[look] ? 1.9 : look === 'monster.narvarg' ? 1.7 : 1) * scale);
     this.scene.add(mountMonsterRig(rig, scale), shadow, ...(rig.extras ?? []));
     const e = { rig, shadow, scale };
     this.rigs.set(m.id, e);

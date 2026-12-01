@@ -18,7 +18,8 @@ import { canFullscreen, fullscreenHint, toggleFullscreen } from './fullscreen';
 import { questGoal } from './targets';
 import { fieldArtUrl } from './icons';
 import { renderStoryPanel } from './story';
-import { receptionGroups, questActivity, QUEST_ACTIVITY_LABELS, questIconStrip, deliveryIconStrip, deliveryReceptionRank, type ReceptionEntry } from './questReception';
+import { receptionGroups, questActivity, QUEST_ACTIVITY_LABELS, questIconStrip, deliveryIconStrip, planIconStrip, deliveryReceptionRank, type ReceptionEntry } from './questReception';
+import { hunterStars, nextPromotion } from '../data/progression';
 import { DRAFT_KIND_NAMES, changedKinds, describeKind, draftOf, editableAppearance, emptyDraft } from '../data/appearance';
 import { computeGear } from '../game/gear';
 import { armorStat, gearSummary, weaponShortName, weaponStat } from './gearText';
@@ -934,7 +935,7 @@ export class BaseScreen {
     const key = this.facilityId;
     let state = this.receptionStates.get(key);
     if (!state) {
-      const ready = groups.find((g) => g.entries.some((e) => e.kind === 'quest' ? questUnlocked(doc, e.quest) && !(doc.progress.questClears[e.id] ?? 0) : checkDelivery(doc, e.delivery).ok));
+      const ready = groups.find((g) => g.entries.some((e) => e.kind === 'quest' ? questUnlocked(doc, e.quest) && !(doc.progress.questClears[e.id] ?? 0) : e.kind === 'delivery' && checkDelivery(doc, e.delivery).ok));
       state = newReceptionView((ready ?? groups[0])?.stars ?? null);
       this.receptionStates.set(key, state);
     }
@@ -980,6 +981,17 @@ export class BaseScreen {
       left.appendChild(levels);
       right.appendChild(el('div', 'reception-classic-intro', '依頼帳'));
       right.appendChild(el('p', 'reception-classic-guide', '左の星を選び、依頼を確認してください。'));
+      if (c.board.progression?.rankId === rankId) {
+        const now = hunterStars(c, doc.progress.questClears) ?? 1;
+        const next = nextPromotion(c, doc.progress.questClears);
+        right.appendChild(el('p', 'reception-hunter-stars', `狩人の星　★${now}`));
+        if (next) {
+          const left = next.urgent.filter((u) => !u.done);
+          right.appendChild(el('p', 'reception-promotion', next.urgent.some((u) => u.plan)
+            ? `★${next.stars} へ上がる緊急は、準備中です。`
+            : `★${next.stars} へ上がるには、緊急 ${left.map((u) => `「${u.name}」`).join('と')}を達成してください。`));
+        }
+      }
       if (rankId === firstRank && c.board.recommend.text) right.appendChild(el('p', 'quest-recommend', c.board.recommend.text));
       right.appendChild(el('p', 'reception-classic-tip', '上下で選択・決定　／　戻るで前の画面'));
     } else {
@@ -999,30 +1011,31 @@ export class BaseScreen {
       list.addEventListener('scroll', () => this.rememberReceptionScroll(), { passive: true });
       // 最初に星を開いた時は受注可能な依頼を表示。選択済みのIDはそのまま。
       if (!current.selected) {
-        current.selected = (group?.entries.find((e) => e.kind === 'quest' ? questUnlocked(doc, e.quest) : checkDelivery(doc, e.delivery).ok) ?? group?.entries[0])?.id ?? null;
+        current.selected = (group?.entries.find((e) => e.kind === 'quest' ? questUnlocked(doc, e.quest) : e.kind === 'delivery' && checkDelivery(doc, e.delivery).ok) ?? group?.entries[0])?.id ?? null;
       }
       for (const entry of group?.entries ?? []) {
         const q = entry.kind === 'quest' ? entry.quest : null;
         const d = entry.kind === 'delivery' ? entry.delivery : null;
-        const locked = q ? !questUnlocked(doc, q) : checkDelivery(doc, d!).state === 'locked';
-        const done = q ? (doc.progress.questClears[q.id] ?? 0) > 0 : checkDelivery(doc, d!).state === 'claimed';
-        const b = el('button', 'reception-row' + (locked ? ' locked' : '') + (q?.board?.lane === 'urgent' ? ' urgent' : ''));
+        const plan = entry.kind === 'plan' ? entry.plan : null;
+        const locked = plan ? true : q ? !questUnlocked(doc, q) : checkDelivery(doc, d!).state === 'locked';
+        const done = plan ? false : q ? (doc.progress.questClears[q.id] ?? 0) > 0 : checkDelivery(doc, d!).state === 'claimed';
+        const b = el('button', 'reception-row' + (locked ? ' locked' : '') + (q?.board?.lane === 'urgent' || plan ? ' urgent' : '') + (plan ? ' plan' : ''));
         b.type = 'button';
         b.dataset.quest = entry.id;
         b.dataset.rank = rankId;
         b.dataset.stars = String(entry.stars);
         b.dataset.receptionFocus = 'row-' + entry.id;
         b.setAttribute('aria-pressed', String(entry.id === current.selected));
-        const title = q?.name ?? d!.name;
-        b.setAttribute('aria-label', title + '、' + (q ? questGoal(c, q, true) : '里の素材納品') + '、' + (locked ? '未解放、条件を見る' : done ? '達成済み、詳細を見る' : '詳細を見る'));
-        b.appendChild(q ? questIconStrip(c, q) : deliveryIconStrip());
+        const title = q?.name ?? d?.name ?? plan!.name;
+        b.setAttribute('aria-label', title + '、' + (q ? questGoal(c, q, true) : plan ? '準備中の緊急' : '里の素材納品') + '、' + (plan ? '準備中' : locked ? '未解放、条件を見る' : done ? '達成済み、詳細を見る' : '詳細を見る'));
+        b.appendChild(q ? questIconStrip(c, q) : plan ? planIconStrip(plan) : deliveryIconStrip());
         const rowText = el('span', 'reception-row-text');
         rowText.appendChild(el('b', 'reception-row-name', title));
-        const kind = q ? QUEST_ACTIVITY_LABELS[questActivity(q)] : '里納品';
-        const lane = q?.board && q.board.lane !== 'free' ? QUEST_LANE_NAMES[q.board.lane] : '';
+        const kind = q ? QUEST_ACTIVITY_LABELS[questActivity(q)] : plan ? '準備中' : '里納品';
+        const lane = plan ? QUEST_LANE_NAMES.urgent : q?.board && q.board.lane !== 'free' ? QUEST_LANE_NAMES[q.board.lane] : '';
         rowText.appendChild(el('span', 'reception-row-meta', kind + (lane ? ' ／ ' + lane : '')));
         b.appendChild(rowText);
-        b.appendChild(el('span', 'reception-row-state' + (done ? ' done' : ''), locked ? '未解放' : done ? '済' : d && !checkDelivery(doc, d).ok ? '素材不足' : '›'));
+        b.appendChild(el('span', 'reception-row-state' + (done ? ' done' : ''), plan ? '準備中' : done ? '済' : locked ? '未解放' : d && !checkDelivery(doc, d).ok ? '素材不足' : '›'));
         b.addEventListener('click', () => {
           if (this.busy) return;
           this.rememberReceptionScroll();
@@ -1067,10 +1080,19 @@ export class BaseScreen {
   private renderReceptionDetail(pane: HTMLElement, entry: ReceptionEntry, actions: HTMLElement): void {
     const c = this.content;
     const doc = this.host.save.doc;
-    const title = entry.kind === 'quest' ? entry.quest.name : entry.delivery.name;
+    const title = entry.kind === 'quest' ? entry.quest.name : entry.kind === 'plan' ? entry.plan.name : entry.delivery.name;
     pane.appendChild(el('p', 'reception-paper-kicker', '狩人組合　依頼書'));
     pane.appendChild(el('h3', 'reception-detail-title', title));
-    pane.appendChild(entry.kind === 'quest' ? questIconStrip(c, entry.quest) : deliveryIconStrip());
+    pane.appendChild(entry.kind === 'quest' ? questIconStrip(c, entry.quest) : entry.kind === 'plan' ? planIconStrip(entry.plan) : deliveryIconStrip());
+    if (entry.kind === 'plan') {
+      const facts = el('dl', 'reception-facts');
+      facts.append(el('dt', undefined, '分類'), el('dd', undefined, '緊急（昇級）'), el('dt', undefined, '難度'), el('dd', undefined, entry.stars === null ? '星未設定' : starRow(entry.stars)), el('dt', undefined, '標的'), el('dd', undefined, entry.plan.target));
+      pane.appendChild(facts);
+      pane.appendChild(el('h4', 'reception-client', `依頼人: ${entry.plan.client}`));
+      pane.appendChild(el('p', 'reception-letter', entry.plan.text));
+      pane.appendChild(el('p', 'reception-locked-note', 'この依頼は準備中です。まだ受けられません。'));
+      return;
+    }
     if (entry.kind === 'delivery') { this.renderDeliveryDetail(pane, entry.delivery); return; }
     const q = entry.quest;
     const field = this.host.fieldHunts ? fieldOf(c, q) : null;

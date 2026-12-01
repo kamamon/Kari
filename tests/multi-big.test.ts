@@ -16,12 +16,12 @@ beforeAll(async () => {
 });
 
 describe('大型を 2 体狩る依頼', () => {
-  it('★3・初級・2 頭。スパインゲイルの初級の後に受けられる。目標の文に頭数', () => {
+  it('★3・初級・2 頭。★3 へ上がる緊急（ボルガム）の後に受けられる（v0.118.0）。目標の文に頭数', () => {
     const q = content.quests.get(Q)!;
     expect(q.board?.stars).toBe(3);
     expect(q.rankId).toBe('rank.1');
     expect(q.targetCount).toBe(2);
-    expect(q.requires).toEqual(['quest.spinegale.r1']);
+    expect(q.requires).toEqual(['quest.borgam.r1']);
     expect(questGoal(content, q, true)).toBe('疾棘竜 スパインゲイル 2 頭の狩猟');
   });
 

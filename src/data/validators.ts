@@ -2,6 +2,7 @@
 // ブラウザ（fetch）と Node のテスト（fs）の両方から同じ関数を使う。
 // 問題は黙って直さず、すべて errors に積んで呼び出し側へ返す。
 
+import { applyProgression } from './progression';
 import { carveGatherPond, gatheringCatalog, fieldGatherMaterials, validateFieldGatherCatalog, type FieldGatherCatalog } from './fieldGathering';
 import { buildFollowTable } from '../game/follow';
 import { applyMonsterScales } from './monsterScale';
@@ -1607,19 +1608,9 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
       }
     }
   }
-  // 星の関所（v0.110.0。D-219。docs/spec.md の 46.4）: ★4 の依頼は、★3 の緊急の 2 件の後
-  for (const gate of content.board.starGates ?? []) {
-    for (const id of gate.requires) {
-      const g = content.quests.get(id);
-      if (!g) errors.push(`board: 星の関所の依頼 ${id} が無い`);
-      else if ((g.board?.stars ?? 0) >= gate.stars) errors.push(`board: 星の関所の依頼 ${id} は ★${gate.stars} より下でなければならない`);
-    }
-    for (const q of content.quests.values()) {
-      if (!q.board || q.board.stars < gate.stars) continue;
-      if ((q.requires ?? []).some((id) => (content.quests.get(id)?.board?.stars ?? 0) >= gate.stars)) continue;
-      q.requires = [...new Set([...(q.requires ?? []), ...gate.requires])];
-    }
-  }
+  // 級の中の星の進め方（v0.118.0。D-227。docs/spec.md の 52 章）: 星・緊急・受けられる条件を、掲示の progression の表から決める
+  //（v0.110.0 の星の関所 starGates は、これに置き換えた）
+  errors.push(...applyProgression(content));
   content.support = (await get(index.files.support)) as SupportDef;
   checkVersion(index.files.support, content.support.schemaVersion, errors);
   errors.push(...validateSupport(content.support, content));

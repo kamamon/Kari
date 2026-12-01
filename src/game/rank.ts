@@ -3,13 +3,24 @@
 import { ARMOR_SLOTS, type Content, type MonsterDef, type RankDef } from '../data/schemas';
 
 /**
+ * 初級（倍率がすべて 1 の段階）の個体を、元の定義から変える種（v0.118.0。D-227）。
+ * 中級から出ていた種を、初級の ★4 にも出したもの: 元の定義は中級の値なので、初級の体力・速さをここに書く。
+ */
+const RANK1: Record<string, Partial<MonsterDef>> = {
+  'monster.aragnel': { hp: 4200, moveSpeed: 3.0 },
+  'monster.narvarg': { hp: 3600, moveSpeed: 2.5 },
+  // 亜種（元の定義はスパインゲイルの写し = 1450）。★4 なので、原種の初級より硬い
+  'monster.rimegale': { hp: 2800 },
+};
+
+/**
  * その段階の個体の定義。体力・怒りの必要量・部位の耐久・怯みと切断の必要量・技と技の間隔を、段階の倍率で変える。
  * 倍率がすべて 1 なら、元の定義をそのまま返す（初級は v0.8.0 までと 1 tick も変わらない）。
  * 与えるダメージ（attackScale）は定義ではなく、simulation が当てる時に掛ける。
  */
 export function scaleMonsterDef(def: MonsterDef, rank: RankDef): MonsterDef {
   const s = rank.monster;
-  if (s.hpScale === 1 && s.partScale === 1 && s.cooldownScale === 1) return def;
+  if (s.hpScale === 1 && s.partScale === 1 && s.cooldownScale === 1) return RANK1[def.id] ? { ...def, ...RANK1[def.id] } : def;
   const part = (v: number): number => Math.max(1, Math.round(v * s.partScale));
   const [lo, hi] = def.ai.cooldownTicks;
   const cool = (v: number): number => Math.max(1, Math.round(v * s.cooldownScale));

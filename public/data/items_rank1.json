@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "items": [],
+  "materials": [
+    {
+      "id": "mat.rimegale.scale.r1",
+      "name": "霜棘竜の白鱗",
+      "rarity": 3
+    },
+    {
+      "id": "mat.rimegale.claw.r1",
+      "name": "霜棘竜の冷爪",
+      "rarity": 3
+    },
+    {
+      "id": "mat.rimegale.spine.r1",
+      "name": "霜棘竜の霜棘",
+      "rarity": 3
+    },
+    {
+      "id": "mat.rimegale.dewlap.r1",
+      "name": "霜棘竜の青喉皮",
+      "rarity": 3
+    },
+    {
+      "id": "mat.rimegale.tail_fan.r1",
+      "name": "霜棘竜の小尾扇",
+      "rarity": 4
+    },
+    {
+      "id": "mat.rimegale.tendon.r1",
+      "name": "霜棘竜の冷え腱",
+      "rarity": 3
+    },
+    {
+      "id": "mat.aragnel.shell.r1",
+      "name": "紡嵐蛛の薄甲殻",
+      "rarity": 3
+    },
+    {
+      "id": "mat.aragnel.fang.r1",
+      "name": "紡嵐蛛の小牙",
+      "rarity": 3
+    },
+    {
+      "id": "mat.aragnel.leg.r1",
+      "name": "紡嵐蛛の細脚",
+      "rarity": 3
+    },
+    {
+      "id": "mat.aragnel.silk.r1",
+      "name": "紡嵐蛛の糸",
+      "rarity": 3
+    },
+    {
+      "id": "mat.aragnel.cap.r1",
+      "name": "紡嵐蛛の風嚢片",
+      "rarity": 3
+    },
+    {
+      "id": "mat.aragnel.gland.r1",
+      "name": "紡嵐蛛の毒液",
+      "rarity": 4
+    },
+    {
+      "id": "mat.narvarg.fur.r1",
+      "name": "氷鬚獣の薄毛皮",
+      "rarity": 3
+    },
+    {
+      "id": "mat.narvarg.claw.r1",
+      "name": "氷鬚獣の小爪",
+      "rarity": 3
+    },
+    {
+      "id": "mat.narvarg.whisker.r1",
+      "name": "氷鬚獣の若鬚",
+      "rarity": 3
+    },
+    {
+      "id": "mat.narvarg.fluke.r1",
+      "name": "氷鬚獣の小尾びれ",
+      "rarity": 3
+    },
+    {
+      "id": "mat.narvarg.tail.r1",
+      "name": "氷鬚獣の尾皮",
+      "rarity": 3
+    },
+    {
+      "id": "mat.narvarg.gland.r1",
+      "name": "氷鬚獣の冷気袋",
+      "rarity": 4
+    }
+  ]
+}

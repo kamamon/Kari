@@ -2,12 +2,10 @@
   "schemaVersion": 1,
   "note": "依頼の掲示（v0.26.0）。星（1〜8）・分類・依頼人・依頼人の話・目安の時間を、依頼ごとに持つ正本。ChatGPT のクエスト設計 v1（Pull Request #9。原本は docs/source/chatgpt-quest-design-20261125/）の current_quest_overrides_v1.json から取った。星と目安の時間は試遊の前の案。依頼そのもの（標的・段階・報酬など）は quests*.json が持つ（生成した依頼も、ここで文を足す）。v0.27.0 で、狩らない依頼 5 件（採集・採掘・現地の納品。nonhunt_catalog_v2.json の G01・G02・M01・M02・D01 の文と星と目安）を足した。",
   "recommend": {
-    "text": "はじめてなら、訓練場で操作を確かめてから、「岩場の足音」→「渓谷を駆ける疾棘」→「白霧に潜む氷冠」の順がおすすめです。「渓谷を駆ける疾棘」は「岩場の足音」の後、「白霧に潜む氷冠」は「渓谷を駆ける疾棘」の後に受けられます。 氷冠獣を狩ったら「紫羽が濡れる根絡み湿原」に進み、飛竜の毒と翼を狙う狩りを学べます。",
+    "text": "はじめてなら、訓練場で操作を確かめてから ★1 の「掘り跡に集う小岩」がおすすめです。★1 の狩りを終えると、★2 へ上がる緊急「岩場の足音」（ガルドロス）が出ます。緊急を達成すると狩人の星が上がり、その星の依頼がまとめて開きます。",
     "questIds": [
-      "quest.basin.003",
-      "quest.spinegale.r1",
-      "quest.frostald.r1",
-      "quest.venolka.r1"
+      "quest.galdros_juv.r1",
+      "quest.basin.003"
     ]
   },
   "quests": [
@@ -505,16 +503,149 @@
         34
       ],
       "text": "雲の下りる高地を渡る、氷鬚獣の強個体です。腹で雪を滑る突進は長く速いので、横へ逃げてください。滑り終えて頭を下げた所が狙い目です。"
+    },
+    {
+      "questId": "quest.galdros_juv.r1",
+      "stars": 1,
+      "lane": "main",
+      "client": "盆地の巡回係",
+      "clearMinutes": [
+        6,
+        12
+      ],
+      "text": "荷車の道の掘り跡に、岩殻獣の幼体が三頭ほど集まっています。親ほど重くはありませんが、近づくと前脚で叩いてきます。逃げ足は遅いので、群れを追い散らさずに一頭ずつ討伐してください。倒した幼体は、その場で剥ぎ取れます。"
+    },
+    {
+      "questId": "quest.spinegale_juv.r1",
+      "stars": 2,
+      "lane": "free",
+      "client": "里の交易商",
+      "clearMinutes": [
+        7,
+        13
+      ],
+      "text": "草場に疾棘竜の幼体の群れが入り込み、荷獣が怯えて進みません。若い個体は臆病で、気づくとすぐに走って逃げます。四頭を討伐してください。追い詰めると飛びかかってくるので、正面に立ち続けないように。"
+    },
+    {
+      "questId": "quest.rimegale.r1",
+      "stars": 4,
+      "lane": "free",
+      "client": "氷谷の測量隊",
+      "clearMinutes": [
+        12,
+        20
+      ],
+      "text": "白霧氷谷で、霜をまとった大柄な疾棘竜を見ました。疾棘竜の亜種で、体は一回り大きく、牙と爪に氷を帯びています。火と雷がよく効くはずです。走った後に止まって息を吐くのは、原種と同じです。"
+    },
+    {
+      "questId": "quest.aragnel.r1",
+      "stars": 4,
+      "lane": "free",
+      "client": "窪地の繭採り",
+      "clearMinutes": [
+        18,
+        26
+      ],
+      "text": "灰繭窪地の繭木に、腹を高く立てた大蜘蛛が糸を張りました。毒の牙と、腹の漏斗から吹く風に気を付けてください。腹を叩きつけた後は、頭が下がります。解毒薬を忘れずに。"
+    },
+    {
+      "questId": "quest.narvarg.r1",
+      "stars": 4,
+      "lane": "free",
+      "client": "高地の測量隊",
+      "clearMinutes": [
+        18,
+        26
+      ],
+      "text": "鉛雲高地の霜の窪みに、白い鬚の大きな獣が居着きました。尾びれを高く上げたら、叩きつけと氷の突き出しの合図です。尾びれを壊せば、叩きつけは止まるはずです。"
     }
   ],
-  "starGates": [
-    {
-      "stars": 4,
-      "requires": [
-        "quest.veilarn.r1",
-        "quest.ignavorg.r1"
-      ],
-      "note": "★3 から ★4 へ上がる緊急（v0.110.0。D-219）。霧翼竜と焔殻竜の両方を狩るまで、★4 の依頼は開かない。"
-    }
-  ]
+  "progression": {
+    "note": "初級の星の進め方（v0.118.0。利用者の指示 2026-12-01。D-227。docs/spec.md の 52 章。src/data/progression.ts）。緊急は、上がった先の星の一覧に出る。星 N の緊急は、星 N-1 の狩りの依頼と緊急を全部達成すると開き、全部達成すると狩人の星が N へ上がる。星 N のほかの依頼は、星 N の緊急の後にまとめて開く。中級・上級・極級は、作り直すまで受付から隠す。",
+    "rankId": "rank.1",
+    "hiddenRanks": [
+      "rank.2",
+      "rank.3",
+      "rank.4"
+    ],
+    "steps": [
+      {
+        "stars": 1,
+        "urgent": [],
+        "quests": [
+          "quest.galdros_juv.r1"
+        ],
+        "note": "採集・採掘・納品・採取ツアーは、最初から（ここには書かない）"
+      },
+      {
+        "stars": 2,
+        "urgent": [
+          "quest.basin.003"
+        ],
+        "quests": [
+          "quest.spinegale_juv.r1",
+          "quest.spinegale.r1",
+          "quest.frostald.r1",
+          "quest.venolka.r1"
+        ]
+      },
+      {
+        "stars": 3,
+        "urgent": [
+          "quest.borgam.r1"
+        ],
+        "quests": [
+          "quest.delvas.r1",
+          "quest.alvoda.r1",
+          "quest.gravants.r1",
+          "quest.grabog.r1",
+          "quest.spinegale.r1.twin"
+        ]
+      },
+      {
+        "stars": 4,
+        "urgent": [
+          "quest.veilarn.r1",
+          "quest.ignavorg.r1"
+        ],
+        "quests": [
+          "quest.rimegale.r1",
+          "quest.aragnel.r1",
+          "quest.narvarg.r1"
+        ]
+      },
+      {
+        "stars": 5,
+        "urgent": [
+          "plan.murgant.urgent"
+        ],
+        "quests": [],
+        "note": "★5 のモンスターは実装中"
+      },
+      {
+        "stars": 6,
+        "urgent": [
+          "plan.flagship.repel"
+        ],
+        "quests": [],
+        "note": "★6 のほかの依頼は、これから"
+      }
+    ],
+    "plans": [
+      {
+        "id": "plan.murgant.urgent",
+        "name": "ムルガント",
+        "target": "ムルガント",
+        "client": "狩人組合",
+        "text": "★4 から ★5 へ上がるための緊急の依頼です。標的のムルガントは、いま準備中です。"
+      },
+      {
+        "id": "plan.flagship.repel",
+        "name": "看板モンスターの撃退",
+        "target": "鳴天竜 オルゼリオン（看板モンスター）",
+        "client": "狩人組合",
+        "text": "★5 から ★6 へ上がるための緊急の依頼です。里へ近づく看板モンスターを撃退します。いま準備中です。"
+      }
+    ]
+  }
 }

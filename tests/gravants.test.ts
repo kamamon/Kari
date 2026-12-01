@@ -85,10 +85,10 @@ describe('石鎧獣グラバンツのデータ', () => {
     for (const c of d.ai.choices) expect(content.actions.get(c.actionId)!.opening, c.actionId).toBeTruthy();
     expect(d.parts.map((p) => p.id)).toEqual(['head', 'horn', 'back', 'fore_l', 'fore_r', 'hind', 'body']);
   });
-  it('依頼は初級〜上級の 3 つ（風礫盆地）。初級はアルヴォーダの初級の後', () => {
+  it('依頼は初級〜上級の 3 つ（風礫盆地）。初級は ★3（ボルガムの緊急の後。v0.118.0）', () => {
     const qs = [1, 2, 3].map((r) => content.quests.get(`quest.gravants.r${r}`)!);
     expect(qs.map((q) => [q.rankId, q.fieldId])).toEqual([['rank.1', 'field.basin'], ['rank.2', 'field.basin'], ['rank.3', 'field.basin']]);
-    expect(qs[0]!.requires).toEqual(['quest.alvoda.r1']);
+    expect(qs[0]!.requires).toEqual(['quest.borgam.r1']);
   });
   it('系列の装備: 武器 33（無属性）・防具 15・作る 16', () => {
     const w = [...content.weapons.values()].filter((x) => x.series === 'series.gravants');

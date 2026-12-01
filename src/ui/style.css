@@ -610,6 +610,9 @@ body.looks-open #rotate { display: none !important; }
 /* 緊急の依頼（v0.110.0）: 赤みの縁と、名前の前の印 */
 .reception-row.urgent { border-color: #a4473a; box-shadow: inset 4px 0 0 #c0503c; }
 .reception-row.urgent .reception-row-name::before { content: '緊急 '; color: #f08a6c; font-size: 12px; }
+.reception-row.plan { opacity: 0.72; border-style: dashed; }
+.reception-classic-paper > .reception-hunter-stars { margin: 10px 12px 2px; font-weight: bold; font-size: 15px; color: #433a2b; }
+.reception-classic-paper > .reception-promotion { margin: 0 12px 6px; font-size: 12px; line-height: 1.6; color: #7a2e22; }
 .reception-row.locked .reception-row-name { color: #ccc8b8; }
 .reception-row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .reception-row-name { font-size: 15px; line-height: 1.4; }

@@ -448,13 +448,12 @@ describe('段階の解禁', () => {
     const m = await open(new MemoryBackend());
     const q = (id: string): QuestDef => content.quests.get(id)!;
     const open4 = (): boolean[] => ['quest.basin.003', 'quest.basin.r2.001', 'quest.basin.r3.001', 'quest.basin.r4.001'].map((id) => questUnlocked(m.doc, q(id)));
+    // v0.118.0（D-227）: 初級の「岩場の足音」は ★2 へ上がる緊急で、★1 の幼体の群れの後
+    expect(open4()).toEqual([false, false, false, false]);
+    await m.settle({ ...rewards('run-0'), questId: 'quest.galdros_juv.r1' });
     expect(open4()).toEqual([true, false, false, false]);
     await m.settle(rewards('run-1'));
-    // v0.110.0（D-219）: ★4 の依頼は、★3 の緊急 2 件（霧翼竜・焔殻竜）の両方を達成するまで開かない
-    expect(open4()).toEqual([true, false, false, false]);
-    await m.settle({ ...rewards('run-1a'), questId: 'quest.veilarn.r1' });
-    expect(open4()).toEqual([true, false, false, false]);
-    await m.settle({ ...rewards('run-1b'), questId: 'quest.ignavorg.r1' });
+    // 中級は、ガルドロスの初級の後（v0.118.0 で星の関所を外した。中級は、いま受付から隠している）
     expect(open4()).toEqual([true, true, false, false]);
     await m.settle({ ...rewards('run-2'), questId: 'quest.basin.r2.001' });
     expect(open4()).toEqual([true, true, true, false]);
@@ -688,7 +687,7 @@ describe('実機で書き出したデータ（tests/fixtures/save-v1-device-0.7.
     expect(c.money).toEqual({ have: 1200, need: 120 });
   });
 
-  it('版 1 のデータを取り込むと、持ち物・武器・進行はそのままで、里の装束（5 部位）が配られる。初級を達成済みなので、★3 の緊急の後に中級が受けられる', async () => {
+  it('版 1 のデータを取り込むと、持ち物・武器・進行はそのままで、里の装束（5 部位）が配られる。初級を達成済みなので、中級と ★2 の依頼が受けられる', async () => {
     const m = await open(new MemoryBackend());
     expect(await m.importText(text)).toEqual({ ok: true });
     expect(m.doc).toMatchObject({ schemaVersion: 6, money: 1200, equippedWeaponId: 'weapon.long_blade.001', items: { [SHELL]: 7, [VEIN]: 2, [BONE]: 1 } });
@@ -698,9 +697,10 @@ describe('実機で書き出したデータ（tests/fixtures/save-v1-device-0.7.
     expect(m.doc.armor).toEqual(['armor.head.001', 'armor.chest.001', 'armor.arms.001', 'armor.waist.001', 'armor.legs.001']);
     expect(m.doc.equippedArmorIds).toEqual(m.doc.armor);
     expect(defenseOf(m.doc, content)).toBe(0);
-    // v0.110.0（D-219）: 中級（★4）は、初級の達成に加えて ★3 の緊急 2 件の後（前の版の保存も同じ）
-    expect(questUnlocked(m.doc, content.quests.get('quest.basin.r2.001')!)).toBe(false);
-    expect(questUnlocked({ ...m.doc, progress: { ...m.doc.progress, questClears: { ...m.doc.progress.questClears, 'quest.veilarn.r1': 1, 'quest.ignavorg.r1': 1 } } }, content.quests.get('quest.basin.r2.001')!)).toBe(true);
+    // 中級は、初級の達成の後（v0.118.0 で星の関所を外した。中級は、いま受付から隠している）
+    expect(questUnlocked(m.doc, content.quests.get('quest.basin.r2.001')!)).toBe(true);
+    // 初級の ★2 の依頼は、★2 へ上がる緊急（岩場の足音）を達成済みなので開いている（前の版の保存も、達成の記録で決まる）
+    expect(questUnlocked(m.doc, content.quests.get('quest.spinegale.r1')!)).toBe(true);
     expect(questUnlocked(m.doc, content.quests.get('quest.basin.r3.001')!)).toBe(false);
   });
 

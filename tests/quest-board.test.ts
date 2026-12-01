@@ -30,7 +30,7 @@ const errorsOf = (fn: (b: QuestBoardDef) => void): string[] => {
 describe('依頼の掲示（星・分類・依頼人・話・目安の時間）', () => {
   it('狩りの依頼のどれにも掲示があり、読み込みの時に依頼へ付く。設計（current_quest_overrides_v1.json）の 24 件のうち、いまある 4 件（ガルドロス）は、星と依頼人が設計のまま', () => {
     // v0.75.0（D-175）: 白紙にした 19 種の依頼 29 件を外した。狩りの依頼は、ガルドロス 4・スパインゲイル 3・フロストアルド 3
-    expect([...content.quests.values()].filter((q) => q.kind !== 'gather').map((q) => q.id).sort()).toEqual(['quest.alvoda.r1', 'quest.alvoda.r2', 'quest.alvoda.r3', 'quest.aragnel.r2', 'quest.aragnel.r3', 'quest.basin.003', 'quest.basin.r2.001', 'quest.basin.r3.001', 'quest.basin.r4.001', 'quest.borgam.r1', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r1', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.frostald.r1', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.grabog.r1', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r1', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.ignavorg.r1', 'quest.ignavorg.r2', 'quest.ignavorg.r3', 'quest.narvarg.r2', 'quest.narvarg.r3', 'quest.rimegale.r2', 'quest.spinegale.r1', 'quest.spinegale.r1.twin', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.veilarn.r1', 'quest.veilarn.r2', 'quest.veilarn.r3', 'quest.venolka.r1', 'quest.venolka.r2', 'quest.venolka.r3']);
+    expect([...content.quests.values()].filter((q) => q.kind !== 'gather').map((q) => q.id).sort()).toEqual(['quest.alvoda.r1', 'quest.alvoda.r2', 'quest.alvoda.r3', 'quest.aragnel.r1', 'quest.aragnel.r2', 'quest.aragnel.r3', 'quest.basin.003', 'quest.basin.r2.001', 'quest.basin.r3.001', 'quest.basin.r4.001', 'quest.borgam.r1', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r1', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.frostald.r1', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.galdros_juv.r1', 'quest.grabog.r1', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r1', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.ignavorg.r1', 'quest.ignavorg.r2', 'quest.ignavorg.r3', 'quest.narvarg.r1', 'quest.narvarg.r2', 'quest.narvarg.r3', 'quest.rimegale.r1', 'quest.rimegale.r2', 'quest.spinegale.r1', 'quest.spinegale.r1.twin', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.spinegale_juv.r1', 'quest.veilarn.r1', 'quest.veilarn.r2', 'quest.veilarn.r3', 'quest.venolka.r1', 'quest.venolka.r2', 'quest.venolka.r3']);
     expect([...content.quests.values()].every((q) => !!q.board)).toBe(true);
     const design = JSON.parse(readFileSync('docs/source/chatgpt-quest-design-20261125/current_quest_overrides_v1.json', 'utf8')) as {
       questDesigns: { questId: string; stars: number; client: string; requestText: string; targetClearMinutes: [number, number]; effectiveTimeLimitMinutes: number }[];
@@ -49,28 +49,26 @@ describe('依頼の掲示（星・分類・依頼人・話・目安の時間）'
     expect(validateBoard(content.board, content)).toEqual([]);
   });
 
-  it('分類: 物語の第 1 章の狩り（岩場の足音）は主線、ガルドロスの中級〜極級は昇級確認。初級の大型は星 2', () => {
+  it('分類: 物語の第 1 章の狩り（岩場の足音）は ★2 へ上がる緊急（v0.118.0）、ガルドロスの中級〜極級は昇級確認。初級の星は、星の進め方の表のとおり', () => {
     const lane = (id: string): string => content.quests.get(id)!.board!.lane;
-    expect(lane(ST01)).toBe('main');
+    expect(lane(ST01)).toBe('urgent');
     expect(['quest.basin.r2.001', 'quest.basin.r3.001', 'quest.basin.r4.001'].map(lane)).toEqual(['promotion', 'promotion', 'promotion']);
     expect(['quest.basin.r2.001', 'quest.basin.r3.001', 'quest.basin.r4.001'].map((id) => content.quests.get(id)!.board!.stars)).toEqual([4, 6, 8]);
-    // 物語の第 1 章の狩り（story.json）は、どれも主線
+    // 物語の第 1 章の狩り（story.json）
     const steps = content.story.chapters.flatMap((c) => c.steps ?? []).map((s) => s.questId);
     expect(steps).toEqual([ST01]);
-    expect(steps.every((id) => lane(id) === 'main')).toBe(true);
-    for (const q of content.quests.values()) {
-      if (q.rankId !== 'rank.1' || q.kind === 'gather') continue;
-      if (q.targets) expect([1, 2]).toContain(q.board!.stars);
-      // 大型を 2 体狩る依頼（v0.108.0）は星 3
-      else if (q.targetCount) expect(q.board!.stars).toBe(3);
-      // ★3 から ★4 へ上がる緊急（v0.110.0）は星 3
-      else if (q.board!.lane === 'urgent') expect(q.board!.stars).toBe(3);
-      else expect(q.board!.stars).toBe(2);
+    // 初級の狩り: 星と緊急は、掲示の progression の表（v0.118.0。D-227）
+    const prog = content.board.progression!;
+    for (const step of prog.steps) {
+      for (const id of step.urgent) if (content.quests.has(id)) expect([content.quests.get(id)!.board!.stars, lane(id)], id).toEqual([step.stars, 'urgent']);
+      for (const id of step.quests) expect([content.quests.get(id)!.board!.stars, lane(id) === 'urgent'], id).toEqual([step.stars, false]);
     }
+    const urgent = [...content.quests.values()].filter((q) => q.rankId === 'rank.1' && q.board!.lane === 'urgent').map((q) => [q.id, q.board!.stars]);
+    expect(urgent).toEqual([['quest.basin.003', 2], ['quest.borgam.r1', 3], ['quest.veilarn.r1', 4], ['quest.ignavorg.r1', 4]]);
     // おすすめの順は、スパインゲイルの依頼（#50。「岩場の足音」を達成すると受けられる。おすすめの文にも書く）のほかは、最初から受けられる依頼（表示だけで、受けられる条件は変えない）
     const doc = newSave(content, stamp);
     expect(content.board.recommend.text).toMatch(/おすすめ/);
-    expect(content.board.recommend.questIds.filter(id=>!questUnlocked(doc,content.quests.get(id)!))).toEqual(['quest.spinegale.r1','quest.frostald.r1','quest.venolka.r1']);
+    expect(content.board.recommend.questIds.filter(id=>!questUnlocked(doc,content.quests.get(id)!))).toEqual(['quest.basin.003']);
   });
 
   it('検査が誤りを見つける: 掲示の無い依頼・星の範囲・知らない分類・制限を超える目安・知らない依頼', () => {
