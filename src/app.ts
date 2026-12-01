@@ -49,6 +49,8 @@ import { lifeOf, hasPrep, prepText, type HubTab, type HuntPrep } from './data/hu
 import { hubThreat, newHubReports } from './data/hubNarrative';
 import { scenesUnlocked, type StoryOutcome } from './data/story';
 import { AppearanceEditor, type LooksHost } from './ui/appearanceEditor';
+import { NavalMode } from './ui/naval';
+import { navalOpen } from './data/naval';
 import { resolveAppearance, type ResolvedAppearance } from './data/appearance';
 
 const DEFAULT_SEED = 20261122;
@@ -80,6 +82,10 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
   private story: StoryDialog;
   /** 見た目を変える画面（v0.28.0）と、開いた時のカメラの向き（下見は、この側から狩人を見る）・戻る施設の画面 */
   private looks: AppearanceEditor;
+  /** 海戦（v0.114.0。D-223）: 漁師との会話と、海に出ている間の画面 */
+  private naval: NavalMode;
+  /** 里で、いま前に立っている漁師（無ければ null） */
+  private nearFisher = false;
   private looksYaw = 0;
   private looksFrom: BaseSection = 'chest';
   private looksFacilityId: string | undefined;
@@ -124,6 +130,18 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
     this.base = new BaseScreen(ui, content, this);
     this.story = new StoryDialog(ui, content);
     this.looks = new AppearanceEditor(ui, content, this);
+    this.naval = new NavalMode(ui, {
+      content, save, audio,
+      renderer: () => this.view.renderer,
+      setHubHidden: (hidden) => { this.hud.root.hidden = hidden; this.touch.root.hidden = hidden; this.releaseInputs(); },
+      backToHub: () => {
+        this.releaseInputs();
+        this.view.resize();
+        this.audio.setHubMusic(this.place === 'hub', hubThreat(this.content, this.save.doc.progress.questClears) === 2);
+        this.showPendingStory();
+      },
+      afterSettle: (before) => this.afterSettleStory(before, 'slay'),
+    });
 
     this.editBar = document.createElement('div');
     this.editBar.className = 'edit-bar';
@@ -156,7 +174,7 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
     this.hud.setVerify(store.value.verify);
 
     this.hub.onUi((a) => {
-      if (this.base.open || this.result.open || this.story.open || this.looks.open) return;
+      if (this.base.open || this.result.open || this.story.open || this.looks.open || this.naval.open) return;
       if (a === 'menu') this.menu.open ? this.closeMenu() : this.openMenu();
       else if (a === 'verify') store.set({ verify: !store.value.verify });
       else if (a === 'camReset' && !this.paused) this.resetCamera();
@@ -172,7 +190,7 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
       this.hud.setVerify(s.verify);
     });
 
-    const onResize = (): void => this.view.resize();
+    const onResize = (): void => { this.view.resize(); this.naval.resize(); };
     window.addEventListener('resize', onResize);
     window.visualViewport?.addEventListener('resize', onResize);
     window.addEventListener('orientationchange', () => {
@@ -356,7 +374,7 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
   }
 
   private showPendingStory(): void {
-    if (this.pendingStory.length === 0 || this.story.open) return;
+    if (this.pendingStory.length === 0 || this.story.open || this.naval?.open) return;
     const list = this.pendingStory;
     this.pendingStory = [];
     this.openStoryPlays(list);
@@ -554,7 +572,20 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
   }
 
   // ---- 里（歩く拠点）----
+  /** 漁師ハマト（v0.114.0。海戦）の前に、同じ段で立っているか */
+  private fisherNear(): boolean {
+    const id = this.content.naval?.fisherNpcId;
+    const npc = id ? (this.content.hub.npcs ?? []).find((n) => n.id === id) : undefined;
+    if (!npc) return false;
+    const p = this.sim.player.pos;
+    return Math.hypot(p.x - npc.x, p.z - npc.z) < 2.6 && Math.abs(this.sim.world.groundHeight(npc.x, npc.z) - p.y) < 0.8;
+  }
+
   private resourcePrompt(): Pick<FacilityDef,'id'|'action'|'summary'> | null {
+    if (this.nearFisher) {
+      const name = (this.content.hub.npcs ?? []).find((n) => n.id === this.content.naval?.fisherNpcId)?.name ?? '漁師';
+      return { id: 'npc.fisher', action: `${name}に話しかける`, summary: navalOpen(this.save.doc, this.content) ? '船を出して、海の主を狩る' : '初級を終えると、船を出してくれる' };
+    }
     const p=this.nearResource;if(!p)return this.nearService?{id:'service.'+this.nearService.id,action:this.nearService.name+'を利用',summary:this.nearService.detail}:null;
     const s=resourceStatus(this.save.doc,this.content,p);
     if(this.resourceBusy)return {id:'resource.'+p.id,action:'保存中',summary:p.name};
@@ -570,6 +601,7 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
     if(this.place!=='hub'||this.paused||this.resourceBusy||(this.gatheringVisual&&this.sim.tick<this.gatheringVisual.until))return;
     const f=nearestFacility(this.content.hub.facilities,this.sim.world,this.sim.player.pos);
     if(f){this.fishing=null;this.visit('facility.'+f.id);this.openFacility(f.kind,f.id);return;}
+    if(this.fisherNear()){this.fishing=null;this.releaseInputs();this.naval.openFisher();return;}
     const p=nearbyResource(this.sim.world,this.sim.player.pos);if(!p){const s=serviceNear(this.sim.world,this.sim.player.pos);if(s){this.visit('service.'+s.id);this.openLife(s.tab);if(s.zone)this.base.openEstate(s.zone);}return;}
     const s=resourceStatus(this.save.doc,this.content,p);
     this.visit('resource.'+p.id);
@@ -823,7 +855,16 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
     const cap = this.store.value.fpsCap;
     if (cap === 30 && ts - this.lastRender < 1000 / 30 - 3) return;
     this.lastRender = ts;
-    const paused = this.departing || this.menu.open || this.base.open || this.result.open || this.story.open || this.looks.open || this.touch.editing || this.portrait.matches || document.hidden;
+    // 海に出ている間（v0.114.0）: 里の simulation と描画は止め、海の画面だけを進める
+    if (this.naval.atSea) {
+      const seaPaused = this.menu.open || this.story.open || this.portrait.matches || document.hidden;
+      if (this.lastTs === 0) this.lastTs = ts;
+      const seaDt = Math.min(0.25, (ts - this.lastTs) / 1000);
+      this.lastTs = ts;
+      this.naval.frame(seaDt, seaPaused);
+      return;
+    }
+    const paused = this.departing || this.naval.open || this.menu.open || this.base.open || this.result.open || this.story.open || this.looks.open || this.touch.editing || this.portrait.matches || document.hidden;
     if (paused !== this.paused) {
       this.paused = paused;
       this.releaseInputs();
@@ -871,7 +912,9 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
         const near = nearestFacility(this.content.hub.facilities, this.sim.world, this.sim.player.pos);
         this.nearFacility = near;
         this.nearResource=near?null:nearbyResource(this.sim.world,this.sim.player.pos);
-        this.nearService=near||this.nearResource?null:serviceNear(this.sim.world,this.sim.player.pos);
+        this.nearFisher=!near&&this.fisherNear();
+        if(this.nearFisher)this.nearResource=null;
+        this.nearService=near||this.nearResource||this.nearFisher?null:serviceNear(this.sim.world,this.sim.player.pos);
         if(this.fishing&&(this.nearResource?.id!=='fish'||this.sim.tick>=this.fishing.to)){
           this.fishing=null;this.hud.toast('釣りを中止した。もう一度釣れる');
         }

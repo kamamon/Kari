@@ -44,7 +44,8 @@
     {"id": "npc.minagi", "name": "ミナギ", "facility": "board", "art": "minagi", "x": 2.6, "z": 11.4, "yaw": -2.8966},
     {"id": "npc.rokuha", "name": "ロクハ", "facility": "workshop", "art": "smith", "x": -30.5, "z": 12.6, "yaw": 2.112},
     {"id": "npc.isane", "name": "イサネ", "facility": "shop", "art": "merchant", "x": 10.6, "z": 6.4, "yaw": -2.042},
-    {"id": "npc.senaki", "name": "セナキ", "art": "senaki", "x": -4.5, "z": -11.5, "yaw": 1.0637}
+    {"id": "npc.senaki", "name": "セナキ", "art": "senaki", "x": -4.5, "z": -11.5, "yaw": 1.0637},
+    {"id": "npc.hamato", "name": "漁師ハマト", "art": "fisher", "figure": "fisher", "x": -39.4, "z": -40.2, "yaw": 1.5708}
   ],
   "props": [
     {"id": "prop.lamp.balcony", "art": "route_lamp_on", "x": 22.6, "z": -21.0},

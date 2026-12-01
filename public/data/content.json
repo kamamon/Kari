@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.113.0",
+  "contentVersion": "0.114.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -180,7 +180,7 @@
       "items_ignavorg.json",
       "items_aragnel.json",
       "items_narvarg.json",
-      "items_gravants.json"
+      "items_gravants.json", "items_aldoid.json"
     ],
     "loot": [
       "loot.json",
@@ -225,7 +225,7 @@
       "equipment_ignavorg.json",
       "equipment_aragnel.json",
       "equipment_narvarg.json",
-      "equipment_gravants.json"
+      "equipment_gravants.json", "equipment_aldoid.json"
     ],
     "follow": [
       "follow/galdros.json",
@@ -244,6 +244,7 @@
       "follow/gravants.json"
     ],
     "fieldGathering": "field_gathering.json",
-    "regionalGathering": "regional_gathering.json"
+    "regionalGathering": "regional_gathering.json",
+    "naval": "naval.json"
   }
 }

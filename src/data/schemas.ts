@@ -966,6 +966,8 @@ export interface HubNpcDef {
   /** 施設の係（その施設の近くに立つ）。無ければ、ただ立っている人 */
   facility?: string;
   art: string;
+  /** 絵の板の代わりに、立体の人形で描く（v0.114.0。漁師ハマト = 'fisher'。src/render/fisherFigure.ts）。art の絵は無くてよい */
+  figure?: 'fisher';
   x: number;
   z: number;
   yaw: number;
@@ -1386,6 +1388,8 @@ export interface ContentIndex {
     equipment?: string[];
     fieldGathering?: string;
     regionalGathering?: string;
+    /** 海戦（v0.114.0。D-223。src/data/naval.ts） */
+    naval?: string;
     /** 属性と状態異常の決まり（v0.33.0） */
     elements: string;
     /** 装備の希少度の決まり（v0.84.0） */
@@ -1411,6 +1415,8 @@ export interface MotionSetDef {
 
 export interface Content {
   contentVersion: string;
+  /** 海戦（v0.114.0。D-223）。漁師から船を出す、武器を使わない狩り */
+  naval?: import('./naval').NavalDef;
   fieldGathering?: FieldGatherCatalog;
   /** 風礫盆地以外の採取カタログ。狩場 ID で引く。 */
   regionalGathering?: Map<string, FieldGatherCatalog>;

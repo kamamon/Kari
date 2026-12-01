@@ -11,6 +11,7 @@ import { VAULT_IN } from '../game/player';
 import { reliefAt } from '../game/relief';
 import { validateBestiary, type BestiaryDef } from './bestiary';
 import { validateStory, type StoryDef } from './story';
+import { navalMaterials, validateNaval, type NavalDef } from './naval';
 import { validateBoard, validateDeliveries, validateSupport } from './questBoard';
 import {
   ARMOR_SLOTS,
@@ -764,6 +765,7 @@ export function questMaterials(c: Content, q: QuestDef): Set<string> {
 export function obtainableMaterials(c: Content): Set<string> {
   const out = new Set<string>();
   for (const q of c.quests.values()) for (const id of questMaterials(c, q)) out.add(id);
+  for (const id of navalMaterials(c.naval).keys()) out.add(id);
   return out;
 }
 
@@ -774,6 +776,11 @@ export function materialRanks(c: Content): Map<string, number> {
     const order = c.ranks.get(q.rankId)?.order;
     if (order === undefined) continue;
     for (const id of questMaterials(c, q)) out.set(id, Math.min(out.get(id) ?? Infinity, order));
+  }
+  // 海戦の報酬（v0.114.0）: 海の狩りの級（rankId）で手に入る
+  for (const [id, rankId] of navalMaterials(c.naval)) {
+    const order = c.ranks.get(rankId)?.order;
+    if (order !== undefined) out.set(id, Math.min(out.get(id) ?? Infinity, order));
   }
   return out;
 }
@@ -1471,7 +1478,7 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
     const eq = (await get(f)) as { schemaVersion: number; weapons?: WeaponDef[]; armor?: ArmorDef[]; recipes?: RecipeDef[]; armorTraits?: Record<string, Pick<ArmorDef, 'resist' | 'skill'>> };
     checkVersion(f, eq.schemaVersion, errors);
     // スパインゲイルの11系統を保存し、実装済みの系統だけを有効化する（保留モーションセットも対応）。
-    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json' || f === 'equipment_alvoda.json' || f === 'equipment_gravants.json' || f === 'equipment_grabog.json' || f === 'equipment_veilarn.json' || f === 'equipment_ignavorg.json' || f === 'equipment_aragnel.json' || f === 'equipment_narvarg.json';
+    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json' || f === 'equipment_alvoda.json' || f === 'equipment_gravants.json' || f === 'equipment_grabog.json' || f === 'equipment_veilarn.json' || f === 'equipment_ignavorg.json' || f === 'equipment_aragnel.json' || f === 'equipment_narvarg.json' || f === 'equipment_aldoid.json';
     const enabled = new Set((eq.weapons ?? []).filter(w => !deferred || content.families.has(w.family)).map(w => w.id));
     for (const w of eq.weapons ?? []) if (!deferred || enabled.has(w.id)) putUnique(content.weapons, w.id, w, 'weapon', errors);
     for (const a of eq.armor ?? []) putUnique(content.armor, a.id, a, 'armor', errors);
@@ -1527,6 +1534,12 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
       carveGatherPond(content,g,errors);
     }
   }
+  // 海戦（v0.114.0。D-223）: 素材は items のファイル、装備は equipment のファイル。ここは船・海のモンスター・海の狩り
+  if (index.files.naval) {
+    const n = (await get(index.files.naval)) as NavalDef;
+    checkVersion(index.files.naval, n.schemaVersion, errors);
+    content.naval = n;
+  }
   validateGear(content, errors);
   content.shop = (await get(index.files.shop)) as ShopDef;
   checkVersion(index.files.shop, content.shop.schemaVersion, errors);
@@ -1541,6 +1554,7 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
   for (const fd of content.fields.values()) validateField(content, fd, errors);
   validateShop(content, errors);
   validateHub(content, errors);
+  if (content.naval) errors.push(...validateNaval(content.naval, content));
   content.bestiary = (await get(index.files.bestiary)) as BestiaryDef;
   checkVersion(index.files.bestiary, content.bestiary.schemaVersion, errors);
   // 登録簿: 段階の低い順と、遊べるモンスターの一覧を渡して検査する

@@ -145,6 +145,7 @@ export const OWNER_COLORS: Record<string, string> = {
   'monster.delvas': '#d8c48a',
   'monster.alvoda': '#5fb6c8',
   'monster.gravants': '#a89a86',
+  'sea.aldoid': '#4fa0b4',
 };
 
 const OUTLINE = '#15120c';

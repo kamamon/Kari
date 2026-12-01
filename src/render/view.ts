@@ -24,6 +24,7 @@ import type { HubSample } from '../core/hubSoundtrack';
 import type { FieldGatherKind } from '../data/fieldGathering';
 import type { Ambience, Village } from './villageScene';
 import { buildNpcSprites, updateNpcSprites } from './npcSprites';
+import { buildFisherFigures } from './fisherFigure';
 import { buildErrandProps, updateErrandProps, type ErrandProps } from './errandProps';
 import { buildFieldGatherProps, updateFieldGatherProps, type FieldGatherProps } from './fieldGatherProps';
 import { FollowCamera } from './camera';
@@ -223,6 +224,7 @@ export class GameView {
   private poolViews: PoolView[] = [];
   /** 里に立つ人の板（拠点の時だけ） */
   private npcs: Group | null = null;
+  private figures: Group | null = null;
   /** 狩らない依頼（v0.27.0）の採取点と納品箱 */
   private errandProps: ErrandProps | null = null;
   private fieldGatherProps: FieldGatherProps | null = null;
@@ -322,6 +324,9 @@ export class GameView {
       // 里に立つ人（v0.23.0。絵の板。毎フレーム、カメラの方へ向ける）
       this.npcs = buildNpcSprites(content.hub.npcs ?? [], sim.world.map.platforms);
       this.scene.add(this.npcs);
+      // 立体で描く人（v0.114.0。海戦の漁師ハマトと、舫った小舟）
+      this.figures = buildFisherFigures(content.hub.npcs ?? [], sim.world.map.platforms);
+      this.scene.add(this.figures);
       this.arena = { group, ...setupSky(this.scene, settings.shadows, 'village') };
       this.hubLifeScene=new HubLifeScene(sim.world.map,this.scene,this.arena);
       this.scene.add(this.hubLifeScene.group);
@@ -1011,6 +1016,7 @@ export class GameView {
     this.hunter.netTool.visible=work==='insect'||(p.mode==='action'&&p.action?.def.clip==='common_net_01');
     this.hunter.fishTool.visible=work==='fish'||(p.mode==='action'&&p.action?.def.clip==='common_fish_01');
     if (this.npcs) updateNpcSprites(this.npcs, this.cam.camera.position, this.time);
+    (this.figures?.userData.tick as ((t: number) => void) | undefined)?.(this.time);
     // 里の暮らし（v0.35.0）: 水車・昇降台・煙・しぶき・水の流れ。鍛冶の槌の火花と、里の音
     this.ambienceTimer += dt;
     if (this.village) {

@@ -500,6 +500,35 @@ export class AudioSystem {
       case 'carve_get':
         this.tone('triangle', 784, 1047, 0.16, 0.13);
         break;
+      // 海戦（v0.114.0。D-223。合成の仮の音）
+      case 'naval_cannon':
+        this.tone('sine', 95, 38, 0.55, 0.95 * k);
+        this.noiseBurst(0.5, 'lowpass', 1400, 120, 0.95 * k, 0.8);
+        this.noiseBurst(0.9, 'lowpass', 500, 80, 0.35 * k, 1, 0.08);
+        break;
+      case 'naval_spear':
+        this.noiseBurst(0.18, 'bandpass', 900, 2600, 0.5 * k, 1.4);
+        this.tone('triangle', 420, 160, 0.25, 0.25 * k);
+        this.noiseBurst(0.7, 'highpass', 2600, 1400, 0.12 * k, 1, 0.05);
+        break;
+      case 'naval_blast':
+        this.tone('sine', 70, 24, 0.9, 1.0 * k);
+        this.noiseBurst(1.1, 'lowpass', 700, 60, 0.85 * k, 0.7);
+        this.noiseBurst(1.4, 'bandpass', 1800, 600, 0.35 * k, 0.8, 0.25);
+        break;
+      case 'naval_creak':
+        this.tone('sawtooth', 140, 90, 0.4, 0.08 * k);
+        this.noiseBurst(0.35, 'bandpass', 500, 300, 0.3 * k, 3);
+        break;
+      case 'naval_bubbles':
+        for (let i = 0; i < 6; i++) this.tone('sine', 300 + i * 90, 700 + i * 120, 0.12, 0.08 * k, i * 0.12);
+        this.noiseBurst(1.2, 'lowpass', 600, 200, 0.3 * k, 1);
+        break;
+      case 'aldoid_roar':
+        this.tone('sawtooth', 120, 62, 1.6, 0.32 * k);
+        this.tone('sawtooth', 181, 92, 1.5, 0.18 * k, 0.05);
+        this.noiseBurst(1.6, 'bandpass', 420, 180, 0.6 * k, 1.5);
+        break
       case 'ui':
         this.tone('triangle', 660, 880, 0.07, 0.1);
         break;

@@ -122,7 +122,8 @@ describe('段のある里: 地面と歩き方（v0.31.0）', () => {
     expect(groundAt(map.platforms, f.x, f.z)).toBe(-3);
     expect(groundAt(map.platforms, f.building.x, f.building.z)).toBe(-3);
     const floors = Object.fromEntries((content.hub.npcs ?? []).map((n) => [n.name, groundAt(map.platforms, n.x, n.z)]));
-    expect(floors).toEqual({ ミナギ: 0, ロクハ: -3, イサネ: 0, セナキ: 0 });
+    // 漁師ハマト（v0.114.0。海戦）は、水音の庭（-10m）の沢のそば
+    expect(floors).toEqual({ ミナギ: 0, ロクハ: -3, イサネ: 0, セナキ: 0, 漁師ハマト: -10 });
     const errors: string[] = [];
     validateHub(content, errors);
     expect(errors).toEqual([]);

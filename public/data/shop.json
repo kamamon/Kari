@@ -968,6 +968,30 @@
     {
       "itemId": "mat.narvarg.gland.r3",
       "price": 269
+    },
+    {
+      "itemId": "mat.aldoid.scale.r2",
+      "price": 84
+    },
+    {
+      "itemId": "mat.aldoid.shell.r2",
+      "price": 104
+    },
+    {
+      "itemId": "mat.aldoid.fin.r2",
+      "price": 110
+    },
+    {
+      "itemId": "mat.aldoid.fang.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.aldoid.tail.r2",
+      "price": 130
+    },
+    {
+      "itemId": "mat.aldoid.pearl.r2",
+      "price": 420
     }
   ]
 }

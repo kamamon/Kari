@@ -28,7 +28,9 @@ const ID_WORDS: readonly (readonly [RegExp, ItemPicto])[] = [
   [/feather|plume/, 'feather'], // crest（冠）は、名前の字で決める: 冠羽（ヴェノルカ）は羽、頭甲（デルヴァス）は甲殻。v0.88.0
   [/sac|brine|gland/, 'sac'], // gland = 痺れ腺（グラボッグ。v0.109.0）
   [/core|crystal|vein|lump|crown/, 'gem'],
-  [/dewlap|membrane|tendon|mane|tail|wool|fur|sail|tongue|web|fluke/, 'hide'], // sail = 背鰭の膜（アルヴォーダ。v0.89.0）。tongue・web = 舌・水かき（グラボッグ。v0.109.0）。fluke = 尾びれ（ナルヴァーグ。v0.113.0）
+  [/dewlap|membrane|tendon|mane|tail|wool|fur|sail|tongue|web|fluke|fin/, 'hide'], // sail = 背鰭の膜（アルヴォーダ。v0.89.0）。tongue・web = 舌・水かき（グラボッグ。v0.109.0）。fluke = 尾びれ（ナルヴァーグ。v0.113.0）。fin = 背鰭（アルドイド。v0.114.0）
+  [/fang/, 'claw'],
+  [/pearl/, 'gem'],
   [/egg|fruit/, 'fruit'],
   [/leaf|fiber|silk/, 'leaf'], // silk = 風糸・嵐糸（アラグネル。v0.112.0）
 ];
@@ -73,6 +75,8 @@ export function itemOwner(c: Content, id: string): string | undefined {
         }
       }
     }
+    // 海戦の報酬（v0.114.0）: 持ち主は海のモンスター
+    for (const h of c.naval?.hunts ?? []) for (const r of [...h.rewards.fixed, ...h.rewards.table, ...Object.values(h.breakRewards).flat()]) if (!map.has(r.itemId)) map.set(r.itemId, h.monsterId);
     OWNERS.set(c, map);
   }
   return map.get(id);
@@ -183,6 +187,16 @@ export function itemInfo(c: Content, id: string): ItemInfo {
     spots.set(key, [...(spots.get(key) ?? []), field]);
   }
   for (const [key, fields] of spots) sources.push(`${fields[0]}${fields.length > 1 ? `など ${fields.length} の狩場` : ''}${key}`);
+  // 入手: 海戦の報酬（v0.114.0。剥ぎ取りは無く、終わった時の報酬）
+  for (const h of c.naval?.hunts ?? []) {
+    const mon = c.naval!.monsters.find((x) => x.id === h.monsterId);
+    const ways: string[] = [];
+    if ([...h.rewards.fixed, ...h.rewards.table].some((r) => r.itemId === id)) ways.push('報酬');
+    for (const [part, list] of Object.entries(h.breakRewards)) if (list.some((r) => r.itemId === id)) ways.push(`${mon?.parts.find((p) => p.id === part)?.name ?? part}の破壊`);
+    if (ways.length === 0) continue;
+    owner ||= mon ? `${mon.title}${mon.name}` : '';
+    sources.push(`海戦「${h.name}」（${c.ranks.get(h.rankId)?.name ?? ''}・漁師ハマト）: ${ways.join('・')}`);
+  }
   // 入手: 依頼の採取点（v0.27.0 の採集・採掘の依頼）、商店、調合、依頼の報酬、工房からの支給
   for (const q of c.quests.values()) {
     if (q.gather?.nodes.some((n) => n.itemId === id)) sources.push(`依頼「${q.name}」の採取点`);

@@ -33,9 +33,12 @@ describe('物語のデータ', () => {
   it('里に立つ人（ミナギ・ロクハ・イサネと、v0.29.0 から道守のセナキ）は、絵の板（正面と背面）と当たりの円がある', async () => {
     const c = await loadContent();
     const map = c.maps.get(c.hub.mapId)!;
-    expect((c.hub.npcs ?? []).map((n) => n.name)).toEqual(['ミナギ', 'ロクハ', 'イサネ', 'セナキ']);
-    for (const n of c.hub.npcs ?? []) expect(NPC_ART[n.art]!.back, `${n.id} の背面`).toBeDefined();
-    for (const n of c.hub.npcs ?? []) {
+    expect((c.hub.npcs ?? []).map((n) => n.name)).toEqual(['ミナギ', 'ロクハ', 'イサネ', 'セナキ', '漁師ハマト']);
+    // 漁師ハマト（v0.114.0。海戦）は、絵の板ではなく立体の人形（figure）。当たりの円は同じ決まり
+    const boards = (c.hub.npcs ?? []).filter((n) => !n.figure);
+    for (const n of c.hub.npcs ?? []) expect(map.rocks.some((r) => Math.hypot(r.x - n.x, r.z - n.z) < 0.01 && r.r <= 0.6), n.id).toBe(true);
+    for (const n of boards) expect(NPC_ART[n.art]!.back, `${n.id} の背面`).toBeDefined();
+    for (const n of boards) {
       expect(NPC_ART[n.art], n.id).toBeDefined();
       expect(map.rocks.some((r) => Math.hypot(r.x - n.x, r.z - n.z) < 0.01 && r.r <= 0.6), n.id).toBe(true);
       // 背丈は 1.5〜1.9m（仮の値）。正面の絵は、縦長
