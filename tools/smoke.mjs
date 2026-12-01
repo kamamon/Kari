@@ -156,8 +156,8 @@ const startTraining = async (page, tap = false) => {
   const desks0 = await page.evaluate(() => [...document.querySelectorAll('.reception-desk[data-reception]')].map((d) => `${d.dataset.reception}:${d.textContent}`));
   const rows0 = await receptionRows(page);
   const rowRank = (id) => rows0.find((r) => r.id === id);
-  check('拠点: 依頼は級ごとの受付に分かれる（v0.38.0）。v0.118.0（D-227）から、初級は星の進め方の表で、中級・上級・極級はいったん隠す: 初級の狩り 17・里の納品 1・準備中 2。最初に受けられるのは ★1 の幼体の群れだけ', desks0.length === 4
-    && ['rank.1', 'rank.2', 'rank.3', 'rank.4'].map((r) => rows0.filter((x) => x.rank === r).length).join() === '20,0,0,0'
+  check('拠点: 依頼は級ごとの受付に分かれる（v0.38.0）。v0.118.0（D-227）から、初級は星の進め方の表で、中級・上級・極級はいったん隠す: 初級の狩り 21（v0.119.0 で ★4 の 4 種）・里の納品 1・準備中 2。最初に受けられるのは ★1 の幼体の群れだけ', desks0.length === 4
+    && ['rank.1', 'rank.2', 'rank.3', 'rank.4'].map((r) => rows0.filter((x) => x.rank === r).length).join() === '24,0,0,0'
     && rows0.filter((x) => !x.locked).map((x) => x.id).join() === 'quest.galdros_juv.r1'
     && rowRank('quest.basin.003')?.stars === 2 && /緊急/.test(rowRank('quest.basin.003')?.text ?? '') && rowRank('quest.veilarn.r1')?.stars === 4 && rowRank('quest.basin.r2.001') === undefined
     && rows0.filter((x) => x.id.startsWith('plan.')).map((x) => `${x.id}:${x.stars}:${/準備中/.test(x.text)}`).join() === 'plan.murgant.urgent:5:true,plan.flagship.repel:6:true'
@@ -3109,7 +3109,7 @@ const startTraining = async (page, tap = false) => {
   const makeAfter = await page.evaluate((w) => ({ msg: document.querySelector('.base-message').textContent, weapon: window.__vh.save.doc.equippedWeaponId, rev: window.__vh.save.doc.revision, owned: !!document.querySelector('.forge-series[data-series="series.spinegale"] .forge-recipe.owned'), has: window.__vh.save.doc.weapons.includes(w) }), MADE);
   // v0.114.0: 海戦の渦鰭竜の系列（series.aldoid）が足されて 15
   check('工房で作る（v0.32.0）: 系列 4 の欄（スパインゲイル・フロストアルドと、採集の純鉱石・純骨の 2。#32）に「作る」が出て、素材をそろえると作れる。作ると持ち物に入り、装備は替わらない（保存の書き込みは 1 回）',
-    makeBefore.series === 15 && makeBefore.allSeries === 'gathering.bone_only,gathering.ore_only,series.aldoid,series.alvoda,series.aragnel,series.borgam,series.delvas,series.frostald,series.grabog,series.gravants,series.ignavorg,series.narvarg,series.spinegale,series.veilarn,series.venolka' && makeBefore.gatherSeries === 'gathering.bone_only,gathering.ore_only' && /作れます/.test(makeBefore.summary) && makeBefore.button === '作る' && makeBefore.enabled && made && makeAfter.has && makeAfter.owned && makeAfter.weapon === makeBefore.weapon && makeAfter.rev === makeBefore.rev + 1,
+    makeBefore.series === 19 && makeBefore.allSeries === 'gathering.bone_only,gathering.ore_only,series.aldoid,series.alvoda,series.aragnel,series.balkadon,series.borgam,series.delvas,series.durgand,series.frostald,series.grabog,series.gravants,series.ignavorg,series.narvarg,series.nazrok,series.skorva,series.spinegale,series.veilarn,series.venolka' && makeBefore.gatherSeries === 'gathering.bone_only,gathering.ore_only' && /作れます/.test(makeBefore.summary) && makeBefore.button === '作る' && makeBefore.enabled && made && makeAfter.has && makeAfter.owned && makeAfter.weapon === makeBefore.weapon && makeAfter.rev === makeBefore.rev + 1,
     JSON.stringify({ makeBefore, makeAfter }));
   check('工房で作る（v0.33.0）: 属性・会心の武器と、防具の技能・耐性が、性能の欄に出る（氷冠断剣 氷 22・疾棘断剣 会心 10%・氷冠頭冠 個別属性耐性（氷）・火 -2 雷 -1 氷 +3）',
     makeBefore.ice === '攻撃力 80・氷 22' && makeBefore.crit === '攻撃力 82・会心 10%' && makeBefore.frost === '防御力 9・個別属性耐性（氷）・火 -2 雷 -1 氷 +3', JSON.stringify(makeBefore));
@@ -3217,7 +3217,7 @@ const startTraining = async (page, tap = false) => {
     const frost = openItem('[data-species="monster.frostald"]');
     const img = second.querySelector('img');
     if (img && !img.complete) await new Promise((r) => { img.onload = r; img.onerror = r; });
-    const field = d.querySelector('[data-field="雨裂断崖"]'), basin = d.querySelector('[data-field="風礫盆地"]'), frostField = d.querySelector('[data-field="白霧氷谷"]');
+    const field = d.querySelector('[data-field="玻璃裂原"]'), basin = d.querySelector('[data-field="風礫盆地"]'), frostField = d.querySelector('[data-field="白霧氷谷"]');
     const labels = (e) => [...e.querySelectorAll('dt')].map((x) => x.textContent).join();
     return {
       shown: getComputedStyle(d).display !== 'none', summary: d.querySelector('summary').textContent, n: d.querySelectorAll('[data-species]').length,
@@ -3233,16 +3233,16 @@ const startTraining = async (page, tap = false) => {
     };
   });
   check('図鑑: 依頼の欄に、いま居る 3 種（ガルドロス・スパインゲイル・フロストアルド）が並ぶ（初級から 3 種。種の居ない段階は出ない。番号は 01〜03）。どれも遊べる種で、数の計画は出ない（v0.75.0）',
-    zukan.shown && zukan.summary === '図鑑 16種' && zukan.n === 16 && zukan.heads.join('|') === '初級から 13 種 幼体 2|中級から 1 種' && zukan.done === 'monster.galdros,monster.spinegale,monster.frostald,monster.venolka,monster.borgam,monster.delvas,monster.alvoda,monster.gravants,monster.grabog,monster.veilarn,monster.ignavorg,monster.aragnel,monster.narvarg,monster.galdros_juv,monster.spinegale_juv,monster.rimegale' && zukan.nos === '01,02,03,04,05,06,07,08,10,11,12,13,14,15,16,09' && zukan.art === 0 && zukan.planned === 0 && zukan.lazy === 2 && /1 種ずつ増えます/.test(zukan.note) && !/計画/.test(zukan.note), JSON.stringify({ ...zukan, fieldText: '', frostText: '', basinText: '' }));
+    zukan.shown && zukan.summary === '図鑑 20種' && zukan.n === 20 && zukan.heads.join('|') === '初級から 17 種 幼体 2|中級から 1 種' && zukan.done === 'monster.galdros,monster.spinegale,monster.frostald,monster.venolka,monster.borgam,monster.delvas,monster.alvoda,monster.gravants,monster.grabog,monster.veilarn,monster.ignavorg,monster.aragnel,monster.narvarg,monster.galdros_juv,monster.spinegale_juv,monster.durgand,monster.nazrok,monster.skorva,monster.balkadon,monster.rimegale' && zukan.nos === '01,02,03,04,05,06,07,08,10,11,12,13,14,15,16,17,18,19,20,09' && zukan.art === 0 && zukan.planned === 0 && zukan.lazy === 2 && /1 種ずつ増えます/.test(zukan.note) && !/計画/.test(zukan.note), JSON.stringify({ ...zukan, fieldText: '', frostText: '', basinText: '' }));
   check('図鑑: 種を開くと、絵と、生態 8 項目が出る。専用の 3D モデルの種には、そう出る。ガルドロスは採用した設定図', zukan.img >= 720 && /専用の 3D モデル/.test(zukan.cap) && /専用の 3D モデル/.test(zukan.frostCap) && /食べ物,行動と気性,なわばり,1 日の動き,巣と眠り,ほかとの関わり,幼体,痕跡$/.test(zukan.eco) && /白霧氷谷／氷/.test(zukan.frostTags)
     && /^設定図（採用済み.*galdros_left_v1\.webp$/.test(zukan.galdrosCap), JSON.stringify({ img: zukan.img, cap: zukan.cap, frostCap: zukan.frostCap, frostTags: zukan.frostTags, eco: zukan.eco, galdrosCap: zukan.galdrosCap }));
   // v0.23.0: 狩場の案を開くと、景色の原画（ChatGPT の追加原画。640 × 427）が出る
   await page.evaluate(() => { document.querySelector('[data-field="根絡み湿原"]').open = true; });
   const fieldArt = await until(page, () => document.querySelector('[data-field="根絡み湿原"] figure img')?.naturalWidth === 640, 8000);
   check('図鑑: 狩場を開くと、景色の原画が出る（ゲーム内地形とは別）', fieldArt && await page.evaluate(() => /この絵とは別/.test(document.querySelector('[data-field="根絡み湿原"] figcaption').textContent)), await page.evaluate(() => document.querySelector('[data-field="根絡み湿原"]')?.innerHTML.slice(0, 200)));
-  check('図鑑: 21 狩場を歩ける。狩りの依頼があるのは 11（風礫盆地・根絡み湿原・硝砂海岸・霧灯樹海・燠脈台地・銅苔段丘・鉛雲高地・沈根沢地・灰繭窪地・重霧環谷・白霧氷谷。v0.113.0 で鉛雲高地。v0.110.0 で燠脈台地と重霧環谷。v0.112.0 で灰繭窪地）で、ほかは採取専用の暫定地形（種はまだ居ない）',
-    zukan.fields === 21 && zukan.walkable.split(',').length === 21 && zukan.walkable.split(',').includes('白霧氷谷') && zukan.fieldHead === '狩場 21（歩けるのは 21。狩りの依頼があるのは 11）' && zukan.basinState === '歩ける' && zukan.frostState === '歩ける' && /氷冠獣 フロストアルド/.test(zukan.frostText) && /岩殻獣 ガルドロス、疾棘竜 スパインゲイル/.test(zukan.basinText)
-    && /雨裂断崖/.test(zukan.fieldText) && /まだ居ません/.test(zukan.fieldText) && zukan.fieldState === '採取可（暫定）', JSON.stringify({ fields: zukan.fields, walkable: zukan.walkable, head: zukan.fieldHead, state: zukan.fieldState, frostState: zukan.frostState, text: zukan.fieldText, frostText: zukan.frostText, basinText: zukan.basinText }));
+  check('図鑑: 21 狩場を歩ける。狩りの依頼があるのは 15（風礫盆地・根絡み湿原・硝砂海岸・霧灯樹海・燠脈台地・雨裂断崖・銅苔段丘・枯響河床・鉛雲高地・沈根沢地・灰繭窪地・重霧環谷・伏熱石原・錆星高原・白霧氷谷。v0.118.0 で雨裂断崖・枯響河床・伏熱石原・錆星高原。v0.113.0 で鉛雲高地。v0.110.0 で燠脈台地と重霧環谷。v0.112.0 で灰繭窪地）で、ほかは採取専用の暫定地形（種はまだ居ない）',
+    zukan.fields === 21 && zukan.walkable.split(',').length === 21 && zukan.walkable.split(',').includes('白霧氷谷') && zukan.fieldHead === '狩場 21（歩けるのは 21。狩りの依頼があるのは 15）' && zukan.basinState === '歩ける' && zukan.frostState === '歩ける' && /氷冠獣 フロストアルド/.test(zukan.frostText) && /岩殻獣 ガルドロス、疾棘竜 スパインゲイル/.test(zukan.basinText)
+    && /玻璃裂原/.test(zukan.fieldText) && /まだ居ません/.test(zukan.fieldText) && zukan.fieldState === '採取可（暫定）', JSON.stringify({ fields: zukan.fields, walkable: zukan.walkable, head: zukan.fieldHead, state: zukan.fieldState, frostState: zukan.frostState, text: zukan.fieldText, frostText: zukan.frostText, basinText: zukan.basinText }));
   await page.evaluate(() => document.getElementById('base-bestiary').scrollIntoView({ block: 'start' }));
   await page.screenshot({ path: `${OUT}99_bestiary.png` });
   // 依頼へ: 箱から実体ポーチへ移し、野営地の支給箱は手動で受け取る。
@@ -3418,15 +3418,15 @@ const startTraining = async (page, tap = false) => {
 // ---- 遊べる 3 種（v0.75.0。利用者の指示で、白紙にした 19 種 = 大型 11・幼体 8 と群れを外した。D-175）: 依頼が始まり、体が出て、近くに立つと技を出す。状態異常の札 ----
 // （それまでの「大型 11 種」「幼体 8 種と群れ」の項目は、種と一緒に外した。フロストアルドは、軽い版のモデルで見る）
 {
-  const ROSTER = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka','quest.venolka.r1'], ['borgam', 'quest.borgam.r1'], ['delvas', 'quest.delvas.r1'], ['alvoda', 'quest.alvoda.r1'], ['gravants', 'quest.gravants.r1'], ['rimegale', 'quest.rimegale.r1'], ['twin', 'quest.spinegale.r1.twin'], ['grabog', 'quest.grabog.r1'], ['veilarn', 'quest.veilarn.r1'], ['ignavorg', 'quest.ignavorg.r1'], ['aragnel', 'quest.aragnel.r1'], ['narvarg', 'quest.narvarg.r1'], ['galdros_juv', 'quest.galdros_juv.r1'], ['spinegale_juv', 'quest.spinegale_juv.r1']];
+  const ROSTER = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka','quest.venolka.r1'], ['borgam', 'quest.borgam.r1'], ['delvas', 'quest.delvas.r1'], ['alvoda', 'quest.alvoda.r1'], ['gravants', 'quest.gravants.r1'], ['rimegale', 'quest.rimegale.r1'], ['twin', 'quest.spinegale.r1.twin'], ['grabog', 'quest.grabog.r1'], ['veilarn', 'quest.veilarn.r1'], ['ignavorg', 'quest.ignavorg.r1'], ['aragnel', 'quest.aragnel.r1'], ['narvarg', 'quest.narvarg.r1'], ['galdros_juv', 'quest.galdros_juv.r1'], ['spinegale_juv', 'quest.spinegale_juv.r1'], ['durgand', 'quest.durgand.r1'], ['nazrok', 'quest.nazrok.r1'], ['skorva', 'quest.skorva.r1'], ['balkadon', 'quest.balkadon.r1']];
   const { ctx, page } = await open({ width: 1280, height: 720 }, false, `${ARENA}&frostaldQuality=game&venolkaQuality=game&gravantsQuality=game`);
   await page.click('#boot-start');
   await until(page, () => window.__vh && !document.getElementById('base').hidden);
   {
     const all = await receptionRows(page);
     const hunts = await page.evaluate(() => [...window.__vh.content.quests.values()].filter((q) => q.kind !== 'gather').map((q) => q.id).sort().join());
-    check('遊べる 16 種: 狩りの依頼は 45 件（ガルドロス 4・ほかの 10 種は 3 件ずつ・スパインゲイル 2 頭・亜種リムゲイル 2・アラグネルとナルヴァーグ 3 件ずつ・幼体の群れ 2。v0.118.0）。受付に出るのは初級だけ。外した種の依頼は、受付に無い',
-      hunts === 'quest.alvoda.r1,quest.alvoda.r2,quest.alvoda.r3,quest.aragnel.r1,quest.aragnel.r2,quest.aragnel.r3,quest.basin.003,quest.basin.r2.001,quest.basin.r3.001,quest.basin.r4.001,quest.borgam.r1,quest.borgam.r2,quest.borgam.r3,quest.delvas.r1,quest.delvas.r2,quest.delvas.r3,quest.frostald.r1,quest.frostald.r2,quest.frostald.r3,quest.galdros_juv.r1,quest.grabog.r1,quest.grabog.r2,quest.grabog.r3,quest.gravants.r1,quest.gravants.r2,quest.gravants.r3,quest.ignavorg.r1,quest.ignavorg.r2,quest.ignavorg.r3,quest.narvarg.r1,quest.narvarg.r2,quest.narvarg.r3,quest.rimegale.r1,quest.rimegale.r2,quest.spinegale.r1,quest.spinegale.r1.twin,quest.spinegale.r2,quest.spinegale.r3,quest.spinegale_juv.r1,quest.veilarn.r1,quest.veilarn.r2,quest.veilarn.r3,quest.venolka.r1,quest.venolka.r2,quest.venolka.r3'
+    check('遊べる 20 種: 狩りの依頼は 57 件（v0.119.0 で ★4 の 4 種の 3 件ずつ。ガルドロス 4・ほかの 10 種は 3 件ずつ・スパインゲイル 2 頭・亜種リムゲイル 2・アラグネルとナルヴァーグ 3 件ずつ・幼体の群れ 2。v0.118.0）。受付に出るのは初級だけ。外した種の依頼は、受付に無い',
+      hunts === 'quest.alvoda.r1,quest.alvoda.r2,quest.alvoda.r3,quest.aragnel.r1,quest.aragnel.r2,quest.aragnel.r3,quest.balkadon.r1,quest.balkadon.r2,quest.balkadon.r3,quest.basin.003,quest.basin.r2.001,quest.basin.r3.001,quest.basin.r4.001,quest.borgam.r1,quest.borgam.r2,quest.borgam.r3,quest.delvas.r1,quest.delvas.r2,quest.delvas.r3,quest.durgand.r1,quest.durgand.r2,quest.durgand.r3,quest.frostald.r1,quest.frostald.r2,quest.frostald.r3,quest.galdros_juv.r1,quest.grabog.r1,quest.grabog.r2,quest.grabog.r3,quest.gravants.r1,quest.gravants.r2,quest.gravants.r3,quest.ignavorg.r1,quest.ignavorg.r2,quest.ignavorg.r3,quest.narvarg.r1,quest.narvarg.r2,quest.narvarg.r3,quest.nazrok.r1,quest.nazrok.r2,quest.nazrok.r3,quest.rimegale.r1,quest.rimegale.r2,quest.skorva.r1,quest.skorva.r2,quest.skorva.r3,quest.spinegale.r1,quest.spinegale.r1.twin,quest.spinegale.r2,quest.spinegale.r3,quest.spinegale_juv.r1,quest.veilarn.r1,quest.veilarn.r2,quest.veilarn.r3,quest.venolka.r1,quest.venolka.r2,quest.venolka.r3'
         && ROSTER.every(([, q]) => all.some((r) => r.id === q && r.rank === 'rank.1')) && !all.some((r) => /selvark|kordopil|palseit|basin_young|pack/.test(r.id)), JSON.stringify({ hunts, n: all.length }));
   }
   // スパインゲイルとフロストアルドの依頼は、前の依頼の達成が要る（達成した保存にする）
@@ -3679,7 +3679,7 @@ const startTraining = async (page, tap = false) => {
   // v0.38.0（ChatGPT の #17）: 依頼は級ごとの受付で、星ごとの短い一覧 → 詳細
   const boardRows = await receptionRows(page);
   const boardInfo = boardRows.map((r) => `${r.id}:${r.stars}`);
-  check('依頼の掲示（v0.118.0。D-227）: 受付に出るのは初級だけで 46 行（狩り 17・狩らない 5・採取ツアー 21・里の納品 1・準備中 2）。中級から上は、いったん隠す。緊急の札が短い行に出る。里の納品は、まだ', boardRows.length === 46 && new Set(boardRows.map((r) => r.id)).size === 46
+  check('依頼の掲示（v0.118.0。D-227）: 受付に出るのは初級だけで 50 行（狩り 21・狩らない 5・採取ツアー 21・里の納品 1・準備中 2）。中級から上は、いったん隠す。緊急の札が短い行に出る。里の納品は、まだ', boardRows.length === 50 && new Set(boardRows.map((r) => r.id)).size === 50
     && boardRows.some((r) => r.id === 'quest.explore.basin.r1') && !boardRows.some((r) => r.id === 'quest.explore.basin.r2' || r.id === 'quest.basin.r4.001')
     && boardRows.every((r) => r.rank === 'rank.1' && r.stars >= 1 && r.stars <= 6) && /緊急/.test(boardRows.find((r) => r.id === 'quest.basin.003')?.text ?? '') && /緊急/.test(boardRows.find((r) => r.id === 'quest.borgam.r1')?.text ?? '')
     && !/30 分/.test(boardRows.find((r) => r.id === 'quest.basin.003')?.text ?? '') && /未解放/.test(boardRows.find((r) => r.id === 'quest.delivery.009')?.text ?? ''),

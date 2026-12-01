@@ -27,6 +27,7 @@ import { preloadBorgam } from './render/borgamRig';
 import { preloadGrabog } from './render/grabogRig';
 import { preloadWyvern, WYVERN_IDS } from './render/wyvernRig';
 import { preloadNarvarg } from './render/narvargRig';
+import { BEAST_IDS, preloadBeast } from './render/beastRig';
 import { preloadDelvas } from './render/delvasRig';
 import { preloadAlvoda } from './render/alvodaRig';
 import { preloadGravants } from './render/gravantsRig';
@@ -700,10 +701,10 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
     // 幼体（群れ。v0.118.0）は、親の体を小さくして描く: 読み込むモデルは親のもの
     const lookId = ((d) => (d?.herd && d.parentId ? d.parentId : quest.targetMonsterId))(this.content.monsters.get(quest.targetMonsterId ?? ''));
     if (lookId === 'monster.galdros') void preloadGaldros();
-    if (lookId === 'monster.narvarg' || WYVERN_IDS[lookId ?? ''] || lookId === 'monster.grabog' || lookId === 'monster.spinegale' || lookId === 'monster.rimegale' || lookId === 'monster.frostald' || lookId === 'monster.venolka' || lookId === 'monster.borgam' || lookId === 'monster.delvas' || lookId === 'monster.alvoda' || lookId === 'monster.gravants') {
+    if (BEAST_IDS[lookId ?? ''] || lookId === 'monster.narvarg' || WYVERN_IDS[lookId ?? ''] || lookId === 'monster.grabog' || lookId === 'monster.spinegale' || lookId === 'monster.rimegale' || lookId === 'monster.frostald' || lookId === 'monster.venolka' || lookId === 'monster.borgam' || lookId === 'monster.delvas' || lookId === 'monster.alvoda' || lookId === 'monster.gravants') {
       this.departing=true;
       this.base.notify('大型モンスターのモデルを読み込んでいます…',false);
-      void (lookId==='monster.narvarg'?preloadNarvarg():WYVERN_IDS[lookId ?? '']?preloadWyvern(lookId ?? ''):lookId==='monster.grabog'?preloadGrabog():lookId==='monster.gravants'?preloadGravants():lookId==='monster.alvoda'?preloadAlvoda():lookId==='monster.delvas'?preloadDelvas():lookId==='monster.borgam'?preloadBorgam():lookId==='monster.venolka'?preloadVenolka():lookId==='monster.frostald'?preloadFrostald():preloadSpinegale()).then(async()=>{
+      void (BEAST_IDS[lookId ?? '']?preloadBeast(lookId ?? ''):lookId==='monster.narvarg'?preloadNarvarg():WYVERN_IDS[lookId ?? '']?preloadWyvern(lookId ?? ''):lookId==='monster.grabog'?preloadGrabog():lookId==='monster.gravants'?preloadGravants():lookId==='monster.alvoda'?preloadAlvoda():lookId==='monster.delvas'?preloadDelvas():lookId==='monster.borgam'?preloadBorgam():lookId==='monster.venolka'?preloadVenolka():lookId==='monster.frostald'?preloadFrostald():preloadSpinegale()).then(async()=>{
         if(hasPrep(prep)){
           const r=await this.save.hubLife({kind:'consumePrep'},this.save.doc.revision);
           if(!r.ok){this.base.notify(r.message,true);return;}

@@ -23,7 +23,7 @@ export interface StatusHit {
   power: number;
 }
 /** 飛び道具・地面の判定の見た目（計算には関わらない）。省くと岩。 */
-export type HazardLook = 'rock' | 'mud' | 'spark' | 'ice' | 'mist' | 'poison' | 'para' | 'ash' | 'fire';
+export type HazardLook = 'rock' | 'mud' | 'spark' | 'ice' | 'mist' | 'poison' | 'para' | 'ash' | 'fire' | 'water';
 
 export interface PhaseDef {
   id: string;

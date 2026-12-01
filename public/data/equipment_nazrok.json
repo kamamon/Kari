@@ -1,0 +1,1267 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.nazrok.r2",
+      "name": "噴鼻断剣",
+      "family": "heavy_blade",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.guard_blade.nazrok.r2",
+      "name": "噴鼻護刃",
+      "family": "guard_blade",
+      "attack": 101,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.twin_blades.nazrok.r2",
+      "name": "双噴爪",
+      "family": "twin_blades",
+      "attack": 99,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.long_blade.nazrok.r2",
+      "name": "噴爪流刀",
+      "family": "long_blade",
+      "attack": 103,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.war_maul.nazrok.r2",
+      "name": "噴鼻砕槌",
+      "family": "war_maul",
+      "attack": 105,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.long_lance.nazrok.r2",
+      "name": "噴鼻尖槍",
+      "family": "long_lance",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.ring_bow.nazrok.r2",
+      "name": "噴鼻環弓",
+      "family": "ring_bow",
+      "attack": 101,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.nazrok.r2",
+      "name": "噴鳴響笛",
+      "family": "hunting_horn",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.gunlance.nazrok.r2",
+      "name": "噴鼻銃槍",
+      "family": "gunlance",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.nazrok.r2",
+      "name": "噴鼻軽弩",
+      "family": "light_bowgun",
+      "attack": 100,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.nazrok.r2",
+      "name": "噴鼻重弩",
+      "family": "heavy_bowgun",
+      "attack": 106,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.nazrok",
+      "rankId": "rank.2",
+      "element": {
+        "type": "water",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.heavy_blade.nazrok.r3",
+      "name": "雨裂絶断",
+      "family": "heavy_blade",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.guard_blade.nazrok.r3",
+      "name": "雨裂護刃",
+      "family": "guard_blade",
+      "attack": 116,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.twin_blades.nazrok.r3",
+      "name": "雨裂双牙",
+      "family": "twin_blades",
+      "attack": 114,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.long_blade.nazrok.r3",
+      "name": "雨裂閃刀",
+      "family": "long_blade",
+      "attack": 118,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.war_maul.nazrok.r3",
+      "name": "雨裂轟槌",
+      "family": "war_maul",
+      "attack": 121,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.long_lance.nazrok.r3",
+      "name": "雨裂天槍",
+      "family": "long_lance",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.ring_bow.nazrok.r3",
+      "name": "雨裂天弓",
+      "family": "ring_bow",
+      "attack": 116,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.nazrok.r3",
+      "name": "雨裂響奏",
+      "family": "hunting_horn",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.gunlance.nazrok.r3",
+      "name": "雨裂轟槍",
+      "family": "gunlance",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.nazrok.r3",
+      "name": "雨裂閃弩",
+      "family": "light_bowgun",
+      "attack": 115,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.nazrok.r3",
+      "name": "雨裂轟弩",
+      "family": "heavy_bowgun",
+      "attack": 122,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.nazrok",
+      "rankId": "rank.3",
+      "element": {
+        "type": "water",
+        "value": 45
+      }
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.nazrok.r2",
+      "slot": "head",
+      "name": "噴鼻頭甲",
+      "defense": 26,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.nazrok.r2",
+      "slot": "chest",
+      "name": "噴鼻胴鎧",
+      "defense": 26,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.nazrok.r2",
+      "slot": "arms",
+      "name": "噴鼻腕甲",
+      "defense": 26,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.nazrok.r2",
+      "slot": "waist",
+      "name": "噴鼻腰帯",
+      "defense": 26,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.nazrok.r2",
+      "slot": "legs",
+      "name": "噴鼻脚装",
+      "defense": 26,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.nazrok.r3",
+      "slot": "head",
+      "name": "雨裂天冠",
+      "defense": 42,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.nazrok.r3",
+      "slot": "chest",
+      "name": "雨裂皮鎧",
+      "defense": 42,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.nazrok.r3",
+      "slot": "arms",
+      "name": "雨裂剛腕",
+      "defense": 42,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.nazrok.r3",
+      "slot": "waist",
+      "name": "雨裂腰甲",
+      "defense": 42,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.nazrok.r3",
+      "slot": "legs",
+      "name": "雨裂踏脚",
+      "defense": 42,
+      "resist": {
+        "water": 3,
+        "fire": 1,
+        "thunder": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.nazrok",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.nazrok.heavy_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.guard_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.twin_blades.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.long_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.war_maul.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.snout.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.long_lance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.ring_bow.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.hunting_horn.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.snout.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.gunlance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.light_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.nazrok.heavy_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.nazrok.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.snout.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.nazrok.head.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.nazrok.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.snout.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.nazrok.chest.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.nazrok.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.nazrok.arms.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.nazrok.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.nazrok.waist.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.nazrok.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.tail.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.nazrok.legs.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.nazrok.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.snout.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.snout.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.nazrok.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.nazrok.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.nazrok.snout.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.nazrok.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.nazrok.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.snout.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.nazrok.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.nazrok.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.nazrok.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.nazrok.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.nazrok.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.nazrok.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.nazrok.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.tail.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.nazrok.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.nazrok.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.nazrok.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.nazrok.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.nazrok.bone.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.nazrok.r2"
+    }
+  ]
+}

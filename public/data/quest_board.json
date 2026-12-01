@@ -558,6 +558,138 @@
         26
       ],
       "text": "鉛雲高地の霜の窪みに、白い鬚の大きな獣が居着きました。尾びれを高く上げたら、叩きつけと氷の突き出しの合図です。尾びれを壊せば、叩きつけは止まるはずです。"
+    },
+    {
+      "questId": "quest.durgand.r1",
+      "stars": 4,
+      "lane": "free",
+      "client": "高地の牧人",
+      "clearMinutes": [
+        16,
+        24
+      ],
+      "text": "錆星高原の放牧地に、大きな熊が居着きました。のどの二つの袋をふくらませて吠えると、近くの者は目を回して倒れます。袋がふくらむのを見たら、すぐ離れてください。"
+    },
+    {
+      "questId": "quest.durgand.r2",
+      "stars": 4,
+      "lane": "free",
+      "client": "高地の牧人",
+      "clearMinutes": [
+        18,
+        26
+      ],
+      "text": "錆星高原の放牧地に、大きな熊が居着きました。のどの二つの袋をふくらませて吠えると、近くの者は目を回して倒れます。袋がふくらむのを見たら、すぐ離れてください。"
+    },
+    {
+      "questId": "quest.durgand.r3",
+      "stars": 6,
+      "lane": "free",
+      "client": "受付ミナギ",
+      "clearMinutes": [
+        24,
+        34
+      ],
+      "text": "高地の牧人がまた襲われました。今度の轟嚢熊は体が一回り大きく、のしかかりで柵ごと押しつぶします。轟嚢を壊せば、衝撃の咆哮は弱まるはずです。"
+    },
+    {
+      "questId": "quest.nazrok.r1",
+      "stars": 4,
+      "lane": "free",
+      "client": "断崖の水番",
+      "clearMinutes": [
+        16,
+        24
+      ],
+      "text": "雨裂断崖の水場に、橙色の大きな獣が来ています。大きな鼻の穴から水を噴き出し、見張りが倒されました。頭を後ろへ引いた時は、横へ逃げてください。"
+    },
+    {
+      "questId": "quest.nazrok.r2",
+      "stars": 4,
+      "lane": "free",
+      "client": "断崖の水番",
+      "clearMinutes": [
+        18,
+        26
+      ],
+      "text": "雨裂断崖の水場に、橙色の大きな獣が来ています。大きな鼻の穴から水を噴き出し、遠くの見張りまで倒されました。頭を後ろへ引いた時は、横へ逃げてください。"
+    },
+    {
+      "questId": "quest.nazrok.r3",
+      "stars": 6,
+      "lane": "free",
+      "client": "受付ミナギ",
+      "clearMinutes": [
+        24,
+        34
+      ],
+      "text": "断崖の水番がまた追い払われました。今度の噴鼻獣は三度続けて水を噴きます。鼻先を壊せば、噴射の勢いが落ちるはずです。"
+    },
+    {
+      "questId": "quest.skorva.r1",
+      "stars": 4,
+      "lane": "free",
+      "client": "河床の採集組合",
+      "clearMinutes": [
+        16,
+        24
+      ],
+      "text": "枯響河床で、赤い大蜥蜴に刺された採集係が倒れました。巻き上げた尾の先に毒の針があります。尾を後ろへ引いた時は、背の横から離れてください。"
+    },
+    {
+      "questId": "quest.skorva.r2",
+      "stars": 4,
+      "lane": "free",
+      "client": "河床の採集組合",
+      "clearMinutes": [
+        18,
+        26
+      ],
+      "text": "枯響河床で、赤い大蜥蜴に刺された採集係が倒れました。巻き上げた尾の先に毒の針があります。尾を後ろへ引いた時は、背の横から離れてください。尾を切り落とせば、針は使えません。"
+    },
+    {
+      "questId": "quest.skorva.r3",
+      "stars": 6,
+      "lane": "free",
+      "client": "受付ミナギ",
+      "clearMinutes": [
+        24,
+        34
+      ],
+      "text": "窪地の奥に、針の大きな毒尾蜥が棲みつきました。三度続けて刺してきます。尾を地面へ叩きつけると、まわりに毒が広がります。"
+    },
+    {
+      "questId": "quest.balkadon.r1",
+      "stars": 4,
+      "lane": "free",
+      "client": "石原の見張り",
+      "clearMinutes": [
+        16,
+        24
+      ],
+      "text": "伏熱石原に、黒い大きな獣が来ています。肩の赤い甲殻が熱く、ぶつかられた荷車が焦げました。立ち上がった後に前脚を叩きつけると、まわりに火が噴き出します。"
+    },
+    {
+      "questId": "quest.balkadon.r2",
+      "stars": 4,
+      "lane": "free",
+      "client": "石原の見張り",
+      "clearMinutes": [
+        18,
+        26
+      ],
+      "text": "伏熱石原に、黒い大きな獣が来ています。肩の赤い甲殻が熱く、ぶつかられた荷車が焦げました。立ち上がった後に前脚を叩きつけると、まわりに火が噴き出します。"
+    },
+    {
+      "questId": "quest.balkadon.r3",
+      "stars": 6,
+      "lane": "free",
+      "client": "受付ミナギ",
+      "clearMinutes": [
+        24,
+        34
+      ],
+      "text": "温脈の近くに、熾甲の厚い強個体が居着きました。火の息と、のしかかりに注意してください。肩の熾甲を壊せば、ぶつかりの熱も弱まるはずです。"
     }
   ],
   "progression": {
@@ -611,7 +743,11 @@
         "quests": [
           "quest.rimegale.r1",
           "quest.aragnel.r1",
-          "quest.narvarg.r1"
+          "quest.narvarg.r1",
+          "quest.durgand.r1",
+          "quest.nazrok.r1",
+          "quest.skorva.r1",
+          "quest.balkadon.r1"
         ]
       },
       {

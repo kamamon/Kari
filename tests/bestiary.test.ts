@@ -49,17 +49,22 @@ const SPECIES: [string, string, string, string | null][] = [
   ['monster.narvarg', '氷鬚獣 ナルヴァーグ', 'frame.quad_heavy', 'narvarg_model_v1.png'], // v0.118.0: ★4 から出る種。Hi3D の体をゲームの画面で撮った絵（v0.118.0 から初級の ★4）
   ['monster.galdros_juv', '岩殻獣の幼体 コルドピル', 'frame.quad_heavy', 'galdros/galdros_left_v1.png'], // v0.118.0: ★1 の群れ。絵は親のもの
   ['monster.spinegale_juv', '疾棘竜の幼体 スパインリット', 'frame.biped_wing', 'spinegale_concept_v1.webp'], // v0.118.0: ★2 の群れ。絵は親のもの
+  // v0.119.0: 初級の ★4 に出る 4 種（D-228）。Hi3D の体をゲームの画面で撮った絵
+  ['monster.durgand', '轟嚢熊 ドゥルガンド', 'frame.quad_heavy', 'durgand_model_v1.png'],
+  ['monster.nazrok', '噴鼻獣 ナズロク', 'frame.quad_heavy', 'nazrok_model_v1.png'],
+  ['monster.skorva', '毒尾蜥 スコルヴァ', 'frame.quad_heavy', 'skorva_model_v1.png'],
+  ['monster.balkadon', '熾甲獣 バルカドン', 'frame.quad_heavy', 'balkadon_model_v1.png'],
 ];
 const JUVENILES = ['monster.galdros_juv', 'monster.spinegale_juv'];
 
 describe('登録簿のデータ', () => {
-  it('16 種（v0.118.0 の ★4 のナルヴァーグと、v0.118.0 の幼体 2 種を含む。ガルドロス・スパインゲイル・フロストアルド・ヴェノルカ・ボルガム・デルヴァス・アルヴォーダ・グラバンツ・グラボッグ・v0.110.0 の緊急のヴェイラーンとイグナヴォルグと、v0.108.0 の亜種リムゲイルと、v0.112.0 の ★4 のアラグネル）が入っていて、どれも遊べる。生態 8 項目・器官・部位・素材と、絵までそろっている。番号は入った順', () => {
+  it('20 種（v0.119.0 の ★4 の 4 種・v0.118.0 の ★4 のナルヴァーグと、v0.118.0 の幼体 2 種を含む。ガルドロス・スパインゲイル・フロストアルド・ヴェノルカ・ボルガム・デルヴァス・アルヴォーダ・グラバンツ・グラボッグ・v0.110.0 の緊急のヴェイラーンとイグナヴォルグと、v0.108.0 の亜種リムゲイルと、v0.112.0 の ★4 のアラグネル）が入っていて、どれも遊べる。生態 8 項目・器官・部位・素材と、絵までそろっている。番号は入った順', () => {
     const b = content.bestiary;
     expect(validateBestiary(b, env)).toEqual([]);
     // 受け取る案と同じ厳しさで、全部の種を見ても、合わない所が無い
     expect(validateBestiary(b, env, () => true)).toEqual([]);
     expect(b.species.map((s) => [s.id, `${s.title} ${s.name}`, s.frame, s.art ?? null])).toEqual(SPECIES);
-    expect(b.species.map((s) => s.no)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+    expect(b.species.map((s) => s.no)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
     expect(b.species.every((s) => s.state === 'implemented' && s.class === (JUVENILES.includes(s.id) ? 'juvenile' : 'large'))).toBe(true);
     expect(b.species.filter((s) => s.id !== 'monster.rimegale').every((s) => s.rank === 'rank.1' && s.variant === 'base')).toBe(true);
     // ★4 から出る原種（v0.112.0。D-221。ナルヴァーグは v0.118.0）は、v0.118.0（D-227）から初級の ★4
@@ -72,10 +77,10 @@ describe('登録簿のデータ', () => {
     expect(new Set(b.species.map((s) => s.id))).toEqual(new Set([...content.monsters.keys()].filter((id) => id !== 'monster.training_dummy')));
   });
 
-  it('数の計画は持たない: plan は、いま入っている数（初級 13、中級 1 = 亜種リムゲイル、ほかは 0。幼体は数えない）。希少種・超大型は居ない', () => {
-    expect(content.bestiary.plan).toEqual({ 'rank.1': 13, 'rank.2': 1, 'rank.3': 0, 'rank.4': 0 });
+  it('数の計画は持たない: plan は、いま入っている数（初級 17、中級 1 = 亜種リムゲイル、ほかは 0。幼体は数えない）。希少種・超大型は居ない', () => {
+    expect(content.bestiary.plan).toEqual({ 'rank.1': 17, 'rank.2': 1, 'rank.3': 0, 'rank.4': 0 });
     const c = bestiaryCounts(content.bestiary, env.ranks);
-    expect(c.map((x) => [x.have, x.plan])).toEqual([[13, 13], [1, 1], [0, 0], [0, 0]]);
+    expect(c.map((x) => [x.have, x.plan])).toEqual([[17, 17], [1, 1], [0, 0], [0, 0]]);
     expect(c.map((x) => [x.subspecies, x.rare, x.huge, x.juveniles])).toEqual([[0, 0, 0, 2], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]);
   });
 
@@ -107,7 +112,7 @@ describe('登録簿のデータ', () => {
     for(const f of b.fields) expect(content.fields.get(f.fieldId!)?.name).toBe(f.name);
     const names = new Set(b.fields.map((f) => f.name));
     for (const s of b.species) expect(names.has(s.habitat), s.id).toBe(true);
-    expect(b.fields.filter((f) => b.species.some((s) => s.habitat === f.name)).map((f) => f.name)).toEqual(['風礫盆地', '根絡み湿原', '硝砂海岸', '霧灯樹海', '燠脈台地', '銅苔段丘', '鉛雲高地', '沈根沢地', '灰繭窪地', '重霧環谷', '白霧氷谷']);
+    expect(b.fields.filter((f) => b.species.some((s) => s.habitat === f.name)).map((f) => f.name)).toEqual(['風礫盆地', '根絡み湿原', '硝砂海岸', '霧灯樹海', '燠脈台地', '雨裂断崖', '銅苔段丘', '枯響河床', '鉛雲高地', '沈根沢地', '灰繭窪地', '重霧環谷', '伏熱石原', '錆星高原', '白霧氷谷']);
     expect(b.fields.every((f) => f.terrain.length > 5)).toBe(true);
   });
 
@@ -132,19 +137,19 @@ describe('案の取り込み', () => {
     expect(r.added).toEqual(['monster.test_base', 'monster.test_galdros_sub', 'monster.test_galdros_child']);
     expect(r.updated).toEqual([]);
     const added = r.bestiary.species.filter((s) => s.id.startsWith('monster.test_'));
-    expect(added.map((s) => s.no)).toEqual([17, 18, 19]);
+    expect(added.map((s) => s.no)).toEqual([21, 22, 23]);
     expect(added.every((s) => s.state === 'planned' && s.source === 'chatgpt:test')).toBe(true);
     expect(r.bestiary.frames.find((f) => f.id === 'frame.test_hopper')).toMatchObject({ name: '跳脚獣', built: false });
     expect(validateBestiary(r.bestiary, env)).toEqual([]);
     // 数: 中級に 2 種（原種 1・亜種 1）。幼体は、種の数に入れない
     const c = bestiaryCounts(r.bestiary, env.ranks);
     expect(c[1]).toMatchObject({ have: 3, large: 3, subspecies: 2 }); // いまある亜種リムゲイル（v0.108.0）を含む
-    expect(c[0]).toMatchObject({ have: 13, juveniles: 3 }); // いまある幼体 2 種（v0.118.0）を含む
+    expect(c[0]).toMatchObject({ have: 17, juveniles: 3 }); // いまある幼体 2 種（v0.118.0）を含む
     // 案に書いた新しい狩場も入る（v0.15.0。それまでは、検査を通るのに、黙って捨てていた）
     expect(r.addedFields).toEqual(['試しの原']);
     expect(r.bestiary.fields.find((f) => f.name === '試しの原')).toEqual({ name: '試しの原', terrain: '検査用', mood: '検査用', source: 'chatgpt:test' });
     // もとの登録簿は変えない
-    expect(content.bestiary.species.length).toBe(16);
+    expect(content.bestiary.species.length).toBe(20);
     expect(content.bestiary.fields.length).toBe(21);
   });
 
@@ -216,7 +221,7 @@ describe('案の取り込み', () => {
     const r = mergeBestiary(base(), inc, env, 't');
     expect(r.errors.length).toBe(1);
     expect(r.added).toEqual([]);
-    expect(r.bestiary.species.length).toBe(16);
+    expect(r.bestiary.species.length).toBe(20);
   });
 
   it('狩場の決まり: 種の狩場は、狩場の一覧に無ければ断る。地形の無い狩場・見本の例・同じ名前 2 つも断る（どれも、何も入れない）', () => {
@@ -284,8 +289,8 @@ describe('取り込みの道具（npm run bestiary:import）', () => {
   it('--check: いまの登録簿を検査して、段階ごとの数を出す（数の計画は無いので、「あと何種」は出ない）', () => {
     const r = run('--check');
     expect(r.code).toBe(0);
-    expect(r.out).toContain('登録簿は決まりどおりです（16 種、狩場の案 21）');
-    expect(r.out).toContain('初級: 13 種　大型 13・超大型 0・亜種 0・希少種 0');
+    expect(r.out).toContain('登録簿は決まりどおりです（20 種、狩場の案 21）');
+    expect(r.out).toContain('初級: 17 種　大型 17・超大型 0・亜種 0・希少種 0');
     expect(r.out).not.toContain('多い');
     expect(r.out).not.toContain('あと');
   });
@@ -295,8 +300,8 @@ describe('取り込みの道具（npm run bestiary:import）', () => {
     const r = run('tests/fixtures/bestiary-sample.json', '--dry', '--source', 'chatgpt:検査');
     expect(r.code).toBe(0);
     expect(r.out).toContain('足す種 3、書き換える種 0');
-    expect(r.out).toContain('+  017 試跳獣 テストホップ（中級・大型）');
-    expect(r.out).toContain('+  019 岩殻仔 ガルドロスの幼体（初級・幼体）');
+    expect(r.out).toContain('+  021 試跳獣 テストホップ（中級・大型）');
+    expect(r.out).toContain('+  023 岩殻仔 ガルドロスの幼体（初級・幼体）');
     expect(r.out).toContain('足す狩場 1、書き換える狩場 0');
     expect(r.out).toContain('+  狩場 試しの原');
     expect(r.out).toContain('（--dry: 書き込んでいません）');
@@ -310,7 +315,7 @@ describe('取り込みの道具（npm run bestiary:import）', () => {
     expect(r.code).toBe(0);
     expect(r.out).toContain('（登録簿 public/data/bestiary.json は変えていません）');
     const written = JSON.parse(readFileSync(out, 'utf8')) as BestiaryDef;
-    expect(written.species.length).toBe(19);
+    expect(written.species.length).toBe(23);
     expect(written.fields.length).toBe(22);
     expect(written.fields.at(-1)).toMatchObject({ name: '試しの原', terrain: '検査用' });
     expect(validateBestiary(written, env)).toEqual([]);

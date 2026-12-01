@@ -52,6 +52,20 @@
       "breath_triple",
       "backstep_breath",
       "hover_rain"
+    ],
+    "monster.durgand": [
+      "sac_blast",
+      "press"
+    ],
+    "monster.nazrok": [
+      "snort_jet",
+      "snort_triple",
+      "rear_slam"
+    ],
+    "monster.balkadon": [
+      "fire_breath",
+      "rear_slam",
+      "shoulder_ram"
     ]
   }
 }

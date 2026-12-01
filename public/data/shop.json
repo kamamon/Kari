@@ -1064,6 +1064,294 @@
     {
       "itemId": "mat.narvarg.gland.r1",
       "price": 101
+    },
+    {
+      "itemId": "mat.durgand.hide.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.durgand.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.durgand.fang.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.durgand.sac.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.durgand.mane.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.durgand.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.nazrok.hide.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.nazrok.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.nazrok.snout.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.nazrok.tail.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.nazrok.bone.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.nazrok.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.skorva.scale.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.skorva.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.skorva.fang.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.skorva.stinger.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.skorva.tail.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.skorva.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.balkadon.hide.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.balkadon.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.balkadon.plate.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.balkadon.tail.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.balkadon.bone.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.balkadon.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.durgand.hide.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.durgand.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.durgand.fang.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.durgand.sac.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.durgand.mane.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.durgand.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.durgand.hide.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.durgand.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.durgand.fang.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.durgand.sac.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.durgand.mane.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.durgand.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.nazrok.hide.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.nazrok.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.nazrok.snout.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.nazrok.tail.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.nazrok.bone.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.nazrok.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.nazrok.hide.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.nazrok.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.nazrok.snout.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.nazrok.tail.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.nazrok.bone.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.nazrok.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.skorva.scale.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.skorva.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.skorva.fang.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.skorva.stinger.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.skorva.tail.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.skorva.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.skorva.scale.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.skorva.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.skorva.fang.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.skorva.stinger.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.skorva.tail.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.skorva.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.balkadon.hide.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.balkadon.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.balkadon.plate.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.balkadon.tail.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.balkadon.bone.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.balkadon.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.balkadon.hide.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.balkadon.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.balkadon.plate.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.balkadon.tail.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.balkadon.bone.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.balkadon.gland.r3",
+      "price": 268
     }
   ]
 }

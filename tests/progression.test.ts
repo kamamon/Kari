@@ -20,7 +20,7 @@ const STEPS: [number, string[], string[]][] = [
   [1, [], ['quest.galdros_juv.r1']],
   [2, ['quest.basin.003'], ['quest.spinegale_juv.r1', 'quest.spinegale.r1', 'quest.frostald.r1', 'quest.venolka.r1']],
   [3, ['quest.borgam.r1'], ['quest.delvas.r1', 'quest.alvoda.r1', 'quest.gravants.r1', 'quest.grabog.r1', 'quest.spinegale.r1.twin']],
-  [4, ['quest.veilarn.r1', 'quest.ignavorg.r1'], ['quest.rimegale.r1', 'quest.aragnel.r1', 'quest.narvarg.r1']],
+  [4, ['quest.veilarn.r1', 'quest.ignavorg.r1'], ['quest.rimegale.r1', 'quest.aragnel.r1', 'quest.narvarg.r1', 'quest.durgand.r1', 'quest.nazrok.r1', 'quest.skorva.r1', 'quest.balkadon.r1']], // v0.119.0: ★4 の 4 種（D-228）
   [5, ['plan.murgant.urgent'], []],
   [6, ['plan.flagship.repel'], []],
 ];
@@ -94,7 +94,7 @@ describe('初級の星の進め方', () => {
       return applyProgression({ quests, ranks: c.ranks, board });
     };
     expect(run(() => {})).toEqual([]);
-    expect(run((b) => { b.progression!.steps[3]!.quests.pop(); }).join('\n')).toContain('quest.narvarg.r1 が、どの星にも無い');
+    expect(run((b) => { b.progression!.steps[3]!.quests.pop(); }).join('\n')).toContain('quest.balkadon.r1 が、どの星にも無い');
     expect(run((b) => { b.progression!.steps[2]!.quests.push('quest.spinegale.r1'); }).join('\n')).toContain('quest.spinegale.r1 が 2 か所にある');
     expect(run((b) => { b.progression!.steps[4]!.quests.push('quest.basin.r2.001'); }).join('\n')).toMatch(/準備中なので、ほかの依頼は置けない[\s\S]*級 rank.2 が、進め方の級と違う/);
     expect(run((b) => { b.progression!.steps.splice(2, 1); }).join('\n')).toContain('星は 1 から順に');

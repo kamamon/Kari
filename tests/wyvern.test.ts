@@ -32,7 +32,7 @@ describe('★3 から ★4 へ上がる緊急（v0.118.0 から、★4 の一覧
 
   it('初級の ★4 のほかの依頼は、どれも 2 つの緊急の両方を条件に持つ（片方だけでは開かない）', () => {
     const four = [...c.quests.values()].filter((q) => q.rankId === 'rank.1' && q.board?.stars === 4 && q.board.lane !== 'urgent');
-    expect(four.map((q) => q.id).sort()).toEqual(['quest.aragnel.r1', 'quest.narvarg.r1', 'quest.rimegale.r1']);
+    expect(four.map((q) => q.id).sort()).toEqual(['quest.aragnel.r1', 'quest.balkadon.r1', 'quest.durgand.r1', 'quest.narvarg.r1', 'quest.nazrok.r1', 'quest.rimegale.r1', 'quest.skorva.r1']); // v0.119.0: ★4 の 4 種（D-228）
     for (const q of four) {
       expect(q.requires, q.id).toEqual(URGENT);
       const doc = newSave(c, { now: '2026-12-01T00:00:00Z', appVersion: 'test', contentVersion: 'test' });

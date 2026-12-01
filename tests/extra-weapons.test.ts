@@ -53,7 +53,7 @@ describe('11 の武器の系統（データ）', () => {
       const own = [...content.weapons.values()].filter((w) => w.family === family);
       expect(own.filter((w) => !w.series).map((w) => w.id), family).toEqual([1, 2, 3, 4, 5].map((n) => `weapon.${family}.00${n}`));
       expect(own.filter((w) => w.series?.startsWith('gathering.')), family).toHaveLength(8);
-      expect(own.filter((w) => w.series?.startsWith('series.')), family).toHaveLength(35); // v0.110.0: 10 種の系列 × 3 級。v0.112.0: アラグネルの系列 × 2 級（中級・上級）。v0.113.0: ナルヴァーグも 2 級。v0.114.0: 海戦の渦鰭竜（中級の 1 段）
+      expect(own.filter((w) => w.series?.startsWith('series.')), family).toHaveLength(43); // v0.118.0: ★4 の 4 種 × 2 級。v0.110.0: 10 種の系列 × 3 級。v0.112.0: アラグネルの系列 × 2 級（中級・上級）。v0.113.0: ナルヴァーグも 2 級。v0.114.0: 海戦の渦鰭竜（中級の 1 段）
     }
   });
 

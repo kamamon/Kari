@@ -38,7 +38,11 @@
       "actions/narvarg.json",
       "actions/gravants.json",
       "actions/galdros_juv.json",
-      "actions/spinegale_juv.json"
+      "actions/spinegale_juv.json",
+      "actions/durgand.json",
+      "actions/nazrok.json",
+      "actions/skorva.json",
+      "actions/balkadon.json"
     ],
     "tracks": [
       "tracks/heavy_blade.json",
@@ -66,7 +70,11 @@
       "tracks/ignavorg.json",
       "tracks/aragnel.json",
       "tracks/narvarg.json",
-      "tracks/gravants.json"
+      "tracks/gravants.json",
+      "tracks/durgand.json",
+      "tracks/nazrok.json",
+      "tracks/skorva.json",
+      "tracks/balkadon.json"
     ],
     "curves": [
       "curves.json",
@@ -83,7 +91,11 @@
       "curves_ignavorg.json",
       "curves_aragnel.json",
       "curves_narvarg.json",
-      "curves_gravants.json"
+      "curves_gravants.json",
+      "curves_durgand.json",
+      "curves_nazrok.json",
+      "curves_skorva.json",
+      "curves_balkadon.json"
     ],
     "weapons": "weapons.json",
     "monsters": [
@@ -103,7 +115,11 @@
       "monsters/narvarg.json",
       "monsters/gravants.json",
       "monsters/galdros_juv.json",
-      "monsters/spinegale_juv.json"
+      "monsters/spinegale_juv.json",
+      "monsters/durgand.json",
+      "monsters/nazrok.json",
+      "monsters/skorva.json",
+      "monsters/balkadon.json"
     ],
     "maps": [
       "maps/basin_training.json",
@@ -169,7 +185,11 @@
       "quests_aragnel.json",
       "quests_narvarg.json",
       "quests_gravants.json",
-      "quests_rank1.json"
+      "quests_rank1.json",
+      "quests_durgand.json",
+      "quests_nazrok.json",
+      "quests_skorva.json",
+      "quests_balkadon.json"
     ],
     "items": [
       "items.json",
@@ -187,7 +207,11 @@
       "items_narvarg.json",
       "items_gravants.json",
       "items_aldoid.json",
-      "items_rank1.json"
+      "items_rank1.json",
+      "items_durgand.json",
+      "items_nazrok.json",
+      "items_skorva.json",
+      "items_balkadon.json"
     ],
     "loot": [
       "loot.json",
@@ -204,7 +228,11 @@
       "loot_aragnel.json",
       "loot_narvarg.json",
       "loot_gravants.json",
-      "loot_rank1.json"
+      "loot_rank1.json",
+      "loot_durgand.json",
+      "loot_nazrok.json",
+      "loot_skorva.json",
+      "loot_balkadon.json"
     ],
     "recipes": "recipes.json",
     "ranks": "ranks.json",
@@ -235,7 +263,11 @@
       "equipment_aragnel.json",
       "equipment_narvarg.json",
       "equipment_gravants.json",
-      "equipment_aldoid.json"
+      "equipment_aldoid.json",
+      "equipment_durgand.json",
+      "equipment_nazrok.json",
+      "equipment_skorva.json",
+      "equipment_balkadon.json"
     ],
     "follow": [
       "follow/galdros.json",
@@ -253,7 +285,11 @@
       "follow/narvarg.json",
       "follow/gravants.json",
       "follow/galdros_juv.json",
-      "follow/spinegale_juv.json"
+      "follow/spinegale_juv.json",
+      "follow/durgand.json",
+      "follow/nazrok.json",
+      "follow/skorva.json",
+      "follow/balkadon.json"
     ],
     "fieldGathering": "field_gathering.json",
     "regionalGathering": "regional_gathering.json",

@@ -42,7 +42,7 @@ interface Design {
 }
 const design = (): Design => JSON.parse(readFileSync(root('docs/source/chatgpt-equipment-20261125/data/all-equipment.json'), 'utf8')) as Design;
 /** いま作れる系列（v0.75.0。どちらも ChatGPT のデータ） */
-const SERIES = ['series.spinegale', 'series.frostald', 'series.venolka', 'series.borgam', 'series.delvas', 'series.alvoda', 'series.gravants', 'series.grabog', 'series.veilarn', 'series.ignavorg', 'series.aragnel', 'series.narvarg']; // v0.87.0: ボルガムの系列（tools/borgam/gen_equipment.py の出力）。v0.88.0: デルヴァスの系列（tools/delvas/gen_equipment.py）
+const SERIES = ['series.spinegale', 'series.frostald', 'series.venolka', 'series.borgam', 'series.delvas', 'series.alvoda', 'series.gravants', 'series.grabog', 'series.veilarn', 'series.ignavorg', 'series.aragnel', 'series.narvarg', 'series.durgand', 'series.nazrok', 'series.skorva', 'series.balkadon']; // v0.87.0: ボルガムの系列（tools/borgam/gen_equipment.py の出力）。v0.88.0: デルヴァスの系列（tools/delvas/gen_equipment.py）
 const STATUS_ID: Record<string, string> = { poison: 'poison', paralysis: 'para', sleep: 'sleep' };
 /** 設計の防具の耐性（0 でないもの）と技能を、ゲームの形に */
 const traitsOf = (a: Design['armorCandidates'][number]): { resist?: Record<string, number>; skill?: Record<string, unknown> } => {
@@ -72,9 +72,9 @@ describe('系列の装備のデータ', () => {
     expect(new Set(armor.map((a) => a.series))).toEqual(new Set([...SERIES, 'series.aldoid']));
     // 6 系列 × 3 級 × （11 系統の武器 + 防具 5）。初級は作る、上の級は 1 つ下からの強化。v0.80.0 で響笛・銃槍・軽弩・重弩が入って、届いていた 4 系統の武器も読み込まれるようになった
     // v0.112.0: ★4 のアラグネルの系列は、中級と上級の 2 級（中級で作る。D-221）
-    expect(weapons).toHaveLength(10 * 3 * 11 + 2 * 2 * 11 + 11); // v0.113.0: ナルヴァーグの系列も中級・上級の 2 級。v0.114.0: 渦鰭竜（中級の 1 段）
-    expect(armor).toHaveLength(10 * 3 * 5 + 2 * 2 * 5 + 5);
-    expect(crafts()).toHaveLength(13 * 16);
+    expect(weapons).toHaveLength(10 * 3 * 11 + 6 * 2 * 11 + 11); // v0.119.0: ★4 の 4 種は中級・上級の 2 級（初級の装備はまだ）。 // v0.113.0: ナルヴァーグの系列も中級・上級の 2 級。v0.114.0: 渦鰭竜（中級の 1 段）
+    expect(armor).toHaveLength(10 * 3 * 5 + 6 * 2 * 5 + 5);
+    expect(crafts()).toHaveLength(17 * 16); // v0.119.0: ★4 の 4 種は中級を工房で作る
     for (const w of weapons) expect(content.families.has(w.family), w.id).toBe(true);
     expect([...content.weapons.values()].filter((w) => !w.series)).toHaveLength(55);
     expect([...content.armor.values()].filter((a) => !a.series)).toHaveLength(25);
