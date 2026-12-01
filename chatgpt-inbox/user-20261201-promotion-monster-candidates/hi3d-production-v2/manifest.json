@@ -1,0 +1,189 @@
+{
+  "version": 2,
+  "created_date_jst": "2026-12-01",
+  "reference_commit": "36057f48bff154ddee46708fe1c3a0b357bc6d8f",
+  "monster_order": [
+    "01",
+    "06",
+    "07",
+    "08",
+    "09"
+  ],
+  "image_count": 5,
+  "image_use": "single-image input; v1 multiview references are separately generated images",
+  "images": [
+    {
+      "id": "01",
+      "slug": "01-nerugarou",
+      "name": "巻尾獣 ネルガロウ",
+      "file": "01-nerugarou-hi3d-v2.png",
+      "attempt": 1,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 1843757,
+      "sha256": "639d0512c095afb08cdad7fa07888479e6e6ea04b55fa2d3c93d9b5f5dd502f0",
+      "git_blob_sha": "54b9f2d709d425a0df6ab91d12a01c5634b0f6c4",
+      "qa": {
+        "status": "pass",
+        "limbs_visible": 4,
+        "notes": "4本の接地肢を確認。毛の後躯から鱗の一本尾へ連続し、大きな開いたC字の尾先まで収まる。尾と背中に空間があり、接触や閉じた輪なし。長胴・顔・配色を保持。白背景・無文字・閉口、修正必須事項なし。"
+      },
+      "generated_source_filename": "exec-e722ce61-98ce-4dc3-bd07-1bf6f1aabe76.png",
+      "reference": {
+        "file": "../adopted-production-v1/01-nerugarou/01-hi3d-main.png",
+        "git_blob_sha": "6d93f5fa65bb468844cd35a75693232659b07e75"
+      }
+    },
+    {
+      "id": "06",
+      "slug": "06-morva",
+      "name": "幕翼獣 モルヴァ",
+      "file": "06-morva-hi3d-v2.png",
+      "attempt": 1,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 1860929,
+      "sha256": "894f758be1761b9949e1eebbea5f942825f39b68ff755d3716201294ac1b517c",
+      "git_blob_sha": "e5f388df4667f15020060a28e08a95121b46348d",
+      "qa": {
+        "status": "pass",
+        "limbs_visible": 4,
+        "notes": "前肢2本＋後肢2本が区別でき、左右の皮膜が前肢から体側へ連続。追加翼・余剰脚なし。扁平な一本尾は後躯から伸び、脚へ融合していない。白背景・無文字・閉口・全身収まり。原案の配色と体形を保持、修正必須事項なし。"
+      },
+      "generated_source_filename": "exec-9b0274e6-2257-4cba-b2cf-8dae36009f88.png",
+      "reference": {
+        "file": "../adopted-production-v1/06-morva/01-hi3d-main.png",
+        "git_blob_sha": "58bcc54fd44a6461f466f4f22b60a204854c54c5"
+      }
+    },
+    {
+      "id": "07",
+      "slug": "07-sergina",
+      "name": "綾糸蟲 セルギナ",
+      "file": "07-sergina-hi3d-v2.png",
+      "attempt": 1,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 1847151,
+      "sha256": "e24907f6e00c0571038e739b5b20530c022bf893a014b24c4d1add0c110abd8c",
+      "git_blob_sha": "09fa8d394271d5958e67f4bf486c4170f6c48d10",
+      "qa": {
+        "status": "pass",
+        "limbs_visible": 8,
+        "notes": "左右4本ずつ計8脚の接地先と経路を追える。余剰脚なし。高い紡錘腹、灰黄土の体色、上部二葉間の短い帯糸を保持し、床へ垂れる糸なし。口器は顔の近くで閉じ、独立脚状になっていない。白背景・無文字・全身収まり、修正必須事項なし。"
+      },
+      "generated_source_filename": "exec-e422a624-30fe-425d-9fcd-0e9957320cd3.png",
+      "reference": {
+        "file": "../adopted-production-v1/07-sergina/01-hi3d-main.png",
+        "git_blob_sha": "f725df8b393bc1e603180c221328ff4d5cb0132e"
+      }
+    },
+    {
+      "id": "08",
+      "slug": "08-dorvan",
+      "name": "噴気獣 ドルヴァン",
+      "file": "08-dorvan-hi3d-v2.png",
+      "attempt": 1,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 2199129,
+      "sha256": "3cf04d67aacd96bb32ab8edc3815d56837881bec4076107be521d7b2458ff205",
+      "git_blob_sha": "fda302b292eb8519320972d07f46ac205680e8ea",
+      "qa": {
+        "status": "pass",
+        "limbs_visible": 4,
+        "notes": "全身・短尾先・全4肢が画面内。白背景、無文字、閉口、蒸気等の遮蔽物なし。四足の重い体形と赤橙色の生体排熱襞を参照から保持。表皮と襞の材質が明瞭で、修正必須事項なし。"
+      },
+      "generated_source_filename": "exec-6fb0b874-6064-4377-a1bc-0013b6005d08.png",
+      "reference": {
+        "file": "../adopted-production-v1/08-dorvan/01-hi3d-main.png",
+        "git_blob_sha": "86d9a5c6ac44f02e21ae19e94032ada6520fc25a"
+      }
+    },
+    {
+      "id": "09",
+      "slug": "09-gormare",
+      "name": "礁尾獣 ゴルマーレ",
+      "file": "09-gormare-hi3d-v2.png",
+      "attempt": 1,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 2223165,
+      "sha256": "7ec7a8bf6123259110d4069185243979651c0c4eac53dd26258bc45486db5d98",
+      "git_blob_sha": "a8e8fd0b85aefc0199216682f1f34f00548c7ec9",
+      "qa": {
+        "status": "pass",
+        "limbs_visible": 4,
+        "notes": "四肢が区別でき、太い一本尾が後躯から二葉の幅広尾へ連続。角質縁の厚みと二葉の横方向への広がりが読め、尾の分離・脚への融合なし。樽胴/鬣/吻の形を保持。白背景・無文字・閉口・全身収まり、修正必須事項なし。"
+      },
+      "generated_source_filename": "exec-49249bde-4432-4d7a-92fb-724dc48d114a.png",
+      "reference": {
+        "file": "../adopted-production-v1/09-gormare/01-hi3d-main.png",
+        "git_blob_sha": "2540091594ddf7cf1cc7e9c985ebe7f236489ebb"
+      }
+    }
+  ],
+  "design_documents": [
+    {
+      "id": "01",
+      "name": "巻尾獣 ネルガロウ",
+      "file": "../adopted-production-v1/01-nerugarou/design.md",
+      "sha256": "2167deb23d53dfe1773111db63466a3607e1d73155e8187eb87b2d0273109228",
+      "git_blob_sha": "428cb72dd035b04f4a49116f07e60aa5dd932713"
+    },
+    {
+      "id": "06",
+      "name": "幕翼獣 モルヴァ",
+      "file": "../adopted-production-v1/06-morva/design.md",
+      "sha256": "9db3984f39cbf4de05179d44917dfab7855d7954c1198762f5fb70a00b54c814",
+      "git_blob_sha": "23c7c444593078e5dae59cd6959325086afa7c0b"
+    },
+    {
+      "id": "07",
+      "name": "綾糸蟲 セルギナ",
+      "file": "../adopted-production-v1/07-sergina/design.md",
+      "sha256": "bf76e2c8cb5fa355f81f32b780a09118909d99624693c4fe5f125217be1bb38e",
+      "git_blob_sha": "e35149478a3cc45741450b51d79013248e97a293"
+    },
+    {
+      "id": "08",
+      "name": "噴気獣 ドルヴァン",
+      "file": "../adopted-production-v1/08-dorvan/design.md",
+      "sha256": "b81beb3da83a8f5c6e5f7c9bd0eb1639cab20d3461b814fd4baec4003774d844",
+      "git_blob_sha": "a2ff1b007f5f427053a6d02d8c307a4cfe9f5f4a"
+    },
+    {
+      "id": "09",
+      "name": "礁尾獣 ゴルマーレ",
+      "file": "../adopted-production-v1/09-gormare/design.md",
+      "sha256": "f128b770528dfe13c681956dd1e893889d6b2dd894d15260f99dc6b99e204f1f",
+      "git_blob_sha": "7f93c77d1a8a4f4fca3f85c37aaddc2484877923"
+    }
+  ],
+  "documents": [
+    {
+      "file": "README.md",
+      "bytes": 5012,
+      "sha256": "586dd54530ae89594a51348413cec44b774dd8b2d97fe41803b7daec35f74047",
+      "git_blob_sha": "c8990d7494500c1af8c6d710c77553895b44c447"
+    },
+    {
+      "file": "design-index.md",
+      "bytes": 5475,
+      "sha256": "1742948bd00113ae0d82323b6e74d2c28fd490190e7cd9932bf96bc2b69e1a62",
+      "git_blob_sha": "6df92320b2f61d08b2862e9136e64d1d4ae7c30c"
+    },
+    {
+      "file": "prompts.md",
+      "bytes": 14024,
+      "sha256": "3802116511b99724b6e37f356015015a48d8fd859f036d9c1c291244d2fa4157",
+      "git_blob_sha": "4c907eb3b6ced61e9e2ff2934af3a99e4c682f2b"
+    }
+  ],
+  "promotion_monster_retained": "10-murgant"
+}
