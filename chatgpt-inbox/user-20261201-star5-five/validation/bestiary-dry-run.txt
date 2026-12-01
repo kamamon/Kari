@@ -1,0 +1,19 @@
+
+> veilbound-hunters@0.113.0 bestiary:import
+> node --experimental-strip-types --no-warnings tools/bestiary-import.mjs chatgpt-inbox/user-20261201-star5-five/bestiary_star5.json --dry
+
+足す種 5、書き換える種 0
++  015 折肢獣 ガザルド（中級・大型）
++  016 偏鉗蟲 オルメク（中級・大型）
++  017 双殻獣 ベルサルム（中級・大型）
++  018 錨腕獣 ザルメド（中級・大型）
++  019 裂地獣 ザルバノク（中級・超大型）
+段階ごとの数（その段階から新しく登場する種。幼体は別）
+  初級: 11 種　大型 11・超大型 0・亜種 0・希少種 0　幼体 0
+  中級: 8 種　大型 7・超大型 1・亜種 1・希少種 0　幼体 0
+  上級: 0 種　大型 0・超大型 0・亜種 0・希少種 0　幼体 0
+  極級: 0 種　大型 0・超大型 0・亜種 0・希少種 0　幼体 0
+  狩場の案: 21（歩けるのは 21）
+
+（--dry: 書き込んでいません）
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.

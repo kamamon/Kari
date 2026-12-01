@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "id": "quest.gazaldo.r2",
+      "name": "四つ目の足音を待て",
+      "kind": "hunt",
+      "summary": "風礫盆地でガザルド1頭を狩猟せよ。前脚の着地で攻め急がず、遅れて落ちる後脚の踵を見届けて支え脚を狙え。",
+      "mapId": "map.basin.training",
+      "fieldId": "field.basin",
+      "targetMonsterId": "monster.gazaldo",
+      "rankId": "rank.2",
+      "requires": [
+        "quest.gravants.r2"
+      ],
+      "monsterSpawn": {
+        "x": 4,
+        "z": 15,
+        "yaw": 2.6
+      },
+      "timeLimitTicks": 126000,
+      "fieldTimeLimitTicks": 126000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.marker_orb",
+          "count": 2
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 3400,
+        "items": [
+          {
+            "itemId": "mat.gazaldo.hide.r2",
+            "count": 2
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    },
+    {
+      "id": "quest.olmek.r2",
+      "name": "大鉗の陰に小鉗あり",
+      "kind": "hunt",
+      "summary": "銅苔段丘でオルメク1頭を狩猟せよ。巨大な左鉗の打ち下ろしと右小鉗の追撃を読み、連撃後に地面に残る左大鉗の先端を攻めよ。",
+      "mapId": "map.copperterrace.survey",
+      "fieldId": "field.copperterrace",
+      "targetMonsterId": "monster.olmek",
+      "rankId": "rank.2",
+      "requires": [
+        "quest.alvoda.r2"
+      ],
+      "monsterSpawn": {
+        "x": 900,
+        "z": 18,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 126000,
+      "fieldTimeLimitTicks": 126000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.marker_orb",
+          "count": 2
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 3600,
+        "items": [
+          {
+            "itemId": "mat.olmek.shell.r2",
+            "count": 2
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    },
+    {
+      "id": "quest.belsalm.r2",
+      "name": "口を開ける二つの城壁",
+      "kind": "hunt",
+      "summary": "鉛雲高地でベルサルム1頭を狩猟せよ。両殻を開く締め潰しと片殻を上げる横倒しを区別し、地面に殻が刺さる隙を狙え。",
+      "mapId": "map.leadcloud.survey",
+      "fieldId": "field.leadcloud",
+      "targetMonsterId": "monster.belsalm",
+      "rankId": "rank.2",
+      "requires": [
+        "quest.narvarg.r2"
+      ],
+      "monsterSpawn": {
+        "x": 894,
+        "z": 17,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 126000,
+      "fieldTimeLimitTicks": 126000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.marker_orb",
+          "count": 2
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 3600,
+        "items": [
+          {
+            "itemId": "mat.belsalm.shell.r2",
+            "count": 2
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    },
+    {
+      "id": "quest.zalmed.r2",
+      "name": "退路を奪う錨腕",
+      "kind": "hunt",
+      "summary": "硝砂海岸の陸上でザルメド1頭を狩猟せよ。六腕の支えと攻めの交替を読み、連続して支え腕を崩して低く落ちた外套を狙え。",
+      "mapId": "map.coast.survey",
+      "fieldId": "field.coast",
+      "targetMonsterId": "monster.zalmed",
+      "rankId": "rank.2",
+      "requires": [
+        "quest.delvas.r2"
+      ],
+      "monsterSpawn": {
+        "x": 900,
+        "z": 18,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 126000,
+      "fieldTimeLimitTicks": 126000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.marker_orb",
+          "count": 2
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.zalmed.hide.r2",
+            "count": 2
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    },
+    {
+      "id": "quest.zalbanok.r2",
+      "name": "凍土を裂く、双牙の轍",
+      "kind": "slay",
+      "summary": "白霧氷谷の奥地・裂け凍土でザルバノク1頭を討伐せよ。頭と肩の構えから双溝突進を読み、停止後に地面へ残る牙先を狙え。凍土跳ね上げは別の予兆を見て避けよ。",
+      "mapId": "map.whitefrost.rift",
+      "targetMonsterId": "monster.zalbanok",
+      "rankId": "rank.2",
+      "requires": [
+        "quest.frostald.r2"
+      ],
+      "monsterSpawn": {
+        "x": 0,
+        "z": 15,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 162000,
+      "maxFaints": 3,
+      "returnTicks": 5400,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 7
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 5
+        }
+      ],
+      "rewards": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.zalbanok.hide.r2",
+            "count": 2
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    }
+  ]
+}

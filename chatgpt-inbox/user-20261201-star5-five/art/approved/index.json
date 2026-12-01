@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "kari.approved-concept-sources.v1",
+  "adoptedOn": "2026-12-01",
+  "note": "画像内には比較用の未採用候補も含む。採用はpanelsの5体だけ。元の採用原画を改変せず保存した。",
+  "sources": [
+    {
+      "file": "art/approved/approved_candidates_01-05_v2.png",
+      "sha256": "b1e9270b54c9d17e9a2f23de1ba30f738f5efc464e04d1bfd97941f16fe8f729",
+      "panels": {
+        "01": "monster.gazaldo",
+        "03": "monster.olmek"
+      }
+    },
+    {
+      "file": "art/approved/approved_candidates_06-10_v1.png",
+      "sha256": "8c9ac0caed02d4807c91835818aba2246615a92470a9dbab1c90171677250fc1",
+      "panels": {
+        "09": "monster.belsalm",
+        "10": "monster.zalmed"
+      }
+    },
+    {
+      "file": "art/approved/approved_colossal_26-30_v2.png",
+      "sha256": "c3555606760fc355511afa78543e9ef3f3e08d9225266e103ee81788e6839568",
+      "panels": {
+        "29": "monster.zalbanok"
+      }
+    }
+  ]
+}

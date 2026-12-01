@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "documentType": "kari.quest-staging-activation",
+  "status": "blocked-not-playable",
+  "readyToRegister": false,
+  "source": {
+    "repository": "kamamon/Kari",
+    "revision": "b9d93e94177276840e4f0dda8f54c39bc42cf909",
+    "contentVersion": "0.113.0",
+    "questSchema": "src/data/schemas.ts#QuestDef",
+    "boardSchema": "src/data/schemas.ts#QuestBoardDef",
+    "observedAt": "2026-12-01",
+    "note": "固定基準コミットのローカルデータで最終検証済み。探索中のGitHub mainは0.114.0へ進んでいたが、本成果物の互換性確認は記載した固定基準の0.113.0を使う。実装時は最新HEADの型・解禁関係を再確認する。"
+  },
+  "scope": {
+    "newQuestCount": 5,
+    "adoptedMonsterIds": [
+      "monster.gazaldo",
+      "monster.olmek",
+      "monster.belsalm",
+      "monster.zalmed",
+      "monster.zalbanok"
+    ],
+    "stars": 5,
+    "rankId": "rank.2",
+    "lane": "free",
+    "unlocksStars6": false,
+    "addsRank": false,
+    "modifiesExistingStar4Gate": false
+  },
+  "promotionDependency": {
+    "status": "unresolved-registration",
+    "sourcePr": "https://github.com/kamamon/Kari/pull/66",
+    "sourceDesign": "chatgpt-inbox/user-20261201-promotion-monster-candidates/adopted-production-v1/10-murgant/design.md",
+    "sourceRevision": "d86232b739b509301d04a132cbd726eb5dceb2f4",
+    "adoptedMonsterName": "菌冠獣 ムルガント",
+    "questTitle": "霧を背負う峠の主",
+    "questId": null,
+    "gateEntryStars": 4,
+    "unlocksStars": 5,
+    "requiredBeforeAllFive": true,
+    "reason": "採用済みの★4→★5昇格戦。元資料は実装IDを登録時に割り当てると明記している。現mainにも登録がないため、本案では実在しないIDを生成しない。",
+    "bindingRule": "ムルガントの実在する昇格questIdが決定したら、5件すべてのrequiresへ追加し、既存quest_board.jsonのstarGatesへstars:5の関所を接続する。ザルバノクを関所に置き換えない。既存starGatesのstars:4とその2条件を保持する。"
+  },
+  "stagedRequiresPolicy": "quests_star5.jsonのrequiresは存在確認済みの地域別rank.2依頼だけを記載した未完成の解禁リスト。promotionDependencyを結線するまでゲームへ登録してはならない。",
+  "activationConditions": [
+    {
+      "id": "promotion-binding",
+      "status": "pending",
+      "required": true,
+      "scope": "all-five",
+      "completion": "採用済みムルガント昇格依頼の実装IDが確定・登録され、5件のrequiresと★5関所へ接続済み。★4既存関所を保持し、★6へ昇格しない。"
+    },
+    {
+      "id": "bestiary-registration",
+      "status": "pending",
+      "required": true,
+      "scope": "all-five",
+      "completion": "5種のbestiary登録がimport dry-runと本取り込みの検査を通り、rank.2・属性・生息域が設定書と一致する。"
+    },
+    {
+      "id": "models-and-rigs",
+      "status": "pending",
+      "required": true,
+      "scope": "all-five",
+      "completion": "原画/Hi3D入力から制作した本体モデル・種別リグ・接地・可動域・寸法を実機で確認。原画の登録だけでは満たさない。"
+    },
+    {
+      "id": "runtime-monsters-and-actions",
+      "status": "pending",
+      "required": true,
+      "scope": "all-five",
+      "completion": "MonsterDef、行動、技の予兆/後隙、判定軌道、rootMotion、follow、部位破壊、捕獲可否、剥ぎ取りを実装・登録する。"
+    },
+    {
+      "id": "reward-items-and-loot",
+      "status": "pending",
+      "required": true,
+      "scope": "all-five",
+      "completion": "reservedMaterialsの5IDを実MaterialDefとして登録し、種ごとの報酬/剥ぎ取り/捕獲lootを確定する。既存の別種素材で代用しない。"
+    },
+    {
+      "id": "field-routes-and-capture",
+      "status": "pending",
+      "required": true,
+      "scope": "gazaldo,olmek,belsalm,zalmed",
+      "completion": "field_routes.additions.jsonの各ルートを既存フィールドの生成元へ追加。歩行境界、狭部、岩、転倒、巣、出入口、捕獲道具の射程を当該サイズで検証する。"
+    },
+    {
+      "id": "colossal-arena",
+      "status": "pending",
+      "required": true,
+      "scope": "zalbanok",
+      "completion": "map.whitefrost.riftを専用の新規単独狩場として制作・登録し、38m/肩14mを保った停止/旋回/牙先反撃/カメラ/境界を検証する。既存白霧エリアへ代置して公開しない。"
+    },
+    {
+      "id": "content-and-play-check",
+      "status": "pending",
+      "required": true,
+      "scope": "all-five",
+      "completion": "全依存登録後にassembleContent/既存assets検査、解禁/失敗/討伐・捕獲/報酬/再受注/保存を確認。適正rank.2装備の各武器種で時間と地上反撃の成立を調整する。"
+    }
+  ],
+  "reservedMaterials": [
+    {
+      "id": "mat.gazaldo.hide.r2",
+      "name": "折肢獣の厚皮",
+      "targetMonsterId": "monster.gazaldo",
+      "rankId": "rank.2",
+      "status": "proposed-unregistered",
+      "fixedQuestRewardCount": 2,
+      "note": "素材名/IDの予約案。既存itemsには無い。rarity・sellPrice・剥ぎ取り/捕獲抽選率は実装時に確定する。"
+    },
+    {
+      "id": "mat.olmek.shell.r2",
+      "name": "偏鉗蟲の堅殻",
+      "targetMonsterId": "monster.olmek",
+      "rankId": "rank.2",
+      "status": "proposed-unregistered",
+      "fixedQuestRewardCount": 2,
+      "note": "素材名/IDの予約案。既存itemsには無い。rarity・sellPrice・剥ぎ取り/捕獲抽選率は実装時に確定する。"
+    },
+    {
+      "id": "mat.belsalm.shell.r2",
+      "name": "双殻獣の大殻",
+      "targetMonsterId": "monster.belsalm",
+      "rankId": "rank.2",
+      "status": "proposed-unregistered",
+      "fixedQuestRewardCount": 2,
+      "note": "素材名/IDの予約案。既存itemsには無い。rarity・sellPrice・剥ぎ取り/捕獲抽選率は実装時に確定する。"
+    },
+    {
+      "id": "mat.zalmed.hide.r2",
+      "name": "錨腕獣の厚皮",
+      "targetMonsterId": "monster.zalmed",
+      "rankId": "rank.2",
+      "status": "proposed-unregistered",
+      "fixedQuestRewardCount": 2,
+      "note": "素材名/IDの予約案。既存itemsには無い。rarity・sellPrice・剥ぎ取り/捕獲抽選率は実装時に確定する。"
+    },
+    {
+      "id": "mat.zalbanok.hide.r2",
+      "name": "裂地獣の重厚皮",
+      "targetMonsterId": "monster.zalbanok",
+      "rankId": "rank.2",
+      "status": "proposed-unregistered",
+      "fixedQuestRewardCount": 2,
+      "note": "素材名/IDの予約案。既存itemsには無い。rarity・sellPrice・剥ぎ取り/捕獲抽選率は実装時に確定する。"
+    }
+  ],
+  "arenaProposal": {
+    "mapId": "map.whitefrost.rift",
+    "status": "proposed-unregistered",
+    "fieldId": null,
+    "existingBiomeFieldId": "field.whitefrost",
+    "displayName": "白霧氷谷・裂け凍土",
+    "file": "map.whitefrost.rift.proposed.json",
+    "notFieldReplacement": true,
+    "monsterSizeM": {
+      "length": 38,
+      "shoulderHeight": 14
+    },
+    "outerBoundsM": {
+      "width": 240,
+      "depth": 200
+    },
+    "unobstructedCoreM": {
+      "width": 160,
+      "depth": 140,
+      "bounds": {
+        "minX": -80,
+        "maxX": 80,
+        "minZ": -70,
+        "maxZ": 70
+      }
+    },
+    "minimumTestCandidateM": {
+      "width": 130,
+      "depth": 110
+    },
+    "futurePhysicalPassageMinWidthM": 32,
+    "physicalPassageNote": "将来フィールド化して通路を設ける場合の設計目安。FieldExit.rは遷移トリガー半径であり、通路の実幅を示さない。現案はfieldIdを持たない単独mapなので大型巡回を設定しない。",
+    "geometryNote": "現MapDefファイルは平坦な無障害の寸法検証用案。岩・段差・地形美術・環境属性・保護された野営地を完成済みとはしない。主戦闘域の境界や安全域は現MapDefの専用項目ではないので、本metadataの制作要件として検証する。",
+    "existingEvidence": [
+      {
+        "fieldId": "field.whitefrost",
+        "areaId": "a3",
+        "name": "凍河の渡り場",
+        "boundsM": {
+          "width": 97.552,
+          "depth": 93.004
+        }
+      },
+      {
+        "fieldId": "field.whitefrost",
+        "areaId": "a2",
+        "name": "凍てつく湿地",
+        "boundsM": {
+          "width": 119.276,
+          "depth": 73.165
+        }
+      },
+      {
+        "fieldId": "field.whitefrost",
+        "areaId": "a8",
+        "name": "白霧の巣域",
+        "boundsM": {
+          "width": 119.036,
+          "depth": 72.828
+        }
+      }
+    ],
+    "evidenceLimit": "上記は外接矩形の寸法。歩けるshape、岩、起伏を引いた実効面積ではない。既存フィールドの不適合を実機で断定したものではなく、専用区画を準備してから検証するための根拠。",
+    "acceptanceCriteria": [
+      "体長38m・肩高14mを縮小せず、停止時と旋回時に胴/牙/四脚が壁を貫通しない。",
+      "双溝突進は予兆後に方向が確定し、左右に回避可能な通路が一つ以上残る。停止時は牙先と近側前足を地面に残して静止し、牙を抜く前に反撃できる区間を保証する。凍土跳ね上げは独立した予兆を持つ別技とし、突進後の保証反撃を追撃で取り消さない。",
+      "大技後に高さ1.3m以下の牙先/前脚外側を地上武器で攻撃できる。静止openingを30tick以上、設計目標36〜48tickを6tick刻みで確保する。",
+      "遠近カメラ・ロック対象・巨体の遮蔽を試し、牙を構える予兆と足元の退避方向を同時に読める。",
+      "一頭討伐でのみ成功する。通常拘束罠や鎮静玉で捕獲成功にしない。救援追加・護衛対象・専用兵器・★6解禁を追加しない。",
+      "初期位置と復帰位置に攻撃判定が重ならず、90秒の帰還待ちの間に剥ぎ取り点へ歩いて到達できる。"
+    ]
+  },
+  "quests": [
+    {
+      "questId": "quest.gazaldo.r2",
+      "monsterTitle": "折肢獣 ガザルド",
+      "objective": "折肢獣ガザルド1頭の狩猟（討伐または捕獲）",
+      "boardStars": 5,
+      "rankId": "rank.2",
+      "timeLimitMinutes": 35,
+      "expectedClearMinutes": [
+        19,
+        27
+      ],
+      "maxFaints": 3,
+      "registeredPrerequisiteQuestId": "quest.gravants.r2",
+      "promotionBindingPending": true,
+      "fieldId": "field.basin",
+      "mapId": "map.basin.training",
+      "optionalPartBreaksAreRequired": false,
+      "balanceStatus": "desk-design-unplayed",
+      "attackScalingNote": "monsterAttackScaleは1。rank.2の既存強さ倍率を使い、星数から倍率や級を変更しない。強さは新種固有の予兆/対処/反撃とMonsterDefの調整で設計する。",
+      "unlockReward": "本依頼の達成履歴・設定済み金銭と素材のみ。★6・rank.3を解禁する新処理は追加しない。"
+    },
+    {
+      "questId": "quest.olmek.r2",
+      "monsterTitle": "偏鉗蟲 オルメク",
+      "objective": "偏鉗蟲オルメク1頭の狩猟（討伐または捕獲）",
+      "boardStars": 5,
+      "rankId": "rank.2",
+      "timeLimitMinutes": 35,
+      "expectedClearMinutes": [
+        20,
+        28
+      ],
+      "maxFaints": 3,
+      "registeredPrerequisiteQuestId": "quest.alvoda.r2",
+      "promotionBindingPending": true,
+      "fieldId": "field.copperterrace",
+      "mapId": "map.copperterrace.survey",
+      "optionalPartBreaksAreRequired": false,
+      "balanceStatus": "desk-design-unplayed",
+      "attackScalingNote": "monsterAttackScaleは1。rank.2の既存強さ倍率を使い、星数から倍率や級を変更しない。強さは新種固有の予兆/対処/反撃とMonsterDefの調整で設計する。",
+      "unlockReward": "本依頼の達成履歴・設定済み金銭と素材のみ。★6・rank.3を解禁する新処理は追加しない。",
+      "counterplayContract": "大鉗落とし・小鉗刈りの通常連撃後は、地面に残る左大鉗の先端へ反撃する。高い根元への攻撃を要求しない。根元を狙うのは、地上へ降りる大技後の機会に限る。"
+    },
+    {
+      "questId": "quest.belsalm.r2",
+      "monsterTitle": "双殻獣 ベルサルム",
+      "objective": "双殻獣ベルサルム1頭の狩猟（討伐または捕獲）",
+      "boardStars": 5,
+      "rankId": "rank.2",
+      "timeLimitMinutes": 35,
+      "expectedClearMinutes": [
+        20,
+        29
+      ],
+      "maxFaints": 3,
+      "registeredPrerequisiteQuestId": "quest.narvarg.r2",
+      "promotionBindingPending": true,
+      "fieldId": "field.leadcloud",
+      "mapId": "map.leadcloud.survey",
+      "optionalPartBreaksAreRequired": false,
+      "balanceStatus": "desk-design-unplayed",
+      "attackScalingNote": "monsterAttackScaleは1。rank.2の既存強さ倍率を使い、星数から倍率や級を変更しない。強さは新種固有の予兆/対処/反撃とMonsterDefの調整で設計する。",
+      "unlockReward": "本依頼の達成履歴・設定済み金銭と素材のみ。★6・rank.3を解禁する新処理は追加しない。"
+    },
+    {
+      "questId": "quest.zalmed.r2",
+      "monsterTitle": "錨腕獣 ザルメド",
+      "objective": "錨腕獣ザルメド1頭の狩猟（討伐または捕獲）",
+      "boardStars": 5,
+      "rankId": "rank.2",
+      "timeLimitMinutes": 35,
+      "expectedClearMinutes": [
+        21,
+        30
+      ],
+      "maxFaints": 3,
+      "registeredPrerequisiteQuestId": "quest.delvas.r2",
+      "promotionBindingPending": true,
+      "fieldId": "field.coast",
+      "mapId": "map.coast.survey",
+      "optionalPartBreaksAreRequired": false,
+      "balanceStatus": "desk-design-unplayed",
+      "attackScalingNote": "monsterAttackScaleは1。rank.2の既存強さ倍率を使い、星数から倍率や級を変更しない。強さは新種固有の予兆/対処/反撃とMonsterDefの調整で設計する。",
+      "unlockReward": "本依頼の達成履歴・設定済み金銭と素材のみ。★6・rank.3を解禁する新処理は追加しない。",
+      "counterplayContract": "支持腕を続けて崩した後は、低く落ちた外套（mantle）へ反撃する。口を独立した標的部位として扱わない。"
+    },
+    {
+      "questId": "quest.zalbanok.r2",
+      "monsterTitle": "裂地獣 ザルバノク",
+      "objective": "裂地獣ザルバノク1頭の討伐",
+      "boardStars": 5,
+      "rankId": "rank.2",
+      "timeLimitMinutes": 45,
+      "expectedClearMinutes": [
+        27,
+        38
+      ],
+      "maxFaints": 3,
+      "registeredPrerequisiteQuestId": "quest.frostald.r2",
+      "promotionBindingPending": true,
+      "fieldId": null,
+      "mapId": "map.whitefrost.rift",
+      "optionalPartBreaksAreRequired": false,
+      "balanceStatus": "desk-design-unplayed",
+      "attackScalingNote": "monsterAttackScaleは1。rank.2の既存強さ倍率を使い、星数から倍率や級を変更しない。強さは新種固有の予兆/対処/反撃とMonsterDefの調整で設計する。",
+      "unlockReward": "本依頼の達成履歴・設定済み金銭と素材のみ。★6・rank.3を解禁する新処理は追加しない。",
+      "counterplayContract": "双溝突進と凍土跳ね上げは独立した技。双溝突進の停止時は牙先と近側前足を地面へ残す静止反撃を保証し、凍土跳ね上げへの追撃で消さない。凍土跳ね上げは牙を深く入れ、顎を一度止めて肩を後方へ引く別の予兆から始める。"
+    }
+  ]
+}

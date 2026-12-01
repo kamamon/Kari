@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "documentType": "kari.field-route-additions.proposal",
+  "status": "blocked-not-playable",
+  "note": "既存FieldDefのroutesへ統合するための別紙。これはFieldDefではなく、content.jsonから読ませない。4種の体格で通過・旋回・巣の適合を検証してから有効化する。",
+  "fields": [
+    {
+      "fieldId": "field.basin",
+      "sourcePath": "public/data/fields/basin.json",
+      "existingTemplateMonsterId": "monster.gravants",
+      "routes": {
+        "monster.gazaldo": {
+          "start": "a3",
+          "roam": [
+            "a3",
+            "a7",
+            "a4",
+            "a2"
+          ],
+          "nest": "a10"
+        }
+      }
+    },
+    {
+      "fieldId": "field.copperterrace",
+      "sourcePath": "public/data/fields/copperterrace.json",
+      "existingTemplateMonsterId": "monster.alvoda",
+      "routes": {
+        "monster.olmek": {
+          "start": "a3",
+          "roam": [
+            "a3",
+            "a4",
+            "a6",
+            "a8"
+          ],
+          "nest": "a9"
+        }
+      },
+      "routeNote": "既存アルヴォーダの巣と大型通行網を参照し、主な巡回先は陸上広場a3/a4/a6/a8へ変更する。巣a9への実経路や復帰経路ではa2/a7を通る可能性があるため、既存水場を消さずに陸上で回り込めることを確認する。"
+    },
+    {
+      "fieldId": "field.leadcloud",
+      "sourcePath": "public/data/fields/leadcloud.json",
+      "existingTemplateMonsterId": "monster.narvarg",
+      "routes": {
+        "monster.belsalm": {
+          "start": "a3",
+          "roam": [
+            "a3",
+            "a2",
+            "a6",
+            "a7",
+            "a4"
+          ],
+          "nest": "a8"
+        }
+      }
+    },
+    {
+      "fieldId": "field.coast",
+      "sourcePath": "public/data/fields/coast.json",
+      "existingTemplateMonsterId": "monster.delvas",
+      "routes": {
+        "monster.zalmed": {
+          "start": "a3",
+          "roam": [
+            "a3",
+            "a2",
+            "a6",
+            "a7"
+          ],
+          "nest": "a9"
+        }
+      }
+    }
+  ]
+}

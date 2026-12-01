@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "map.whitefrost.rift",
+  "name": "白霧氷谷・裂け凍土",
+  "bounds": {
+    "minX": -120,
+    "maxX": 120,
+    "minZ": -100,
+    "maxZ": 100
+  },
+  "stepUp": 0.35,
+  "spawn": {
+    "x": 0,
+    "z": -88,
+    "yaw": 0
+  },
+  "monsterSpawn": {
+    "x": 0,
+    "z": 15,
+    "yaw": 3.141592653589793
+  },
+  "camp": {
+    "x": 0,
+    "z": -90,
+    "r": 6
+  },
+  "rocks": [],
+  "platforms": []
+}

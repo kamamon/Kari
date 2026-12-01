@@ -1,0 +1,88 @@
+{
+  "schema": "kari.star5-validation-report.v1",
+  "date": "2026-12-01",
+  "sourceCommit": "b9d93e94177276840e4f0dda8f54c39bc42cf909",
+  "sourceContentVersion": "0.113.0",
+  "nodeVersion": "v24.22.3",
+  "deliveryReady": true,
+  "runtimeReady": false,
+  "counts": {
+    "monsters": 5,
+    "attacks": 35,
+    "parts": 30,
+    "materials": 30,
+    "quests": 5
+  },
+  "commands": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "result": "50 packages added; executed during preparation"
+    },
+    {
+      "command": "npm run bestiary:import -- chatgpt-inbox/user-20261201-star5-five/bestiary_star5.json --dry",
+      "exitCode": 0,
+      "result": "5 new species; 0 updates; no runtime writes",
+      "log": "validation/bestiary-dry-run.txt"
+    },
+    {
+      "command": "node chatgpt-inbox/user-20261201-star5-five/quests/validate-staging.mjs",
+      "exitCode": 0,
+      "result": "staging-validation-passed",
+      "log": "quests/validation-report.json"
+    }
+  ],
+  "crossFileReview": {
+    "monsterIdsNames": "passed",
+    "attacksPartsMaterialsNames": "35/30/30 matched",
+    "elementsAndRanks": "passed",
+    "promotionRole": "Murgant preserved",
+    "zalbanokDimensionsM": {
+      "totalLength": 38,
+      "shoulderHeight": 14
+    },
+    "counterplayDescriptions": "corrected to match settings; see quests/activation.json counterplayContract",
+    "gazaldoContour": "approved source silhouette takes priority over the original short-neck prompt"
+  },
+  "images": {
+    "approvedSourceSheets": 3,
+    "selectedHi3dImages": 5,
+    "supersededHi3dImages": 3,
+    "review": "validation/image_review.md",
+    "pixelEditing": false
+  },
+  "notVerified": [
+    "Hi3D mesh generation and GLB export",
+    "Rigging, animations, hit tracks and live battle balance",
+    "Runtime integration, capture, rewards, save data and promotion unlocking",
+    "Colossal arena movement, camera and device performance"
+  ],
+  "unresolvedReferences": {
+    "monsters": [
+      "monster.gazaldo",
+      "monster.olmek",
+      "monster.belsalm",
+      "monster.zalmed",
+      "monster.zalbanok"
+    ],
+    "materials": [
+      "mat.gazaldo.hide.r2",
+      "mat.olmek.shell.r2",
+      "mat.belsalm.shell.r2",
+      "mat.zalmed.hide.r2",
+      "mat.zalbanok.hide.r2"
+    ],
+    "maps": [
+      "map.whitefrost.rift"
+    ],
+    "routes": [
+      "field.basin/monster.gazaldo",
+      "field.copperterrace/monster.olmek",
+      "field.leadcloud/monster.belsalm",
+      "field.coast/monster.zalmed"
+    ],
+    "promotion": [
+      "PR66: ムルガント昇格questIdの実登録と★5関所への接続"
+    ]
+  }
+}

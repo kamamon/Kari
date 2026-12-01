@@ -1,0 +1,316 @@
+{
+  "schema": "kari.monster-design.v1",
+  "documentRole": "design-specification-not-runtime-data",
+  "designDate": "2026-12-01",
+  "localKey": "gazaldo",
+  "reservedMonsterId": "monster.gazaldo",
+  "idStatus": "この納品内で予約する新規ID。mainへの登録済みIDという意味ではない。",
+  "name": "ガザルド",
+  "epithet": "折肢獣",
+  "candidateNumber": 1,
+  "adoption": {
+    "status": "user-approved",
+    "scope": [
+      "種の採用",
+      "名称",
+      "採用原画の基本造形"
+    ],
+    "laterDesignStatus": "補助寸法・生態・部位・技・素材・数値要件は今回の制作提案。未実装・未実測。",
+    "source": "この会話の候補選定。01/03/09/10を先に採用し、29ザルバノクを残りの超大型枠に採用。"
+  },
+  "difficulty": {
+    "stars": 5,
+    "receptionRank": "クエスト定義側の現行受付に従う。星を級へ自動変換しない。",
+    "promotionRole": false,
+    "preserveExistingPromotion": "★4→★5のムルガント担当を維持。★6昇格を追加しない。"
+  },
+  "element": {
+    "damageBasis": "physical",
+    "damageAttribute": null,
+    "statusBuildup": [
+      "stun"
+    ],
+    "runtimeConversion": "物理のみの種は、ランタイムの属性欄へnoneを追加しない。現行スキーマに合わせて属性指定を省く。",
+    "affinityProposal": {
+      "weakTo": [
+        "ice"
+      ],
+      "resistantTo": [
+        "wind"
+      ],
+      "status": "制作提案。数値肉質・属性倍率はモーションと討伐時間の検証後に調整。"
+    }
+  },
+  "bodyPlan": "四足の大型捕食獣",
+  "concept": "四肢を折り畳んで低く接近し、長い脚を伸ばして相手を跨ぐ。前脚の着地を終点と誤認させる、後脚の時間差打撃が主役。",
+  "dimensions": {
+    "totalLengthM": 8.0,
+    "bodyWidthM": 2.5,
+    "shoulderHeightExtendedM": 5.0,
+    "shoulderHeightCrouchedM": 2.0,
+    "neutralShoulderHeightM": 4.2,
+    "neutralHeadHeightM": 1.8
+  },
+  "dimensionNotes": [
+    "全長8m・伸長時肩高5m・伏せ時2mは採用案を数値化した制作基準。実モデルからの計測値ではない。",
+    "体幅・静止肩高・頭高は今回の補助提案。全長だけで拡大縮小せず、胴の幅と肩高も同時に照合する。"
+  ],
+  "anatomicalInvariants": [
+    "歩行肢は前2本＋後2本の合計4本。中央の余分な脚を追加しない。",
+    "長い四肢が高さを作る。肩から前胸を下垂させ、小さな頭を低く構える。採用原画の肩から頭への輪郭を保ち、長い水平の首へ伸ばさない。",
+    "肩と腰に大きな筋肉の塊、その間に細く垂れた胴。脚の折り畳み関節が主役。",
+    "砂灰の皮膚、黒い脛、赤褐色の関節膜。短い普通の尾。",
+    "角・翼・岩甲羅・針尾・武器状の装具を追加しない。"
+  ],
+  "palette": [
+    "砂灰の厚皮",
+    "黒褐色の脛",
+    "赤褐色の関節膜",
+    "鈍い生成りの爪"
+  ],
+  "hi3d": {
+    "intendedImageDirectory": "../../hi3d/gazaldo/",
+    "fileNames": "実生成画像の確定ファイル名はパッケージのmanifestを参照。未生成ファイル名はここで確定しない。",
+    "neutralPose": "口を閉じ、四つの足を別々の位置に接地。左右の関節の曲がりを揃えた静止姿勢。前脚は伸ばし気味、後脚は自然に屈曲し、脚同士が重なり過ぎない。全身と短い尾を切らずに収める。",
+    "background": "白背景。対象1体だけ。人物・文字・スケールバー・装備・風景・攻撃エフェクトを含めない。",
+    "camera": "強い広角歪みを避け、全身の三四分図で四肢や器官の付け根と先端を分離して見せる。",
+    "identityRule": "採用原画の体型、素材感、色、左右、器官数を優先する。新たな装飾・器官を追加しない。",
+    "modelReview": [
+      "全長と横幅と高さの三つを同時に合わせる",
+      "手足・腕・殻・牙の数と付け根の連続性",
+      "口を閉じた基準姿勢と左右の支持",
+      "背面・見えない内側は追加確認してから確定",
+      "骨格・可動部・部位破壊の形は別工程で検証"
+    ]
+  },
+  "ecology": {
+    "habitats": [
+      "広い乾燥段丘",
+      "見通しのよい岩原"
+    ],
+    "feeding": "中型草食獣を待ち伏せする肉食。低い姿勢で間合いを詰め、長い歩幅で逃走路を跨ぐ。",
+    "dailyBehavior": "暑い時間は膝を折って岩陰に伏せる。活動前に後脚を伸ばし、踵を地面へ擦って角質を整える。",
+    "territory": "狭い洞窟を避ける単独性。採食地の縁に踵の溝と細長い足跡を残す。",
+    "tellsInWorld": [
+      "低い獣道の両脇に、高い位置まで擦れた草",
+      "前後の間隔が極端に広い四つの足跡"
+    ],
+    "assignedFieldProposal": "風礫盆地",
+    "fieldAssignmentStatus": "クエスト定義担当と合わせた配置案。現在のランタイム出現登録を表さない。"
+  },
+  "parts": [
+    {
+      "key": "head",
+      "name": "頭・顎",
+      "role": "通常は低く揺れ、咬みつき時の危険部位",
+      "breakOutcome": "傷が視覚化され、咬みつき後の構え直しが遅くなる",
+      "groundCounterplay": "咬みつきが終わって頭を止めた時に接近する。"
+    },
+    {
+      "key": "foreleg_l",
+      "name": "左前脚の屈曲部",
+      "role": "伸長時の支持脚",
+      "breakOutcome": "左を支点にした跨ぎ後の姿勢保持が短くなる",
+      "groundCounterplay": "足先・下部関節を狙い、高い肩を必須目標にしない。"
+    },
+    {
+      "key": "foreleg_r",
+      "name": "右前脚の屈曲部",
+      "role": "伸長時の支持脚",
+      "breakOutcome": "右を支点にした跨ぎ後の姿勢保持が短くなる",
+      "groundCounterplay": "前脚着地だけで飛び込まず、後脚の予兆も読む。"
+    },
+    {
+      "key": "heel_l",
+      "name": "左後脚の踵鉤",
+      "role": "遅れて落ちる主攻撃部位",
+      "breakOutcome": "左踵の追撃範囲が短くなり、回収時に脚が止まる",
+      "groundCounterplay": "踵が地面へ落ち切った後の外側を攻める。"
+    },
+    {
+      "key": "heel_r",
+      "name": "右後脚の踵鉤",
+      "role": "遅れて落ちる主攻撃部位",
+      "breakOutcome": "右踵の追撃範囲が短くなり、回収時に脚が止まる",
+      "groundCounterplay": "踵が地面へ落ち切った後の外側を攻める。"
+    },
+    {
+      "key": "torso",
+      "name": "胴・腹",
+      "role": "転倒時に地上へ下がる柔らかい大部位",
+      "breakOutcome": "通常の怯み蓄積。切断や新しい骨を出す破壊は行わない",
+      "groundCounterplay": "支持脚を崩して横倒しにした後に攻める。"
+    }
+  ],
+  "attacks": [
+    {
+      "key": "front_land_rear_heel",
+      "name": "跨ぎ二段踏み",
+      "tell": "片側後脚を深く折り、反対の前脚へ体を傾ける。",
+      "active": "前脚で相手の外へ着地し、予告した後脚の踵を遅れて落とす。",
+      "guaranteedOpeningDesign": "後脚の踵を引き抜く前に支持脚を止め、近い側の足先を地上に残す。",
+      "openingTarget": "heel_l_or_r",
+      "breakInteraction": "踵破壊で二段目の到達距離が減る。",
+      "damageAttribute": null,
+      "statusBuildup": "stun",
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "low_chest_push",
+      "name": "伏せ胸押し",
+      "tell": "全ての膝を低く折り、頭が胸より前へ出る。",
+      "active": "低いまま短く前進して胸で押し出す。",
+      "guaranteedOpeningDesign": "前進を終え、頭を低い位置で静止させてから立ち直る。",
+      "openingTarget": "head",
+      "breakInteraction": "前脚破壊側への立ち直りが遅い。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "single_heel_drop",
+      "name": "片踵落とし",
+      "tell": "片方の踵だけを腹側へ引き上げる。",
+      "active": "脚を伸ばして斜め下へ一度だけ叩きつける。",
+      "guaranteedOpeningDesign": "落とした踵を地面へ残し、胴の向きを固定する。",
+      "openingTarget": "heel_l_or_r",
+      "breakInteraction": "壊れた踵は地面を掻いて遅れて戻る。",
+      "damageAttribute": null,
+      "statusBuildup": "stun",
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "short_jaw_bite",
+      "name": "低頭咬み",
+      "tell": "首を引き、顎の下の皮が縮む。",
+      "active": "頭を低く前へ出して短く噛む。追尾は踏み出し前に止める。",
+      "guaranteedOpeningDesign": "咬み終わりに頭を低く止め、即座の踏みつけへ連結しない。",
+      "openingTarget": "head",
+      "breakInteraction": "頭の破壊で顎の回収が長くなる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "side_step_fold",
+      "name": "折脚横押し",
+      "tell": "横へ出す前脚を一度浮かせ、胸を逆側へ寄せる。",
+      "active": "前脚の置き直しと肩で短い横押しを行う。",
+      "guaranteedOpeningDesign": "置いた前脚が止まる。背後へ瞬間回転する追撃はしない。",
+      "openingTarget": "foreleg_l_or_r",
+      "breakInteraction": "破壊した側を支点にする時は押し込みが短い。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "rear_sweep",
+      "name": "後脚外払い",
+      "tell": "後脚の膝が外を向き、踵が地面から浮く。",
+      "active": "後方の片側だけを脚で払う。全周攻撃にはしない。",
+      "guaranteedOpeningDesign": "払った脚を地面へ戻し、その足先を反撃点として残す。",
+      "openingTarget": "heel_l_or_r",
+      "breakInteraction": "踵破壊で外側の有効範囲が縮む。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "high_body_drop",
+      "name": "高身落とし",
+      "tell": "四肢を伸ばして止まり、頭を下げて腹を引く。",
+      "active": "脚を畳んで胴を低く落とす大技。落下点を途中で追尾変更しない。",
+      "guaranteedOpeningDesign": "接地後は伏せ姿勢を保ち、頭と近側前脚を動かさない反撃区間を設ける。",
+      "openingTarget": "head_and_near_forefoot",
+      "breakInteraction": "前脚の両側を壊すと起立がさらに遅れる。",
+      "damageAttribute": null,
+      "statusBuildup": "stun",
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    }
+  ],
+  "states": {
+    "enraged": "踵の追撃を選ぶ頻度と跨ぐ歩幅を増やす。新しい三段目を無予告で追加せず、二段目の予兆と最終反撃区間は残す。",
+    "exhausted": "立ち上がる前に膝を伸ばし直す動作が入り、長い跨ぎを減らす。既存の疾棘竜の長い強制停止と同じ挙動にはせず、低姿勢の短い技へ移る。"
+  },
+  "counterplay": {
+    "slowWeapons": "踵落とし後の足先停止と高身落とし後の低い頭へ単発を合わせる。初段着地への追撃は控える。",
+    "fastWeapons": "前脚の外側へ短く攻撃し、後脚が畳まれる方向を見て移動する。",
+    "rangedWeapons": "立ち上がりで頭の高さが変わるため、高い胴だけを追わず支持脚を選ぶ。着地点予告に沿って横へ移る。"
+  },
+  "fairnessRules": [
+    "攻撃の予兆は、色だけでなく体・支持部位の動きにも出す。画面外・砂煙・霧で予兆と反撃点を完全に隠さない。",
+    "大技は予兆後の攻撃方向を固定または明確に制限し、回避入力に応じて無制限に追尾しない。",
+    "連続攻撃の最終段後に、地上から届く部位が静止する区間を必ず用意する。部位とポーズは下記の設計を使い、tick値は生成したモーションで測る。",
+    "部位破壊は元の部位が欠けた姿として残す。破壊後に別の種の仮モデルや汎用形へ戻さない。",
+    "怒りによって全ての反撃区間を消さず、遅い近接武器にも攻撃可能な終点を残す。",
+    "新しい状態異常を増やさない。掴み・押し出し・閉じ込みは攻撃や位置関係の設計であり、未承認の状態異常IDを登録しない。",
+    "現時点の画像は形状制作資料であり、3Dモデル・骨格・アニメーション・戦闘動作の完成品ではない。"
+  ],
+  "materials": [
+    {
+      "localKey": "thick_hide",
+      "name": "折肢獣の厚皮",
+      "source": "胴の剥ぎ取り",
+      "visualUse": "柔らかい灰皮の防具面",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "flex_tendon",
+      "name": "折肢獣の屈筋腱",
+      "source": "脚部素材",
+      "visualUse": "折り畳み機構を連想させる継ぎ目",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "heel_hook",
+      "name": "折肢獣の踵鉤",
+      "source": "踵の部位破壊",
+      "visualUse": "短い鉤状の刃先",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "joint_membrane",
+      "name": "折肢獣の関節膜",
+      "source": "脚部素材",
+      "visualUse": "赤褐色の可動部",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "support_bone",
+      "name": "折肢獣の支骨",
+      "source": "本体素材",
+      "visualUse": "長く軽い骨梁",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "leg_marrow",
+      "name": "折肢獣の脚髄",
+      "source": "希少な本体素材案",
+      "visualUse": "内部素材として扱い、外装の光る宝石にはしない",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    }
+  ],
+  "implementationStatus": {
+    "runtimeRegistered": false,
+    "questPlayable": false,
+    "modelReceived": false,
+    "rigValidated": false,
+    "animationMeasured": false,
+    "damageAndRewardsBalanced": false
+  },
+  "handoff": {
+    "rulesNotFollowed": [],
+    "decisionsMade": [
+      "追加設定は採用造形から展開した制作提案として記録。",
+      "属性・状態異常は既存の区分を使用。",
+      "クエスト・図鑑の導入形式は別ファイルで扱い、この設計JSONをランタイムへ直接読み込まない。"
+    ],
+    "notVerified": [
+      "Hi3D出力モデルの寸法・背面・関節",
+      "攻撃当たりと地上からの到達性",
+      "静止反撃区間・武器別討伐時間",
+      "iPhoneの描画と操作",
+      "素材の登録・入手率・装備性能"
+    ]
+  }
+}

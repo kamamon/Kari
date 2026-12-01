@@ -1,0 +1,456 @@
+{
+  "schema": "kari.star5-delivery.v1",
+  "createdOn": "2026-12-01",
+  "repository": "kamamon/Kari",
+  "baseCommit": "b9d93e94177276840e4f0dda8f54c39bc42cf909",
+  "baseContentVersion": "0.113.0",
+  "branch": "chatgpt/user-20261201-star5-five",
+  "deliveryStatus": "inbox-ready-for-integration",
+  "runtimeReady": false,
+  "counts": {
+    "monsters": 5,
+    "attacks": 35,
+    "parts": 30,
+    "materials": 30,
+    "quests": 5
+  },
+  "monsters": [
+    {
+      "id": "monster.gazaldo",
+      "name": "折肢獣 ガザルド",
+      "candidatePanel": "01",
+      "originalArt": "art/approved/approved_candidates_01-05_v2.png",
+      "design": "monsters/gazaldo/design.md",
+      "settings": "monsters/gazaldo/settings.json",
+      "questId": "quest.gazaldo.r2",
+      "selectedHi3dInput": "hi3d/gazaldo/gazaldo_hi3d_main_v1.png",
+      "version": 1,
+      "anatomicalInvariants": [
+        "歩行肢は前2本＋後2本の合計4本。中央の余分な脚を追加しない。",
+        "長い四肢が高さを作る。肩から前胸を下垂させ、小さな頭を低く構える。採用原画の肩から頭への輪郭を保ち、長い水平の首へ伸ばさない。",
+        "肩と腰に大きな筋肉の塊、その間に細く垂れた胴。脚の折り畳み関節が主役。",
+        "砂灰の皮膚、黒い脛、赤褐色の関節膜。短い普通の尾。",
+        "角・翼・岩甲羅・針尾・武器状の装具を追加しない。"
+      ]
+    },
+    {
+      "id": "monster.olmek",
+      "name": "偏鉗蟲 オルメク",
+      "candidatePanel": "03",
+      "originalArt": "art/approved/approved_candidates_01-05_v2.png",
+      "design": "monsters/olmek/design.md",
+      "settings": "monsters/olmek/settings.json",
+      "questId": "quest.olmek.r2",
+      "selectedHi3dInput": "hi3d/olmek/olmek_hi3d_main_v2.png",
+      "version": 2,
+      "anatomicalInvariants": [
+        "歩脚は左右3本ずつの計6本。鉗腕は左右1本ずつの計2本。付属肢は合計8本。",
+        "大鉗は生物自身の左側に固定。カメラに対する左右で反転しない。",
+        "大鉗は普段背上へ折り畳み、右の小鉗は低く前方へ構える。",
+        "腹部は大鉗と逆側へ張り、非対称の重心を支える。",
+        "暗赤褐の殻・黒い関節・擦れた象牙色の鉗先。金属武器、肩の別頭、余分な尾針は付けない。"
+      ]
+    },
+    {
+      "id": "monster.belsalm",
+      "name": "双殻獣 ベルサルム",
+      "candidatePanel": "09",
+      "originalArt": "art/approved/approved_candidates_06-10_v1.png",
+      "design": "monsters/belsalm/design.md",
+      "settings": "monsters/belsalm/settings.json",
+      "questId": "quest.belsalm.r2",
+      "selectedHi3dInput": "hi3d/belsalm/belsalm_hi3d_main_v2.png",
+      "version": 2,
+      "anatomicalInvariants": [
+        "低い筋肉質の胴と、左右3本ずつの計6本の肉脚。",
+        "巨大な殻は左1枚＋右1枚の計2枚。背の結合部から開閉し、羽ばたかない。",
+        "殻の外は焦茶、内は生成りの滑らかな層。岩塊・金属盾ではなく天然の貝殻。",
+        "小さく低い頭を前方に持ち、空箱や建築物の内部に見せない。",
+        "新しい鉗・触手・角・追加の殻を出さない。"
+      ]
+    },
+    {
+      "id": "monster.zalmed",
+      "name": "錨腕獣 ザルメド",
+      "candidatePanel": "10",
+      "originalArt": "art/approved/approved_candidates_06-10_v1.png",
+      "design": "monsters/zalmed/design.md",
+      "settings": "monsters/zalmed/settings.json",
+      "questId": "quest.zalmed.r2",
+      "selectedHi3dInput": "hi3d/zalmed/zalmed_hi3d_main_v2.png",
+      "version": 2,
+      "anatomicalInvariants": [
+        "腕は合計6本。独立した脚・第7第8の腕・背中の尾を追加しない。",
+        "通常は4本で支持、2本を攻撃に用いる。全腕を同時に浮かせない。",
+        "腕は短く太い筋肉質で、下面に角質縁を持つ大きな吸盤が並ぶ。",
+        "低い楕円の外套、左右一対の目、下面の口と小さな漏斗。",
+        "煤色の背、赤銅色の腕内側、生成りの吸盤縁。甲羅・頭冠・翼・装具を付けない。"
+      ]
+    },
+    {
+      "id": "monster.zalbanok",
+      "name": "裂地獣 ザルバノク",
+      "candidatePanel": "29",
+      "originalArt": "art/approved/approved_colossal_26-30_v2.png",
+      "design": "monsters/zalbanok/design.md",
+      "settings": "monsters/zalbanok/settings.json",
+      "questId": "quest.zalbanok.r2",
+      "selectedHi3dInput": "hi3d/zalbanok/zalbanok_hi3d_main_v1.png",
+      "version": 1,
+      "anatomicalInvariants": [
+        "歩行肢は太い前脚2＋後脚2の合計4本。",
+        "左右の顎から巨大な牙が2本生え、地面へ向かって湾曲する。鼻は短く、象の長い鼻を追加しない。",
+        "極端に発達した肩と短い頸、低い広い頭。短く太い普通の尾。",
+        "炭灰の厚皮、少量の焦茶の頸剛毛、擦れた象牙色の牙。",
+        "甲羅・背帆・翼・外殻・大量の結晶・余分な頭を追加しない。",
+        "超大型の形と比率を保ち、既存小型骨格へ無理に押し込んで体を細くしない。"
+      ]
+    }
+  ],
+  "imageAssets": [
+    {
+      "file": "art/approved/approved_candidates_01-05_v2.png",
+      "bytes": 2389948,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "sha256": "b1e9270b54c9d17e9a2f23de1ba30f738f5efc464e04d1bfd97941f16fe8f729",
+      "gitBlobSha": "7c0163ada7b6518b1c8aa898d37f83742eb9a81c",
+      "role": "approved-source-board"
+    },
+    {
+      "file": "art/approved/approved_candidates_06-10_v1.png",
+      "bytes": 2858410,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "sha256": "8c9ac0caed02d4807c91835818aba2246615a92470a9dbab1c90171677250fc1",
+      "gitBlobSha": "2b1bd8dc64685c88705dc23ec867c4adc808f8e2",
+      "role": "approved-source-board"
+    },
+    {
+      "file": "art/approved/approved_colossal_26-30_v2.png",
+      "bytes": 2382845,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "sha256": "c3555606760fc355511afa78543e9ef3f3e08d9225266e103ee81788e6839568",
+      "gitBlobSha": "f3858c648cea9549db97381a86d65b0cbf495372",
+      "role": "approved-source-board"
+    },
+    {
+      "file": "hi3d/belsalm/belsalm_hi3d_main_v1.png",
+      "bytes": 2589058,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "0392b6b54990e88291f437f17764b6c1ffa1c9c9737bd90d51923bee50bbaae5",
+      "gitBlobSha": "3e914eb79d09e58fc51e8141fbb10f75fd72564b",
+      "role": "superseded-do-not-use-for-hi3d"
+    },
+    {
+      "file": "hi3d/belsalm/belsalm_hi3d_main_v2.png",
+      "bytes": 2452673,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "e5bd9f35062245c9cd72f246088ba91fcf781ab5ab106b11e9f1e44946311e53",
+      "gitBlobSha": "35c4924d06f92a9e0b09f76cdf8a7deb36b7d140",
+      "role": "selected-hi3d-input"
+    },
+    {
+      "file": "hi3d/gazaldo/gazaldo_hi3d_main_v1.png",
+      "bytes": 1989289,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "df2e933bc6d15717aa8ddf1e7b73fb77ee8b186a68f2cee452e399158f00e071",
+      "gitBlobSha": "02233b8e060886cc3d766a1ce9eafce223341e4c",
+      "role": "selected-hi3d-input"
+    },
+    {
+      "file": "hi3d/olmek/olmek_hi3d_main_v1.png",
+      "bytes": 2503741,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "c81183be0c71bdaaea5cd4fd2ab7efb7dc608edcc5ba6676a15d251c104e378b",
+      "gitBlobSha": "5a9bbd17a143f03379f22f5688f6b1fa09ff4b6f",
+      "role": "superseded-do-not-use-for-hi3d"
+    },
+    {
+      "file": "hi3d/olmek/olmek_hi3d_main_v2.png",
+      "bytes": 2406765,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "ca0de37501f99d7bad2addb7e327c0ccc2ec71606d66a1e6ff997cedd67d915e",
+      "gitBlobSha": "c81bcf82ec99529142a2711da3102ab877bc77fd",
+      "role": "selected-hi3d-input"
+    },
+    {
+      "file": "hi3d/zalbanok/zalbanok_hi3d_main_v1.png",
+      "bytes": 2154427,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "c6c087d262e83b752813f9049f78f22c3f78b95d4fda75987437573b921574eb",
+      "gitBlobSha": "98922d3a87ef5a3434d0c97425fbd37bfb29e504",
+      "role": "selected-hi3d-input"
+    },
+    {
+      "file": "hi3d/zalmed/zalmed_hi3d_main_v1.png",
+      "bytes": 2290372,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "bfe98ee6d8c0bab7eb80e91a6ae8bbdce96c52541a976688fee6304e0b3b2b04",
+      "gitBlobSha": "f8ff1c44d628898e76326ae3e3d4f3c9158d15bf",
+      "role": "superseded-do-not-use-for-hi3d"
+    },
+    {
+      "file": "hi3d/zalmed/zalmed_hi3d_main_v2.png",
+      "bytes": 2109693,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "14fb58300a409e18feb7d1025d945aa6de6d689c00a2c06c8c00b4b099a2e0ca",
+      "gitBlobSha": "808d17b3563e42dce6b64789685123ccd7b11159",
+      "role": "selected-hi3d-input"
+    }
+  ],
+  "validation": "validation/report.json",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 9788,
+      "sha256": "1a22a144fc328830669b21ab8610206c4f46a6f5fc0e260f07146c4bac8ce4e0"
+    },
+    {
+      "file": "art/approved/approved_candidates_01-05_v2.png",
+      "bytes": 2389948,
+      "sha256": "b1e9270b54c9d17e9a2f23de1ba30f738f5efc464e04d1bfd97941f16fe8f729"
+    },
+    {
+      "file": "art/approved/approved_candidates_06-10_v1.png",
+      "bytes": 2858410,
+      "sha256": "8c9ac0caed02d4807c91835818aba2246615a92470a9dbab1c90171677250fc1"
+    },
+    {
+      "file": "art/approved/approved_colossal_26-30_v2.png",
+      "bytes": 2382845,
+      "sha256": "c3555606760fc355511afa78543e9ef3f3e08d9225266e103ee81788e6839568"
+    },
+    {
+      "file": "art/approved/index.json",
+      "bytes": 969,
+      "sha256": "bad8b2d39a343daf142bea8e7a564300d167ad1417189e1b422fe5655f61430e"
+    },
+    {
+      "file": "bestiary_star5.json",
+      "bytes": 17411,
+      "sha256": "7fcfad3778a1d510da292da7a8178d1b8311dae8c2a5707e4387a5ea9a7468ec"
+    },
+    {
+      "file": "hi3d/README.md",
+      "bytes": 3395,
+      "sha256": "c3101e82177788fd86e2424cdd9265b17a373aabf2fc52ecdaf55a19e04d3966"
+    },
+    {
+      "file": "hi3d/belsalm/belsalm_hi3d_main_v1.png",
+      "bytes": 2589058,
+      "sha256": "0392b6b54990e88291f437f17764b6c1ffa1c9c9737bd90d51923bee50bbaae5"
+    },
+    {
+      "file": "hi3d/belsalm/belsalm_hi3d_main_v2.png",
+      "bytes": 2452673,
+      "sha256": "e5bd9f35062245c9cd72f246088ba91fcf781ab5ab106b11e9f1e44946311e53"
+    },
+    {
+      "file": "hi3d/belsalm/prompt_v1.txt",
+      "bytes": 2403,
+      "sha256": "2cac834a6ba01866d34b1284cea49ecbb4ced638fdedf9fbcaba0eb489d566f4"
+    },
+    {
+      "file": "hi3d/belsalm/prompt_v2.txt",
+      "bytes": 929,
+      "sha256": "5dfc00dea4de5f30ad588f00bcddb1107f969cc9c0482ef209308412c8453c2d"
+    },
+    {
+      "file": "hi3d/gazaldo/gazaldo_hi3d_main_v1.png",
+      "bytes": 1989289,
+      "sha256": "df2e933bc6d15717aa8ddf1e7b73fb77ee8b186a68f2cee452e399158f00e071"
+    },
+    {
+      "file": "hi3d/gazaldo/prompt_v1.txt",
+      "bytes": 2306,
+      "sha256": "faf735bd175263f2086d8ef00aa3d266cdc9ffe7bc4c16a294f8d6bcad183800"
+    },
+    {
+      "file": "hi3d/olmek/olmek_hi3d_main_v1.png",
+      "bytes": 2503741,
+      "sha256": "c81183be0c71bdaaea5cd4fd2ab7efb7dc608edcc5ba6676a15d251c104e378b"
+    },
+    {
+      "file": "hi3d/olmek/olmek_hi3d_main_v2.png",
+      "bytes": 2406765,
+      "sha256": "ca0de37501f99d7bad2addb7e327c0ccc2ec71606d66a1e6ff997cedd67d915e"
+    },
+    {
+      "file": "hi3d/olmek/prompt_v1.txt",
+      "bytes": 2376,
+      "sha256": "cd4edb36c25dfb988c21c6883e4b5f5e5c1929eaa158cbddb72c2670348d3036"
+    },
+    {
+      "file": "hi3d/olmek/prompt_v2.txt",
+      "bytes": 1063,
+      "sha256": "b58a0f4c87b78be81e1154bdcd4e6012c7026bd152450d9d8739aac2da3b10db"
+    },
+    {
+      "file": "hi3d/zalbanok/prompt_v1.txt",
+      "bytes": 2594,
+      "sha256": "237eea1d5339c629798ce6d914f315d113f842adb1c22b0c47fc9526f3a68168"
+    },
+    {
+      "file": "hi3d/zalbanok/zalbanok_hi3d_main_v1.png",
+      "bytes": 2154427,
+      "sha256": "c6c087d262e83b752813f9049f78f22c3f78b95d4fda75987437573b921574eb"
+    },
+    {
+      "file": "hi3d/zalmed/prompt_v1.txt",
+      "bytes": 2402,
+      "sha256": "87906e64348b86010212570e706cac91f35c209b7aeb9f2c9054b964831f873e"
+    },
+    {
+      "file": "hi3d/zalmed/prompt_v2.txt",
+      "bytes": 1158,
+      "sha256": "fc3d525a71b208743bf7efc167a223d85cc54e7c33902094cb6467ca4ee90203"
+    },
+    {
+      "file": "hi3d/zalmed/zalmed_hi3d_main_v1.png",
+      "bytes": 2290372,
+      "sha256": "bfe98ee6d8c0bab7eb80e91a6ae8bbdce96c52541a976688fee6304e0b3b2b04"
+    },
+    {
+      "file": "hi3d/zalmed/zalmed_hi3d_main_v2.png",
+      "bytes": 2109693,
+      "sha256": "14fb58300a409e18feb7d1025d945aa6de6d689c00a2c06c8c00b4b099a2e0ca"
+    },
+    {
+      "file": "monsters/README.md",
+      "bytes": 1667,
+      "sha256": "aee29bdeea66990345202e24748cd88c19c0cbb81a4c367df6d5a215df7882fa"
+    },
+    {
+      "file": "monsters/belsalm/design.md",
+      "bytes": 10670,
+      "sha256": "765da4038221d581cb51ad96146b6f0310ff29b00c4f358249d095e61e0ed79a"
+    },
+    {
+      "file": "monsters/belsalm/settings.json",
+      "bytes": 15820,
+      "sha256": "6ce9cba345b6fed0bff854119e7f91327d4c80825a1c5aad4d5b8051418ff723"
+    },
+    {
+      "file": "monsters/gazaldo/design.md",
+      "bytes": 11126,
+      "sha256": "09a3aa284a57e7adc84a3b496bd567b4fbed82e13fa1059c7b796c71e2198f20"
+    },
+    {
+      "file": "monsters/gazaldo/settings.json",
+      "bytes": 16310,
+      "sha256": "f00c5dc271e10282a09c6ed88b25ee0868eed447375fcab75002a9bd0424dfae"
+    },
+    {
+      "file": "monsters/olmek/design.md",
+      "bytes": 10662,
+      "sha256": "e05ff6dacb6f3699bd897eaa55ee203a08514fbe5c8bb7799592c26d23b6f159"
+    },
+    {
+      "file": "monsters/olmek/settings.json",
+      "bytes": 15846,
+      "sha256": "fcfae0e660bd3151b1106a6b1a398920a7c131e58d27e3b010d4000b97d238f3"
+    },
+    {
+      "file": "monsters/zalbanok/design.md",
+      "bytes": 14403,
+      "sha256": "8ad765e1a00cc62449609a339af9cbd46890fff388493625c8f810e84123514c"
+    },
+    {
+      "file": "monsters/zalbanok/settings.json",
+      "bytes": 20123,
+      "sha256": "4e08216fce27f4a6514e0fcdecd0f5549c8e135029bc2e1551aa436da1b7f4ae"
+    },
+    {
+      "file": "monsters/zalmed/design.md",
+      "bytes": 10514,
+      "sha256": "c2f7396099cd49fb8444d13c18c6c5eec0eee2551e67f221295054f32a208c34"
+    },
+    {
+      "file": "monsters/zalmed/settings.json",
+      "bytes": 15717,
+      "sha256": "2d7c075814f7c0a427c92f247d92f094032c6ad52123ef1331d15ab7934a7063"
+    },
+    {
+      "file": "quests/README.md",
+      "bytes": 19587,
+      "sha256": "885a629e033d31b83ac487adf0ceae33a8d6b102267d06b8a27642685929382f"
+    },
+    {
+      "file": "quests/activation.json",
+      "bytes": 15990,
+      "sha256": "4ebfe4803add1e6ceb74f9d4b7f8861ccef04d268c1e82acb3ab0d79add8b293"
+    },
+    {
+      "file": "quests/field_routes.additions.json",
+      "bytes": 2176,
+      "sha256": "4f63e502ffcc38dbafe9fc029b7e6ac1079f7b1e1cc96765c7fa047ac25d71ec"
+    },
+    {
+      "file": "quests/map.whitefrost.rift.proposed.json",
+      "bytes": 427,
+      "sha256": "e5806f996e9f3c284e6b893938903c4472e4111ac9eed423bd91a1e83f5436de"
+    },
+    {
+      "file": "quests/quest_board.additions.json",
+      "bytes": 3545,
+      "sha256": "813cc90839a2f87647d8909b702e7b216db46d97091dd57651fd2bd7d8092a78"
+    },
+    {
+      "file": "quests/quests_star5.json",
+      "bytes": 6502,
+      "sha256": "2ed075b68371c20ad7ad3ad46425f7ee2060988a7605969a3d58fbba981a2998"
+    },
+    {
+      "file": "quests/validate-staging.mjs",
+      "bytes": 10505,
+      "sha256": "037d415bf4e9c1f1dd160962fba0c7830ee21d86d3c2308fbf629f98059e233e"
+    },
+    {
+      "file": "quests/validation-report.json",
+      "bytes": 2272,
+      "sha256": "9ec260b7b386fb809f5bed2e2255190af7e772ea9ba7450ea43e13884816abda"
+    },
+    {
+      "file": "validation/bestiary-dry-run.txt",
+      "bytes": 1111,
+      "sha256": "07f1344e03003632fa2611d325f4f25c17de2b21b69cebaf45bd9e9a734aea36"
+    },
+    {
+      "file": "validation/bestiary_notes.md",
+      "bytes": 6898,
+      "sha256": "7b072b99f5c78772eeb05527e93f2fe799829ca21b34418ade336f8764b9af26"
+    },
+    {
+      "file": "validation/image_review.md",
+      "bytes": 2328,
+      "sha256": "7d5c27ec16b3f0b92ac84c574ecb94a1bd4f59175dbdaf8f13660094699b7f9c"
+    },
+    {
+      "file": "validation/report.json",
+      "bytes": 2627,
+      "sha256": "f23a091bf99e63aa6e397a7962b7de3dba70b97631c17b6210eb71222bea64d8"
+    }
+  ],
+  "manifestSelfHashExcluded": true
+}

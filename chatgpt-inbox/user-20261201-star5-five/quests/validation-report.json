@@ -1,0 +1,81 @@
+{
+  "status": "staging-validation-passed",
+  "runtimeReady": false,
+  "checked": [
+    "Actual QuestDef / QuestBoardDef / MapDef / FieldDef routes types",
+    "Exactly five adopted monsters at stars 5 and rank.2",
+    "Current prerequisite IDs, supply IDs, carry limits and map/field pairing",
+    "Existing large-route reachability and nest types",
+    "Request text length and clear-time limits",
+    "Conservative starting-point geometry only"
+  ],
+  "stagedQuestCount": 5,
+  "existingContentVersion": "0.113.0",
+  "plannedActivationConditions": 8,
+  "unresolvedReferences": {
+    "monsters": [
+      "monster.gazaldo",
+      "monster.olmek",
+      "monster.belsalm",
+      "monster.zalmed",
+      "monster.zalbanok"
+    ],
+    "materials": [
+      "mat.gazaldo.hide.r2",
+      "mat.olmek.shell.r2",
+      "mat.belsalm.shell.r2",
+      "mat.zalmed.hide.r2",
+      "mat.zalbanok.hide.r2"
+    ],
+    "maps": [
+      "map.whitefrost.rift"
+    ],
+    "routes": [
+      "field.basin/monster.gazaldo",
+      "field.copperterrace/monster.olmek",
+      "field.leadcloud/monster.belsalm",
+      "field.coast/monster.zalmed"
+    ],
+    "promotion": [
+      "PR66: ムルガント昇格questIdの実登録と★5関所への接続"
+    ]
+  },
+  "startingPointChecks": [
+    {
+      "questId": "quest.gazaldo.r2",
+      "approximateRadiusM": 4,
+      "boundaryClearanceM": 8.642,
+      "rockClearanceM": 1.208
+    },
+    {
+      "questId": "quest.olmek.r2",
+      "approximateRadiusM": 5.5,
+      "boundaryClearanceM": 13.366,
+      "rockClearanceM": 6.184
+    },
+    {
+      "questId": "quest.belsalm.r2",
+      "approximateRadiusM": 5.25,
+      "boundaryClearanceM": 14.702,
+      "rockClearanceM": 4.371
+    },
+    {
+      "questId": "quest.zalmed.r2",
+      "approximateRadiusM": 7,
+      "boundaryClearanceM": 10.841,
+      "rockClearanceM": 12.232
+    },
+    {
+      "questId": "quest.zalbanok.r2",
+      "approximateRadiusM": 19,
+      "boundaryClearanceM": 66,
+      "rockClearanceM": null
+    }
+  ],
+  "notVerified": [
+    "Monster models, rigs, actions or hit tracks",
+    "Full assembleContent with new monsters",
+    "Dynamic movement, camera, physical passage clearance or giant arena",
+    "Battle balance, capture, rewards, save progression or promotion gate"
+  ]
+}
