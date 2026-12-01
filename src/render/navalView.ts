@@ -8,6 +8,7 @@ import {
   NormalBlending, Object3D, PerspectiveCamera, PlaneGeometry, Points, Quaternion, RepeatWrapping, RingGeometry, Scene, Shape, ShapeGeometry, ShaderMaterial,
   SphereGeometry, SRGBColorSpace, Vector3, Vector4, type WebGLRenderer,
 } from 'three';
+import { loadNavalModels, navalModelsEnabled, type NavalPieces } from './navalModels';
 import { EXPOSED_Y, ISLETS, NAVAL_TPS, SEA_RADIUS, SHIP_HALF, starboard, type NavalEvent, type NavalSim, type SeaNode } from '../game/naval';
 
 // ---------------------------------------------------------------- 波
@@ -884,6 +885,7 @@ export class NavalView {
       m.position.set(isl.x, -0.6, isl.z);
       m.castShadow = true;
       s.add(m);
+      this.isletMeshes.push(m);
     }
     // 船
     this.ship = buildShip();
@@ -916,6 +918,8 @@ export class NavalView {
     aimGeo.rotateX(-Math.PI / 2);
     this.aimMarker = new Mesh(aimGeo, new MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.7, depthTest: false, depthWrite: false }));
     for (const m of [this.warnRing, this.warnRing2, this.warnLine, this.aimMarker]) { m.visible = false; m.renderOrder = 20; m.frustumCulled = false; s.add(m); }
+    // 利用者の Hi3D の形（v0.121.0）: 読めたら入れ替える。読めるまで・読めない時は手続きの形
+    if (navalModelsEnabled()) void loadNavalModels().then((m) => { if (m && !this.disposed) this.useModels(m); });
     this.prevShip = { x: sim.ship.x, z: sim.ship.z, yaw: sim.ship.yaw };
     this.prevNodes = sim.mon.nodes.map((n) => ({ ...n }));
     this.camYaw = sim.ship.yaw;
@@ -1039,6 +1043,69 @@ export class NavalView {
   }
 
   private flash = 0;
+  private isletMeshes: Mesh[] = [];
+  private disposed = false;
+  /** Hi3D の形を使っているか（帆と旗を揺らさない） */
+  private hi3d = false;
+
+  /** 船・大砲・弩・槍・爆雷・小島を、Hi3D の形へ入れ替える（見た目だけ。当たり・位置の決まりは変えない） */
+  private useModels(m: NavalPieces): void {
+    const ship = this.ship, g = ship.group;
+    const mk = (id: keyof NavalPieces): Mesh => {
+      const mesh = new Mesh(m[id].geometry, m[id].material);
+      mesh.castShadow = true;
+      return mesh;
+    };
+    const keep = new Set<Object3D>([...ship.cannons.map((c) => c.mesh), ship.spear, ...ship.barrels]);
+    for (const c of g.children) if (!keep.has(c)) c.visible = false;
+    // 船体（竜骨が y = -2、舳先が +Z）
+    g.add(mk('ship'));
+    // 舷側の大砲: 舷墻の上に、砲口を外へ（入れ物の +X が外。形は砲口が +Z）
+    for (const [k, c] of ship.cannons.entries()) {
+      c.mesh.clear();
+      const gun = mk('cannon');
+      gun.rotation.y = Math.PI / 2;
+      gun.scale.setScalar(0.75);
+      c.mesh.add(gun);
+      const z = [-3.2, 0.2, 3.4][k % 3]!;
+      const x = -c.side * 2.9;
+      c.mesh.position.set(x, 2.55, z);
+      c.rest = x;
+    }
+    // 舳先の弩と槍
+    const bal = mk('ballista');
+    bal.scale.setScalar(0.7);
+    bal.position.set(0, 3.1, 4.9);
+    g.add(bal);
+    ship.spear.geometry = m.spear.geometry;
+    ship.spear.material = m.spear.material;
+    ship.spear.clear();
+    ship.spear.scale.setScalar(0.7);
+    ship.spear.position.set(0, 3.1 + 1.25, 5.6);
+    this.flyingSpear.geometry = m.spear.geometry;
+    this.flyingSpear.material = m.spear.material;
+    // 艫の爆雷（樽の真ん中が原点になるよう、形を下げた写しを使う）
+    const keg = m.charge.geometry.clone();
+    keg.translate(0, -0.425, 0);
+    ship.barrels.forEach((b, i) => {
+      b.geometry = keg;
+      b.material = m.charge.material;
+      b.clear();
+      const row = Math.floor(i / 5), col = i % 5;
+      b.position.set(-1.6 + col * 0.8, 3.1 + 0.43 + row * 0.86, -6.3);
+    });
+    // 小島: 形の幅の半分が 1 = 小島の半径。向きは小島ごとに変える
+    this.isletMeshes.forEach((mesh, k) => {
+      mesh.visible = false;
+      const isl = ISLETS[k]!;
+      const rock = mk('islet');
+      rock.scale.setScalar(isl.r / 0.8);
+      rock.rotation.y = k * 1.7 + 0.4;
+      rock.position.set(isl.x, -1.2, isl.z);
+      this.scene.add(rock);
+    });
+    this.hi3d = true;
+  }
 
   private splash(x: number, z: number, size: number): void {
     const t = this.time;
@@ -1139,7 +1206,8 @@ export class NavalView {
     for (const c of this.ship.cannons) c.mesh.position.x += (c.rest - c.mesh.position.x) * Math.min(1, dt * 3);
     this.ship.spear.visible = this.sim.tick >= s.spearAt && !this.sim.shots.some((x) => x.kind === 'spear' && !x.done);
     this.ship.barrels.forEach((b, i) => { b.visible = i < s.charges; });
-    // 帆と旗（風になびく）
+    // 帆と旗（風になびく。Hi3D の形の時は帆も旗も形の一部なので動かさない）
+    if (this.hi3d) return this.bowSpray(x, z, f, r, hb, s.speed);
     const sp = this.ship.sail.geometry.attributes.position!;
     const sb = this.ship.sailBase;
     for (let i = 0; i < sp.count; i++) {
@@ -1157,6 +1225,11 @@ export class NavalView {
       fp.setZ(i, Math.sin(bx * 2.4 - t * 7) * 0.22 * (bx / 2.2));
     }
     fp.needsUpdate = true;
+    this.bowSpray(x, z, f, r, hb, s.speed);
+  }
+
+  private bowSpray(x: number, z: number, f: { x: number; z: number }, r: { x: number; z: number }, hb: number, speed: number): void {
+    const s = { speed };
     // 舳先の波しぶき
     if (Math.abs(s.speed) > 5 && Math.random() < Math.abs(s.speed) * 0.04) {
       const side = Math.random() < 0.5 ? -1 : 1;
@@ -1432,6 +1505,7 @@ export class NavalView {
   }
 
   dispose(): void {
+    this.disposed = true;
     this.scene.traverse((o) => {
       if (o instanceof Mesh || o instanceof Line || o instanceof Points) {
         o.geometry.dispose();

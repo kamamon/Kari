@@ -1,8 +1,31 @@
 // 里の漁師ハマト（v0.114.0。海戦の入口。D-223）: 絵の板の代わりの、簡単な立体の人形と、沢に舫った小舟。
 // 位置と向きと当たりは public/data/hub.json の npcs（figure: 'fisher'）と maps/hub_village.json の rocks が正本で、ここは描くだけ。
-import { BoxGeometry, CapsuleGeometry, ConeGeometry, CylinderGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial, SphereGeometry, TorusGeometry } from 'three';
+import { BoxGeometry, BufferGeometry, CapsuleGeometry, ConeGeometry, CylinderGeometry, DoubleSide, Group, Material, Mesh, MeshStandardMaterial, SphereGeometry, TorusGeometry } from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { HubNpcDef } from '../data/schemas';
 import { groundAt } from '../game/world';
+
+/** 入れ物の直下の形を、材質ごとに 1 つへまとめる（里の描画の呼び出しの数を抑える。D-165）。入れ物（Group）は残す */
+function mergeByMaterial(g: Group): void {
+  const byMat = new Map<Material, BufferGeometry[]>();
+  for (const o of [...g.children]) {
+    if (!(o instanceof Mesh) || o.children.length) continue;
+    o.updateMatrix();
+    const geo = (o.geometry as BufferGeometry).index ? (o.geometry as BufferGeometry).toNonIndexed() : (o.geometry as BufferGeometry).clone();
+    for (const k of Object.keys(geo.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') geo.deleteAttribute(k);
+    geo.applyMatrix4(o.matrix);
+    const m = o.material as Material;
+    byMat.set(m, [...(byMat.get(m) ?? []), geo]);
+    g.remove(o);
+  }
+  for (const [m, list] of byMat) {
+    const merged = mergeGeometries(list, false);
+    if (!merged) continue;
+    const mesh = new Mesh(merged, m);
+    mesh.castShadow = true;
+    g.add(mesh);
+  }
+}
 
 /** 立体で描く里の人（figure の付いた npcs）と、舫った小舟。group.userData.tick(time) で小さく動く */
 export function buildFisherFigures(npcs: readonly HubNpcDef[], platforms: Parameters<typeof groundAt>[0] = []): Group {
@@ -72,6 +95,7 @@ export function buildFisherFigures(npcs: readonly HubNpcDef[], platforms: Parame
     creel.position.set(0.28, 0.02, -0.06);
     body.add(creel);
     g.add(body);
+    for (const part of [g, body, head, armR, armL]) mergeByMaterial(part);
     g.traverse((o) => { if (o instanceof Mesh) o.castShadow = true; });
     root.add(g);
     ticks.push((t) => {
@@ -92,6 +116,7 @@ export function buildFisherFigures(npcs: readonly HubNpcDef[], platforms: Parame
     oar.rotation.z = 1.2;
     oar.position.set(0.5, 0.05, -0.4);
     boat.add(hull, seat, oar);
+    mergeByMaterial(boat);
     const bx = def.x - Math.sin(def.yaw) * 4.2, bz = def.z - Math.cos(def.yaw) * 4.2;
     const water = groundAt(platforms, bx, bz) + 0.42;
     boat.position.set(bx, water, bz);

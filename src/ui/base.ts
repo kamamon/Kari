@@ -1371,7 +1371,7 @@ export class BaseScreen {
     let ready = 0;
     for (const [series, list] of groups) {
       const species = c.monsters.get(`monster.${series.split('.')[1] ?? ''}`)?.name ?? '';
-      const label = series === 'series.narvarg' ? '氷鬚獣シリーズ' : series === 'series.aragnel' ? '紡嵐蛛シリーズ' : series === 'series.veilarn' ? '霧翼竜シリーズ' : series === 'series.ignavorg' ? '焔殻竜シリーズ' : series === 'series.grabog' ? '沼呑蛙シリーズ' : series === 'series.gravants' ? '石鎧獣シリーズ' : series === 'series.alvoda' ? '瀑鰭獣シリーズ' : series === 'series.delvas' ? '砂潜蛇シリーズ' : series === 'series.borgam' ? '雷腕獣シリーズ' : series === 'series.venolka' ? '毒羽竜シリーズ' : series === 'series.frostald' ? '氷冠獣シリーズ' : series === 'series.spinegale' ? '疾棘竜シリーズ' : (nameOf(recipeResult(list[0]!)).split('の')[0] ?? series);
+      const label = series === 'series.aldoid' ? '渦鰭竜シリーズ' : series === 'series.narvarg' ? '氷鬚獣シリーズ' : series === 'series.aragnel' ? '紡嵐蛛シリーズ' : series === 'series.veilarn' ? '霧翼竜シリーズ' : series === 'series.ignavorg' ? '焔殻竜シリーズ' : series === 'series.grabog' ? '沼呑蛙シリーズ' : series === 'series.gravants' ? '石鎧獣シリーズ' : series === 'series.alvoda' ? '瀑鰭獣シリーズ' : series === 'series.delvas' ? '砂潜蛇シリーズ' : series === 'series.borgam' ? '雷腕獣シリーズ' : series === 'series.venolka' ? '毒羽竜シリーズ' : series === 'series.frostald' ? '氷冠獣シリーズ' : series === 'series.spinegale' ? '疾棘竜シリーズ' : (nameOf(recipeResult(list[0]!)).split('の')[0] ?? series);
       const box = el('details', 'forge-series');
       box.dataset.series = series;
       const head = el('summary');
