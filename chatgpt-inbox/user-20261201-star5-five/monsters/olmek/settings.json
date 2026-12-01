@@ -1,0 +1,315 @@
+{
+  "schema": "kari.monster-design.v1",
+  "documentRole": "design-specification-not-runtime-data",
+  "designDate": "2026-12-01",
+  "localKey": "olmek",
+  "reservedMonsterId": "monster.olmek",
+  "idStatus": "この納品内で予約する新規ID。mainへの登録済みIDという意味ではない。",
+  "name": "オルメク",
+  "epithet": "偏鉗蟲",
+  "candidateNumber": 3,
+  "adoption": {
+    "status": "user-approved",
+    "scope": [
+      "種の採用",
+      "名称",
+      "採用原画の基本造形"
+    ],
+    "laterDesignStatus": "補助寸法・生態・部位・技・素材・数値要件は今回の制作提案。未実装・未実測。",
+    "source": "この会話の候補選定。01/03/09/10を先に採用し、29ザルバノクを残りの超大型枠に採用。"
+  },
+  "difficulty": {
+    "stars": 5,
+    "receptionRank": "クエスト定義側の現行受付に従う。星を級へ自動変換しない。",
+    "promotionRole": false,
+    "preserveExistingPromotion": "★4→★5のムルガント担当を維持。★6昇格を追加しない。"
+  },
+  "element": {
+    "damageBasis": "physical",
+    "damageAttribute": null,
+    "statusBuildup": [
+      "stun"
+    ],
+    "runtimeConversion": "物理のみの種は、ランタイムの属性欄へnoneを追加しない。現行スキーマに合わせて属性指定を省く。",
+    "affinityProposal": {
+      "weakTo": [
+        "thunder"
+      ],
+      "resistantTo": [
+        "water"
+      ],
+      "status": "制作提案。数値肉質・属性倍率はモーションと討伐時間の検証後に調整。"
+    }
+  },
+  "bodyPlan": "六歩脚・二鉗腕の大型甲殻種",
+  "concept": "左の巨大鉗と右の小鉗で、攻撃の速さ・範囲・後隙が異なる。重心の移動を見て左右の安全な位置を選ぶ。",
+  "dimensions": {
+    "totalLengthIncludingPincersM": 9.0,
+    "bodyLengthM": 6.8,
+    "maxAppendageSpanM": 11.0,
+    "carapaceHeightM": 2.8,
+    "highestFoldedPincerM": 6.2
+  },
+  "dimensionNotes": [
+    "採用案の最大幅11mを維持する。全長と最大幅を同じsizeとして扱わない。",
+    "全長9m・甲高2.8m・収納大鉗高6.2mは今回の制作提案。"
+  ],
+  "anatomicalInvariants": [
+    "歩脚は左右3本ずつの計6本。鉗腕は左右1本ずつの計2本。付属肢は合計8本。",
+    "大鉗は生物自身の左側に固定。カメラに対する左右で反転しない。",
+    "大鉗は普段背上へ折り畳み、右の小鉗は低く前方へ構える。",
+    "腹部は大鉗と逆側へ張り、非対称の重心を支える。",
+    "暗赤褐の殻・黒い関節・擦れた象牙色の鉗先。金属武器、肩の別頭、余分な尾針は付けない。"
+  ],
+  "palette": [
+    "暗いマホガニー色の甲殻",
+    "黒い関節膜",
+    "擦れた象牙色の鉗先",
+    "くすんだ腹の生成り"
+  ],
+  "hi3d": {
+    "intendedImageDirectory": "../../hi3d/olmek/",
+    "fileNames": "実生成画像の確定ファイル名はパッケージのmanifestを参照。未生成ファイル名はここで確定しない。",
+    "neutralPose": "六本の歩脚を安定して接地。左の大鉗は背上へ折り畳んだ採用輪郭を保ち、鉗先を閉じ気味にする。右小鉗は胴から少し離して輪郭を分ける。非対称性を対称化しない。",
+    "background": "白背景。対象1体だけ。人物・文字・スケールバー・装備・風景・攻撃エフェクトを含めない。",
+    "camera": "強い広角歪みを避け、全身の三四分図で四肢や器官の付け根と先端を分離して見せる。",
+    "identityRule": "採用原画の体型、素材感、色、左右、器官数を優先する。新たな装飾・器官を追加しない。",
+    "modelReview": [
+      "全長と横幅と高さの三つを同時に合わせる",
+      "手足・腕・殻・牙の数と付け根の連続性",
+      "口を閉じた基準姿勢と左右の支持",
+      "背面・見えない内側は追加確認してから確定",
+      "骨格・可動部・部位破壊の形は別工程で検証"
+    ]
+  },
+  "ecology": {
+    "habitats": [
+      "銅苔段丘の湿った河床と礫原",
+      "乾いた河川段丘"
+    ],
+    "feeding": "堅殻の小動物を大鉗で砕き、小鉗で取り出す雑食性。",
+    "dailyBehavior": "大鉗を背へ畳んだまま横歩きし、乾いた礫で鉗の縁を整える。",
+    "territory": "左右で異なる足跡と、大鉗を置いた大きな窪みが目印。水中へ長く逃げ込む生態にはしない。",
+    "tellsInWorld": [
+      "一方だけ深い大きな鉗痕",
+      "小さく砕かれた貝殻の集積"
+    ],
+    "assignedFieldProposal": "銅苔段丘",
+    "fieldAssignmentStatus": "クエスト定義担当と合わせた配置案。現在のランタイム出現登録を表さない。"
+  },
+  "parts": [
+    {
+      "key": "head",
+      "name": "頭胸部",
+      "role": "小鉗に守られる前方の柔らかい部位",
+      "breakOutcome": "殻の欠けが残り、前方突き後の頭下げが長くなる",
+      "groundCounterplay": "左右の鉗の連携終了後に攻める。"
+    },
+    {
+      "key": "large_pincer",
+      "name": "左大鉗",
+      "role": "巨大な圧砕器官",
+      "breakOutcome": "先端欠損で挟み込み幅が縮まり、大振り後は地面へ落ちる",
+      "groundCounterplay": "地面へ置かれた鉗の先端を狙い、持ち上がった付け根を必須にしない。"
+    },
+    {
+      "key": "large_joint",
+      "name": "左大鉗の基節",
+      "role": "大鉗の保持と回収",
+      "breakOutcome": "大鉗を背へ戻す動作が遅くなり、収納時の傾きが残る",
+      "groundCounterplay": "大技後に鉗を下ろした姿勢でのみ低い側が届く。"
+    },
+    {
+      "key": "small_pincer",
+      "name": "右小鉗",
+      "role": "速い追撃と前方牽制",
+      "breakOutcome": "連携後半の刈り取りが短くなる",
+      "groundCounterplay": "小鉗の突きを避けた後、先端を止める区間を攻める。"
+    },
+    {
+      "key": "support_legs",
+      "name": "左右の支持歩脚",
+      "role": "横移動と重心支持",
+      "breakOutcome": "同じ側への怯みが重なると体が傾く。脚は増減させない",
+      "groundCounterplay": "低い歩脚節を攻めて大鉗側の転倒を誘う。"
+    },
+    {
+      "key": "abdomen",
+      "name": "偏った腹部",
+      "role": "逆側の重心と柔部",
+      "breakOutcome": "通常怯み。破壊で別の武器を出さない",
+      "groundCounterplay": "転倒時の腹側へ回り込める。"
+    }
+  ],
+  "attacks": [
+    {
+      "key": "heavy_then_small",
+      "name": "大鉗落とし・小鉗刈り",
+      "tell": "腹を右へ寄せ、左大鉗を背から浮かせる。右小鉗を引いておく。",
+      "active": "左を大きく落とし、その後で右小鉗を一度だけ振る。",
+      "guaranteedOpeningDesign": "小鉗を振り終えた後、左大鉗を地面へ残して体の向きを止める。",
+      "openingTarget": "large_pincer",
+      "breakInteraction": "小鉗破壊で追撃範囲が短くなり、基節破壊で大鉗回収が遅い。",
+      "damageAttribute": null,
+      "statusBuildup": "stun",
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "low_crush",
+      "name": "低位挟み",
+      "tell": "左鉗の二枚を開き、歩脚を低く沈める。",
+      "active": "地上の前方を一度挟む。捕まえ損ねても急回転で追わない。",
+      "guaranteedOpeningDesign": "閉じた鉗を前方で止め、外縁へ近づける区間を設ける。",
+      "openingTarget": "large_pincer",
+      "breakInteraction": "鉗先破壊で閉鎖範囲が狭くなる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "small_jab",
+      "name": "小鉗突き",
+      "tell": "右歩脚を踏ん張り、小鉗を胸へ引く。",
+      "active": "細い小鉗を低く前へ突き出す。",
+      "guaranteedOpeningDesign": "突き出した鉗先を止め、頭をわずかに下げる。",
+      "openingTarget": "small_pincer_and_head",
+      "breakInteraction": "小鉗破壊で射程が短い。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "side_ram",
+      "name": "横歩き体当たり",
+      "tell": "移動する側の歩脚を順に浮かせ、甲羅を傾ける。",
+      "active": "片側へ短く滑るように押し込む。",
+      "guaranteedOpeningDesign": "歩脚を置き直すため、近側の足先が止まる。",
+      "openingTarget": "near_support_leg",
+      "breakInteraction": "支持歩脚の損傷で横移動が短くなる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "backhook_pincer",
+      "name": "背越し鉗返し",
+      "tell": "大鉗を背で開き、頭を左右へ向けず腹を低くする。",
+      "active": "大鉗を背越しに後方の片側へ落とす。",
+      "guaranteedOpeningDesign": "鉗先が地面に残り、その側の外周を攻められる。",
+      "openingTarget": "large_pincer",
+      "breakInteraction": "基節破壊後はこの技の使用頻度を下げる。",
+      "damageAttribute": null,
+      "statusBuildup": "stun",
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "shell_bow",
+      "name": "甲伏せ押し",
+      "tell": "頭を下げ、両鉗を甲羅の脇へ引く。",
+      "active": "低い頭胸部で短く前方へ押す。",
+      "guaranteedOpeningDesign": "頭の回収を止め、前脚の間へ危険な即追撃を出さない。",
+      "openingTarget": "head",
+      "breakInteraction": "頭胸殻の破壊で構え直しが遅い。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "overhead_crush",
+      "name": "大鉗全重落とし",
+      "tell": "全歩脚を広げ、腹を極端に右へ移し、大鉗を最も高く上げる。",
+      "active": "大鉗を前方へ一度だけ叩きつける大技。予兆後は落下点を固定する。",
+      "guaranteedOpeningDesign": "鉗が地面へ食い込み、歩脚と大鉗先端を静止させる。",
+      "openingTarget": "large_pincer_and_near_leg",
+      "breakInteraction": "基節破壊時は引き抜きに失敗する一拍を加える。",
+      "damageAttribute": null,
+      "statusBuildup": "stun",
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    }
+  ],
+  "states": {
+    "enraged": "大鉗と小鉗の連携を増やす。左右非対称は維持し、怒りで大鉗の側を切り替えない。最後に鉗が地面へ残る隙は削らない。",
+    "exhausted": "大鉗を背へ戻さず地面に置く時間が増え、横移動が短くなる。小鉗だけの牽制へ比重を移す。"
+  },
+  "counterplay": {
+    "slowWeapons": "連携の終わりに地面へ残る大鉗を狙う。大鉗の一撃だけで連携終了と判断しない。",
+    "fastWeapons": "歩脚と小鉗を短く攻撃し、腹がどちらへ寄るかを見て外周へ抜ける。",
+    "rangedWeapons": "左右の鉗の射線遮蔽を読み、頭胸部と腹を撃ち分ける。遠距離だけを無予告で狙う全周技は作らない。"
+  },
+  "fairnessRules": [
+    "攻撃の予兆は、色だけでなく体・支持部位の動きにも出す。画面外・砂煙・霧で予兆と反撃点を完全に隠さない。",
+    "大技は予兆後の攻撃方向を固定または明確に制限し、回避入力に応じて無制限に追尾しない。",
+    "連続攻撃の最終段後に、地上から届く部位が静止する区間を必ず用意する。部位とポーズは下記の設計を使い、tick値は生成したモーションで測る。",
+    "部位破壊は元の部位が欠けた姿として残す。破壊後に別の種の仮モデルや汎用形へ戻さない。",
+    "怒りによって全ての反撃区間を消さず、遅い近接武器にも攻撃可能な終点を残す。",
+    "新しい状態異常を増やさない。掴み・押し出し・閉じ込みは攻撃や位置関係の設計であり、未承認の状態異常IDを登録しない。",
+    "現時点の画像は形状制作資料であり、3Dモデル・骨格・アニメーション・戦闘動作の完成品ではない。"
+  ],
+  "materials": [
+    {
+      "localKey": "hard_carapace",
+      "name": "偏鉗蟲の堅殻",
+      "source": "甲殻素材",
+      "visualUse": "赤褐色の大きな面",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "large_claw",
+      "name": "偏鉗蟲の大鉗",
+      "source": "左大鉗の破壊",
+      "visualUse": "巨大な一枚刃・圧砕面",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "small_claw_edge",
+      "name": "偏鉗蟲の小鉗刃",
+      "source": "右小鉗の破壊",
+      "visualUse": "細い補助刃",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "claw_muscle",
+      "name": "偏鉗蟲の鉗筋束",
+      "source": "本体素材",
+      "visualUse": "張力機構の内部素材",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "leg_joint",
+      "name": "偏鉗蟲の歩脚節",
+      "source": "支持脚素材",
+      "visualUse": "黒い可動継ぎ目",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "abdomen_plate",
+      "name": "偏鉗蟲の腹節板",
+      "source": "腹部素材",
+      "visualUse": "左右非対称の腰回り",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    }
+  ],
+  "implementationStatus": {
+    "runtimeRegistered": false,
+    "questPlayable": false,
+    "modelReceived": false,
+    "rigValidated": false,
+    "animationMeasured": false,
+    "damageAndRewardsBalanced": false
+  },
+  "handoff": {
+    "rulesNotFollowed": [],
+    "decisionsMade": [
+      "追加設定は採用造形から展開した制作提案として記録。",
+      "属性・状態異常は既存の区分を使用。",
+      "クエスト・図鑑の導入形式は別ファイルで扱い、この設計JSONをランタイムへ直接読み込まない。"
+    ],
+    "notVerified": [
+      "Hi3D出力モデルの寸法・背面・関節",
+      "攻撃当たりと地上からの到達性",
+      "静止反撃区間・武器別討伐時間",
+      "iPhoneの描画と操作",
+      "素材の登録・入手率・装備性能"
+    ]
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "schema": "kari.monster-design.v1",
+  "documentRole": "design-specification-not-runtime-data",
+  "designDate": "2026-12-01",
+  "localKey": "zalbanok",
+  "reservedMonsterId": "monster.zalbanok",
+  "idStatus": "この納品内で予約する新規ID。mainへの登録済みIDという意味ではない。",
+  "name": "ザルバノク",
+  "epithet": "裂地獣",
+  "candidateNumber": 29,
+  "adoption": {
+    "status": "user-approved",
+    "scope": [
+      "種の採用",
+      "名称",
+      "採用原画の基本造形"
+    ],
+    "laterDesignStatus": "補助寸法・生態・部位・技・素材・数値要件は今回の制作提案。未実装・未実測。",
+    "source": "この会話の候補選定。01/03/09/10を先に採用し、29ザルバノクを残りの超大型枠に採用。"
+  },
+  "difficulty": {
+    "stars": 5,
+    "receptionRank": "クエスト定義側の現行受付に従う。星を級へ自動変換しない。",
+    "promotionRole": false,
+    "preserveExistingPromotion": "★4→★5のムルガント担当を維持。★6昇格を追加しない。"
+  },
+  "element": {
+    "damageBasis": "physical-and-elemental",
+    "damageAttribute": "ice",
+    "statusBuildup": [],
+    "runtimeConversion": "物理のみの種は、ランタイムの属性欄へnoneを追加しない。現行スキーマに合わせて属性指定を省く。",
+    "affinityProposal": {
+      "weakTo": [
+        "fire"
+      ],
+      "resistantTo": [
+        "ice",
+        "water"
+      ],
+      "status": "制作提案。数値肉質・属性倍率はモーションと討伐時間の検証後に調整。"
+    },
+    "mechanismProposal": "顎の内部にある冷却腺が牙の基部へ繋がり、牙と削った凍土に氷属性を与える設定案。外観に新たな喉袋・結晶・噴出管は追加しない。"
+  },
+  "bodyPlan": "二本の鋤牙・四柱脚の超大型獣",
+  "concept": "全長38m・肩高14mの巨体が牙で凍土を裂く。地上から届く牙先と足先を攻めて進路と支持を崩す、★5の超大型狩猟枠。",
+  "dimensions": {
+    "totalLengthM": 38.0,
+    "shoulderHeightM": 14.0,
+    "bodyWidthM": 14.0,
+    "hipHeightM": 11.2,
+    "tuskArcLengthM": 12.0,
+    "neutralTuskTipHeightM": 0.35
+  },
+  "dimensionNotes": [
+    "全長38m・肩高14mはユーザーが採用した超大型案の数値として固定。",
+    "体幅14m・腰高11.2m・牙の弧長12m・牙先高0.35mは今回の補助設計値。モデル計測で調整できるが、38m/14mを縮めて狩場へ合わせない。",
+    "通常モンスターの単純倍率だけで攻撃の速さ・当たり・押し合いを決めない。地上の反撃点と狩場の広さを合わせて検証する。"
+  ],
+  "anatomicalInvariants": [
+    "歩行肢は太い前脚2＋後脚2の合計4本。",
+    "左右の顎から巨大な牙が2本生え、地面へ向かって湾曲する。鼻は短く、象の長い鼻を追加しない。",
+    "極端に発達した肩と短い頸、低い広い頭。短く太い普通の尾。",
+    "炭灰の厚皮、少量の焦茶の頸剛毛、擦れた象牙色の牙。",
+    "甲羅・背帆・翼・外殻・大量の結晶・余分な頭を追加しない。",
+    "超大型の形と比率を保ち、既存小型骨格へ無理に押し込んで体を細くしない。"
+  ],
+  "palette": [
+    "炭灰の厚皮",
+    "焦茶の短い頸剛毛",
+    "自然に擦れた象牙色の大牙",
+    "暗い琥珀の目"
+  ],
+  "hi3d": {
+    "intendedImageDirectory": "../../hi3d/zalbanok/",
+    "fileNames": "実生成画像の確定ファイル名はパッケージのmanifestを参照。未生成ファイル名はここで確定しない。",
+    "neutralPose": "口を閉じ、四本脚を左右同じ基準姿勢で接地。顎をわずかに下げ、両牙の曲率と先端が見える三四分正面。牙先は地面へ突き刺さず、低い位置へ自然に下ろす。人物・地形・雪塊・光・文字はHi3D入力画像へ入れない。",
+    "background": "白背景。対象1体だけ。人物・文字・スケールバー・装備・風景・攻撃エフェクトを含めない。",
+    "camera": "強い広角歪みを避け、全身の三四分図で四肢や器官の付け根と先端を分離して見せる。",
+    "identityRule": "採用原画の体型、素材感、色、左右、器官数を優先する。新たな装飾・器官を追加しない。",
+    "modelReview": [
+      "全長と横幅と高さの三つを同時に合わせる",
+      "手足・腕・殻・牙の数と付け根の連続性",
+      "口を閉じた基準姿勢と左右の支持",
+      "背面・見えない内側は追加確認してから確定",
+      "骨格・可動部・部位破壊の形は別工程で検証"
+    ]
+  },
+  "ecology": {
+    "habitats": [
+      "広く平坦な凍土盆地",
+      "見通しのよい氷河末端の乾燥地"
+    ],
+    "feeding": "牙で凍った地表を剥がして地下の植物と鉱物塩を掘り出す雑食寄りの草食性。襲撃性は縄張り防衛と進路の遮断への反応に由来する。",
+    "dailyBehavior": "緩やかな勾配を選んで移動する。狭い谷筋に入らず、牙の先を地面に沿わせて土質を確かめる。",
+    "territory": "巨体が方向を変える広さが必要。集落や輸送路を直接狙う知能ではなく、移動経路が人の道を横切るため狩猟依頼になる。",
+    "tellsInWorld": [
+      "二本が平行に走る深い溝",
+      "背の低い木が面で押し倒された跡",
+      "大きい四つの足跡と砕かれた凍土塊"
+    ],
+    "assignedFieldProposal": "白霧氷谷の奥地／新規専用区画案・裂け凍土",
+    "fieldAssignmentStatus": "クエスト定義担当と合わせた配置案。現在のランタイム出現登録を表さない。"
+  },
+  "parts": [
+    {
+      "key": "tusk_l",
+      "name": "左鋤牙",
+      "role": "進路の溝掘りと凍土の跳ね上げ",
+      "breakOutcome": "先端が欠け、左溝の深さと左側の跳ね上げ範囲が減る。片牙破壊後は突進が右へ偏り、その予兆も出す",
+      "groundCounterplay": "通常は牙先の外側、高さ0.25〜1.2mを狙える。高い牙根を必須目標にしない。"
+    },
+    {
+      "key": "tusk_r",
+      "name": "右鋤牙",
+      "role": "進路の溝掘りと凍土の跳ね上げ",
+      "breakOutcome": "先端が欠け、右溝の深さと右側の跳ね上げ範囲が減る。片牙破壊後は突進が左へ偏り、その予兆も出す",
+      "groundCounterplay": "通常は牙先の外側、高さ0.25〜1.2mを狙える。"
+    },
+    {
+      "key": "forefoot_l",
+      "name": "左前足・足爪",
+      "role": "肩を支える地上の主要反撃部位",
+      "breakOutcome": "同じ前足の怯みを重ねると膝をつく。脚を切断する演出や形の縮小は行わない",
+      "groundCounterplay": "足の外側と爪の上面に、高さ0.25〜1.2mの必須反撃点を設ける。"
+    },
+    {
+      "key": "forefoot_r",
+      "name": "右前足・足爪",
+      "role": "肩を支える地上の主要反撃部位",
+      "breakOutcome": "右前足への蓄積で右へ膝をつく。復帰中は反対の後脚へ隠れた攻撃を追加しない",
+      "groundCounterplay": "足の外側と爪の上面を地上から狙う。"
+    },
+    {
+      "key": "head",
+      "name": "頭・頬の下部",
+      "role": "完全な横転後の高報酬部位",
+      "breakOutcome": "頭部の怯みで牙引き抜きが中断し、大きい転倒へ繋げられる設計案",
+      "groundCounterplay": "通常立位では近接必須部位にしない。完全横転時だけ地面へ近い頬を狙える。"
+    },
+    {
+      "key": "neck_hide",
+      "name": "頸の厚皮・剛毛",
+      "role": "遠距離と転倒時の部位",
+      "breakOutcome": "傷と毛の欠けを残すが、新器官や殻を出さない",
+      "groundCounterplay": "上方の頸を攻撃するための登攀機能を必須にしない。"
+    }
+  ],
+  "attacks": [
+    {
+      "key": "twin_trench_charge",
+      "name": "双溝突進",
+      "tell": "頭を低くし、二本の牙先を同時に地面へ置く。肩が沈み、両前脚が前を向く。",
+      "active": "二本の溝を刻みながら直進する。走り出した後の方向修正は制限し、ハンターの移動へ急旋回追尾しない。",
+      "guaranteedOpeningDesign": "停止時は牙先と近側前足を地面に残し、牙を抜く前の静止姿勢を作る。",
+      "openingTarget": "tusk_tip_or_near_forefoot",
+      "breakInteraction": "片牙破壊後の偏りは構えの段階から体と牙の向きで知らせる。",
+      "damageAttribute": "ice",
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "frozen_soil_uplift",
+      "name": "凍土跳ね上げ",
+      "tell": "牙を深く入れ、顎が一度止まってから肩が後方へ引かれる。",
+      "active": "牙の前方へ凍土塊を跳ね上げる。空中の塊と巨体の当たりを別に分け、見えない全域判定を置かない。",
+      "guaranteedOpeningDesign": "牙先を低く前へ残したまま、左右どちらかの外側に安全な反撃位置を保つ。",
+      "openingTarget": "outer_tusk_tip",
+      "breakInteraction": "壊れた牙側は跳ね上げが浅くなり、安全な外周が広がる。",
+      "damageAttribute": "ice",
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "single_forefoot_stamp",
+      "name": "片前足圧踏",
+      "tell": "片方の肩だけが上がり、その前足が地面から離れる。反対側は強く接地。",
+      "active": "持ち上げた前足を一度落とす。土の飛散は見える範囲に限定する。",
+      "guaranteedOpeningDesign": "踏んだ足を止め、外側の低い爪を地上反撃点として残す。",
+      "openingTarget": "landing_forefoot_outer",
+      "breakInteraction": "前足損傷で踏み後の姿勢保持が不安定になる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "short_head_plough",
+      "name": "短距離鋤押し",
+      "tell": "首を引かずに顔を低くし、前足を小さく踏み直す。",
+      "active": "短く前方へ土を押す。長い突進と異なり肩が大きく沈まない。",
+      "guaranteedOpeningDesign": "押し終わりに牙先が止まり、頭が戻る前に外側から攻められる。",
+      "openingTarget": "tusk_tip",
+      "breakInteraction": "両牙破壊後は掘る幅が狭くなり、接触範囲も視覚と一致させる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "side_shoulder_push",
+      "name": "肩寄せ押し",
+      "tell": "寄せる側の前足を横へ置き、頭を反対側へ向ける。",
+      "active": "肩と胴の前半を片側へ押す。尾まで同時に全域攻撃へしない。",
+      "guaranteedOpeningDesign": "近側の前足が止まり、肩から離れた外側の足爪を狙える。",
+      "openingTarget": "near_forefoot_outer",
+      "breakInteraction": "損傷した側への押し込みでは膝が一度落ちる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "rear_ground_kick",
+      "name": "後足土払い",
+      "tell": "一方の後脚を前へ引き、腰がその側だけ高くなる。",
+      "active": "引いた後足で後方の一角へ土を払う。後方全域を瞬間的に攻撃しない。",
+      "guaranteedOpeningDesign": "後足を置き直して胴の向きを止める。最寄りの前足も反撃区間中は移動させない。",
+      "openingTarget": "nearest_forefoot_or_rear_toe",
+      "breakInteraction": "前足を攻めるプレイヤーへ無予告の別足攻撃を重ねない。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "deep_double_tusk_break",
+      "name": "双牙深掘り崩し",
+      "tell": "両牙を深く差し込み、前脚を広げ、巨体が動かずに力を溜める。",
+      "active": "凍土を持ち上げて前方へ崩す大技。崩れる方向と落下物の輪郭を予告する。",
+      "guaranteedOpeningDesign": "牙が引っ掛かって肩が下がり、片牙先と近側前足を完全に止める。攻撃後に別の足で即座に踏み返さない。",
+      "openingTarget": "stuck_tusk_tip_and_near_forefoot",
+      "breakInteraction": "片牙破壊時は片方だけで引き抜くため左右に読める姿勢差が出る。",
+      "damageAttribute": "ice",
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    }
+  ],
+  "states": {
+    "enraged": "頭を低くして牙を擦る頻度が上がり、突進と跳ね上げを選びやすくなる。超大型の重さを失う高速足踏みや急旋回は行わない。怒り中も牙引き抜き前の地上反撃区間を削らない。",
+    "exhausted": "突進距離と凍土の跳ね上げ量が減り、片前足をついて牙を休める。氷属性そのものを新しい状態異常へ置き換えない。"
+  },
+  "counterplay": {
+    "slowWeapons": "牙が止まった後の外側の先端、踏みつけ後の前足の爪へ単発を合わせる。高い頭・頸を必須目標にしない。",
+    "fastWeapons": "左右の前足に怯みを積み、足が浮く予兆で外へ離れる。腹下へ入り続ける戦法を必須にしない。",
+    "rangedWeapons": "牙先と前足は安全な角度から撃てる。高い頭は追加の選択肢。頭だけを狙わないと時間内に倒せない設計にはしない。"
+  },
+  "fairnessRules": [
+    "攻撃の予兆は、色だけでなく体・支持部位の動きにも出す。画面外・砂煙・霧で予兆と反撃点を完全に隠さない。",
+    "大技は予兆後の攻撃方向を固定または明確に制限し、回避入力に応じて無制限に追尾しない。",
+    "連続攻撃の最終段後に、地上から届く部位が静止する区間を必ず用意する。部位とポーズは下記の設計を使い、tick値は生成したモーションで測る。",
+    "部位破壊は元の部位が欠けた姿として残す。破壊後に別の種の仮モデルや汎用形へ戻さない。",
+    "怒りによって全ての反撃区間を消さず、遅い近接武器にも攻撃可能な終点を残す。",
+    "新しい状態異常を増やさない。掴み・押し出し・閉じ込みは攻撃や位置関係の設計であり、未承認の状態異常IDを登録しない。",
+    "現時点の画像は形状制作資料であり、3Dモデル・骨格・アニメーション・戦闘動作の完成品ではない。"
+  ],
+  "materials": [
+    {
+      "localKey": "massive_hide",
+      "name": "裂地獣の重厚皮",
+      "source": "本体素材",
+      "visualUse": "重い灰色の防具面",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "great_tusk",
+      "name": "裂地獣の大鋤牙",
+      "source": "牙の部位破壊",
+      "visualUse": "長く湾曲した象牙色の大刃",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "tusk_core",
+      "name": "裂地獣の牙芯",
+      "source": "牙部の希少素材案",
+      "visualUse": "武器内部の芯材",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "frozen_tendon",
+      "name": "裂地獣の凍腱",
+      "source": "本体素材",
+      "visualUse": "氷属性の内部素材",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "foot_claw",
+      "name": "裂地獣の足爪",
+      "source": "前足の破壊",
+      "visualUse": "太い足先の角質",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "neck_bristle",
+      "name": "裂地獣の頸剛毛",
+      "source": "頸部素材",
+      "visualUse": "焦茶の短い毛の縁取り",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    }
+  ],
+  "implementationStatus": {
+    "runtimeRegistered": false,
+    "questPlayable": false,
+    "modelReceived": false,
+    "rigValidated": false,
+    "animationMeasured": false,
+    "damageAndRewardsBalanced": false
+  },
+  "handoff": {
+    "rulesNotFollowed": [],
+    "decisionsMade": [
+      "追加設定は採用造形から展開した制作提案として記録。",
+      "属性・状態異常は既存の区分を使用。",
+      "クエスト・図鑑の導入形式は別ファイルで扱い、この設計JSONをランタイムへ直接読み込まない。"
+    ],
+    "notVerified": [
+      "Hi3D出力モデルの寸法・背面・関節",
+      "攻撃当たりと地上からの到達性",
+      "静止反撃区間・武器別討伐時間",
+      "iPhoneの描画と操作",
+      "素材の登録・入手率・装備性能"
+    ]
+  },
+  "colossalCombatRequirements": {
+    "questRole": "★5の採用済み超大型狩猟枠。★4→★5のムルガント昇格担当を置き換えず、★6昇格条件も追加しない。",
+    "proposedMapId": "map.whitefrost.rift",
+    "proposedArenaName": "裂け凍土",
+    "arenaStatus": "新規の専用区画の設計案。現行地形へ実装済みではない。",
+    "suggestedOuterExtentM": [
+      240,
+      200
+    ],
+    "suggestedClearCombatExtentM": [
+      160,
+      140
+    ],
+    "minimumClearCombatExtentM": [
+      130,
+      110
+    ],
+    "minimumPassageWidthM": 32,
+    "groundOpeningCenterHeightM": [
+      0.25,
+      1.2
+    ],
+    "mustIncludeContactHeightAtOrBelowM": 1.3,
+    "broaderTargetSurfaceUpperHeightM": 1.65,
+    "openingTargets": [
+      "左右の牙先外側",
+      "左右の前足外側・爪上面"
+    ],
+    "openingMotionContract": "反撃中心点を高さ1.3m以下に必ず含める。通常技20tick以上・大技30tick以上、端は6tick単位、1tickの移動2cm以下という本体の条件に沿ってモーション生成後に計測する。これらを現時点で合格済みとは扱わない。",
+    "collisionContract": "巨大な胴の押し合い円だけで足元へ近づけなくしない。足・牙の近くへ到達する経路と、反撃点へ届く武器軌道を別に確認する。全長だけで倍率を適用して地形からはみ出す導入は禁止。",
+    "activationGates": [
+      "採用外形のHi3Dモデル受領",
+      "38m/14m/横幅を合わせた骨格・当たりの調整",
+      "専用区画の実際の有効寸法・移動経路・カメラの検証",
+      "地上武器の反撃到達性と静止区間の実測",
+      "★5の討伐時間・全武器系統での試験"
+    ]
+  }
+}

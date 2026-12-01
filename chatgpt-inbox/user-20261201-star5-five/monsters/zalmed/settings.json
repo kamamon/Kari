@@ -1,0 +1,314 @@
+{
+  "schema": "kari.monster-design.v1",
+  "documentRole": "design-specification-not-runtime-data",
+  "designDate": "2026-12-01",
+  "localKey": "zalmed",
+  "reservedMonsterId": "monster.zalmed",
+  "idStatus": "この納品内で予約する新規ID。mainへの登録済みIDという意味ではない。",
+  "name": "ザルメド",
+  "epithet": "錨腕獣",
+  "candidateNumber": 10,
+  "adoption": {
+    "status": "user-approved",
+    "scope": [
+      "種の採用",
+      "名称",
+      "採用原画の基本造形"
+    ],
+    "laterDesignStatus": "補助寸法・生態・部位・技・素材・数値要件は今回の制作提案。未実装・未実測。",
+    "source": "この会話の候補選定。01/03/09/10を先に採用し、29ザルバノクを残りの超大型枠に採用。"
+  },
+  "difficulty": {
+    "stars": 5,
+    "receptionRank": "クエスト定義側の現行受付に従う。星を級へ自動変換しない。",
+    "promotionRole": false,
+    "preserveExistingPromotion": "★4→★5のムルガント担当を維持。★6昇格を追加しない。"
+  },
+  "element": {
+    "damageBasis": "physical-and-elemental",
+    "damageAttribute": "water",
+    "statusBuildup": [],
+    "runtimeConversion": "物理のみの種は、ランタイムの属性欄へnoneを追加しない。現行スキーマに合わせて属性指定を省く。",
+    "affinityProposal": {
+      "weakTo": [
+        "thunder"
+      ],
+      "resistantTo": [
+        "water"
+      ],
+      "status": "制作提案。数値肉質・属性倍率はモーションと討伐時間の検証後に調整。"
+    }
+  },
+  "bodyPlan": "六腕の陸生頭足類",
+  "concept": "四本で体を支え、二本で攻撃する役割を順に交換する。固定された背後の安全地帯ではなく、次に支持を外す腕の予兆を読む。",
+  "dimensions": {
+    "totalLengthNeutralM": 10.0,
+    "mantleLengthM": 5.6,
+    "mantleWidthM": 4.0,
+    "maxExtendedArmSpanM": 14.0,
+    "mantleTopHeightM": 3.4,
+    "raisedArmTipHeightM": 6.5
+  },
+  "dimensionNotes": [
+    "全長は通常の支持姿勢で頭側から最遠の腕先まで約10m。最大腕展張14mとは別の値。",
+    "寸法は全て制作提案。六腕を翼・脚・触手の混成へ変えない。"
+  ],
+  "anatomicalInvariants": [
+    "腕は合計6本。独立した脚・第7第8の腕・背中の尾を追加しない。",
+    "通常は4本で支持、2本を攻撃に用いる。全腕を同時に浮かせない。",
+    "腕は短く太い筋肉質で、下面に角質縁を持つ大きな吸盤が並ぶ。",
+    "低い楕円の外套、左右一対の目、下面の口と小さな漏斗。",
+    "煤色の背、赤銅色の腕内側、生成りの吸盤縁。甲羅・頭冠・翼・装具を付けない。"
+  ],
+  "palette": [
+    "煤色の外套",
+    "くすんだ赤銅の腕内側",
+    "生成りの吸盤環",
+    "暗い茶の目周り"
+  ],
+  "hi3d": {
+    "intendedImageDirectory": "../../hi3d/zalmed/",
+    "fileNames": "実生成画像の確定ファイル名はパッケージのmanifestを参照。未生成ファイル名はここで確定しない。",
+    "neutralPose": "左右対称の静止姿勢。後方と側方の4本で接地し、前方2本を低く持ち上げる。全6本の付け根から先まで追える間隔を取り、腕を絡めない。中央の嘴は閉じ、漏斗から水や霧を出さない。",
+    "background": "白背景。対象1体だけ。人物・文字・スケールバー・装備・風景・攻撃エフェクトを含めない。",
+    "camera": "強い広角歪みを避け、全身の三四分図で四肢や器官の付け根と先端を分離して見せる。",
+    "identityRule": "採用原画の体型、素材感、色、左右、器官数を優先する。新たな装飾・器官を追加しない。",
+    "modelReview": [
+      "全長と横幅と高さの三つを同時に合わせる",
+      "手足・腕・殻・牙の数と付け根の連続性",
+      "口を閉じた基準姿勢と左右の支持",
+      "背面・見えない内側は追加確認してから確定",
+      "骨格・可動部・部位破壊の形は別工程で検証"
+    ]
+  },
+  "ecology": {
+    "habitats": [
+      "湿った河口の広場",
+      "浅い入り江の岩床"
+    ],
+    "feeding": "浅瀬で捕らえた獲物を岸の平らな場所へ運び、腕で支えながら口へ送る。",
+    "dailyBehavior": "外套を湿らせて陸を移動し、長い乾燥路を避ける。移動のたびに支持腕を入れ替えて荷重を分散する。",
+    "territory": "広い平地を必要とする。深い水中に長く隠れる必須フェーズは設けない。",
+    "tellsInWorld": [
+      "丸い吸盤痕の列",
+      "浅瀬から陸へ続く幅広い湿った移動跡"
+    ],
+    "assignedFieldProposal": "硝砂海岸",
+    "fieldAssignmentStatus": "クエスト定義担当と合わせた配置案。現在のランタイム出現登録を表さない。"
+  },
+  "parts": [
+    {
+      "key": "mantle",
+      "name": "外套",
+      "role": "体の重心・貯水部",
+      "breakOutcome": "外套の模様の傷が残り、噴射後の収縮が遅れる",
+      "groundCounterplay": "腕を崩して胴が落ちた時に狙う。"
+    },
+    {
+      "key": "head",
+      "name": "目の間の頭部",
+      "role": "方向を示す前面",
+      "breakOutcome": "頭の怯みで次の腕の選択を中断できる",
+      "groundCounterplay": "支持腕の間の低い頭を安全な攻撃終わりに狙う。"
+    },
+    {
+      "key": "front_arms",
+      "name": "前方2腕",
+      "role": "主な打撃腕",
+      "breakOutcome": "吸盤縁が欠け、掴み込みの範囲が縮む",
+      "groundCounterplay": "叩き終わった腕の先端を攻める。"
+    },
+    {
+      "key": "side_arms",
+      "name": "側方2腕",
+      "role": "攻撃と支持の交換部",
+      "breakOutcome": "損傷側を支持に使う時間が短くなり、体勢変更が増える",
+      "groundCounterplay": "支持中の腕を連続で怯ませる。"
+    },
+    {
+      "key": "rear_arms",
+      "name": "後方2腕",
+      "role": "後退と重心支持",
+      "breakOutcome": "後退の距離が減り、旋回後に胴が低くなる",
+      "groundCounterplay": "後方からでも次に浮く腕を確認する。"
+    },
+    {
+      "key": "siphon",
+      "name": "漏斗",
+      "role": "短い水噴射",
+      "breakOutcome": "圧水の射程と後退の加速が弱くなる",
+      "groundCounterplay": "水噴射後に頭下の漏斗が低く停止する。"
+    }
+  ],
+  "attacks": [
+    {
+      "key": "double_arm_slam",
+      "name": "二腕差し落とし",
+      "tell": "攻撃する二腕の吸盤が根元から順に開き、残る四腕が沈む。",
+      "active": "二腕を少しずらして地面へ叩きつける。",
+      "guaranteedOpeningDesign": "二本目の接地後、両腕の先端を地面へ置いて止める。",
+      "openingTarget": "striking_arm_tips",
+      "breakInteraction": "損傷した腕は打撃範囲が短い。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "support_exchange_sweep",
+      "name": "支持替え薙ぎ",
+      "tell": "側方の支持腕一本の吸盤が剥がれ、代わりの腕が地面を押す。",
+      "active": "支持を外した腕で片側だけを薙ぐ。",
+      "guaranteedOpeningDesign": "新しく支持した腕と薙ぎ終わった腕先を低く止める。",
+      "openingTarget": "new_support_arm",
+      "breakInteraction": "支持腕の損傷で体が低くなる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "water_recoil",
+      "name": "漏斗後退噴射",
+      "tell": "頭下の漏斗が広がり、外套が短く膨らむ。",
+      "active": "前方へ水を噴きながら短く後退する。",
+      "guaranteedOpeningDesign": "噴射後に外套を縮め、漏斗と近側の支持腕を止める。",
+      "openingTarget": "siphon",
+      "breakInteraction": "漏斗破壊で射程・後退距離が減る。",
+      "damageAttribute": "water",
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "low_grab",
+      "name": "片腕寄せ",
+      "tell": "一腕の吸盤列が開き、先端だけが前へ低く伸びる。",
+      "active": "腕先を内へ曲げて引き寄せる。移動阻害は攻撃の接触処理であり、新しい状態異常として登録しない。",
+      "guaranteedOpeningDesign": "掴み損ねた腕を地面へ広げて止める。",
+      "openingTarget": "grabbing_arm_tip",
+      "breakInteraction": "吸盤縁の破壊で掴める範囲が縮む。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "body_settle",
+      "name": "外套落とし",
+      "tell": "四支持腕が短く縮み、外套が上がる。",
+      "active": "低い位置から胴を落とす。六腕同時浮遊にはしない。",
+      "guaranteedOpeningDesign": "胴の接地後に近側外套を低く静止させる。",
+      "openingTarget": "mantle",
+      "breakInteraction": "外套損傷で持ち上げ直しが遅い。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "rear_turn_slam",
+      "name": "後腕返し",
+      "tell": "前腕の一つが支持に入り、片方の後腕が浮く。",
+      "active": "体を少しだけ回して後腕を落とす。瞬間的な180度旋回は行わない。",
+      "guaranteedOpeningDesign": "落とした後腕先と頭の向きを止める。",
+      "openingTarget": "rear_arm_tip",
+      "breakInteraction": "後腕損傷で到達範囲が減る。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "three_step_pressure",
+      "name": "三拍圧水",
+      "tell": "外套の脈動が三度見え、漏斗が地面へ向く。",
+      "active": "予告した順に短い水流を三回出す。各水流は発射直前まで無制限追尾しない。",
+      "guaranteedOpeningDesign": "最後の噴射後に漏斗を下げたまま静止し、外套も低くなる。",
+      "openingTarget": "siphon_and_near_mantle",
+      "breakInteraction": "漏斗破壊で三拍目を弱い短射程へ置換する。",
+      "damageAttribute": "water",
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    }
+  ],
+  "states": {
+    "enraged": "支持の入れ替えを頻繁にするが、常に4腕で重さを支える。全方向同時攻撃・予兆なしの腕切替は行わない。",
+    "exhausted": "外套の湿りが薄くなり、噴射の頻度と後退距離が減る。水場へ向かう移動は遮って反撃できる機会とする。"
+  },
+  "counterplay": {
+    "slowWeapons": "最後に接地した腕先、水噴射後の漏斗、外套落とし後を狙う。",
+    "fastWeapons": "支持腕に短い連続攻撃を入れ、浮き始めた腕の側から離れる。",
+    "rangedWeapons": "頭と漏斗の正面へ居続けず、外套と吸盤列を角度で撃ち分ける。水噴射の予告方向から横へ抜ける。"
+  },
+  "fairnessRules": [
+    "攻撃の予兆は、色だけでなく体・支持部位の動きにも出す。画面外・砂煙・霧で予兆と反撃点を完全に隠さない。",
+    "大技は予兆後の攻撃方向を固定または明確に制限し、回避入力に応じて無制限に追尾しない。",
+    "連続攻撃の最終段後に、地上から届く部位が静止する区間を必ず用意する。部位とポーズは下記の設計を使い、tick値は生成したモーションで測る。",
+    "部位破壊は元の部位が欠けた姿として残す。破壊後に別の種の仮モデルや汎用形へ戻さない。",
+    "怒りによって全ての反撃区間を消さず、遅い近接武器にも攻撃可能な終点を残す。",
+    "新しい状態異常を増やさない。掴み・押し出し・閉じ込みは攻撃や位置関係の設計であり、未承認の状態異常IDを登録しない。",
+    "現時点の画像は形状制作資料であり、3Dモデル・骨格・アニメーション・戦闘動作の完成品ではない。"
+  ],
+  "materials": [
+    {
+      "localKey": "thick_hide",
+      "name": "錨腕獣の厚皮",
+      "source": "外套素材",
+      "visualUse": "煤色の大面積の皮",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "sucker_ring",
+      "name": "錨腕獣の吸盤環",
+      "source": "腕の部位破壊",
+      "visualUse": "丸い角質の縁",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "arm_muscle",
+      "name": "錨腕獣の腕筋束",
+      "source": "腕部素材",
+      "visualUse": "太い張力機構",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "siphon_membrane",
+      "name": "錨腕獣の漏斗膜",
+      "source": "漏斗の破壊",
+      "visualUse": "しなる水袋部材",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "beak_keratin",
+      "name": "錨腕獣の口角質",
+      "source": "本体素材",
+      "visualUse": "短く厚い刃",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "mantle_membrane",
+      "name": "錨腕獣の外套膜",
+      "source": "外套素材",
+      "visualUse": "赤銅色の内張り",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    }
+  ],
+  "implementationStatus": {
+    "runtimeRegistered": false,
+    "questPlayable": false,
+    "modelReceived": false,
+    "rigValidated": false,
+    "animationMeasured": false,
+    "damageAndRewardsBalanced": false
+  },
+  "handoff": {
+    "rulesNotFollowed": [],
+    "decisionsMade": [
+      "追加設定は採用造形から展開した制作提案として記録。",
+      "属性・状態異常は既存の区分を使用。",
+      "クエスト・図鑑の導入形式は別ファイルで扱い、この設計JSONをランタイムへ直接読み込まない。"
+    ],
+    "notVerified": [
+      "Hi3D出力モデルの寸法・背面・関節",
+      "攻撃当たりと地上からの到達性",
+      "静止反撃区間・武器別討伐時間",
+      "iPhoneの描画と操作",
+      "素材の登録・入手率・装備性能"
+    ]
+  }
+}

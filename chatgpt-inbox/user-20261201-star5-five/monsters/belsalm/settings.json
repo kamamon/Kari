@@ -1,0 +1,314 @@
+{
+  "schema": "kari.monster-design.v1",
+  "documentRole": "design-specification-not-runtime-data",
+  "designDate": "2026-12-01",
+  "localKey": "belsalm",
+  "reservedMonsterId": "monster.belsalm",
+  "idStatus": "この納品内で予約する新規ID。mainへの登録済みIDという意味ではない。",
+  "name": "ベルサルム",
+  "epithet": "双殻獣",
+  "candidateNumber": 9,
+  "adoption": {
+    "status": "user-approved",
+    "scope": [
+      "種の採用",
+      "名称",
+      "採用原画の基本造形"
+    ],
+    "laterDesignStatus": "補助寸法・生態・部位・技・素材・数値要件は今回の制作提案。未実装・未実測。",
+    "source": "この会話の候補選定。01/03/09/10を先に採用し、29ザルバノクを残りの超大型枠に採用。"
+  },
+  "difficulty": {
+    "stars": 5,
+    "receptionRank": "クエスト定義側の現行受付に従う。星を級へ自動変換しない。",
+    "promotionRole": false,
+    "preserveExistingPromotion": "★4→★5のムルガント担当を維持。★6昇格を追加しない。"
+  },
+  "element": {
+    "damageBasis": "physical",
+    "damageAttribute": null,
+    "statusBuildup": [],
+    "runtimeConversion": "物理のみの種は、ランタイムの属性欄へnoneを追加しない。現行スキーマに合わせて属性指定を省く。",
+    "affinityProposal": {
+      "weakTo": [
+        "fire"
+      ],
+      "resistantTo": [
+        "water"
+      ],
+      "status": "制作提案。数値肉質・属性倍率はモーションと討伐時間の検証後に調整。"
+    }
+  },
+  "bodyPlan": "二枚の巨大殻・六肉脚の陸生軟体獣",
+  "concept": "殻を開いた時の弱点と、閉じる時の圧殺が一続きになる。左右同時の開殻と片側の持ち上げを見分け、弱点への踏み込み量を選ぶ。",
+  "dimensions": {
+    "totalLengthM": 9.0,
+    "bodyWidthM": 4.4,
+    "openShellSpanM": 10.5,
+    "shellTopHeightM": 6.8,
+    "bodyTopHeightM": 2.4,
+    "neutralHeadHeightM": 1.2
+  },
+  "dimensionNotes": [
+    "原画採用時に確定寸法はないため、数値全てが今回の制作提案。",
+    "殻を閉じた体幅と開殻時最大幅を別に測る。殻を巨大な翼へ置換しない。"
+  ],
+  "anatomicalInvariants": [
+    "低い筋肉質の胴と、左右3本ずつの計6本の肉脚。",
+    "巨大な殻は左1枚＋右1枚の計2枚。背の結合部から開閉し、羽ばたかない。",
+    "殻の外は焦茶、内は生成りの滑らかな層。岩塊・金属盾ではなく天然の貝殻。",
+    "小さく低い頭を前方に持ち、空箱や建築物の内部に見せない。",
+    "新しい鉗・触手・角・追加の殻を出さない。"
+  ],
+  "palette": [
+    "焦茶の外殻",
+    "生成りの内殻",
+    "灰桃褐色の不透明な軟体部",
+    "濃褐色の脚の接地部"
+  ],
+  "hi3d": {
+    "intendedImageDirectory": "../../hi3d/belsalm/",
+    "fileNames": "実生成画像の確定ファイル名はパッケージのmanifestを参照。未生成ファイル名はここで確定しない。",
+    "neutralPose": "六肉脚を全て安定させ、口を閉じる。殻は左右同程度に半開きとして内側と背の結合位置を見せる。殻先は床へ突き立てず、胴・左右の殻・脚が分離して読める静止姿勢。",
+    "background": "白背景。対象1体だけ。人物・文字・スケールバー・装備・風景・攻撃エフェクトを含めない。",
+    "camera": "強い広角歪みを避け、全身の三四分図で四肢や器官の付け根と先端を分離して見せる。",
+    "identityRule": "採用原画の体型、素材感、色、左右、器官数を優先する。新たな装飾・器官を追加しない。",
+    "modelReview": [
+      "全長と横幅と高さの三つを同時に合わせる",
+      "手足・腕・殻・牙の数と付け根の連続性",
+      "口を閉じた基準姿勢と左右の支持",
+      "背面・見えない内側は追加確認してから確定",
+      "骨格・可動部・部位破壊の形は別工程で検証"
+    ]
+  },
+  "ecology": {
+    "habitats": [
+      "鉛雲高地の石灰質の湿原",
+      "霧が溜まる広い礫地"
+    ],
+    "feeding": "地表の小動物や落ちた生物質を低い頭で集める。大きな殻は乾燥防御と身を守る器官。",
+    "dailyBehavior": "涼しい時間に殻を開いて体温と湿り気を調整する。殻の縁を地面へ擦り、欠けを自然に整える。",
+    "territory": "殻を開くための幅が必要で、細い洞道や樹木の密集地へは入らない。",
+    "tellsInWorld": [
+      "左右二本の幅広い殻擦り跡",
+      "湿った地面に並ぶ六つの丸い接地痕"
+    ],
+    "assignedFieldProposal": "鉛雲高地",
+    "fieldAssignmentStatus": "クエスト定義担当と合わせた配置案。現在のランタイム出現登録を表さない。"
+  },
+  "parts": [
+    {
+      "key": "shell_l",
+      "name": "左殻",
+      "role": "防御と片側の圧撃",
+      "breakOutcome": "殻縁が欠け、左側の接触範囲と硬さが段階的に下がる",
+      "groundCounterplay": "大技後に地面へ刺さった下縁を攻める。"
+    },
+    {
+      "key": "shell_r",
+      "name": "右殻",
+      "role": "防御と片側の圧撃",
+      "breakOutcome": "殻縁が欠け、右側の接触範囲と硬さが段階的に下がる",
+      "groundCounterplay": "左右の開き方を見て安全な外縁を選ぶ。"
+    },
+    {
+      "key": "hinge",
+      "name": "背の蝶番腱",
+      "role": "二枚の殻の開閉",
+      "breakOutcome": "閉じる速度が落ち、開け直しに時間がかかる",
+      "groundCounterplay": "殻が低くなった転倒時に狙う。高所への登りを必須にしない。"
+    },
+    {
+      "key": "head",
+      "name": "前頭部",
+      "role": "低い攻撃・採餌部位",
+      "breakOutcome": "頭部が傷つき、短い押し込み後の停止が伸びる",
+      "groundCounterplay": "前脚の外側から咬み終わりを攻める。"
+    },
+    {
+      "key": "body",
+      "name": "腹・閉殻筋",
+      "role": "開殻時の弱点",
+      "breakOutcome": "通常怯み。露出中に攻めることで殻の閉鎖を遅らせる",
+      "groundCounterplay": "閉鎖の予兆が出たら殻の外へ抜ける。"
+    },
+    {
+      "key": "feet",
+      "name": "六肉脚の支持部",
+      "role": "横倒しを防ぐ支持部",
+      "breakOutcome": "同じ側への怯みで片側へ傾く。脚が切断されて本数が減る演出は採用しない",
+      "groundCounterplay": "低い足先をどの武器でも攻められる。"
+    }
+  ],
+  "attacks": [
+    {
+      "key": "bilateral_clamp",
+      "name": "双殻閉じ潰し",
+      "tell": "左右の殻が同時に開き、腹が低く沈んでから殻縁が内へ傾く。",
+      "active": "二枚の殻を前方の腹周りへ閉じる。開殻の瞬間には攻撃判定を置かない。",
+      "guaranteedOpeningDesign": "閉じた殻を一度止め、前方の脚と頭を低く残す。",
+      "openingTarget": "front_feet_and_head",
+      "breakInteraction": "蝶番腱破壊で閉鎖が遅くなる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "single_shell_fall",
+      "name": "片殻倒し",
+      "tell": "片側の殻だけが上がり、反対の脚が踏ん張る。",
+      "active": "上げた側へ重い殻を倒し、片側を圧す。",
+      "guaranteedOpeningDesign": "殻下縁が接地したまま止まり、その外縁を攻められる。",
+      "openingTarget": "shell_l_or_r",
+      "breakInteraction": "壊れた側の殻縁は圧撃範囲が短い。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "closed_bulldoze",
+      "name": "閉殻押し",
+      "tell": "殻を狭く閉じ、頭を低く引いて六脚を同じ向きへ置く。",
+      "active": "短い直進で押し込む。急な追尾旋回は行わない。",
+      "guaranteedOpeningDesign": "前脚を置き直す間、頭と足先が停止する。",
+      "openingTarget": "head_and_front_feet",
+      "breakInteraction": "脚の怯み蓄積で押し込みが短い。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "front_peck",
+      "name": "低頭小突き",
+      "tell": "前頭部だけを短く引き、前脚は静止する。",
+      "active": "低い頭を一度前へ突き出す。",
+      "guaranteedOpeningDesign": "突き出した頭を低く止める。殻閉じを無予告で連結しない。",
+      "openingTarget": "head",
+      "breakInteraction": "頭部破壊で戻しが遅れる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "lateral_shuffle",
+      "name": "六脚横押し",
+      "tell": "近側三脚が順番に浮き、殻の開きが左右でずれる。",
+      "active": "殻を低く構えたまま片側へ短く押す。",
+      "guaranteedOpeningDesign": "置き直した三脚を低く止める。",
+      "openingTarget": "near_feet",
+      "breakInteraction": "支持部損傷で横押しの距離が減る。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "shell_edge_scrape",
+      "name": "殻縁掻き",
+      "tell": "片殻を低く外へ開き、下縁が地面へ触れる。",
+      "active": "殻の下縁で外側の半円だけを掻く。",
+      "guaranteedOpeningDesign": "掻いた殻先が地面に引っ掛かり、外側へ反撃点を残す。",
+      "openingTarget": "shell_l_or_r",
+      "breakInteraction": "欠けた下縁は掻き取りが浅くなる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    },
+    {
+      "key": "full_open_drop",
+      "name": "全開腹落とし",
+      "tell": "両殻を高く広げ、六脚を伸ばして腹を上げる。",
+      "active": "腹を落とし、その後に殻が低く下がる大技。落下後の即閉じ潰しは行わない。",
+      "guaranteedOpeningDesign": "腹の接地後に殻を半開きで保ち、近側腹部を地上の反撃点にする。",
+      "openingTarget": "body",
+      "breakInteraction": "蝶番腱と脚の損傷で復帰が遅れる。",
+      "damageAttribute": null,
+      "statusBuildup": null,
+      "verification": "設計提案。モーション・当たり判定・静止時間は未生成／未実測。"
+    }
+  ],
+  "states": {
+    "enraged": "開殻の幅と圧撃を選ぶ頻度を増やす。左右同時／片側だけの予兆差は必ず維持する。開いている腹へ攻撃できる時間をゼロにしない。",
+    "exhausted": "殻を完全に閉じず半開きで息を整え、閉殻押しが短くなる。軟体部の露出が増える。"
+  },
+  "counterplay": {
+    "slowWeapons": "殻先が刺さる片殻倒し・殻縁掻きの終わりを狙う。開殻直後の腹へ長い連続技を入れ過ぎない。",
+    "fastWeapons": "腹へ短く攻撃して閉鎖前に外へ抜け、脚で怯みを積む。",
+    "rangedWeapons": "殻が遮る角度と腹の露出方向を見て射線を選ぶ。常時完全無効の殻にはせず、部位破壊の進行が見えるようにする。"
+  },
+  "fairnessRules": [
+    "攻撃の予兆は、色だけでなく体・支持部位の動きにも出す。画面外・砂煙・霧で予兆と反撃点を完全に隠さない。",
+    "大技は予兆後の攻撃方向を固定または明確に制限し、回避入力に応じて無制限に追尾しない。",
+    "連続攻撃の最終段後に、地上から届く部位が静止する区間を必ず用意する。部位とポーズは下記の設計を使い、tick値は生成したモーションで測る。",
+    "部位破壊は元の部位が欠けた姿として残す。破壊後に別の種の仮モデルや汎用形へ戻さない。",
+    "怒りによって全ての反撃区間を消さず、遅い近接武器にも攻撃可能な終点を残す。",
+    "新しい状態異常を増やさない。掴み・押し出し・閉じ込みは攻撃や位置関係の設計であり、未承認の状態異常IDを登録しない。",
+    "現時点の画像は形状制作資料であり、3Dモデル・骨格・アニメーション・戦闘動作の完成品ではない。"
+  ],
+  "materials": [
+    {
+      "localKey": "great_shell",
+      "name": "双殻獣の大殻",
+      "source": "殻の素材",
+      "visualUse": "大きく湾曲した防具面",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "inner_layer",
+      "name": "双殻獣の内殻層",
+      "source": "殻の内側",
+      "visualUse": "生成り色の内張り",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "hinge_tendon",
+      "name": "双殻獣の蝶番腱",
+      "source": "蝶番部素材",
+      "visualUse": "開閉機構の接合",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "adductor",
+      "name": "双殻獣の閉殻筋",
+      "source": "本体素材",
+      "visualUse": "張力部材",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "foot_hide",
+      "name": "双殻獣の肉脚皮",
+      "source": "支持部素材",
+      "visualUse": "柔らかい灰褐の装具",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    },
+    {
+      "localKey": "shell_rim",
+      "name": "双殻獣の殻縁片",
+      "source": "殻縁の破壊",
+      "visualUse": "湾曲した刃・縁取り",
+      "status": "名称・入手対応・用途は制作提案。ゲーム内素材ID・確率・レシピは未登録。"
+    }
+  ],
+  "implementationStatus": {
+    "runtimeRegistered": false,
+    "questPlayable": false,
+    "modelReceived": false,
+    "rigValidated": false,
+    "animationMeasured": false,
+    "damageAndRewardsBalanced": false
+  },
+  "handoff": {
+    "rulesNotFollowed": [],
+    "decisionsMade": [
+      "追加設定は採用造形から展開した制作提案として記録。",
+      "属性・状態異常は既存の区分を使用。",
+      "クエスト・図鑑の導入形式は別ファイルで扱い、この設計JSONをランタイムへ直接読み込まない。"
+    ],
+    "notVerified": [
+      "Hi3D出力モデルの寸法・背面・関節",
+      "攻撃当たりと地上からの到達性",
+      "静止反撃区間・武器別討伐時間",
+      "iPhoneの描画と操作",
+      "素材の登録・入手率・装備性能"
+    ]
+  }
+}
