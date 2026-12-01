@@ -600,6 +600,9 @@ body.looks-open #rotate { display: none !important; }
 .reception-row:hover { border-color: var(--bronze); background: #2c3b31; }
 .reception-row:focus-visible, .reception-star:focus-visible, .reception-back:focus-visible, .reception-depart:focus-visible, .reception-desk:focus-visible, .reception-training:focus-visible { outline: 3px solid #e5ca98; outline-offset: -3px; }
 .reception-row.locked { background: #202a24; border-color: #3a453e; }
+/* 緊急の依頼（v0.110.0）: 赤みの縁と、名前の前の印 */
+.reception-row.urgent { border-color: #a4473a; box-shadow: inset 4px 0 0 #c0503c; }
+.reception-row.urgent .reception-row-name::before { content: '緊急 '; color: #f08a6c; font-size: 12px; }
 .reception-row.locked .reception-row-name { color: #ccc8b8; }
 .reception-row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .reception-row-name { font-size: 15px; line-height: 1.4; }

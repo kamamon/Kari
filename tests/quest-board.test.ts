@@ -30,7 +30,7 @@ const errorsOf = (fn: (b: QuestBoardDef) => void): string[] => {
 describe('依頼の掲示（星・分類・依頼人・話・目安の時間）', () => {
   it('狩りの依頼のどれにも掲示があり、読み込みの時に依頼へ付く。設計（current_quest_overrides_v1.json）の 24 件のうち、いまある 4 件（ガルドロス）は、星と依頼人が設計のまま', () => {
     // v0.75.0（D-175）: 白紙にした 19 種の依頼 29 件を外した。狩りの依頼は、ガルドロス 4・スパインゲイル 3・フロストアルド 3
-    expect([...content.quests.values()].filter((q) => q.kind !== 'gather').map((q) => q.id).sort()).toEqual(['quest.alvoda.r1', 'quest.alvoda.r2', 'quest.alvoda.r3', 'quest.basin.003', 'quest.basin.r2.001', 'quest.basin.r3.001', 'quest.basin.r4.001', 'quest.borgam.r1', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r1', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.frostald.r1', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.grabog.r1', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r1', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.rimegale.r2', 'quest.spinegale.r1', 'quest.spinegale.r1.twin', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.venolka.r1', 'quest.venolka.r2', 'quest.venolka.r3']);
+    expect([...content.quests.values()].filter((q) => q.kind !== 'gather').map((q) => q.id).sort()).toEqual(['quest.alvoda.r1', 'quest.alvoda.r2', 'quest.alvoda.r3', 'quest.basin.003', 'quest.basin.r2.001', 'quest.basin.r3.001', 'quest.basin.r4.001', 'quest.borgam.r1', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r1', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.frostald.r1', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.grabog.r1', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r1', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.ignavorg.r1', 'quest.ignavorg.r2', 'quest.ignavorg.r3', 'quest.rimegale.r2', 'quest.spinegale.r1', 'quest.spinegale.r1.twin', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.veilarn.r1', 'quest.veilarn.r2', 'quest.veilarn.r3', 'quest.venolka.r1', 'quest.venolka.r2', 'quest.venolka.r3']);
     expect([...content.quests.values()].every((q) => !!q.board)).toBe(true);
     const design = JSON.parse(readFileSync('docs/source/chatgpt-quest-design-20261125/current_quest_overrides_v1.json', 'utf8')) as {
       questDesigns: { questId: string; stars: number; client: string; requestText: string; targetClearMinutes: [number, number]; effectiveTimeLimitMinutes: number }[];
@@ -63,6 +63,8 @@ describe('依頼の掲示（星・分類・依頼人・話・目安の時間）'
       if (q.targets) expect([1, 2]).toContain(q.board!.stars);
       // 大型を 2 体狩る依頼（v0.108.0）は星 3
       else if (q.targetCount) expect(q.board!.stars).toBe(3);
+      // ★3 から ★4 へ上がる緊急（v0.110.0）は星 3
+      else if (q.board!.lane === 'urgent') expect(q.board!.stars).toBe(3);
       else expect(q.board!.stars).toBe(2);
     }
     // おすすめの順は、スパインゲイルの依頼（#50。「岩場の足音」を達成すると受けられる。おすすめの文にも書く）のほかは、最初から受けられる依頼（表示だけで、受けられる条件は変えない）

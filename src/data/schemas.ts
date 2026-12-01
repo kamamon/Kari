@@ -23,7 +23,7 @@ export interface StatusHit {
   power: number;
 }
 /** 飛び道具・地面の判定の見た目（計算には関わらない）。省くと岩。 */
-export type HazardLook = 'rock' | 'mud' | 'spark' | 'ice' | 'mist' | 'poison' | 'para' | 'ash';
+export type HazardLook = 'rock' | 'mud' | 'spark' | 'ice' | 'mist' | 'poison' | 'para' | 'ash' | 'fire';
 
 export interface PhaseDef {
   id: string;
@@ -1194,9 +1194,10 @@ export interface AppearanceCatalog {
 }
 
 /** 依頼の分類（v0.26.0）。main: 物語の主線 / free: 自由 / promotion: 段階を上げる確認 / challenge: 任意の挑戦 */
-export type QuestLane = 'main' | 'free' | 'promotion' | 'challenge';
-export const QUEST_LANES: readonly QuestLane[] = ['main', 'free', 'promotion', 'challenge'];
-export const QUEST_LANE_NAMES: Record<QuestLane, string> = { main: '主線', free: '自由', promotion: '昇級確認', challenge: '挑戦' };
+export type QuestLane = 'main' | 'free' | 'promotion' | 'challenge' | 'urgent';
+export const QUEST_LANES: readonly QuestLane[] = ['main', 'free', 'promotion', 'challenge', 'urgent'];
+/** urgent = 緊急（v0.110.0。D-219）: 星を上げるために狩らなければならない依頼。★3 の緊急 2 件（霧翼竜・焔殻竜）の両方を達成するまで、★4 の依頼は開かない */
+export const QUEST_LANE_NAMES: Record<QuestLane, string> = { main: '主線', free: '自由', promotion: '昇級確認', challenge: '挑戦', urgent: '緊急' };
 
 /**
  * 依頼の掲示（public/data/quest_board.json。v0.26.0、ChatGPT のクエスト設計 #9）。依頼ごとの、星・分類・依頼人・依頼人の話・目安の時間。
@@ -1220,6 +1221,11 @@ export interface QuestBoardDef {
   /** はじめての人へのおすすめの順（表示だけ。依頼の受けられる条件は変えない） */
   recommend: { text: string; questIds: string[] };
   quests: QuestBoardEntry[];
+  /**
+   * 星の関所（v0.110.0。D-219）: 星 stars 以上の依頼は、requires の依頼をどれも 1 回は達成するまで開かない（緊急の依頼）。
+   * 読み込みの時に、その星の依頼の requires へ足す。ただし、すでに星 stars 以上の依頼を条件に持つ依頼（その先の依頼）には足さない（その条件の方で止まる）
+   */
+  starGates?: { stars: number; requires: string[]; note?: string }[];
 }
 
 /** 工房からの支給（public/data/support.json。v0.26.0）。物語の依頼を達成すると、1 つの保存で 1 度だけ受け取れる材料 */

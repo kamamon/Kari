@@ -38,7 +38,7 @@ const breakPart = (m: MonsterState, id: string): void => { m.parts[m.def.parts.f
 describe('瀑鰭獣アルヴォーダ', () => {
   it('初級〜上級の 3 件: デルヴァスの初級の後に開き、上の級は、ガルドロスの段の道と自分の 1 つ下で開く。銅苔段丘のエリア 3 に居て、巣はエリア 9', () => {
     const doc = newSave(c, { now: '2026-11-29T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
-    expect([1, 2, 3].map((r) => c.quests.get(q(r))!.requires)).toEqual([['quest.delvas.r1'], ['quest.basin.003', q(1)], ['quest.basin.r2.001', q(2)]]);
+    expect([1, 2, 3].map((r) => c.quests.get(q(r))!.requires)).toEqual([['quest.delvas.r1'], ['quest.basin.003', q(1), 'quest.veilarn.r1', 'quest.ignavorg.r1'], ['quest.basin.r2.001', q(2)]]); // v0.110.0: ★4 は ★3 の緊急 2 件の後
     for (const r of [1, 2, 3]) {
       const d = c.quests.get(q(r))!;
       expect([d.fieldId, d.mapId, d.targetMonsterId, d.rankId]).toEqual(['field.copperterrace', 'map.copperterrace.survey', 'monster.alvoda', `rank.${r}`]);

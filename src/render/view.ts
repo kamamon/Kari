@@ -35,6 +35,7 @@ import { FrostaldRig } from './frostaldRig';
 import { VenolkaRig } from './venolkaRig';
 import { BorgamRig } from './borgamRig';
 import { GrabogRig } from './grabogRig';
+import { WYVERN_IDS, WyvernRig } from './wyvernRig';
 import { DelvasRig } from './delvasRig';
 import { AlvodaRig } from './alvodaRig';
 import { GravantsRig } from './gravantsRig';
@@ -128,6 +129,8 @@ const HAZARD_COLORS: Record<HazardLook, { ring: number; ball: number; glow: numb
   poison: { ring: 0xc070e0, ball: 0x8a3aa8, glow: 0x401050, dust: [0.55, 0.32, 0.62], spark: [0.75, 0.45, 0.85] },
   para: { ring: 0xd8e040, ball: 0xb8c030, glow: 0x505810, dust: [0.75, 0.75, 0.35], spark: [0.95, 0.95, 0.45] },
   ash: { ring: 0xc0c0b8, ball: 0x9a9a92, glow: 0, dust: [0.66, 0.66, 0.62], spark: [0.8, 0.8, 0.76] },
+  // 火（焔殻竜の火の息・火の雨。v0.110.0）
+  fire: { ring: 0xff6a20, ball: 0xffa040, glow: 0xff5010, dust: [0.45, 0.3, 0.22], spark: [1, 0.7, 0.3] },
 };
 
 /**
@@ -419,11 +422,11 @@ export class GameView {
     const had = this.rigs.get(m.id);
     if (had) return had;
     const ids = m.def.parts.map((p) => p.id);
-    const rig: MonsterRig = m.def.id === 'monster.grabog' ? new GrabogRig() : m.def.id === 'monster.gravants' ? new GravantsRig() : m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.rimegale' ? new SpinegaleRig('rime') : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
+    const rig: MonsterRig = WYVERN_IDS[m.def.id] ? new WyvernRig(WYVERN_IDS[m.def.id]!) : m.def.id === 'monster.grabog' ? new GrabogRig() : m.def.id === 'monster.gravants' ? new GravantsRig() : m.def.id === 'monster.alvoda' ? new AlvodaRig() : m.def.id === 'monster.delvas' ? new DelvasRig() : m.def.id === 'monster.borgam' ? new BorgamRig() : m.def.id === 'monster.venolka' ? new VenolkaRig() : m.def.id === 'monster.frostald' ? new FrostaldRig() : m.def.id === 'monster.spinegale' ? new SpinegaleRig() : m.def.id === 'monster.rimegale' ? new SpinegaleRig('rime') : m.def.id === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
     const shadow = blobShadow(1.7);
     // 種の大きさ（v0.98.0。D-207）: 体は、倍率だけ大きくした入れ物の中に置く（mountMonsterRig）。影も同じ倍率
     const scale = m.def.scale ?? 1;
-    shadow.scale.setScalar((m.def.id === 'monster.galdros' ? 1.45 : 1) * scale);
+    shadow.scale.setScalar((m.def.id === 'monster.galdros' ? 1.45 : WYVERN_IDS[m.def.id] ? 1.9 : 1) * scale);
     this.scene.add(mountMonsterRig(rig, scale), shadow, ...(rig.extras ?? []));
     const e = { rig, shadow, scale };
     this.rigs.set(m.id, e);

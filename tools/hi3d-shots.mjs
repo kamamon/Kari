@@ -12,7 +12,9 @@ const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--$
 const OUT = arg('out', new URL('./out/hi3d/', import.meta.url).pathname).replace(/\/?$/, '/');
 const SIZE = Number(arg('size', 2048)), ONLY = arg('only', ''), LIST = arg('list', '').split(',').filter(Boolean), POSE = arg('pose', 'idle');
 const PORT = 4188, BASE = '/Kari/';
-const MONSTERS = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka', 'quest.venolka.r1'], ['borgam', 'quest.borgam.r1'], ['delvas', 'quest.delvas.r1'], ['alvoda', 'quest.alvoda.r1'], ['gravants', 'quest.gravants.r1'], ['grabog', 'quest.grabog.r1']];
+const MONSTERS = [['galdros', 'quest.basin.003'], ['spinegale', 'quest.spinegale.r1'], ['frostald', 'quest.frostald.r1'], ['venolka', 'quest.venolka.r1'], ['borgam', 'quest.borgam.r1'], ['delvas', 'quest.delvas.r1'], ['alvoda', 'quest.alvoda.r1'], ['gravants', 'quest.gravants.r1'], ['grabog', 'quest.grabog.r1'], ['veilarn', 'quest.veilarn.r1'], ['ignavorg', 'quest.ignavorg.r1']];
+// 緊急（v0.110.0）は、★3 の 2 頭の狩猟の後に開く（撮る前に、その達成も書く）
+const UNLOCK = ['quest.spinegale.r1.twin'];
 // 素材ビューアの一覧の鍵 → 出力の名前。front = どちらの面を正面にするか（+1 / −1。薄い向きの、どちら側から見るか）
 const WEAPONS = [
   ['heavyBlade', 'heavy_blade', 1], ['guardSword', 'guard_blade_sword', 1], ['guardShield', 'guard_blade_shield', 1], ['warMaul', 'war_maul', 1], ['twinBladeR', 'twin_blades', 1],
@@ -119,7 +121,7 @@ try {
     await page.click('#boot-start');
     await page.waitForFunction(() => !!window.__vh && !document.getElementById('base').hidden, null, { timeout: 30000 });
     // 依頼は、前の依頼の達成で開く（この検査用の保存に、達成を書く。ブラウザの保存は、この実行の中だけ）
-    await page.evaluate(async (quests) => { for (const [i, q] of quests.entries()) await window.__vh.save.settle({ runId: 'hi3d-' + i, questId: q, money: 0, items: [] }); }, MONSTERS.map((m) => m[1]));
+    await page.evaluate(async (quests) => { for (const [i, q] of quests.entries()) await window.__vh.save.settle({ runId: 'hi3d-' + i, questId: q, money: 0, items: [] }); }, [...UNLOCK, ...MONSTERS.map((m) => m[1])]);
     for (const [key, quest] of MONSTERS) {
       if (LIST.length && !LIST.includes(key)) continue;
       await page.evaluate((q) => window.__vh.startHunt(q), quest);

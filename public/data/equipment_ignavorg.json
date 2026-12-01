@@ -1,0 +1,1911 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.ignavorg.r1",
+      "name": "焔殻断剣",
+      "family": "heavy_blade",
+      "attack": 90,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.guard_blade.ignavorg.r1",
+      "name": "焔殻護刃",
+      "family": "guard_blade",
+      "attack": 87,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.twin_blades.ignavorg.r1",
+      "name": "双焔爪",
+      "family": "twin_blades",
+      "attack": 85,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_blade.ignavorg.r1",
+      "name": "焔爪流刀",
+      "family": "long_blade",
+      "attack": 89,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.war_maul.ignavorg.r1",
+      "name": "焔殻砕槌",
+      "family": "war_maul",
+      "attack": 91,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_lance.ignavorg.r1",
+      "name": "焔爪尖槍",
+      "family": "long_lance",
+      "attack": 90,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.ring_bow.ignavorg.r1",
+      "name": "焔膜環弓",
+      "family": "ring_bow",
+      "attack": 87,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.hunting_horn.ignavorg.r1",
+      "name": "焔鳴響笛",
+      "family": "hunting_horn",
+      "attack": 90,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.gunlance.ignavorg.r1",
+      "name": "焔殻銃槍",
+      "family": "gunlance",
+      "attack": 90,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.light_bowgun.ignavorg.r1",
+      "name": "焔膜軽弩",
+      "family": "light_bowgun",
+      "attack": 86,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_bowgun.ignavorg.r1",
+      "name": "焔殻重弩",
+      "family": "heavy_bowgun",
+      "attack": 92,
+      "element": {
+        "type": "fire",
+        "value": 22
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_blade.ignavorg.r2",
+      "name": "灼殻断剣",
+      "family": "heavy_blade",
+      "attack": 104,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.ignavorg.r2",
+      "name": "灼殻護刃",
+      "family": "guard_blade",
+      "attack": 101,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.ignavorg.r2",
+      "name": "双灼爪",
+      "family": "twin_blades",
+      "attack": 99,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.ignavorg.r2",
+      "name": "灼爪流刀",
+      "family": "long_blade",
+      "attack": 103,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.ignavorg.r2",
+      "name": "灼殻重槌",
+      "family": "war_maul",
+      "attack": 105,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.ignavorg.r2",
+      "name": "灼爪穿槍",
+      "family": "long_lance",
+      "attack": 104,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.ignavorg.r2",
+      "name": "灼膜環弓",
+      "family": "ring_bow",
+      "attack": 101,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.ignavorg.r2",
+      "name": "灼鳴奏笛",
+      "family": "hunting_horn",
+      "attack": 104,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.ignavorg.r2",
+      "name": "灼殻砲槍",
+      "family": "gunlance",
+      "attack": 104,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.ignavorg.r2",
+      "name": "灼膜速弩",
+      "family": "light_bowgun",
+      "attack": 100,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.ignavorg.r2",
+      "name": "灼殻重砲",
+      "family": "heavy_bowgun",
+      "attack": 106,
+      "element": {
+        "type": "fire",
+        "value": 31
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.ignavorg.r3",
+      "name": "燠王絶断",
+      "family": "heavy_blade",
+      "attack": 120,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.ignavorg.r3",
+      "name": "燠王護刃",
+      "family": "guard_blade",
+      "attack": 116,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.ignavorg.r3",
+      "name": "燠王双牙",
+      "family": "twin_blades",
+      "attack": 114,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.ignavorg.r3",
+      "name": "燠王閃刀",
+      "family": "long_blade",
+      "attack": 118,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.ignavorg.r3",
+      "name": "燠王轟槌",
+      "family": "war_maul",
+      "attack": 121,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.ignavorg.r3",
+      "name": "燠王天槍",
+      "family": "long_lance",
+      "attack": 120,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.ignavorg.r3",
+      "name": "燠王天弓",
+      "family": "ring_bow",
+      "attack": 116,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.ignavorg.r3",
+      "name": "燠王響奏",
+      "family": "hunting_horn",
+      "attack": 120,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.ignavorg.r3",
+      "name": "燠王轟槍",
+      "family": "gunlance",
+      "attack": 120,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.ignavorg.r3",
+      "name": "燠王閃弩",
+      "family": "light_bowgun",
+      "attack": 115,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.ignavorg.r3",
+      "name": "燠王轟弩",
+      "family": "heavy_bowgun",
+      "attack": 122,
+      "element": {
+        "type": "fire",
+        "value": 44
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.ignavorg.r1",
+      "slot": "head",
+      "name": "焔殻頭甲",
+      "defense": 14,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.ignavorg.r1",
+      "slot": "chest",
+      "name": "焔殻胴鎧",
+      "defense": 15,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.ignavorg.r1",
+      "slot": "arms",
+      "name": "焔殻腕甲",
+      "defense": 14,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.ignavorg.r1",
+      "slot": "waist",
+      "name": "焔殻腰帯",
+      "defense": 13,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.ignavorg.r1",
+      "slot": "legs",
+      "name": "焔殻脚装",
+      "defense": 14,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.ignavorg.r2",
+      "slot": "head",
+      "name": "灼殻頭甲",
+      "defense": 24,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.ignavorg.r2",
+      "slot": "chest",
+      "name": "灼殻胴鎧",
+      "defense": 24,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.ignavorg.r2",
+      "slot": "arms",
+      "name": "灼殻腕甲",
+      "defense": 24,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.ignavorg.r2",
+      "slot": "waist",
+      "name": "灼殻腰帯",
+      "defense": 24,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.ignavorg.r2",
+      "slot": "legs",
+      "name": "灼殻脚装",
+      "defense": 24,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.ignavorg.r3",
+      "slot": "head",
+      "name": "燠王天冠",
+      "defense": 41,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.ignavorg.r3",
+      "slot": "chest",
+      "name": "燠王殻鎧",
+      "defense": 41,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.ignavorg.r3",
+      "slot": "arms",
+      "name": "燠王剛腕",
+      "defense": 41,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.ignavorg.r3",
+      "slot": "waist",
+      "name": "燠王腰甲",
+      "defense": 41,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "fire",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.ignavorg.r3",
+      "slot": "legs",
+      "name": "燠王踏脚",
+      "defense": 41,
+      "resist": {
+        "fire": 3,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.ignavorg",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.ignavorg.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.ignavorg.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.ignavorg.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.ignavorg.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.ignavorg.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.ignavorg.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.ignavorg.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.ignavorg.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.ignavorg.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.ignavorg.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.ignavorg.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.ignavorg.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.ignavorg.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.heavy_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.guard_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.twin_blades.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.long_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.war_maul.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.long_lance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.ring_bow.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.hunting_horn.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.gunlance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.light_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.heavy_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.ignavorg.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.head.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.ignavorg.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.chest.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.ignavorg.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.arms.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.ignavorg.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.waist.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.ignavorg.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.legs.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.ignavorg.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.ignavorg.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.ignavorg.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.ignavorg.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.ignavorg.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.ignavorg.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.shell.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.ignavorg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.ignavorg.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.ignavorg.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.membrane.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.ignavorg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.ignavorg.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.ignavorg.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.ignavorg.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.ignavorg.tail.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.ignavorg.r2"
+    }
+  ]
+}

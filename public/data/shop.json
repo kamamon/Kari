@@ -728,6 +728,150 @@
     {
       "itemId": "mat.grabog.gland.r3",
       "price": 230
+    },
+    {
+      "itemId": "mat.veilarn.scale.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.veilarn.claw.r1",
+      "price": 62
+    },
+    {
+      "itemId": "mat.veilarn.membrane.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.veilarn.horn.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.veilarn.tail.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.veilarn.gland.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.veilarn.scale.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.veilarn.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.veilarn.membrane.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.veilarn.horn.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.veilarn.tail.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.veilarn.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.veilarn.scale.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.veilarn.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.veilarn.membrane.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.veilarn.horn.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.veilarn.tail.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.veilarn.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.ignavorg.scale.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.ignavorg.claw.r1",
+      "price": 62
+    },
+    {
+      "itemId": "mat.ignavorg.membrane.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.ignavorg.shell.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.ignavorg.tail.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.ignavorg.gland.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.ignavorg.scale.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.ignavorg.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.ignavorg.membrane.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.ignavorg.shell.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.ignavorg.tail.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.ignavorg.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.ignavorg.scale.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.ignavorg.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.ignavorg.membrane.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.ignavorg.shell.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.ignavorg.tail.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.ignavorg.gland.r3",
+      "price": 268
     }
   ]
 }

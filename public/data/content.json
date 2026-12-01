@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.109.0",
+  "contentVersion": "0.110.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -32,6 +32,8 @@
       "actions/delvas.json",
       "actions/alvoda.json",
       "actions/grabog.json",
+      "actions/veilarn.json",
+      "actions/ignavorg.json",
       "actions/gravants.json"
     ],
     "tracks": [
@@ -56,6 +58,8 @@
       "tracks/delvas.json",
       "tracks/alvoda.json",
       "tracks/grabog.json",
+      "tracks/veilarn.json",
+      "tracks/ignavorg.json",
       "tracks/gravants.json"
     ],
     "curves": [
@@ -69,6 +73,8 @@
       "curves_delvas.json",
       "curves_alvoda.json",
       "curves_grabog.json",
+      "curves_veilarn.json",
+      "curves_ignavorg.json",
       "curves_gravants.json"
     ],
     "weapons": "weapons.json",
@@ -83,6 +89,8 @@
       "monsters/delvas.json",
       "monsters/alvoda.json",
       "monsters/grabog.json",
+      "monsters/veilarn.json",
+      "monsters/ignavorg.json",
       "monsters/gravants.json"
     ],
     "maps": [
@@ -144,6 +152,8 @@
       "quests_delvas.json",
       "quests_alvoda.json",
       "quests_grabog.json",
+      "quests_veilarn.json",
+      "quests_ignavorg.json",
       "quests_gravants.json"
     ],
     "items": [
@@ -156,6 +166,8 @@
       "items_delvas.json",
       "items_alvoda.json",
       "items_grabog.json",
+      "items_veilarn.json",
+      "items_ignavorg.json",
       "items_gravants.json"
     ],
     "loot": [
@@ -168,6 +180,8 @@
       "loot_delvas.json",
       "loot_alvoda.json",
       "loot_grabog.json",
+      "loot_veilarn.json",
+      "loot_ignavorg.json",
       "loot_gravants.json"
     ],
     "recipes": "recipes.json",
@@ -193,6 +207,8 @@
       "equipment_delvas.json",
       "equipment_alvoda.json",
       "equipment_grabog.json",
+      "equipment_veilarn.json",
+      "equipment_ignavorg.json",
       "equipment_gravants.json"
     ],
     "follow": [
@@ -205,6 +221,8 @@
       "follow/delvas.json",
       "follow/alvoda.json",
       "follow/grabog.json",
+      "follow/veilarn.json",
+      "follow/ignavorg.json",
       "follow/gravants.json"
     ],
     "fieldGathering": "field_gathering.json",

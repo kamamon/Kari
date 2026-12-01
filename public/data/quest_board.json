@@ -395,6 +395,82 @@
         34
       ],
       "text": "沈根を揺らすほど跳ぶ沼呑蛙の強個体を狩猟してください。大跳躍の後は泥が降ります。着地の後の隙に、頭と鳴き袋を狙ってください。"
+    },
+    {
+      "questId": "quest.veilarn.r1",
+      "stars": 3,
+      "lane": "urgent",
+      "client": "環谷の調査班",
+      "clearMinutes": [
+        16,
+        24
+      ],
+      "text": "【緊急】重霧環谷に、白く光る翼の竜が降りました。霧の息を吸うと眠り込みます。この竜を狩らなければ、★4 の依頼は出せません。焔殻竜の緊急と、両方を果たしてください。"
+    },
+    {
+      "questId": "quest.veilarn.r2",
+      "stars": 4,
+      "lane": "free",
+      "client": "環谷の調査班",
+      "clearMinutes": [
+        18,
+        26
+      ],
+      "text": "霧翼竜がまた環谷を覆っています。空からの急降下は、影が消えた所に来ます。翼を壊せば、落ちる霧も弱まります。"
+    },
+    {
+      "questId": "quest.veilarn.r3",
+      "stars": 6,
+      "lane": "free",
+      "client": "受付ミナギ",
+      "clearMinutes": [
+        24,
+        34
+      ],
+      "text": "白霧の王と呼ばれる霧翼竜の強個体です。三連の霧玉と空からの霧の雨に、眠らされないよう備えてください。"
+    },
+    {
+      "questId": "quest.ignavorg.r1",
+      "stars": 3,
+      "lane": "urgent",
+      "client": "台地の見張り番",
+      "clearMinutes": [
+        16,
+        24
+      ],
+      "text": "【緊急】燠脈台地で草が燃えています。赤茶の殻の竜が火を吐き、見張り小屋まで焼かれました。この竜を狩らなければ、★4 の依頼は出せません。霧翼竜の緊急と、両方を果たしてください。"
+    },
+    {
+      "questId": "quest.ignavorg.r2",
+      "stars": 4,
+      "lane": "free",
+      "client": "台地の見張り番",
+      "clearMinutes": [
+        18,
+        26
+      ],
+      "text": "焔殻竜が台地を焼いています。突進は割れ目の前で止まります。踏みつけの後に、頭を狙ってください。"
+    },
+    {
+      "questId": "quest.ignavorg.r3",
+      "stars": 6,
+      "lane": "free",
+      "client": "受付ミナギ",
+      "clearMinutes": [
+        24,
+        34
+      ],
+      "text": "燠火に棲む王と呼ばれる焔殻竜の強個体です。怒ると殻が赤く光り、火の雨が広がります。"
+    }
+  ],
+  "starGates": [
+    {
+      "stars": 4,
+      "requires": [
+        "quest.veilarn.r1",
+        "quest.ignavorg.r1"
+      ],
+      "note": "★3 から ★4 へ上がる緊急（v0.110.0。D-219）。霧翼竜と焔殻竜の両方を狩るまで、★4 の依頼は開かない。"
     }
   ]
 }

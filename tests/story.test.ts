@@ -142,7 +142,7 @@ describe('進み方（保存データの達成回数から。保存の形は変�
     const doc = { progress: { questClears: {} as Record<string, number> } } as Parameters<typeof questUnlocked>[0];
     // 物語を読んでいなくても、初級の依頼と群れの依頼は、最初から受けられる。ガルドロスの段階の連なりは、これまでどおり
     for (const q of c.quests.values()) if (!q.requires?.length) expect(questUnlocked(doc, q), q.id).toBe(true);
-    expect(c.quests.get('quest.basin.r2.001')!.requires).toEqual([GALDROS]);
+    expect(c.quests.get('quest.basin.r2.001')!.requires).toEqual([GALDROS, 'quest.veilarn.r1', 'quest.ignavorg.r1']); // v0.110.0: ★3 の緊急 2 件の後（D-219）
     for (const ch of c.story.chapters.filter((x) => !x.playable)) expect(ch.steps ?? []).toEqual([]);
   });
 

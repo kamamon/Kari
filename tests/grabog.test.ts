@@ -32,7 +32,7 @@ describe('沼呑蛙グラボッグ', () => {
   it('初級〜上級の 3 件: グラバンツの初級の後に開き、上の級は、ガルドロスの段の道と自分の 1 つ下で開く。沈根沢地のエリア 3 に居て、巣はエリア 9', () => {
     const doc = newSave(c, { now: '2026-12-01T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
     expect(c.quests.get(q(1))!.requires).toEqual(['quest.gravants.r1']);
-    expect(c.quests.get(q(2))!.requires).toEqual(['quest.basin.003', q(1)]);
+    expect(c.quests.get(q(2))!.requires).toEqual(['quest.basin.003', q(1), 'quest.veilarn.r1', 'quest.ignavorg.r1']); // v0.110.0: ★4 は ★3 の緊急 2 件の後
     expect(c.quests.get(q(3))!.requires).toEqual(['quest.basin.r2.001', q(2)]);
     for (const r of [1, 2, 3]) {
       const d = c.quests.get(q(r))!;

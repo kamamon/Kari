@@ -1006,7 +1006,7 @@ export class BaseScreen {
         const d = entry.kind === 'delivery' ? entry.delivery : null;
         const locked = q ? !questUnlocked(doc, q) : checkDelivery(doc, d!).state === 'locked';
         const done = q ? (doc.progress.questClears[q.id] ?? 0) > 0 : checkDelivery(doc, d!).state === 'claimed';
-        const b = el('button', 'reception-row' + (locked ? ' locked' : ''));
+        const b = el('button', 'reception-row' + (locked ? ' locked' : '') + (q?.board?.lane === 'urgent' ? ' urgent' : ''));
         b.type = 'button';
         b.dataset.quest = entry.id;
         b.dataset.rank = rankId;
@@ -1349,7 +1349,7 @@ export class BaseScreen {
     let ready = 0;
     for (const [series, list] of groups) {
       const species = c.monsters.get(`monster.${series.split('.')[1] ?? ''}`)?.name ?? '';
-      const label = series === 'series.grabog' ? '沼呑蛙シリーズ' : series === 'series.gravants' ? '石鎧獣シリーズ' : series === 'series.alvoda' ? '瀑鰭獣シリーズ' : series === 'series.delvas' ? '砂潜蛇シリーズ' : series === 'series.borgam' ? '雷腕獣シリーズ' : series === 'series.venolka' ? '毒羽竜シリーズ' : series === 'series.frostald' ? '氷冠獣シリーズ' : series === 'series.spinegale' ? '疾棘竜シリーズ' : (nameOf(recipeResult(list[0]!)).split('の')[0] ?? series);
+      const label = series === 'series.veilarn' ? '霧翼竜シリーズ' : series === 'series.ignavorg' ? '焔殻竜シリーズ' : series === 'series.grabog' ? '沼呑蛙シリーズ' : series === 'series.gravants' ? '石鎧獣シリーズ' : series === 'series.alvoda' ? '瀑鰭獣シリーズ' : series === 'series.delvas' ? '砂潜蛇シリーズ' : series === 'series.borgam' ? '雷腕獣シリーズ' : series === 'series.venolka' ? '毒羽竜シリーズ' : series === 'series.frostald' ? '氷冠獣シリーズ' : series === 'series.spinegale' ? '疾棘竜シリーズ' : (nameOf(recipeResult(list[0]!)).split('の')[0] ?? series);
       const box = el('details', 'forge-series');
       box.dataset.series = series;
       const head = el('summary');

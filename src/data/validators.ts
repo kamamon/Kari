@@ -1464,7 +1464,7 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
     const eq = (await get(f)) as { schemaVersion: number; weapons?: WeaponDef[]; armor?: ArmorDef[]; recipes?: RecipeDef[]; armorTraits?: Record<string, Pick<ArmorDef, 'resist' | 'skill'>> };
     checkVersion(f, eq.schemaVersion, errors);
     // スパインゲイルの11系統を保存し、実装済みの系統だけを有効化する（保留モーションセットも対応）。
-    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json' || f === 'equipment_alvoda.json' || f === 'equipment_gravants.json' || f === 'equipment_grabog.json';
+    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json' || f === 'equipment_alvoda.json' || f === 'equipment_gravants.json' || f === 'equipment_grabog.json' || f === 'equipment_veilarn.json' || f === 'equipment_ignavorg.json';
     const enabled = new Set((eq.weapons ?? []).filter(w => !deferred || content.families.has(w.family)).map(w => w.id));
     for (const w of eq.weapons ?? []) if (!deferred || enabled.has(w.id)) putUnique(content.weapons, w.id, w, 'weapon', errors);
     for (const a of eq.armor ?? []) putUnique(content.armor, a.id, a, 'armor', errors);
@@ -1570,6 +1570,19 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
   for (const b of content.board.quests ?? []) {
     const q = content.quests.get(b.questId);
     if (q && !q.board) q.board = b;
+  }
+  // 星の関所（v0.110.0。D-219。docs/spec.md の 46.4）: ★4 の依頼は、★3 の緊急の 2 件の後
+  for (const gate of content.board.starGates ?? []) {
+    for (const id of gate.requires) {
+      const g = content.quests.get(id);
+      if (!g) errors.push(`board: 星の関所の依頼 ${id} が無い`);
+      else if ((g.board?.stars ?? 0) >= gate.stars) errors.push(`board: 星の関所の依頼 ${id} は ★${gate.stars} より下でなければならない`);
+    }
+    for (const q of content.quests.values()) {
+      if (!q.board || q.board.stars < gate.stars) continue;
+      if ((q.requires ?? []).some((id) => (content.quests.get(id)?.board?.stars ?? 0) >= gate.stars)) continue;
+      q.requires = [...new Set([...(q.requires ?? []), ...gate.requires])];
+    }
   }
   content.support = (await get(index.files.support)) as SupportDef;
   checkVersion(index.files.support, content.support.schemaVersion, errors);
