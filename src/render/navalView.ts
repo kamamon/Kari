@@ -810,6 +810,8 @@ export class NavalView {
   /** 指で回した視点のずれ（ゆっくり 0 へ戻る） */
   yawOffset = 0;
   pitchOffset = 0;
+  /** Hi3D へ入れる画像を撮る時の姿（tools/naval/hi3d-shots.mjs）: うねり・転がり・口の開き・鰭の揺れを止める */
+  refPose = false;
   private lastTick = -1;
   private prevShip = { x: 0, z: 0, yaw: 0 };
   private prevNodes: SeaNode[] = [];
@@ -1179,8 +1181,8 @@ export class NavalView {
     const nrm = B.body.geometry.attributes.normal as BufferAttribute;
     const P = new Vector3(), Q = new Vector3(), T = new Vector3(), S = new Vector3(), U = new Vector3(), up = new Vector3(0, 1, 0);
     // 転がり（気絶でかしぎ、討伐で腹を見せる）
-    const roll = m.state === 'dead' ? Math.min(Math.PI * 0.85, (this.sim.tick - this.sim.endTick + 5 * NAVAL_TPS) / 90) : m.state === 'stun' ? 0.9 + Math.sin(t * 3) * 0.25 : 0;
-    const swimWave = m.state === 'dead' || m.state === 'stun' ? 0 : 1;
+    const roll = this.refPose ? 0 : m.state === 'dead' ? Math.min(Math.PI * 0.85, (this.sim.tick - this.sim.endTick + 5 * NAVAL_TPS) / 90) : m.state === 'stun' ? 0.9 + Math.sin(t * 3) * 0.25 : 0;
+    const swimWave = this.refPose || m.state === 'dead' || m.state === 'stun' ? 0 : 1;
     const frames: { p: Vector3; t: Vector3; s: Vector3; u: Vector3 }[] = [];
     for (let i = 0; i <= RINGS; i++) {
       const u = 0.035 + (i / RINGS) * 0.965;
@@ -1222,7 +1224,7 @@ export class NavalView {
     B.body.geometry.computeBoundingSphere();
     // 当たった時に白く光る・怒ると光る斑点が強まる
     this.flash = Math.max(0, this.flash - dt * 5);
-    B.bodyMat.emissiveIntensity = (m.enraged ? 1.4 + Math.sin(t * 6) * 0.4 : 0.45) + this.flash * 1.5;
+    B.bodyMat.emissiveIntensity = this.refPose ? 0.35 : (m.enraged ? 1.4 + Math.sin(t * 6) * 0.4 : 0.45) + this.flash * 1.5;
     B.eyes.emissive.setHex(m.enraged ? 0xff3a2a : 0xffcc33);
     // 頭: 先頭の節の向き
     const h0 = frames[0]!;
@@ -1230,12 +1232,12 @@ export class NavalView {
     hd.position.copy(h0.p).addScaledVector(h0.t, -0.2);
     this.tmpM.makeBasis(h0.s.clone().negate(), h0.u, h0.t);
     hd.quaternion.setFromRotationMatrix(this.tmpM);
-    const open = m.state === 'roar' ? 0.75 : m.state === 'jet' ? 0.6 : m.state === 'jetWind' ? 0.35 : m.state === 'rise' || m.state === 'reared' ? 0.55 : m.state === 'chargeDash' ? 0.3 : m.state === 'dead' ? 0.4 : 0.06 + Math.sin(t * 1.3) * 0.04;
-    B.jaw.rotation.x += (open - B.jaw.rotation.x) * Math.min(1, dt * 10);
+    const open = this.refPose ? 0.08 : m.state === 'roar' ? 0.75 : m.state === 'jet' ? 0.6 : m.state === 'jetWind' ? 0.35 : m.state === 'rise' || m.state === 'reared' ? 0.55 : m.state === 'chargeDash' ? 0.3 : m.state === 'dead' ? 0.4 : 0.06 + Math.sin(t * 1.3) * 0.04;
+    B.jaw.rotation.x = this.refPose ? open : B.jaw.rotation.x + (open - B.jaw.rotation.x) * Math.min(1, dt * 10);
     const headBroken = !!m.parts.head?.broken;
     B.hornR.visible = !headBroken;
     B.hornStumpR.visible = headBroken;
-    B.frills.forEach((f, i) => { f.rotation.z = (i ? 1 : -1) * (0.4 + Math.sin(t * 2.5 + i) * 0.15 + (m.state === 'roar' ? 0.5 : 0)); });
+    B.frills.forEach((f, i) => { f.rotation.z = (i ? 1 : -1) * (0.4 + (this.refPose ? 0 : Math.sin(t * 2.5 + i) * 0.15 + (m.state === 'roar' ? 0.5 : 0))); });
     // 背鰭: 節の上に立てる
     const finBroken = !!m.parts.fin?.broken;
     B.fins.forEach((f, i) => {
@@ -1245,7 +1247,7 @@ export class NavalView {
       this.tmpM.makeBasis(fr.t.clone().negate(), fr.u, fr.s.clone().negate());
       f.quaternion.setFromRotationMatrix(this.tmpM);
       const sc = finBroken && i % 2 === 0 ? 0.35 : finBroken ? 0.6 : 1;
-      f.scale.set(1, sc * (1 + Math.sin(t * 3 + i) * 0.03), 1);
+      f.scale.set(1, sc * (this.refPose ? 1 : 1 + Math.sin(t * 3 + i) * 0.03), 1);
     });
     // 胸鰭: 頭の後ろの脇から、漕ぐように
     B.flippers.forEach((f, i) => {
@@ -1254,7 +1256,7 @@ export class NavalView {
       f.position.copy(fr.p).addScaledVector(fr.s, 2.4 * sx).addScaledVector(fr.u, -0.9);
       this.tmpM.makeBasis(fr.t.clone().negate(), fr.s.clone().multiplyScalar(sx), fr.u.clone().multiplyScalar(sx));
       f.quaternion.setFromRotationMatrix(this.tmpM);
-      f.rotateX(0.5 + Math.sin(t * 2.2 + i * Math.PI) * 0.35);
+      f.rotateX(0.5 + (this.refPose ? 0 : Math.sin(t * 2.2 + i * Math.PI) * 0.35));
     });
     // 尾鰭: 最後の節に水平に
     const last = frames[RINGS]!;

@@ -100,6 +100,7 @@ main へ push すると Actions（Build and publish）が gh-pages（配信元�
 - `npm run hi3d:images` Hi3D（Hitem3D。画像から 3D を作る道具）へ入れる画像を作る: いまのモンスターと武器を、正面・背面・左・右・斜め前から撮り（tools/hi3d-shots.mjs。平行投影・同じ縮尺・白い背景。`npm run build` の後。Chrome が必要）、設定図・原画といっしょに ZIP と見本の一覧にまとめる（tools/hi3d-pack.py。Python が必要）。出力は tools/out（リポジトリに入れない）。種・武器を足したら、2 つの道具の表にも足す（v0.94.0。D-202。docs/spec.md の 38 章）
 - `npm run hi3d:env` 里・野営地・狩場の物を Hi3D で作るための、一覧 docs/hi3d-assets.md（出力は手で編集しない）と、元の絵・プロンプトの ZIP、スマホで見る 1 ページ（tools/out/hi3d_env/。リポジトリに入れない）を作り直す（tools/hi3d-env.py。Python が必要。物を足す時は、その道具の表 `CATALOG` に 1 行。v0.95.0。D-203）
 - `npm run rimegale:gen` 霜棘竜リムゲイルのデータ（public/data の `*rimegale*`）を、スパインゲイルのデータから作り直す（出力は手で編集しない。v0.108.0）
+- `npm run naval:hi3d` 海戦の物（船・アルドイドの全身と頭・岩の小島・大砲・船首の弩・爆雷の樽）を、Hi3D へ入れる画像に撮る（平行投影・白い背景・6 方向。`npm run build` の後。Chrome と Python が必要）。出力は tools/out/hi3d/naval/ と hi3d_naval.zip（リポジトリに入れない）。決まりと大きさ・プロンプトの案は docs/hi3d-naval.md（v0.115.0）
 - `npm run aldoid:data` 渦鰭竜アルドイド（海戦）の素材 public/data/items_aldoid.json・系列の装備 public/data/equipment_aldoid.json・商店の買い取りの行を作り直す（tools/aldoid/gen_data.py。Python が必要。出力は手で編集しない。v0.114.0）
 - `npm run field:gen` フィールド（エリアに分かれた狩場）のデータ public/data/fields/ を作り直す（Python が必要。出力は手で編集しない）
 - `npm run hub:gen` 里の段差・階段・沢と当たり public/data/maps/hub_village.json を、public/data/hub.json から作り直す（Python が必要。出力は手で編集しない。v0.35.0）
