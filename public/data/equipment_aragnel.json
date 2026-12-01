@@ -1,0 +1,1301 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.aragnel.r2",
+      "name": "紡嵐断剣",
+      "family": "heavy_blade",
+      "attack": 102,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.aragnel.r2",
+      "name": "紡嵐護刃",
+      "family": "guard_blade",
+      "attack": 99,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.aragnel.r2",
+      "name": "双嵐牙",
+      "family": "twin_blades",
+      "attack": 97,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.aragnel.r2",
+      "name": "紡嵐流刀",
+      "family": "long_blade",
+      "attack": 101,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.aragnel.r2",
+      "name": "紡嵐砕槌",
+      "family": "war_maul",
+      "attack": 103,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.aragnel.r2",
+      "name": "紡嵐尖槍",
+      "family": "long_lance",
+      "attack": 102,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.aragnel.r2",
+      "name": "風糸環弓",
+      "family": "ring_bow",
+      "attack": 99,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.aragnel.r2",
+      "name": "風嚢響笛",
+      "family": "hunting_horn",
+      "attack": 102,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.aragnel.r2",
+      "name": "紡嵐銃槍",
+      "family": "gunlance",
+      "attack": 102,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.aragnel.r2",
+      "name": "風糸軽弩",
+      "family": "light_bowgun",
+      "attack": 98,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.aragnel.r2",
+      "name": "紡嵐重弩",
+      "family": "heavy_bowgun",
+      "attack": 104,
+      "element": {
+        "type": "wind",
+        "value": 32
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.aragnel.r3",
+      "name": "灰繭絶断",
+      "family": "heavy_blade",
+      "attack": 118,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.aragnel.r3",
+      "name": "灰繭護刃",
+      "family": "guard_blade",
+      "attack": 114,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.aragnel.r3",
+      "name": "灰繭双牙",
+      "family": "twin_blades",
+      "attack": 112,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.aragnel.r3",
+      "name": "灰繭閃刀",
+      "family": "long_blade",
+      "attack": 116,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.aragnel.r3",
+      "name": "灰繭轟槌",
+      "family": "war_maul",
+      "attack": 119,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.aragnel.r3",
+      "name": "灰繭天槍",
+      "family": "long_lance",
+      "attack": 118,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.aragnel.r3",
+      "name": "灰繭天弓",
+      "family": "ring_bow",
+      "attack": 114,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.aragnel.r3",
+      "name": "灰繭響奏",
+      "family": "hunting_horn",
+      "attack": 118,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.aragnel.r3",
+      "name": "灰繭轟槍",
+      "family": "gunlance",
+      "attack": 118,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.aragnel.r3",
+      "name": "灰繭閃弩",
+      "family": "light_bowgun",
+      "attack": 113,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.aragnel.r3",
+      "name": "灰繭轟弩",
+      "family": "heavy_bowgun",
+      "attack": 120,
+      "element": {
+        "type": "wind",
+        "value": 45
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.aragnel.r2",
+      "slot": "head",
+      "name": "紡嵐頭甲",
+      "defense": 24,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "poison",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.aragnel.r2",
+      "slot": "chest",
+      "name": "紡嵐胴殻",
+      "defense": 24,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.aragnel.r2",
+      "slot": "arms",
+      "name": "紡嵐腕甲",
+      "defense": 24,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.aragnel.r2",
+      "slot": "waist",
+      "name": "紡嵐腰帯",
+      "defense": 24,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.aragnel.r2",
+      "slot": "legs",
+      "name": "紡嵐脚装",
+      "defense": 24,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.aragnel.r3",
+      "slot": "head",
+      "name": "灰繭天冠",
+      "defense": 41,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "poison",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.aragnel.r3",
+      "slot": "chest",
+      "name": "灰繭殻衣",
+      "defense": 41,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.aragnel.r3",
+      "slot": "arms",
+      "name": "灰繭剛腕",
+      "defense": 41,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.aragnel.r3",
+      "slot": "waist",
+      "name": "灰繭腰甲",
+      "defense": 41,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.aragnel.r3",
+      "slot": "legs",
+      "name": "灰繭踏脚",
+      "defense": 41,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.aragnel",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.aragnel.heavy_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.leg.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.guard_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.twin_blades.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.long_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.leg.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.war_maul.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.cap.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.long_lance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.ring_bow.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.leg.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.hunting_horn.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.cap.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.gunlance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.light_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.leg.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aragnel.heavy_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.aragnel.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.cap.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aragnel.head.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.aragnel.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.fang.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aragnel.chest.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.aragnel.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.cap.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aragnel.arms.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.aragnel.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.leg.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aragnel.waist.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.aragnel.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aragnel.legs.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.aragnel.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.leg.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.leg.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.leg.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.cap.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.leg.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.cap.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.leg.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.aragnel.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.aragnel.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aragnel.cap.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.aragnel.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.aragnel.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.fang.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.aragnel.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.aragnel.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aragnel.cap.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.aragnel.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.aragnel.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.leg.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.aragnel.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.aragnel.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.silk.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.aragnel.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.aragnel.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.aragnel.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aragnel.leg.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.aragnel.r2"
+    }
+  ]
+}

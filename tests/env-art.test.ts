@@ -248,8 +248,9 @@ describe('図鑑に出す原画', () => {
     // v0.108.0: 亜種リムゲイルの絵は、モデルを白霧氷谷で撮ったもの（concepts/rimegale_model_v1.png）
     // v0.109.0: グラボッグは、利用者の Hi3D のモデルを撮った絵（concepts/grabog_model_v1.png）
     // v0.110.0: ★3 の緊急の 2 種（ヴェイラーン・イグナヴォルグ）も、Hi3D の体をゲームの描画で撮った絵（concepts/veilarn_model_v1.png・ignavorg_model_v1.png）
-    expect(withArt.length).toBe(12);
-    expect(content.bestiary.species.length).toBe(12);
+    // v0.112.0: ★4 のアラグネルも同じ（concepts/aragnel_model_v1.png）
+    expect(withArt.length).toBe(13);
+    expect(content.bestiary.species.length).toBe(13);
     for (const s of withArt) {
       const src = s.art!.includes('/') ? join(ROOT, 'art-source/monster', s.art!) : join(ROOT, 'art-source/monster/concepts', s.art!);
       expect(existsSync(src), s.art).toBe(true);

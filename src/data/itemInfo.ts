@@ -23,14 +23,14 @@ export const ITEM_PICTO_LABELS: Record<ItemPicto, string> = {
 const ID_WORDS: readonly (readonly [RegExp, ItemPicto])[] = [
   [/bone/, 'bone'],
   [/scale/, 'scale'],
-  [/shell|plate/, 'shell'],
+  [/shell|plate|^leg$/, 'shell'], // leg = 節脚（アラグネル。v0.112.0）
   [/claw|spine|sheath|tusk/, 'claw'],
   [/feather|plume/, 'feather'], // crest（冠）は、名前の字で決める: 冠羽（ヴェノルカ）は羽、頭甲（デルヴァス）は甲殻。v0.88.0
   [/sac|brine|gland/, 'sac'], // gland = 痺れ腺（グラボッグ。v0.109.0）
   [/core|crystal|vein|lump|crown/, 'gem'],
   [/dewlap|membrane|tendon|mane|tail|wool|fur|sail|tongue|web/, 'hide'], // sail = 背鰭の膜（アルヴォーダ。v0.89.0）。tongue・web = 舌・水かき（グラボッグ。v0.109.0）
   [/egg|fruit/, 'fruit'],
-  [/leaf|fiber/, 'leaf'],
+  [/leaf|fiber|silk/, 'leaf'], // silk = 風糸・嵐糸（アラグネル。v0.112.0）
 ];
 /** 名前の字 → 絵の種類（id で決まらない時） */
 const NAME_WORDS: readonly (readonly [RegExp, ItemPicto])[] = [

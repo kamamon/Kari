@@ -872,6 +872,54 @@
     {
       "itemId": "mat.ignavorg.gland.r3",
       "price": 268
+    },
+    {
+      "itemId": "mat.aragnel.shell.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.aragnel.fang.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.aragnel.leg.r2",
+      "price": 118
+    },
+    {
+      "itemId": "mat.aragnel.silk.r2",
+      "price": 112
+    },
+    {
+      "itemId": "mat.aragnel.cap.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.aragnel.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.aragnel.shell.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.aragnel.fang.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.aragnel.leg.r3",
+      "price": 188
+    },
+    {
+      "itemId": "mat.aragnel.silk.r3",
+      "price": 180
+    },
+    {
+      "itemId": "mat.aragnel.cap.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.aragnel.gland.r3",
+      "price": 268
     }
   ]
 }

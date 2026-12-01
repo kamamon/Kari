@@ -3,6 +3,8 @@
 // 作りは grabogRig.ts と同じで、simulation の状態を読んで、動き（clip）と時刻を選ぶだけ（値を書き戻さない）。
 // 足したもの: 壊した翼は、指の骨を縮めて破れた形に。焔殻竜は、怒ると体が赤く光る。命中の光。
 // v0.111.0: 飛んでエリアを移る間（roam.fly）は、飛び立つ・飛ぶ・降り立つの動き（高さは simulation の m.pos.y）。
+// v0.112.0: ★4 の紡嵐蛛アラグネル（10 本脚の蜘蛛。tools/aragnel。npm run aragnel:build が作る GLB）も、この描画で動かす（作りが同じ: 動きの名前と時刻を選ぶだけ）。
+//   翼は無い（指の骨が無いので、壊した翼の処理は何もしない）。腹の先の風嚢を壊すと、腹の先（abd_3）を縮める。
 import { AnimationMixer, type AnimationAction, Color, Group, LoopOnce, Mesh, MeshStandardMaterial, type Object3D, SkinnedMesh, SphereGeometry, Vector3 } from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
@@ -11,19 +13,21 @@ import { activeControl } from '../game/ailment';
 import type { MonsterState } from '../game/monster';
 import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 
-export type WyvernKind = 'veilarn' | 'ignavorg';
+export type WyvernKind = 'veilarn' | 'ignavorg' | 'aragnel';
 /** 種ごとの、モデルの場所と動きの名前の頭 */
-const KINDS: Record<WyvernKind, { model: string; prefix: string; rageGlow: boolean }> = {
-  veilarn: { model: 'assets/models/monsters/veilarn_game.glb', prefix: 'vl_', rageGlow: false },
-  ignavorg: { model: 'assets/models/monsters/ignavorg_game.glb', prefix: 'ig_', rageGlow: true },
+const KINDS: Record<WyvernKind, { model: string; prefix: string; rageGlow: boolean; stride: Record<string, number> }> = {
+  veilarn: { model: 'assets/models/monsters/veilarn_game.glb', prefix: 'vl_', rageGlow: false, stride: { limp: 1.8, walk: 2.6, trot: 4.6, sprint: 6.4 } },
+  ignavorg: { model: 'assets/models/monsters/ignavorg_game.glb', prefix: 'ig_', rageGlow: true, stride: { limp: 1.8, walk: 2.6, trot: 4.6, sprint: 6.4 } },
+  // 歩幅は tools/aragnel/build_aragnel.py の STRIDE と同じ
+  aragnel: { model: 'assets/models/monsters/aragnel_game.glb', prefix: 'ag_', rageGlow: false, stride: { limp: 1.6, walk: 2.4, trot: 4.2, sprint: 6.0 } },
 };
-export const WYVERN_IDS: Record<string, WyvernKind> = { 'monster.veilarn': 'veilarn', 'monster.ignavorg': 'ignavorg' };
-/** 歩き・走りの 1 周で進む距離 (m)。tools/wyvern/build_wyvern.py の STRIDE と同じ。足が滑らないように、進んだ距離で動きを送る */
-const STRIDE: Record<string, number> = { limp: 1.8, walk: 2.6, trot: 4.6, sprint: 6.4 };
+export const WYVERN_IDS: Record<string, WyvernKind> = { 'monster.veilarn': 'veilarn', 'monster.ignavorg': 'ignavorg', 'monster.aragnel': 'aragnel' };
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
 const STUN_TICKS = 144;
 /** 壊した翼の指の骨の倍率（破れて短くなる） */
 const BROKEN_WING = 0.82;
+/** 壊した風嚢（アラグネルの腹の先）の倍率（しぼむ） */
+const BROKEN_CAP = 0.78;
 
 const cached: Partial<Record<WyvernKind, Promise<GLTF> | null>> = {};
 function load(kind: WyvernKind): Promise<GLTF> {
@@ -53,6 +57,7 @@ export class WyvernRig implements MonsterRig {
   private glow = 0;
   private readonly mats: { mat: MeshStandardMaterial; base: Color }[] = [];
   private readonly fingers: Record<'l' | 'r', Object3D[]> = { l: [], r: [] };
+  private cap: Object3D | null = null;
   private readonly pre: string;
 
   constructor(private readonly kind: WyvernKind) {
@@ -67,6 +72,7 @@ export class WyvernRig implements MonsterRig {
       model.traverse((o) => {
         const m = /^wing_f\d_([lr])$/.exec(o.name);
         if (m) this.fingers[m[1] as 'l' | 'r'].push(o);
+        if (o.name === 'abd_3') this.cap = o;
         if (!(o instanceof Mesh)) return;
         o.castShadow = true;
         o.receiveShadow = true;
@@ -126,7 +132,7 @@ export class WyvernRig implements MonsterRig {
       const speed = moved / Math.max(c.dt, 0.001);
       const gait = m.roam?.limping ? 'limp' : speed > 5.4 ? 'sprint' : speed > 3.8 ? 'trot' : 'walk';
       name = pre + gait;
-      stride = STRIDE[gait]!;
+      stride = KINDS[this.kind].stride[gait]!;
       tick = (this.cycle / stride) * (this.clips.get(name)?.getClip().duration ?? 1) * 60;
     } else tick = c.time * 60;
     const action = this.clips.get(name) ?? this.clips.get(pre + 'idle');
@@ -143,12 +149,18 @@ export class WyvernRig implements MonsterRig {
     action.paused = false;
     action.time = loop ? (tick / 60) % duration : Math.min(duration - 0.00001, Math.max(0, tick / 60));
     for (const s of ['l', 'r'] as const) for (const f of this.fingers[s]) f.scale.set(1, 1, 1);
+    this.cap?.scale.set(1, 1, 1);
     this.mixer.update(0);
 
     // 壊した翼は、指の骨を縮める（破れて短い）
     for (const s of ['l', 'r'] as const) {
       const i = m.def.parts.findIndex((x) => x.id === `wing_${s}`);
       if (i >= 0 && m.parts[i]?.broken) for (const f of this.fingers[s]) f.scale.multiplyScalar(BROKEN_WING);
+    }
+    // 壊した風嚢は、腹の先を縮める（動きの開き flare は、その上に掛かる）
+    if (this.cap) {
+      const i = m.def.parts.findIndex((x) => x.id === 'cap');
+      if (i >= 0 && m.parts[i]?.broken) this.cap.scale.multiplyScalar(BROKEN_CAP);
     }
     this.flash = Math.max(0, this.flash - c.dt);
     // 焔殻竜は、怒ると殻が赤く光る（ゆっくり明るくなり、ゆっくり戻る）

@@ -71,13 +71,13 @@ describe('段階のデータ', () => {
     expect(content.quests.get('quest.rimegale.r2')!.requires).toEqual(['quest.spinegale.r2']);
     const upper = others.filter((q) => q.rankId !== 'rank.1' && q.targetMonsterId !== 'monster.rimegale');
     const four = (q: { id: string; rankId: string }): string[] => (q.rankId === 'rank.2' ? URGENT : []);
-    expect(upper.map((q) => q.id).sort()).toEqual(['quest.alvoda.r2', 'quest.alvoda.r3', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.ignavorg.r2', 'quest.ignavorg.r3', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.veilarn.r2', 'quest.veilarn.r3', 'quest.venolka.r2', 'quest.venolka.r3']);
+    expect(upper.map((q) => q.id).sort()).toEqual(['quest.alvoda.r2', 'quest.alvoda.r3', 'quest.aragnel.r2', 'quest.aragnel.r3', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.ignavorg.r2', 'quest.ignavorg.r3', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.veilarn.r2', 'quest.veilarn.r3', 'quest.venolka.r2', 'quest.venolka.r3']);
     const gate: Record<string, string> = { 'rank.2': 'quest.basin.003', 'rank.3': 'quest.basin.r2.001', 'rank.4': 'quest.basin.r3.001' };
-    for (const q of upper) expect([...new Set(q.requires)].sort(), q.id).toEqual([gate[q.rankId], ...(q.id.startsWith('quest.veilarn.') || q.id.startsWith('quest.ignavorg.')) && q.rankId === 'rank.2' ? [] : [`${q.id.slice(0, q.id.lastIndexOf('.r'))}.r${Number(q.rankId.split('.')[1]) - 1}`], ...four(q)].filter((x, i, a) => a.indexOf(x) === i).sort());
+    for (const q of upper) expect([...new Set(q.requires)].sort(), q.id).toEqual([gate[q.rankId], ...(q.id.startsWith('quest.veilarn.') || q.id.startsWith('quest.ignavorg.') || q.id.startsWith('quest.aragnel.')) && q.rankId === 'rank.2' ? [] : [`${q.id.slice(0, q.id.lastIndexOf('.r'))}.r${Number(q.rankId.split('.')[1]) - 1}`], ...four(q)].filter((x, i, a) => a.indexOf(x) === i).sort());
     // 狩りの依頼 10 件と、狩らない依頼（盆地の 5 件は、初級・最初から受けられる。v0.27.0。ほかは地域の採取）
     const errands = [...content.quests.values()].filter((q) => q.kind === 'gather' && !q.gather?.fieldGathering);
     for (const q of errands) expect([q.rankId, q.requires ?? []]).toEqual(['rank.1', []]);
-    expect([content.quests.size, errands.length]).toEqual([125, 5]);
+    expect([content.quests.size, errands.length]).toEqual([127, 5]); // v0.112.0: ★4 のアラグネルの 2 件
   });
 
   it('段階ごとに、その段階からしか出ない素材が 2 つずつある。初級の 4 種は初級から出る', () => {
