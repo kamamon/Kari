@@ -164,6 +164,9 @@ describe('出発と、エリアの移動', () => {
     // 着いた直後に、戻りの出口へ入ってしまわない
     expect(only(run(sim, 120), 'area_change')).toEqual([]);
     const e3 = exitOf('a1', 'a3');
+    // v0.120.0: 礫の坂は設定図の Y の字の谷。野営地から来た所から北の口は、まっすぐには見えないので、谷の分かれ目（中心）を通る
+    const c1 = areaOf(field, 'a1')!.center!;
+    walkTo(sim, c1.x, c1.z);
     const evs3 = walkTo(sim, e3.x, e3.z);
     expect(only(evs3, 'area_change')).toEqual([{ type: 'area_change', from: 'a1', to: 'a3' }]);
     expect(sim.area()!.name).toBe('岩原');
@@ -277,6 +280,7 @@ describe('大型の移動', () => {
     const sim = fieldSim();
     const m = sim.monsters[0]!;
     walkTo(sim, exitOf('camp', 'a1').x, exitOf('camp', 'a1').z);
+    walkTo(sim, areaOf(field, 'a1')!.center!.x, areaOf(field, 'a1')!.center!.z); // 谷の分かれ目を通る（v0.120.0）
     walkTo(sim, exitOf('a1', 'a3').x, exitOf('a1', 'a3').z);
     m.aware = true;
     let left = -1, arrived = -1;
@@ -342,6 +346,7 @@ describe('大型の移動', () => {
     const sim = fieldSim();
     const m = sim.monsters[0]!;
     walkTo(sim, exitOf('camp', 'a1').x, exitOf('camp', 'a1').z);
+    walkTo(sim, areaOf(field, 'a1')!.center!.x, areaOf(field, 'a1')!.center!.z); // 谷の分かれ目を通る（v0.120.0）
     walkTo(sim, exitOf('a1', 'a3').x, exitOf('a1', 'a3').z);
     expect(sim.areaId).toBe('a3');
     const evs: SimEvent[] = [];

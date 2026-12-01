@@ -1,6 +1,7 @@
 # フィールド（エリアに分かれた狩場）のデータを作る。使い方: python3 tools/gen-field.py
 # 風礫盆地: 野営地 + 10 エリア。エリアは 1 つの座標の中に 240m おきに離して置く（離れているので、別のエリアの相手とは当たらない）。
 # エリア 3 は、これまでの狩場（maps/basin_training.json）と同じ形・同じ位置（原点）にしてある。
+# v0.120.0: ほかのエリアの形は、設定図（art-source/env/basin_areas/）の上の骨組み ART から作る。形を変えたら tools/basin_art/fit_points.py で採取点を合わせる。
 import json, math, os, random
 import numpy as np
 from scipy import ndimage
@@ -94,6 +95,56 @@ SKELETON = {
     'a10': dict(size='medium', nodes=dict(c=(0, 0, 27), l=(8, 10, 14), mS=(0, -36, 8), mW=(-38, 0, 8)),
                 segs=[('c', 'l'), ('c', 'mS'), ('c', 'mW')], noise=1.2),
 }
+
+# ---- 設定図から作る骨組み（利用者の絵 2026-12-02「フィールド生成「風礫盆地」」。art-source/env/basin_areas/。docs/spec.md の 54 章）----
+# エリア 3 のほかは、上の SKELETON（種から作った仮の形）を、設定図の上で決めた骨組みで置き換える。
+# 大きさ: 横の広がり（点の x ± 半径）が、これまでの骨組みと同じになる縮尺（m / 画素）。縦は、斜めに見下ろした絵の縮み ART_SQUASH で戻す。
+ART_FILES = {'camp': '01_camp', 'a1': '02_a1_gravel_slope', 'a2': '03_a2_wind_meadow', 'a3': '04_a3_rock_plain_v2', 'a4': '05_a4_split_rock_hill',
+             'a5': '06_a5_dry_stream_v2', 'a6': '07_a6_mineral_outcrop', 'a7': '08_a7_north_plateau', 'a8': '09_a8_collapse_gorge',
+             'a9': '10_a9_west_gravel', 'a10': '11_a10_crystal_hollow'}
+ART_CX, ART_CY, ART_SQUASH = 768.0, 520.0, 1.55
+ART = {
+ 'camp': dict(nodes=dict(c=(720,560,280), t=(1000,400,170), w=(430,480,220), p=(220,340,140), mE=(60,300,130), b=(620,700,250)),
+              segs=[('c','t'),('c','w'),('w','p'),('p','mE'),('c','b'),('w','b')]),
+ 'a1': dict(nodes=dict(mN=(765,90,80), n1=(745,260,100), n2=(800,430,105), c=(850,590,110), e1=(330,560,110), mE=(60,500,85),
+                       w1=(1180,500,105), mW=(1470,465,85), g=(640,760,100)),
+            segs=[('mN','n1'),('n1','n2'),('n2','c'),('c','e1'),('e1','mE'),('c','w1'),('w1','mW'),('c','g'),('g','e1')]),
+ 'a2': dict(nodes=dict(c=(760,570,330), l=(440,520,250), r=(1110,560,290), b=(760,770,240), t=(730,330,210), e1=(220,450,120), mE=(60,430,75), mN=(725,100,70),
+                       nw=(450,350,200), ne=(1050,360,220), sw=(450,700,220), se=(1080,720,230)),
+            segs=[('c','l'),('c','r'),('c','b'),('c','t'),('l','e1'),('e1','mE'),('t','mN'),('c','nw'),('c','ne'),('c','sw'),('c','se')]),
+ 'a4': dict(nodes=dict(b=(440,250,200), b2=(270,360,155), mE=(50,390,70), m=(650,440,110), a=(860,650,250), a2=(1150,570,150), s1=(830,850,110), mS=(830,975,70)),
+            segs=[('b','b2'),('b2','mE'),('b','m'),('m','a'),('a','a2'),('a','s1'),('s1','mS')]),
+ 'a5': dict(nodes=dict(mE=(40,480,85), e1=(260,500,85), h=(560,585,175), c=(800,500,95), w1=(1100,470,90), mW=(1490,420,85), n1=(765,250,80), mN=(760,70,80), low=(1060,640,110)),
+            segs=[('mE','e1'),('e1','h'),('h','c'),('c','w1'),('w1','mW'),('c','n1'),('n1','mN'),('w1','low')]),
+ 'a6': dict(nodes=dict(c=(760,520,350), l=(410,480,210), r=(1110,470,220), t=(760,260,170), b=(760,760,180), mN=(760,70,75), mS=(745,985,75), mE=(45,460,75), mW=(1490,450,75),
+                       nw=(460,340,150), ne=(1070,330,150), sw=(460,690,150), se=(1080,700,170)),
+            segs=[('c','l'),('c','r'),('c','t'),('c','b'),('t','mN'),('b','mS'),('l','mE'),('r','mW'),('c','nw'),('c','ne'),('c','sw'),('c','se')]),
+ 'a7': dict(nodes=dict(c=(780,520,340), l=(430,430,230), r=(1150,500,250), b=(760,770,190), t=(770,290,180), mE=(45,390,65), mW=(1500,500,65), mS=(750,985,60),
+                       nw=(500,330,150), ne=(1050,330,170), sw=(480,640,200), se=(1080,680,200)),
+            segs=[('c','l'),('c','r'),('c','b'),('c','t'),('l','mE'),('r','mW'),('b','mS'),('c','nw'),('c','ne'),('c','sw'),('c','se')]),
+ 'a8': dict(scale=0.058, nodes=dict(mN=(440,70,115), n1=(440,300,120), c=(480,600,135), m=(760,680,130), h=(910,560,115), w1=(1200,660,120), mW=(1500,640,115)),
+            segs=[('mN','n1'),('n1','c'),('c','m'),('m','h'),('m','w1'),('w1','mW')]),
+ 'a9': dict(nodes=dict(c=(850,520,290), l=(460,500,200), t=(850,270,180), r=(1200,430,200), b=(780,760,170), mW=(1500,430,65), mS=(740,985,60), sw=(520,690,150), se=(1060,700,170)),
+            segs=[('c','l'),('c','t'),('c','r'),('c','b'),('r','mW'),('b','mS'),('c','sw'),('c','se')]),
+ 'a10': dict(nodes=dict(c=(705,400,330), l=(730,600,280), r=(1150,450,200), b=(690,780,160), mW=(1490,370,90), mS=(680,985,85), w=(440,560,190)),
+             segs=[('c','l'),('c','r'),('c','b'),('r','mW'),('b','mS'),('c','w')]),
+}
+
+ART_SCALE = {}
+def art_to_m(aid, px, py):
+    s = ART_SCALE[aid]
+    return (-(px - ART_CX) * s, -(py - ART_CY) * s * ART_SQUASH)
+for _aid, _sk in ART.items():
+    old = SKELETON[_aid]['nodes'].values(); new = _sk['nodes'].values()
+    ow = max(x + r for x, z, r in old) - min(x - r for x, z, r in old)
+    nw = max(x + r for x, y, r in new) - min(x - r for x, y, r in new)
+    ART_SCALE[_aid] = _sk.get('scale', ow / nw)  # 細い谷（崩れ谷）は、絵の谷幅のままだと歩けない幅になるので、縮尺を決めて書く
+    nodes = {}
+    for k, (px, py, pr) in _sk['nodes'].items():
+        x, z = art_to_m(_aid, px, py)
+        nodes[k] = (round(x, 2), round(z, 2), round(pr * ART_SCALE[_aid], 2))
+    SKELETON[_aid] = dict(size=SKELETON[_aid]['size'], nodes=nodes, segs=_sk['segs'], noise=SKELETON[_aid]['noise'] * 0.6, art=ART_FILES[_aid])
+
 GRID_M = 0.5        # 形を作る時のます目（m）
 RESAMPLE_M = 1.6    # 外周の点の間隔（m）
 EXIT_IN = 2.0       # 出口（入ると移る円の中心）を、口の先から内側へ
@@ -255,6 +306,14 @@ VAULT_IN = 0.6     # src/game/player.ts と同じ
 def keep_zones(aid, a):
     cx, cz = a['center']['x'], a['center']['z']
     keep = [(e['x'], e['z'], 11.0) for e in a['exits']] + [(cx, cz, 9.0)]
+    if aid == 'a5':
+        # 設定図（v0.120.0）: 沢の窪み（骨組みの h。釣りの池 field_gathering.json の pond を置く所）は空けておく
+        hx_, hz_, _ = SKELETON['a5']['nodes']['h']; ax_, az_ = center(aid)
+        keep.append((ax_ + hx_, az_ + hz_, 8.0))
+    if aid == 'a10':
+        # 設定図（v0.120.0）: 窪地の奥の、輪の跡の付いた寝床（巣）は空けておく（段・棚・岩を置かない）
+        nx_, nz_ = art_to_m('a10', 700, 320); ax_, az_ = center(aid)
+        keep.append((ax_ + nx_, az_ + nz_, 9.0))
     for other in areas.values():
         for e in other['exits']:
             if e['to'] == aid:
@@ -281,6 +340,11 @@ for aid, a in areas.items():
     b = a['bounds']
     keep = keep_zones(aid, a)
     area_m2 = abs(np.sum(poly[:, 0] * np.roll(poly[:, 1], -1) - np.roll(poly[:, 0], -1) * poly[:, 1])) / 2
+    if aid == 'a9':
+        # 設定図（v0.120.0）: 原の西寄り（絵の左 = +X）に立つ、穴の多い大きな岩。当たりは円柱 1 つ
+        hx, hz = art_to_m('a9', 600, 470); cxa, cza = center(aid)
+        a['rocks'].append(dict(x=r1(cxa + hx), z=r1(cza + hz), r=3.6, h=4.2))
+        assert wall_dist(poly, cxa + hx, cza + hz) > 3.6 + 4, 'a9 の穴の岩の脇が狭い'
     if aid != 'a3':
         n = max(4, int(area_m2 / 520)) + (3 if a['kind'] == 'path' else 0)
         tries = 0
@@ -323,7 +387,8 @@ for aid, a in areas.items():
         ledges = [a['platforms'][-1]]
         while len(ledges) < LOW_LEDGES[aid]:
             best = None
-            for pw, pd in ((12.0, 7.0), (7.0, 12.0)):
+            for pw, pd in ((12.0, 7.0), (7.0, 12.0), (10.0, 6.0), (6.0, 10.0)):  # 設定図の形で置けない時は、少し小さい棚も（v0.120.0）
+                if best is not None and pw < 12 and pd < 12: break
                 for x0 in np.arange(b['minX'], b['maxX'] - pw, 1.0):
                     for z0 in np.arange(b['minZ'], b['maxZ'] - pd, 1.0):
                         x0, z0 = float(x0), float(z0)
@@ -406,7 +471,12 @@ for aid, a in areas.items():
                 wd_ = wall_dist(poly, x, z)
                 if 7 <= wd_ <= 12 and free_for_landmark(x, z, 1.5) and not near_arm(aid, x, z, 6): cands.append((x, z))
         assert len(cands) >= 2, 'a7 の岩柱を置ける所が無い'
-        best_pair = max(((p_, q_) for i_, p_ in enumerate(cands) for q_ in cands[i_ + 1:]), key=lambda pq: math.hypot(pq[0][0] - pq[1][0], pq[0][1] - pq[1][1]))
+        # 設定図（v0.120.0）: 2 本は、絵の左上（北西の縁 = +X・+Z）の岩柱の所へ、いちばん近い置ける所。2 本の間は 5m 以上
+        cxa, cza = center(aid)
+        goals = [(cxa + gx, cza + gz) for gx, gz in (art_to_m('a7', 280, 175), art_to_m('a7', 410, 165))]
+        p_ = min(cands, key=lambda c_: math.hypot(c_[0] - goals[0][0], c_[1] - goals[0][1]))
+        q_ = min((c_ for c_ in cands if math.hypot(c_[0] - p_[0], c_[1] - p_[1]) >= 5), key=lambda c_: math.hypot(c_[0] - goals[1][0], c_[1] - goals[1][1]))
+        best_pair = (p_, q_)
         a['rocks'] += [dict(x=r1(x), z=r1(z), r=1.5, h=8.0, art=LANDMARK_ART) for x, z in best_pair]
     # 乗り越える帯（v0.49.0）: 低い岩棚の辺ごとに、角から 1m を除いた幅。前に 2.5m の地面があり、帯・縁の前・立つ所が岩にかからない辺だけ
     vaults = []
@@ -511,7 +581,7 @@ for aid, a in areas.items():
 ccx, ccz = center('camp')
 field = dict(
     schemaVersion=1, id='field.basin', name='風礫盆地',
-    note='フィールド = エリアに分かれた狩場（D-066）。野営地と 10 エリア。座標は 1 つの空間で、エリアを 240m おきに離して置いてある（別のエリアの相手とは、距離が遠いので関わらない）。exits へ入ると、行き先のエリアの arrive へ移る。large の付いた出口は、大型モンスターも通る（arriveLarge）。エリアは自然な形（v0.20.0。shape = 歩ける範囲の外周、nav = 道しるべ、center = 中心。骨組みのまわりの膨らみから作る）。エリア 3 の岩と出口は、maps/basin_training.json と同じ位置。形・岩・段差は tools/gen-field.py が種から作った仮の配置で、設定図は無い。',
+    note='フィールド = エリアに分かれた狩場（D-066）。野営地と 10 エリア。座標は 1 つの空間で、エリアを 240m おきに離して置いてある（別のエリアの相手とは、距離が遠いので関わらない）。exits へ入ると、行き先のエリアの arrive へ移る。large の付いた出口は、大型モンスターも通る（arriveLarge）。エリアは自然な形（v0.20.0。shape = 歩ける範囲の外周、nav = 道しるべ、center = 中心。骨組みのまわりの膨らみから作る）。エリア 3 の岩と出口は、maps/basin_training.json と同じ位置。v0.120.0 から、野営地とエリア 1・2・4〜10 の形は、利用者の設定図（art-source/env/basin_areas/。上 = 北・左 = +X の斜め見下ろしの絵）の上で決めた骨組みから作る（docs/spec.md の 54 章）。エリア 3 は、これまでの狩場と同じ形のまま。岩・段差の多くは、これまでどおり種から置く（目印の岩柱・穴の岩・沢の窪み・巣の寝床の位置は、設定図から）。',
     legacyMapId=legacy['id'], legacyAreaId='a3',
     start=dict(areaId='camp', x=r1(ccx - 4), z=r1(ccz), yaw=round(math.pi / 2, 4)),
     camp=dict(x=r1(ccx - 9), z=r1(ccz + 4), r=3.5),

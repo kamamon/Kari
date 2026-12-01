@@ -107,8 +107,11 @@ describe('狩らない依頼のデータ', () => {
 
   it('検査が誤りを見つける: エリアの外・岩や出口に近い・足りない数・袋に入らない・知らない素材・納品箱が野営地の外・ダミーの標的', () => {
     expect(errorsOf('quest.gather.001', (q) => void (q.gather!.nodes[0]!.x = -300))).toContain('外周に近すぎる');
-    expect(errorsOf('quest.mine.001', (q) => Object.assign(q.gather!.nodes[0]!, { x: -14.74 + 1.5, z: -239.21 }))).toContain('岩に近すぎる');
-    expect(errorsOf('quest.gather.001', (q) => Object.assign(q.gather!.nodes[0]!, { x: -217, z: -240 }))).toContain('出口に近すぎる');
+    // 礫の坂の最初の岩の、縁から 0.5m（v0.120.0 から、岩の位置は設定図に合わせた形から決まるので、データから引く）
+    const rock = content.fields.get('field.basin')!.areas.find((a) => a.id === 'a1')!.rocks[0]!;
+    expect(errorsOf('quest.mine.001', (q) => Object.assign(q.gather!.nodes[0]!, { x: rock.x + rock.r + 0.5, z: rock.z }))).toContain('岩に近すぎる');
+    const gate = content.fields.get('field.basin')!.areas.find((a) => a.id === 'camp')!.exits[0]!; // 野営地の出口（v0.120.0 から、データから引く）
+    expect(errorsOf('quest.gather.001', (q) => Object.assign(q.gather!.nodes[0]!, { x: gate.x, z: gate.z }))).toContain('出口に近すぎる');
     expect(errorsOf('quest.gather.001', (q) => void q.gather!.nodes.pop())).toContain('しか採れない');
     expect(errorsOf('quest.gather.002', (q) => void (q.gather!.yieldPerNode = 5))).toContain('採集袋に入りきらない');
     expect(errorsOf('quest.gather.001', (q) => void (q.gather!.needs[0]!.itemId = 'mat.none'))).toContain('要る素材 mat.none が無い');

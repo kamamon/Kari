@@ -72,8 +72,8 @@
             "kind": "gather",
             "itemId": "mat.gather.flatnagi_leaf",
             "areaId": "camp",
-            "x": -235.0,
-            "z": -231.5
+            "x": -235.5,
+            "z": -234.0
           }
         ]
       }
@@ -124,24 +124,24 @@
             "kind": "gather",
             "itemId": "mat.gather.dewbreak_fruit",
             "areaId": "camp",
-            "x": -245.0,
-            "z": -230.5
+            "x": -245.5,
+            "z": -231.0
           },
           {
             "id": "f2",
             "kind": "gather",
             "itemId": "mat.gather.dewbreak_fruit",
             "areaId": "camp",
-            "x": -239.5,
-            "z": -229.8
+            "x": -241.0,
+            "z": -233.0
           },
           {
             "id": "f3",
             "kind": "gather",
             "itemId": "mat.gather.dewbreak_fruit",
             "areaId": "camp",
-            "x": -222.0,
-            "z": -245.5
+            "x": -228.0,
+            "z": -241.0
           },
           {
             "id": "f4",
@@ -156,7 +156,7 @@
             "kind": "gather",
             "itemId": "mat.gather.dewbreak_fruit",
             "areaId": "camp",
-            "x": -229.0,
+            "x": -228.5,
             "z": -248.5
           }
         ]
@@ -208,16 +208,16 @@
             "kind": "mine",
             "itemId": "mat.ore.basin_iron",
             "areaId": "a1",
-            "x": -27.0,
-            "z": -243.0
+            "x": -26.5,
+            "z": -240.5
           },
           {
             "id": "m2",
             "kind": "mine",
             "itemId": "mat.ore.basin_iron",
             "areaId": "a1",
-            "x": -21.0,
-            "z": -233.5
+            "x": -21.5,
+            "z": -235.0
           },
           {
             "id": "m3",
@@ -232,8 +232,8 @@
             "kind": "mine",
             "itemId": "mat.ore.basin_iron",
             "areaId": "a1",
-            "x": -3.0,
-            "z": -233.0
+            "x": 0.0,
+            "z": -232.0
           }
         ]
       }
@@ -284,8 +284,8 @@
             "kind": "mine",
             "itemId": "mat.ore.grit_whetstone",
             "areaId": "a5",
-            "x": 214.0,
-            "z": -243.5
+            "x": 218.0,
+            "z": -237.0
           },
           {
             "id": "w2",
@@ -300,16 +300,16 @@
             "kind": "mine",
             "itemId": "mat.ore.grit_whetstone",
             "areaId": "a5",
-            "x": 235.0,
-            "z": -244.0
+            "x": 237.5,
+            "z": -241.5
           },
           {
             "id": "w4",
             "kind": "mine",
             "itemId": "mat.ore.grit_whetstone",
             "areaId": "a5",
-            "x": 260.0,
-            "z": -239.0
+            "x": 261.0,
+            "z": -238.5
           }
         ]
       }
@@ -380,24 +380,24 @@
             "kind": "gather",
             "itemId": "mat.gather.flatnagi_leaf",
             "areaId": "camp",
-            "x": -235.0,
-            "z": -231.5
+            "x": -235.5,
+            "z": -234.0
           },
           {
             "id": "s1",
             "kind": "mine",
             "itemId": "mat.ore.grit_whetstone",
             "areaId": "a5",
-            "x": 214.0,
-            "z": -243.5
+            "x": 218.0,
+            "z": -237.0
           },
           {
             "id": "s2",
             "kind": "mine",
             "itemId": "mat.ore.grit_whetstone",
             "areaId": "a5",
-            "x": 235.0,
-            "z": -244.0
+            "x": 237.5,
+            "z": -241.5
           },
           {
             "id": "s3",

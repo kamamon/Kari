@@ -100,7 +100,8 @@ describe('登攀（#19 の H07。v0.44.0）', () => {
     run(sim, 5);
     expect(sim.player.grounded).toBe(true);
     expect(sim.player.pos.y).toBe(0);
-    expect(Math.hypot(sim.player.pos.x - c.x, sim.player.pos.z - c.z)).toBeLessThan(1.2);
+    // 登り口から 1.2m（壁の面までの距離 faceDist）まで。棚の向きによって、ちょうど 1.2m に浮動小数の誤差が乗る（v0.120.0）
+    expect(Math.hypot(sim.player.pos.x - c.x, sim.player.pos.z - c.z)).toBeLessThan(1.2 + 1e-6);
   });
 
   it('登り切る・上から取り付く間、高さは 1 tick ごとに少しずつ変わる（縁を越えた所で上の段の高さへ跳ばない。v0.69.0、D-167）', () => {
@@ -175,7 +176,7 @@ describe('登攀（#19 の H07。v0.44.0）', () => {
     const pos = { x: c.x, y: 0, z: c.z };
     for (let i = 0; i < 60; i++) sim.world.move(pos, 1.5, Math.sin(c.yaw) * 0.1, Math.cos(c.yaw) * 0.1);
     expect(pos.y).toBe(0);
-    expect((pos.x - c.x) * Math.sin(c.yaw) + (pos.z - c.z) * Math.cos(c.yaw)).toBeLessThan(c.faceDist);
+    expect((pos.x - c.x) * Math.sin(c.yaw) + (pos.z - c.z) * Math.cos(c.yaw)).toBeLessThan(c.faceDist + 1e-6); // 壁の面で止まる（浮動小数の誤差。v0.120.0）
   });
 
   it('同じ入力なら、同じ登り方（状態の指紋が同じ）', () => {

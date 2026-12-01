@@ -131,11 +131,14 @@ describe('目印（#19 の 04。v0.48.0）', () => {
     expect(marks('a4').map((r) => r.art)).toEqual(['R-16', 'R-16']);
     expect(marks('a7').map((r) => r.art)).toEqual(['R-16', 'R-16']);
     for (const a of field.areas) if (a.id !== 'a4' && a.id !== 'a7') expect(marks(a.id), a.id).toEqual([]);
-    // 割れた 2 本は寄り添う（間 0.5m ほど）。a7 の 2 本は離れる
+    // 割れた 2 本は寄り添う（間 0.5m ほど）。a7 の 2 本は、設定図（v0.120.0）のとおり、北西の縁（中心から +X・+Z）に並んで立つ（間 4〜12m）
     const [p, q] = marks('a4');
     expect(Math.hypot(p!.x - q!.x, p!.z - q!.z)).toBeLessThan(p!.r + q!.r + 1);
     const [u, v] = marks('a7');
-    expect(Math.hypot(u!.x - v!.x, u!.z - v!.z)).toBeGreaterThan(40);
+    expect(Math.hypot(u!.x - v!.x, u!.z - v!.z)).toBeGreaterThan(4);
+    expect(Math.hypot(u!.x - v!.x, u!.z - v!.z)).toBeLessThan(12);
+    const c7 = area('a7').center!;
+    for (const r of [u!, v!]) expect(r.x > c7.x + 10 && r.z > c7.z + 5, '北西の縁').toBe(true);
     for (const id of ['a4', 'a7']) {
       const a = area(id);
       for (const r of marks(id)) {
