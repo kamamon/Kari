@@ -10,7 +10,7 @@ import { activeControl, ailmentRules, clearAilments, freshAilments, stepAilments
 import { shapeToWorld, type WorldShape } from './combat';
 import { stepHerdMember, type HerdMember } from './herd';
 import type { PlayerState, SimCtx } from './player';
-import { headingTo, stepRoam, wakeMonster, type RoamState } from './roam';
+import { headingTo, stepFlightGuard, stepRoam, wakeMonster, type RoamState } from './roam';
 import { sampleCurve } from './tracks';
 
 export type StaggerKind = 'break' | 'flinch' | 'topple' | 'sever';
@@ -240,6 +240,8 @@ export function monsterShapes(m: MonsterState): WorldShape[] {
 
 /** プレイヤーが通り抜けられない円（ワールド座標）。 */
 export function monsterBlockers(m: MonsterState): { x: number; z: number; r: number }[] {
+  // 飛んでいる間（地面から 2.5m より上。v0.111.0）は、押し合わない（下をくぐれる）
+  if ((m.roam?.fly?.h ?? 0) > 2.5) return [];
   // 砂に潜っている間は、押し合わない（上を歩ける）
   if (monsterSubmerged(m)) return [];
   // 砂に沈めて休んでいる間は、砂から出ている背の分だけ
@@ -495,6 +497,8 @@ export function stepMonster(m: MonsterState, player: PlayerState, ctx: SimCtx): 
   m.prevYaw = m.yaw;
   m.attackEval = null;
   const def = m.def;
+  // 飛んでエリアを移る種（v0.111.0。D-220）: 高い所では飛ぶことだけ。低い所で怯む・倒れると落ちる
+  if (m.roam?.fly && stepFlightGuard(m, !m.dead && activeControl(m.ailments) !== null, ctx)) return;
 
   if (m.dead) {
     m.deadTicks++;

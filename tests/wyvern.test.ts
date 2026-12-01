@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Content } from '../src/data/schemas';
 import { newRun } from '../src/game/action';
-import { applyDamageToMonster, monsterShapes } from '../src/game/monster';
+import { applyDamageToMonster, monsterBlockers, monsterShapes } from '../src/game/monster';
 import { Simulation } from '../src/game/sim';
 import { newSave, questUnlocked } from '../src/save/profile';
 import { itemInfo } from '../src/data/itemInfo';
@@ -137,18 +137,102 @@ for (const S of SPECIES) {
       for (const x of w) expect(x.element.type, x.id).toBe(S.element);
     });
 
-    it('モデル（npm run 種:build の出力）: 49 関節・31 の動き。技の動きは、どれもモデルにあって長さが同じ', () => {
+    it('モデル（npm run 種:build の出力）: 49 関節・34 の動き（v0.111.0 で飛び立つ・飛ぶ・降り立つを足した）。技の動きは、どれもモデルにあって長さが同じ', () => {
       const raw = readFileSync(new URL(`../public/assets/models/monsters/${S.key}_game.glb`, import.meta.url));
       const g = JSON.parse(raw.toString('utf8', 20, 20 + raw.readUInt32LE(12))) as { skins: { joints: number[] }[]; animations: { name: string; extras: { durationTicks: number } }[]; meshes: { primitives: { indices: number }[] }[]; accessors: { count: number }[] };
       expect(g.skins[0]!.joints).toHaveLength(49);
-      expect(g.animations).toHaveLength(31);
-      expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(S.tris);
       const dur = new Map(g.animations.map((a) => [a.name, a.extras.durationTicks]));
+      expect(g.animations).toHaveLength(34);
+      for (const n of ['takeoff', 'land']) expect(dur.get(`${S.key === 'veilarn' ? 'vl' : 'ig'}_${n}`)).toBe(c.monsters.get(`monster.${S.key}`)!.flight![`${n}Ticks` as 'takeoffTicks' | 'landTicks']);
+      expect(g.meshes[0]!.primitives.reduce((n, p) => n + g.accessors[p.indices]!.count / 3, 0)).toBe(S.tris);
       for (const a of c.actions.values()) if (a.actionId.startsWith(`monster.${S.key}.`)) expect(dur.get(a.clip), a.clip).toBe(a.durationTicks);
       expect(existsSync(new URL(`../art-source/monster/${S.key}/hi3d/${S.key}_hi3d.glb`, import.meta.url))).toBe(true);
     });
   });
 }
+
+describe('飛んでエリアを移る（v0.111.0。D-220。2G の飛竜の移動）', () => {
+  /** 居る時間を終わらせて、エリアを移るまで進める。tick ごとの段・高さ・エリアを返す */
+  const flyOnce = (key: string, seed = 3) => {
+    const sim = new Simulation(c, baseOptions({ questId: `quest.${key}.r1`, field: true, seed }));
+    const m = sim.monsters[0]!;
+    m.roam!.ticks = 1;
+    const log: { phase: string; y: number; g: number; area: string; x: number; z: number }[] = [];
+    let moved = '';
+    for (let i = 0; i < 1200; i++) {
+      sim.step(frame());
+      for (const e of sim.drainEvents()) if (e.type === 'monster_move') moved = e.areaId;
+      const f = m.roam!.fly;
+      log.push({ phase: f?.phase ?? '-', y: m.pos.y, g: sim.world.groundHeight(m.pos.x, m.pos.z), area: m.roam!.areaId, x: m.pos.x, z: m.pos.z });
+      if (moved && !f) break;
+    }
+    return { sim, m, log, moved };
+  };
+
+  for (const key of ['veilarn', 'ignavorg']) {
+    it(`${key}: その場で飛び立ち、高く飛び去り、次のエリアの空から降りて、降り立つ（出口まで歩かない）`, () => {
+      const { m, log, moved } = flyOnce(key);
+      const F = m.def.flight!;
+      const phases = log.map((x) => x.phase).filter((p, i, a) => p !== a[i - 1]);
+      expect(phases).toEqual(['takeoff', 'out', 'in', 'land', '-']);
+      const count = (p: string): number => log.filter((x) => x.phase === p).length;
+      expect([count('takeoff'), count('in'), count('land')]).toEqual([F.takeoffTicks, F.inTicks, F.landTicks]);
+      // 飛び立つ間は、その場（横へ動かない）。上がる高さは hover
+      const take = log.filter((x) => x.phase === 'takeoff');
+      expect(Math.hypot(take.at(-1)!.x - take[0]!.x, take.at(-1)!.z - take[0]!.z)).toBeLessThan(0.01);
+      expect(Math.max(...take.map((x) => x.y - take[0]!.y))).toBeCloseTo(F.hover, 1);
+      // 飛び去る間に hover + climb まで上がり、エリアを移る。降りてきて、着く所で地面に立つ
+      expect(Math.max(...log.map((x) => x.y))).toBeGreaterThan(F.hover + F.climb - 0.5);
+      expect(moved).toBe(m.roam!.areaId);
+      expect(log.find((x) => x.phase === 'in')!.area).toBe(moved);
+      const end = log.at(-1)!;
+      expect(end.y).toBeCloseTo(end.g, 5);
+      const area = c.fields.get(`field.${SPECIES.find((s) => s.key === key)!.field}`)!.areas.find((a) => a.id === moved)!;
+      expect(area.exits.length).toBeGreaterThan(0);
+      // 1 回の移動は 10 秒足らず（歩く種は出口まで歩く）
+      expect(log.length).toBeLessThan(F.takeoffTicks + F.outTicks + F.inTicks + F.landTicks + 5);
+    });
+  }
+
+  it('高い所（飛び去る・降りてくる）では怯まない。低い所（飛び立つ）で怯むと、地面へ落ちて、そのエリアに残る', () => {
+    const { sim, m } = (() => {
+      const sim = new Simulation(c, baseOptions({ questId: 'quest.veilarn.r1', field: true, seed: 3 }));
+      return { sim, m: sim.monsters[0]! };
+    })();
+    m.roam!.ticks = 1;
+    const area0 = m.roam!.areaId;
+    while (!(m.roam!.fly?.phase === 'takeoff' && m.roam!.fly.t >= 70)) sim.step(frame());
+    const head = m.def.parts.findIndex((p) => p.id === 'head');
+    applyDamageToMonster(m, head, 600, 'blunt', sim);
+    expect(m.staggerTicks).toBeGreaterThan(0);
+    let landed = -1;
+    for (let i = 0; i < 300 && landed < 0; i++) {
+      sim.step(frame());
+      if (!m.roam!.fly) landed = i;
+    }
+    expect(landed).toBeGreaterThan(0);
+    expect(m.pos.y).toBeCloseTo(sim.world.groundHeight(m.pos.x, m.pos.z), 5);
+    expect(m.roam!.areaId).toBe(area0);
+    expect(m.roam!.state).toBe('stay');
+    // もう一度移ろうとして、今度は高い所で叩いても、怯まずに飛び去る
+    m.roam!.ticks = 1;
+    m.staggerTicks = 0;
+    while ((m.roam!.fly?.phase as string | undefined) !== 'out') sim.step(frame());
+    for (let i = 0; i < 20; i++) sim.step(frame());
+    m.flinchImmune = 0;
+    applyDamageToMonster(m, head, 600, 'blunt', sim);
+    sim.step(frame());
+    expect([m.staggerTicks, m.roam!.fly?.phase]).toEqual([0, 'out']);
+  });
+
+  it('飛んでいる間（地面から 2.5m より上）は、狩人と押し合わない', () => {
+    const sim = new Simulation(c, baseOptions({ questId: 'quest.ignavorg.r1', field: true, seed: 3 }));
+    const m = sim.monsters[0]!;
+    m.roam!.ticks = 1;
+    while (m.roam!.fly?.phase !== 'out') sim.step(frame());
+    expect(monsterBlockers(m)).toEqual([]);
+  });
+});
 
 describe('狩りの通し: 緊急の 2 種（初級の個体）', () => {
   // tests/huntBot.ts の狩人（防具は輝殻、武器は最初の物）。1 つの狩場

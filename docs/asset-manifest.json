@@ -5671,6 +5671,9 @@
         "vl_dive",
         "vl_stomp",
         "vl_backstep_breath",
+        "vl_takeoff",
+        "vl_fly",
+        "vl_land",
         "vl_flinch_body",
         "vl_topple",
         "vl_stun",
@@ -5680,7 +5683,7 @@
         "vl_capture",
         "vl_death"
       ],
-      "verification": "v0.110.0: 199,732 三角形・49 関節・31 の動き。体の形と絵は、利用者の Hi3D のモデルのまま（向きと大きさだけを合わせた）。重みは、骨の線からの近さ（胴・首・尾は下へ狭く）で混ぜ、皮の上で 4 回ならす。翼は 腕 2・手首・指 4 本の骨。戦闘データは npm run veilarn:bake が骨から作る。三角形の数は tools/wyvern/ensure_assets.py が確かめる"
+      "verification": "v0.110.0: 199,732 三角形・49 関節・34 の動き（v0.111.0 で、飛んでエリアを移る takeoff・fly・land を足した）。体の形と絵は、利用者の Hi3D のモデルのまま（向きと大きさだけを合わせた）。重みは、骨の線からの近さ（胴・首・尾は下へ狭く）で混ぜ、皮の上で 4 回ならす。翼は 腕 2・手首・指 4 本の骨。戦闘データは npm run veilarn:bake が骨から作る。三角形の数は tools/wyvern/ensure_assets.py が確かめる"
     },
     {
       "id": "model.monster.ignavorg",
@@ -5731,6 +5734,9 @@
         "ig_dive",
         "ig_stomp",
         "ig_backstep_breath",
+        "ig_takeoff",
+        "ig_fly",
+        "ig_land",
         "ig_flinch_body",
         "ig_topple",
         "ig_stun",
@@ -5740,7 +5746,7 @@
         "ig_capture",
         "ig_death"
       ],
-      "verification": "v0.110.0: 199,522 三角形・49 関節・31 の動き。体の形と絵は、利用者の Hi3D のモデルのまま（向きと大きさだけを合わせた）。重みは、骨の線からの近さ（胴・首・尾は下へ狭く）で混ぜ、皮の上で 4 回ならす。翼は 腕 2・手首・指 4 本の骨。戦闘データは npm run ignavorg:bake が骨から作る。三角形の数は tools/wyvern/ensure_assets.py が確かめる"
+      "verification": "v0.110.0: 199,522 三角形・49 関節・34 の動き（v0.111.0 で、飛んでエリアを移る takeoff・fly・land を足した）。体の形と絵は、利用者の Hi3D のモデルのまま（向きと大きさだけを合わせた）。重みは、骨の線からの近さ（胴・首・尾は下へ狭く）で混ぜ、皮の上で 4 回ならす。翼は 腕 2・手首・指 4 本の骨。戦闘データは npm run ignavorg:bake が骨から作る。三角形の数は tools/wyvern/ensure_assets.py が確かめる"
     }
   ]
 }

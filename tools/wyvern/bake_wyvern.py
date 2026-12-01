@@ -28,6 +28,7 @@ P = Path(__file__).parent
 ROOT = P.parent.parent
 sys.path.insert(0, str(P))
 from species import SPECIES  # noqa: E402
+from build_wyvern import FLIGHT  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--species', required=True, choices=sorted(SPECIES))
@@ -298,6 +299,9 @@ monster = dict(
     turnSteps={'faceDeg': 50, 'backDeg': 130, 'left': BASE + 'turn_l', 'right': BASE + 'turn_r', 'backLeft': BASE + 'pivot_l', 'backRight': BASE + 'pivot_r'},
     discover={'range': 24, 'fovDeg': 150, 'closeRange': 8, 'actionId': BASE + 'roar'},
     rage={'threshold': 560, 'durationTicks': 1800, 'actionId': BASE + 'roar', 'speedScale': 1.12, 'damageScale': 1.15, 'cooldownScale': .8},
+    # 飛んでエリアを移る（v0.111.0。D-220）。時間は動き takeoff・land の長さと、build_wyvern.py の FLIGHT
+    flight={'takeoffTicks': an['takeoff']['extras']['durationTicks'], **{k: FLIGHT[k] for k in ('outTicks', 'inTicks')},
+            'landTicks': an['land']['extras']['durationTicks'], **{k: FLIGHT[k] for k in ('hover', 'climb', 'cruise', 'inDist')}},
     parts=parts, ai={'aggroRange': 200, 'cooldownTicks': [32, 64], 'choices': choices})
 
 states = {k: {'ticks': an[cl]['extras']['durationTicks'], **follow_grid(frames(cl), an[cl]['extras']['durationTicks'])} for k, cl in [('topple', 'topple'), ('flinch', 'flinch_body'), ('stun', 'stun')]}

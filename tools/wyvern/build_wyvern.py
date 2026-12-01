@@ -214,8 +214,14 @@ ATT = {
 }
 CLIPS = {'idle': 180, 'walk': 110, 'trot': 66, 'sprint': 52, 'limp': 130, 'turn_l': 84, 'turn_r': 84, 'pivot_l': 108, 'pivot_r': 108,
          'roar': 160, 'threat': 130, 'retreat': 110, **{k: v[0] for k, v in ATT.items()},
+         # 飛んでエリアを移る（v0.111.0。D-220）: 飛び立つ・飛ぶ（繰り返し）・降り立つ。体の高さはゲームの計算（roam.ts の stepFlight）が動かすので、
+         # ここでは上がらない（羽ばたき・脚・首と尾の構えだけ）。長さはモンスターのデータの flight と同じ（bake_wyvern.py が写す）
+         'takeoff': 100, 'fly': 36, 'land': 90,
          'flinch_body': 56, 'topple': 196, 'stun': 144, 'sleep': 180, 'trap': 180, 'paralysis': 144, 'capture': 140, 'death': 198}
-LOOP = {'idle', 'walk', 'trot', 'sprint', 'limp', 'stun', 'sleep', 'trap', 'paralysis'}
+# 飛んでエリアを移る時の、飛び去る・降りてくる長さ（tick）と、高さ・速さ（v0.111.0）。モンスターのデータの flight へ bake_wyvern.py が写す。
+# 描画は、飛び去る間は fly を t、降りてくる間は OUT + t の時刻で回すので、飛び立つの終わり = fly の 0、降り立つの始め = fly の (OUT + IN) mod 36 へ、つないである
+FLIGHT = dict(outTicks=150, inTicks=150, hover=6.0, climb=16.0, cruise=14.0, inDist=26.0)
+LOOP = {'idle', 'walk', 'trot', 'sprint', 'limp', 'stun', 'sleep', 'trap', 'paralysis', 'fly'}
 # 歩き・走りの 1 周で進む距離（m）。描画（src/render/wyvernRig.ts の STRIDE）と同じ値
 STRIDE = {'walk': 2.6, 'limp': 1.8, 'trot': 4.6, 'sprint': 6.4}
 LEGS = [('fore', 'l'), ('fore', 'r'), ('hind', 'l'), ('hind', 'r')]
@@ -233,8 +239,26 @@ def up(t, a, b):
     return float(smooth((t - a) / max(b - a, 1e-9)))
 
 
+def blend(a, b, w):
+    """構え a と b を、w（0〜1）で混ぜる"""
+    ka, wa, la = a
+    kb, wb, lb = b
+    k = {x: ka[x] * (1 - w) + kb[x] * w for x in ka}
+    wing = {s: {x: wa[s][x] * (1 - w) + wb[s][x] * w for x in wa[s]} for s in wa}
+    legs = {lg: {x: la[lg][x] * (1 - w) + lb[lg][x] * w for x in la[lg]} for lg in la}
+    return k, wing, legs
+
+
 def params(name, t, D):
-    """動き name の、時刻 t（tick）の構え。値は m とラジアン"""
+    """動き name の、時刻 t（tick）の構え。値は m とラジアン。飛び立つの終わり・降り立つの始めは、飛ぶ（fly）の構えへつなぐ"""
+    if name == 'takeoff' and t > 76:
+        return blend(params_(name, t, D), params_('fly', (t - D) % CLIPS['fly'], CLIPS['fly']), float(smooth((t - 76) / (D - 76))))
+    if name == 'land' and t < 24:
+        return blend(params_('fly', (FLIGHT['outTicks'] + FLIGHT['inTicks'] + t) % CLIPS['fly'], CLIPS['fly']), params_(name, t, D), float(smooth(t / 24)))
+    return params_(name, t, D)
+
+
+def params_(name, t, D):
     ph = 2 * PI * t / D
     k = dict(dy=0., dz=0., pitch=0., yaw=0., roll=0., neck=0., nyaw=0., head=0., hyaw=0., jaw=0., tyaw=0., tpitch=0.)
     wing = {s: dict(WING_REST) for s in 'lr'}
@@ -302,6 +326,44 @@ def params(name, t, D):
         k['neck'] += .35 * v; k['head'] -= .1 * v; k['jaw'] = .35 * v; k['dy'] -= .2 * v
         wings(w=.35 * v, fold=-.3 * v, sweep=.25 * v)
         k['nyaw'] = .25 * math.sin(2 * PI * t / D) * v
+    def tuck(a):
+        """脚を体に付けて畳む（飛んでいる間。a = 0〜1）"""
+        for lg in LEGS:
+            legs[lg]['air'] = max(legs[lg]['air'], a)
+            legs[lg]['flat'] = max(legs[lg]['flat'], a * .6)
+            legs[lg]['off'] = legs[lg]['off'] + a * (np.array([0, 1.35, -1.1]) if lg[0] == 'hind' else np.array([0, 1.15, -.35]))
+        k['tpitch'] += .12 * a
+
+    if name == 'takeoff':
+        # 2G の飛竜の飛び立ち: かがんで翼を大きく広げ（0〜25）、脚で地面を蹴って（25）、強く羽ばたきながら上がる。首は少し上げ、脚は畳む
+        crouch = env(t, 0, 18, 22, 34)
+        k['dy'] -= .55 * crouch; k['neck'] += .15 * crouch; k['pitch'] += .06 * crouch
+        wings(w=.75 * crouch, fold=-.45 * crouch, sweep=.1 * crouch)
+        push = env(t, 22, 27, 30, 40)
+        for lg in LEGS:
+            legs[lg]['off'] = legs[lg]['off'] + np.array([0, .0, -.2]) * push
+        flap(26, 140, 1.15, 24)
+        tuck(up(t, 30, 52))
+        k['pitch'] -= .14 * up(t, 26, 50)
+        k['neck'] -= .25 * up(t, 28, 60)
+    if name == 'fly':
+        # 飛んでいる（繰り返し）: 1 周で 1 回羽ばたく。脚は畳み、首を伸ばして前を見る。尾でかじを取る
+        f = math.sin(2 * PI * t / D)
+        wings(w=.55 + .5 * f, fold=-.35, sweep=.12 * f)
+        k['dy'] += .25 * f
+        k['pitch'] -= .1 - .03 * f
+        k['neck'] -= .2
+        k['tyaw'] += .06 * math.sin(2 * PI * t / D + 1.2)
+        tuck(1.)
+    if name == 'land':
+        # 降り立つ: 羽ばたいて速さを殺し（〜58）、脚を下へ伸ばして着く。着いたら、かがんで受け止め、翼をたたむ
+        flap(-100, 52, 1.1, 26)
+        tuck(1 - up(t, 30, 50))
+        k['pitch'] -= .16 * (1 - up(t, 40, 58))
+        k['neck'] -= .2 * (1 - up(t, 40, 60))
+        imp = env(t, 56, 62, 66, 88)
+        k['dy'] -= .5 * imp; k['neck'] += .25 * imp; k['jaw'] = .2 * imp
+        wings(w=.35 * imp, fold=-.2 * imp)
     if name == 'retreat':
         e = flap(10, 70, .8)
         u, air = fly(14, 34, 1.6, 50, 66)

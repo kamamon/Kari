@@ -939,8 +939,9 @@ export class GameView {
         const fx = Math.sin(myaw), fz = Math.cos(myaw);
         const g = (x: number, z: number): number => sim.world.groundHeight(x, z);
         const lim = 0.18;
-        const pitch = m.dead ? 0 : Math.max(-lim, Math.min(lim, -Math.atan2(g(mp.x + fx * L, mp.z + fz * L) - g(mp.x - fx * L, mp.z - fz * L), 2 * L)));
-        const roll = m.dead ? 0 : Math.max(-lim, Math.min(lim, Math.atan2(g(mp.x + fz * W, mp.z - fx * W) - g(mp.x - fz * W, mp.z + fx * W), 2 * W)));
+        const air = !!m.roam?.fly; // 飛んでいる間（v0.111.0）は、地面の坂で傾けない
+        const pitch = m.dead || air ? 0 : Math.max(-lim, Math.min(lim, -Math.atan2(g(mp.x + fx * L, mp.z + fz * L) - g(mp.x - fx * L, mp.z - fz * L), 2 * L)));
+        const roll = m.dead || air ? 0 : Math.max(-lim, Math.min(lim, Math.atan2(g(mp.x + fz * W, mp.z - fx * W) - g(mp.x - fz * W, mp.z + fx * W), 2 * W)));
         const t = (e.tilt ??= { x: pitch, z: roll });
         const k = Math.min(1, dt * 6);
         t.x += (pitch - t.x) * k;

@@ -26,7 +26,33 @@ export interface RoamState {
   lost: number;
   /** 離れる前の牽制（v0.43.0。#19 の M05）を、このエリアでもう見せた。エリアに着いた時と、起きた時に戻す */
   feinted: boolean;
+  /** 飛んでエリアを移っている間（v0.111.0。モンスターのデータの flight を持つ種だけ）。無ければ null */
+  fly?: FlyState | null;
 }
+
+/**
+ * 飛んでエリアを移る（v0.111.0。D-220。docs/spec.md の 46.6）。takeoff = 飛び立つ / out = 飛び去る / in = 次のエリアの空から降りてくる /
+ * land = 降り立つ / fall = 低い所で怯む・倒れるなどして落ちている。t はその段の経った tick、h は地面からの高さ（m）、g は基準の地面の高さ。
+ * x0・z0 は飛び立った所（out）か、降りてくる始めの所（in）、x1・z1 は降り立つ所（in・land）。落ちる時は、safe（エリアの中の所）の真上へ寄る
+ */
+export interface FlyState {
+  phase: 'takeoff' | 'out' | 'in' | 'land' | 'fall';
+  t: number;
+  h: number;
+  g: number;
+  x0: number;
+  z0: number;
+  x1: number;
+  z1: number;
+  /** 落ちる速さ（m/tick。fall の時） */
+  vy: number;
+  /** 落ちる前の段（飛び立つ前なら、エリアを移らずに残る） */
+  from: 'takeoff' | 'out' | 'in' | 'land' | null;
+}
+
+const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+/** 落ちる時の重さ（m/tick²。9.8 m/s² を 60Hz で） */
+const FALL_G = 9.8 / 3600;
 
 /** 出口へ歩き出してから、これだけ経っても着かなければ、そのまま次のエリアへ移る（何かに引っかかって、いつまでも動けないことを避ける） */
 const LEAVE_TIMEOUT_TICKS = 5400;
@@ -55,7 +81,7 @@ export function createRoam(field: FieldDef, monsterId: string, ctx: SimCtx): Roa
   const route = field.routes[monsterId];
   if (!route) return null;
   const [lo, hi] = field.roam.stayTicks;
-  return { areaId: route.start, state: 'stay', ticks: lo + ctx.rng.int(hi - lo + 1), via: null, routeIndex: Math.max(0, route.roam.indexOf(route.start)), limping: false, wander: null, idle: 120 + ctx.rng.int(240), lost: 0, feinted: false };
+  return { areaId: route.start, state: 'stay', ticks: lo + ctx.rng.int(hi - lo + 1), via: null, routeIndex: Math.max(0, route.roam.indexOf(route.start)), limping: false, wander: null, idle: 120 + ctx.rng.int(240), lost: 0, feinted: false, fly: null };
 }
 
 /** 眠りから起こす（攻撃された時と、眠り終えた時）。 */
@@ -231,6 +257,12 @@ export function stepRoam(m: MonsterState, playerHere: boolean, ctx: SimCtx): boo
   if (!field || !r) return false;
   const R = field.roam;
   const route = field.routes[m.def.id]!;
+  // 飛んでエリアを移っている間（v0.111.0）は、飛ぶことだけをする（気づく・技を選ぶ、をしない）
+  if (r.fly) {
+    if (r.fly.phase === 'fall') return false;
+    stepFlight(m, ctx);
+    return true;
+  }
   // 段を降りたら、地面の高さへ戻す
   m.pos.y = ctx.world.groundHeight(m.pos.x, m.pos.z);
   // 気づいた相手が別のエリアへ行ったまま戻らなければ、見失う（戻ってきた時に、また気づく所から始まる）
@@ -302,6 +334,13 @@ export function stepRoam(m: MonsterState, playerHere: boolean, ctx: SimCtx): boo
     r.wander = null;
     r.ticks = 0;
     ctx.emit({ type: 'monster_leave', target: m.id, from: r.areaId, to: via.to });
+    // 飛ぶ種（v0.111.0）は、出口まで歩かずに、その場で飛び立つ
+    if (m.def.flight) {
+      const g = m.pos.y;
+      r.fly = { phase: 'takeoff', t: 0, h: 0, g, x0: m.pos.x, z0: m.pos.z, x1: m.pos.x, z1: m.pos.z, vy: 0, from: null };
+      ctx.emit({ type: 'action_event', actor: m.id, kind: 'sound', id: 'galdros_warn', pos: { ...m.pos } });
+      return true;
+    }
   }
 
   // leave: 出口へ歩く
@@ -309,25 +348,7 @@ export function stepRoam(m: MonsterState, playerHere: boolean, ctx: SimCtx): boo
   const via = r.via!;
   const dx = via.x - m.pos.x, dz = via.z - m.pos.z;
   if (Math.hypot(dx, dz) <= m.def.bodyRadius + 2.5 || ++r.ticks >= LEAVE_TIMEOUT_TICKS) {
-    const a = via.arriveLarge ?? via.arrive;
-    m.pos = { x: a.x, y: 0, z: a.z };
-    m.prevPos = { ...m.pos };
-    m.yaw = a.yaw;
-    m.prevYaw = a.yaw;
-    m.aware = false;
-    m.cooldown = 0;
-    r.lost = 0;
-    r.idle = 60 + ctx.rng.int(120);
-    r.areaId = via.to;
-    r.via = null;
-    r.state = 'stay';
-    r.feinted = false;
-    const [lo, hi] = R.stayTicks;
-    // 目当てのエリアに着いたら、しばらく居る。途中のエリアは、少し立ち止まって通り抜ける
-    // （弱って巣に着いたら、寝床まで歩いて眠る。気づいて戦いになった時は、相手を見失うまで眠らない。v0.41.0）
-    if (r.limping) r.ticks = r.areaId === route.nest ? 1500 : 60;
-    else r.ticks = r.areaId === route.roam[r.routeIndex] ? lo + ctx.rng.int(hi - lo + 1) : 90;
-    ctx.emit({ type: 'monster_move', target: m.id, areaId: r.areaId });
+    arrive(m, ctx);
     return true;
   }
   // 出ていく時は、狩人が走っても追いつけない速さで（v0.20.0。出ていく間は攻撃してこないので、追いつかれると一方的に斬られる）。
@@ -340,4 +361,142 @@ export function stepRoam(m: MonsterState, playerHere: boolean, ctx: SimCtx): boo
   const f = forwardOf(m.yaw);
   ctx.world.move(m.pos, m.def.bodyRadius, f.x * step, f.z * step);
   return true;
+}
+
+/** 次のエリアへ着いたことにする（歩いて出口に着いた時と、飛んで降りてくる始め）。着く所へ置き、しばらく居る長さを決める */
+function arrive(m: MonsterState, ctx: SimCtx): void {
+  const r = m.roam!;
+  const field = ctx.field!;
+  const R = field.roam;
+  const route = field.routes[m.def.id]!;
+  const via = r.via!;
+  const a = via.arriveLarge ?? via.arrive;
+  m.pos = { x: a.x, y: 0, z: a.z };
+  m.prevPos = { ...m.pos };
+  m.yaw = a.yaw;
+  m.prevYaw = a.yaw;
+  m.aware = false;
+  m.cooldown = 0;
+  r.lost = 0;
+  r.idle = 60 + ctx.rng.int(120);
+  r.areaId = via.to;
+  r.via = null;
+  r.state = 'stay';
+  r.feinted = false;
+  const [lo, hi] = R.stayTicks;
+  // 目当てのエリアに着いたら、しばらく居る。途中のエリアは、少し立ち止まって通り抜ける
+  // （弱って巣に着いたら、寝床まで歩いて眠る。気づいて戦いになった時は、相手を見失うまで眠らない。v0.41.0）
+  if (r.limping) r.ticks = r.areaId === route.nest ? 1500 : 60;
+  else r.ticks = r.areaId === route.roam[r.routeIndex] ? lo + ctx.rng.int(hi - lo + 1) : 90;
+  ctx.emit({ type: 'monster_move', target: m.id, areaId: r.areaId });
+}
+
+/**
+ * 飛んでエリアを移る 1 tick（v0.111.0。D-220。docs/spec.md の 46.6。モンハン 2G の飛竜が手本: その場で羽ばたいて飛び立ち、出口の向きへ高く飛び去り、
+ * 次のエリアの空から斜めに降りてきて、降り立つ）。地面の当たり（岩・崖・段）は見ない（空を飛ぶ）。時間・高さ・速さはモンスターのデータの flight
+ */
+function stepFlight(m: MonsterState, ctx: SimCtx): void {
+  const F = m.def.flight!;
+  const r = m.roam!;
+  const f = r.fly!;
+  f.t++;
+  if (f.phase === 'takeoff') {
+    // 最初の 4 分の 1 は、かがんで翼を広げる（地面のまま）。その後、hover m まで上がる。出口の向きへ向き直る
+    const crouch = Math.round(F.takeoffTicks * 0.25);
+    f.h = F.hover * ease((f.t - crouch) / (F.takeoffTicks - crouch));
+    const via = r.via!;
+    m.yaw = turnToward(m.yaw, yawOf(via.x - m.pos.x, via.z - m.pos.z), (90 * DEG) / 60);
+    if (f.t === crouch) ctx.emit({ type: 'action_event', actor: m.id, kind: 'sound', id: 'ground_slam', pos: { ...m.pos } });
+    if (f.t >= F.takeoffTicks) { f.phase = 'out'; f.t = 0; f.x0 = m.pos.x; f.z0 = m.pos.z; }
+  } else if (f.phase === 'out') {
+    // 出口の向きへ、速めながら飛び、上がっていく。終わったら、次のエリアの空へ
+    const via = r.via!;
+    m.yaw = turnToward(m.yaw, yawOf(via.x - m.pos.x, via.z - m.pos.z), (60 * DEG) / 60);
+    const v = (F.cruise * ease(f.t / 60)) / 60;
+    const fw = forwardOf(m.yaw);
+    m.pos.x += fw.x * v;
+    m.pos.z += fw.z * v;
+    f.h = F.hover + F.climb * ease(f.t / F.outTicks);
+    if (f.t >= F.outTicks) {
+      arrive(m, ctx);
+      const fw2 = forwardOf(m.yaw);
+      f.phase = 'in';
+      f.t = 0;
+      f.x1 = m.pos.x; f.z1 = m.pos.z;
+      f.x0 = m.pos.x - fw2.x * F.inDist; f.z0 = m.pos.z - fw2.z * F.inDist;
+      f.g = ctx.world.groundHeight(f.x1, f.z1);
+      m.pos.x = f.x0; m.pos.z = f.z0;
+      m.prevPos = { x: f.x0, y: f.g + F.hover + F.climb, z: f.z0 };
+      f.h = F.hover + F.climb;
+    }
+  } else if (f.phase === 'in') {
+    // 空から斜めに降りてきて、着く所の上で羽ばたく
+    const u = ease(f.t / F.inTicks);
+    const k = 1 - (1 - f.t / F.inTicks) ** 2;
+    m.pos.x = f.x0 + (f.x1 - f.x0) * k;
+    m.pos.z = f.z0 + (f.z1 - f.z0) * k;
+    f.h = F.hover + F.climb * (1 - u);
+    if (f.t >= F.inTicks) { f.phase = 'land'; f.t = 0; m.pos.x = f.x1; m.pos.z = f.z1; }
+  } else if (f.phase === 'land') {
+    // 3 分の 2 で地面へ降り、残りは着地の踏ん張り
+    const down = Math.round(F.landTicks * 0.65);
+    f.h = F.hover * (1 - ease(f.t / down));
+    if (f.t === down) ctx.emit({ type: 'action_event', actor: m.id, kind: 'sound', id: 'ground_slam', pos: { ...m.pos } });
+    if (f.t >= F.landTicks) { r.fly = null; m.pos.y = f.g; return; }
+  }
+  m.pos.y = f.g + f.h;
+}
+
+/**
+ * 飛んでいる種の、stepMonster の始めの 1 tick（v0.111.0）。true なら、この tick は、ほかのこと（怯み・状態異常・技）をしない。
+ * - 高い所（飛び去る・降りてくる）: 怯み・罠を受けない（残りは消す）。飛ぶことだけ進める。眠り・麻痺・気絶が効いたら落ちる（2G の、空から落とす）
+ * - 低い所（飛び立つ・降り立つ）で、怯み・罠・眠り・麻痺・気絶・討伐になったら、地面へ落ちる（fall。エリアの中の所の真上へ寄りながら）
+ * - 落ちている間は、高さだけを進め、ほかはふつうに進む（怯みの動きのまま落ちる）。地面に着いたら飛ぶのを終える
+ *   （飛び立つ前・途中なら、そのエリアに残り、少し後で、また移ろうとする）
+ */
+export function stepFlightGuard(m: MonsterState, ailing: boolean, ctx: SimCtx): boolean {
+  const r = m.roam;
+  const f = r?.fly;
+  if (!r || !f) return false;
+  let interrupted = ailing || m.staggerTicks > 0 || m.trapTicks > 0;
+  if (f.phase === 'out' || f.phase === 'in') {
+    // 高い所では怯まない（眠り・麻痺・気絶は効いて、落ちる）
+    m.staggerTicks = 0;
+    m.staggerKind = null;
+    m.trapTicks = 0;
+    m.action = null;
+    interrupted = ailing;
+    if (!interrupted && !m.dead) {
+      stepFlight(m, ctx);
+      return true;
+    }
+  }
+  if (f.phase !== 'fall' && (interrupted || m.dead)) {
+    f.from = f.phase;
+    f.phase = 'fall';
+    f.vy = 0;
+    // 落ちる所: 飛び去る途中ならエリアの中の飛び立った所、降りてくる途中なら着く所
+    if (f.from === 'out') { f.x1 = f.x0; f.z1 = f.z0; f.g = ctx.world.groundHeight(f.x0, f.z0); }
+    else if (f.from === 'takeoff') { f.x1 = m.pos.x; f.z1 = m.pos.z; }
+  }
+  if (f.phase === 'fall') {
+    f.vy += FALL_G;
+    f.h = Math.max(0, f.h - f.vy);
+    m.pos.x += (f.x1 - m.pos.x) * 0.08;
+    m.pos.z += (f.z1 - m.pos.z) * 0.08;
+    m.pos.y = f.g + f.h;
+    if (f.h <= 0) {
+      m.pos.x = f.x1; m.pos.z = f.z1; m.pos.y = f.g;
+      if (f.from === 'takeoff' || f.from === 'out') {
+        // 移らずに、このエリアに残る（少し後で、また移ろうとする）
+        r.state = 'stay';
+        r.via = null;
+        r.ticks = 600;
+      }
+      r.fly = null;
+      ctx.emit({ type: 'action_event', actor: m.id, kind: 'sound', id: 'ground_slam', pos: { ...m.pos } });
+    }
+    return false;
+  }
+  return false;
 }

@@ -601,6 +601,13 @@ export interface MonsterDef {
   frostaldRank?: number;
   venolkaRank?: number;
   /** 砂に潜る技（技データの burrow）を出してよい所（フィールドの id = 全部のエリア・「フィールドの id/エリアの id」= そのエリアだけ・1 つの狩場の地図の id）。砂地だけ。無ければ、潜る技を選ばない（v0.88.0） */
+  /**
+   * 飛んでエリアを移る（v0.111.0。D-220。docs/spec.md の 46.6。モンハン 2G の飛竜の移動が手本）: 飛び立つ（takeoffTicks。体は地面から hover m まで上がる）→
+   * 出口の向きへ飛び去る（outTicks。hover + climb m まで上がりながら、cruise m/s まで速める。地面の当たりは見ない）→ 次のエリアの空から降りてくる
+   * （inTicks。着く所の inDist m 手前・hover + climb m から、着く所の hover m へ）→ 降り立つ（landTicks）。時間は、描画の動き takeoff・fly・land と同じ長さ。
+   * 低い所（飛び立つ・降り立つ間）で怯む・罠・眠り・麻痺・気絶・討伐になると、地面へ落ちる。高い所（飛び去る・降りてくる間）では怯まない
+   */
+  flight?: { takeoffTicks: number; outTicks: number; inTicks: number; landTicks: number; hover: number; climb: number; cruise: number; inDist: number };
   burrowGrounds?: string[];
   /** ボルガム専用の級。帯電の容量と、級で増える技に使う（v0.86.0）。 */
   borgamRank?: number;

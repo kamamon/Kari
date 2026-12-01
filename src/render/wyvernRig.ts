@@ -2,6 +2,7 @@
 // 体は、利用者が Hi3D で作ったモデルに、Claude が骨 49 本・31 の動きを付けたもの（tools/wyvern。npm run veilarn:build・ignavorg:build が作る GLB）。
 // 作りは grabogRig.ts と同じで、simulation の状態を読んで、動き（clip）と時刻を選ぶだけ（値を書き戻さない）。
 // 足したもの: 壊した翼は、指の骨を縮めて破れた形に。焔殻竜は、怒ると体が赤く光る。命中の光。
+// v0.111.0: 飛んでエリアを移る間（roam.fly）は、飛び立つ・飛ぶ・降り立つの動き（高さは simulation の m.pos.y）。
 import { AnimationMixer, type AnimationAction, Color, Group, LoopOnce, Mesh, MeshStandardMaterial, type Object3D, SkinnedMesh, SphereGeometry, Vector3 } from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
@@ -100,6 +101,7 @@ export class WyvernRig implements MonsterRig {
     let loop = true;
     let stride = 0;
     const ail = m.ailments.ticks;
+    const fly = m.roam?.fly ?? null;
     const control = String(activeControl(m.ailments));
     if (m.dead) { name = pre + 'death'; tick = m.deadTicks; loop = false; }
     else if (m.captured) { name = pre + 'capture'; tick = 139; loop = false; }
@@ -112,8 +114,15 @@ export class WyvernRig implements MonsterRig {
     else if (control === 'para' || control === 'paralysis') { name = pre + 'paralysis'; tick = c.time * 60; }
     else if (ail.stun > 0) { name = pre + 'stun'; tick = ail.stun % STUN_TICKS; }
     else if (m.asleep || ail.sleep > 0) { name = pre + 'sleep'; tick = c.time * 60; }
+    else if (fly && fly.phase !== 'fall') {
+      // 飛んでエリアを移る（v0.111.0。D-220）: 飛び立つ・飛ぶ（飛び去る間は t、降りてくる間は飛び去る長さ + t）・降り立つ。時刻は simulation の tick
+      const F = m.def.flight!;
+      if (fly.phase === 'takeoff') { name = pre + 'takeoff'; tick = fly.t + c.alpha; loop = false; }
+      else if (fly.phase === 'land') { name = pre + 'land'; tick = fly.t + c.alpha; loop = false; }
+      else { name = pre + 'fly'; tick = (fly.phase === 'in' ? F.outTicks : 0) + fly.t + c.alpha; }
+    }
     else if (m.action) { name = m.action.def.clip; tick = Math.max(0, renderTick(m.action, c.alpha)); loop = false; }
-    else if (moved > 0.001) {
+    else if (moved > 0.001 && !fly) {
       const speed = moved / Math.max(c.dt, 0.001);
       const gait = m.roam?.limping ? 'limp' : speed > 5.4 ? 'sprint' : speed > 3.8 ? 'trot' : 'walk';
       name = pre + gait;

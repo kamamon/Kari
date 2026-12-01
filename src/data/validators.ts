@@ -377,6 +377,13 @@ export function crossCheck(c: Content, errors: string[]): void {
       const fld = c.fields.get(fid!);
       if (aid === undefined ? !fld && !c.maps.has(g) : !fld?.areas.some((ar) => ar.id === aid)) errors.push(`monster ${m.id}: burrowGrounds の ${g} が無い（フィールド・「フィールド/エリア」・地図の id）`);
     }
+    if (m.flight) {
+      const f = m.flight;
+      const ints = [f.takeoffTicks, f.outTicks, f.inTicks, f.landTicks];
+      if (ints.some((x) => !Number.isInteger(x) || x < 30 || x > 600)) errors.push(`monster ${m.id}: flight の時間（tick）は 30〜600 の整数`);
+      if (!(f.hover >= 2 && f.hover <= 20 && f.climb >= 0 && f.climb <= 40 && f.cruise > 0 && f.cruise <= 40 && f.inDist >= 0 && f.inDist <= 60)) errors.push(`monster ${m.id}: flight の高さ・速さ・遠さが範囲の外`);
+      if (!m.rigFamily.startsWith('wyvern_')) errors.push(`monster ${m.id}: flight は、飛ぶ動きを持つ体（wyvern_）だけ`);
+    }
     if (!m.burrowGrounds?.length && m.ai.choices.some((ch) => c.actions.get(ch.actionId)?.burrow)) errors.push(`monster ${m.id}: 潜る技を選ぶのに、burrowGrounds が無い`);
     // 砂に沈めて休む技（v0.107.0）: 出ている部位は、その種の部位
     for (const ch of m.ai.choices) for (const pid of c.actions.get(ch.actionId)?.buried?.parts ?? []) if (!m.parts.some((p) => p.id === pid)) errors.push(`monster ${m.id}: ${ch.actionId} の buried の部位 ${pid} が無い`);
