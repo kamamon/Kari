@@ -249,8 +249,9 @@ describe('図鑑に出す原画', () => {
     // v0.109.0: グラボッグは、利用者の Hi3D のモデルを撮った絵（concepts/grabog_model_v1.png）
     // v0.110.0: ★3 の緊急の 2 種（ヴェイラーン・イグナヴォルグ）も、Hi3D の体をゲームの描画で撮った絵（concepts/veilarn_model_v1.png・ignavorg_model_v1.png）
     // v0.112.0: ★4 のアラグネルも同じ（concepts/aragnel_model_v1.png）
-    expect(withArt.length).toBe(13);
-    expect(content.bestiary.species.length).toBe(13);
+    // v0.113.0: ★4 のナルヴァーグも同じ（concepts/narvarg_model_v1.png）
+    expect(withArt.length).toBe(14);
+    expect(content.bestiary.species.length).toBe(14);
     for (const s of withArt) {
       const src = s.art!.includes('/') ? join(ROOT, 'art-source/monster', s.art!) : join(ROOT, 'art-source/monster/concepts', s.art!);
       expect(existsSync(src), s.art).toBe(true);

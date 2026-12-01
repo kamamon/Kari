@@ -1,0 +1,1311 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.narvarg.r2",
+      "name": "氷鬚断剣",
+      "family": "heavy_blade",
+      "attack": 102,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.narvarg.r2",
+      "name": "氷鬚護刃",
+      "family": "guard_blade",
+      "attack": 99,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.narvarg.r2",
+      "name": "双氷爪",
+      "family": "twin_blades",
+      "attack": 97,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.narvarg.r2",
+      "name": "氷鬚流刀",
+      "family": "long_blade",
+      "attack": 101,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.narvarg.r2",
+      "name": "氷鰭砕槌",
+      "family": "war_maul",
+      "attack": 103,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.narvarg.r2",
+      "name": "氷鬚尖槍",
+      "family": "long_lance",
+      "attack": 102,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.narvarg.r2",
+      "name": "氷鰭環弓",
+      "family": "ring_bow",
+      "attack": 99,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.narvarg.r2",
+      "name": "氷鳴響笛",
+      "family": "hunting_horn",
+      "attack": 102,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.narvarg.r2",
+      "name": "氷鰭銃槍",
+      "family": "gunlance",
+      "attack": 102,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.narvarg.r2",
+      "name": "氷鬚軽弩",
+      "family": "light_bowgun",
+      "attack": 98,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.narvarg.r2",
+      "name": "氷鰭重弩",
+      "family": "heavy_bowgun",
+      "attack": 104,
+      "element": {
+        "type": "ice",
+        "value": 32
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.narvarg.r3",
+      "name": "鉛雲絶断",
+      "family": "heavy_blade",
+      "attack": 118,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.narvarg.r3",
+      "name": "鉛雲護刃",
+      "family": "guard_blade",
+      "attack": 114,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.narvarg.r3",
+      "name": "鉛雲双牙",
+      "family": "twin_blades",
+      "attack": 112,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.narvarg.r3",
+      "name": "鉛雲閃刀",
+      "family": "long_blade",
+      "attack": 116,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.narvarg.r3",
+      "name": "鉛雲轟槌",
+      "family": "war_maul",
+      "attack": 119,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.narvarg.r3",
+      "name": "鉛雲天槍",
+      "family": "long_lance",
+      "attack": 118,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.narvarg.r3",
+      "name": "鉛雲天弓",
+      "family": "ring_bow",
+      "attack": 114,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.narvarg.r3",
+      "name": "鉛雲響奏",
+      "family": "hunting_horn",
+      "attack": 118,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.narvarg.r3",
+      "name": "鉛雲轟槍",
+      "family": "gunlance",
+      "attack": 118,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.narvarg.r3",
+      "name": "鉛雲閃弩",
+      "family": "light_bowgun",
+      "attack": 113,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.narvarg.r3",
+      "name": "鉛雲轟弩",
+      "family": "heavy_bowgun",
+      "attack": 120,
+      "element": {
+        "type": "ice",
+        "value": 45
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.narvarg.r2",
+      "slot": "head",
+      "name": "氷鬚頭巾",
+      "defense": 24,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "ice",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.narvarg.r2",
+      "slot": "chest",
+      "name": "氷鬚胴衣",
+      "defense": 25,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "ice",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.narvarg.r2",
+      "slot": "arms",
+      "name": "氷鬚腕甲",
+      "defense": 24,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "ice",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.narvarg.r2",
+      "slot": "waist",
+      "name": "氷鰭腰帯",
+      "defense": 23,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "ice",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.narvarg.r2",
+      "slot": "legs",
+      "name": "氷鬚脚装",
+      "defense": 24,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.narvarg.r3",
+      "slot": "head",
+      "name": "鉛雲鬣冠",
+      "defense": 41,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "ice",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.narvarg.r3",
+      "slot": "chest",
+      "name": "鉛雲毛衣",
+      "defense": 41,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "ice",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.narvarg.r3",
+      "slot": "arms",
+      "name": "鉛雲剛腕",
+      "defense": 41,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "ice",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.narvarg.r3",
+      "slot": "waist",
+      "name": "鉛雲鰭甲",
+      "defense": 41,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "ice",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.narvarg.r3",
+      "slot": "legs",
+      "name": "鉛雲踏脚",
+      "defense": 41,
+      "resist": {
+        "ice": 3,
+        "water": 1,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.narvarg",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.narvarg.heavy_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.guard_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.twin_blades.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.long_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.war_maul.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.long_lance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.ring_bow.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.hunting_horn.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.gunlance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.light_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.narvarg.heavy_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.narvarg.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.narvarg.head.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.narvarg.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.narvarg.chest.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.narvarg.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.tail.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.narvarg.arms.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.narvarg.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.narvarg.waist.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.narvarg.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.narvarg.legs.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.narvarg.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.tail.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.narvarg.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.narvarg.r3",
+      "cost": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.narvarg.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.narvarg.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.narvarg.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.narvarg.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.narvarg.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.tail.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.narvarg.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.narvarg.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.narvarg.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.narvarg.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.narvarg.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.narvarg.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.narvarg.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.narvarg.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.narvarg.tail.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.narvarg.r2"
+    }
+  ]
+}

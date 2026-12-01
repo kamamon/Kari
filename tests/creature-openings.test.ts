@@ -29,7 +29,7 @@ const stillOf = (m: MonsterDef): number => STILL * (m.scale ?? 1);
 
 /** 動きを変えずに、いまの動きで決まりを満たす区間だけを書いた種（専用の体のガルドロスと、GLB のスパインゲイル） */
 // v0.86.0: ボルガム（区間ごと作った。16 の技の全部）。v0.88.0: デルヴァス（ChatGPT の #59 の動きのまま。16 の技の全部。狙える部位は頭、尾と体の横薙ぎは薙いだ側の前脚 = tools/delvas/bake_delvas.py）
-const KEPT = ['monster.galdros', 'monster.spinegale', 'monster.borgam', 'monster.delvas', 'monster.alvoda', 'monster.gravants', 'monster.grabog']; // v0.109.0: グラボッグ（Claude が区間ごと作った。14 の技の全部。狙える部位は頭、後ろ蹴りと回転は後脚 = tools/grabog/bake_grabog.py の OPEN_PARTS）
+const KEPT = ['monster.galdros', 'monster.spinegale', 'monster.borgam', 'monster.delvas', 'monster.alvoda', 'monster.gravants', 'monster.grabog', 'monster.narvarg']; // v0.113.0: ナルヴァーグ（Claude が区間ごと作った。11 の技の全部。狙える部位は頭）。 // v0.109.0: グラボッグ（Claude が区間ごと作った。14 の技の全部。狙える部位は頭、後ろ蹴りと回転は後脚 = tools/grabog/bake_grabog.py の OPEN_PARTS）
 /** 決まりを確かめる種の全部 */
 const all = (): MonsterDef[] => KEPT.map((id) => content.monsters.get(id)!);
 const attacksOf = (m: MonsterDef): ActionDef[] => [...content.actions.values()].filter((a) => a.actionId.startsWith(`${m.id}.`) && (a.hitWindows.length > 0 || (a.hazards?.length ?? 0) > 0));

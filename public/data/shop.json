@@ -920,6 +920,54 @@
     {
       "itemId": "mat.aragnel.gland.r3",
       "price": 268
+    },
+    {
+      "itemId": "mat.narvarg.fur.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.narvarg.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.narvarg.whisker.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.narvarg.fluke.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.narvarg.tail.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.narvarg.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.narvarg.fur.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.narvarg.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.narvarg.whisker.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.narvarg.fluke.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.narvarg.tail.r3",
+      "price": 186
+    },
+    {
+      "itemId": "mat.narvarg.gland.r3",
+      "price": 269
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.112.0",
+  "contentVersion": "0.113.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -35,6 +35,7 @@
       "actions/veilarn.json",
       "actions/ignavorg.json",
       "actions/aragnel.json",
+      "actions/narvarg.json",
       "actions/gravants.json"
     ],
     "tracks": [
@@ -62,6 +63,7 @@
       "tracks/veilarn.json",
       "tracks/ignavorg.json",
       "tracks/aragnel.json",
+      "tracks/narvarg.json",
       "tracks/gravants.json"
     ],
     "curves": [
@@ -78,6 +80,7 @@
       "curves_veilarn.json",
       "curves_ignavorg.json",
       "curves_aragnel.json",
+      "curves_narvarg.json",
       "curves_gravants.json"
     ],
     "weapons": "weapons.json",
@@ -95,6 +98,7 @@
       "monsters/veilarn.json",
       "monsters/ignavorg.json",
       "monsters/aragnel.json",
+      "monsters/narvarg.json",
       "monsters/gravants.json"
     ],
     "maps": [
@@ -159,6 +163,7 @@
       "quests_veilarn.json",
       "quests_ignavorg.json",
       "quests_aragnel.json",
+      "quests_narvarg.json",
       "quests_gravants.json"
     ],
     "items": [
@@ -174,6 +179,7 @@
       "items_veilarn.json",
       "items_ignavorg.json",
       "items_aragnel.json",
+      "items_narvarg.json",
       "items_gravants.json"
     ],
     "loot": [
@@ -189,6 +195,7 @@
       "loot_veilarn.json",
       "loot_ignavorg.json",
       "loot_aragnel.json",
+      "loot_narvarg.json",
       "loot_gravants.json"
     ],
     "recipes": "recipes.json",
@@ -217,6 +224,7 @@
       "equipment_veilarn.json",
       "equipment_ignavorg.json",
       "equipment_aragnel.json",
+      "equipment_narvarg.json",
       "equipment_gravants.json"
     ],
     "follow": [
@@ -232,6 +240,7 @@
       "follow/veilarn.json",
       "follow/ignavorg.json",
       "follow/aragnel.json",
+      "follow/narvarg.json",
       "follow/gravants.json"
     ],
     "fieldGathering": "field_gathering.json",
