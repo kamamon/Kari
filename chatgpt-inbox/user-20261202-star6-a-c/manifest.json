@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "created": "2026-12-02",
+  "timezone": "Asia/Tokyo",
+  "repository": "kamamon/Kari",
+  "baseCommit": "d5ad09f01c689efa190395a9ed34c41208b183d6",
+  "branch": "chatgpt/user-20261202-star6-a-c",
+  "approval": {
+    "acceptedOptions": [
+      "A",
+      "C"
+    ],
+    "notAcceptedOptions": [
+      "B",
+      "D"
+    ],
+    "sourceQuote": "AとCを採用する。リポリトジに反映とHi3D用の画像を生成して"
+  },
+  "species": [
+    {
+      "id": "monster.gravoln",
+      "name": "鳴冠獣 グラヴォルン",
+      "stars": 6,
+      "rankInCurrentProgression": "rank.1",
+      "designStatus": "user_accepted",
+      "runtimeStatus": "not_implemented",
+      "primary": "images/gravoln_hi3d_primary_v1.png",
+      "fourView": "images/gravoln_hi3d_4view_v3.png"
+    },
+    {
+      "id": "monster.selvaroa",
+      "name": "瀑鬣獣 セルヴァロア",
+      "stars": 6,
+      "rankInCurrentProgression": "rank.1",
+      "designStatus": "user_accepted",
+      "runtimeStatus": "not_implemented",
+      "primary": "images/selvaroa_hi3d_primary_v1.png",
+      "fourView": "images/selvaroa_hi3d_4view_v2.png"
+    }
+  ],
+  "imageGeneration": {
+    "tool": "built-in image_gen.imagegen",
+    "transparentBackground": false,
+    "imageRole": "modeling_reference_not_3d_model"
+  },
+  "knownLimitations": [
+    "Four-view anatomical height differs by approximately 7.3% (A) and 8.5% (C); not calibrated technical orthographic blueprints.",
+    "Hi3D generation, rigging, motion and gameplay have not been performed."
+  ],
+  "images": [
+    {
+      "path": "images/gravoln_hi3d_4view_v3.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "path": "images/gravoln_hi3d_primary_v1.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "path": "images/selvaroa_hi3d_4view_v2.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "path": "images/selvaroa_hi3d_primary_v1.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "path": "reference/star6_candidates_v1.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG"
+    }
+  ],
+  "files": [
+    {
+      "path": "HI3D_GUIDE.md",
+      "bytes": 3317,
+      "sha256": "1cbdbe02bbd3d47e3af0838481db090c6d56dfbba9224f8397ae402653d19f64"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7422,
+      "sha256": "4f0aafa51f08b6e04fdc7502ce078c2fed21e0fcae0fb39da7dd5ad0f45ed512"
+    },
+    {
+      "path": "data/bestiary_star6_ac_v1.json",
+      "bytes": 8462,
+      "sha256": "818b7beff5708e3a51cc6e1cb57868ac561accb2de844a1de18ce126a85fb7e3"
+    },
+    {
+      "path": "design/gravoln.md",
+      "bytes": 23468,
+      "sha256": "411a8fe0c6c4b98a9c6ee0ef52a416fd44c25a071b4a5cdcfde8650bb6aa18ab"
+    },
+    {
+      "path": "design/selvaroa.md",
+      "bytes": 19163,
+      "sha256": "b3ea09607acc96663b3f20da724c99dcd194c6c9bddb2b61ddce211441e9f49c"
+    },
+    {
+      "path": "generation_log_v1.json",
+      "bytes": 18631,
+      "sha256": "74ed737ccca89e11516a0c49dc9d82eb74010a5c19efe826a614625654e8a03e"
+    },
+    {
+      "path": "images/gravoln_hi3d_4view_v3.png",
+      "bytes": 1856390,
+      "sha256": "d9c51baa0effd75978df46fdf524968566c0f303f1019c673ab2453b96762e23"
+    },
+    {
+      "path": "images/gravoln_hi3d_primary_v1.png",
+      "bytes": 2215236,
+      "sha256": "ea5107755a0d1775fd76e0daf1b0c81380c3dc2cc9c745c1a0a29a5538975df5"
+    },
+    {
+      "path": "images/selvaroa_hi3d_4view_v2.png",
+      "bytes": 1625158,
+      "sha256": "6ecbfa1286212fde5d55e1625713f6baeef599576fdd8c8e97b83334ed948cd6"
+    },
+    {
+      "path": "images/selvaroa_hi3d_primary_v1.png",
+      "bytes": 2236499,
+      "sha256": "97d889a0ecbcfc84317b3b0ab3b02e9e26563fed011f4460aed7ad3ac848c556"
+    },
+    {
+      "path": "quest_design.md",
+      "bytes": 11934,
+      "sha256": "1900603d65b32ba01518afb924819d2e220948d3fc3aacc5de4666f564dbf526"
+    },
+    {
+      "path": "reference/star6_candidates_v1.png",
+      "bytes": 2754508,
+      "sha256": "1a95b0ac1eeb6b18a34506c05db95e567a2a7e4fae108b1d2a6b4f6b482f29c6"
+    },
+    {
+      "path": "validation.md",
+      "bytes": 2839,
+      "sha256": "6799c0d35d5f5fabb53108897bc6dd2b8dbfc2d1027303f67cbfe6276880ffd3"
+    }
+  ],
+  "manifestSelfHash": "excluded to avoid recursive checksum"
+}
