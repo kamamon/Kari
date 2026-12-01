@@ -194,7 +194,7 @@
       "type": "model",
       "use": "断岳剣の強化（工房で、里鍛ちの断岳剣から作る。v0.6.0）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの断岳剣の図を流用している）",
@@ -204,13 +204,16 @@
       "bones": "なし（socket_hand_r に握り原点を合わせる）",
       "clips": [],
       "dependsOn": [
-        "art.weapon.dangaku"
+        "art.weapon.dangaku",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/heavyBlade.ts buildHeavyBlade('shell')（里鍛ちの断岳剣に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.6.0）: 素材ビューアとゲーム内の静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.6.0）: 素材ビューアとゲーム内の静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.heavy_blade.003",
@@ -218,7 +221,7 @@
       "type": "model",
       "use": "強化の 3 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼",
@@ -226,7 +229,12 @@
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/heavyBlade.ts buildHeavyBlade('shell', 3)（里鍛ちの断岳剣に、色の違う板と留め帯を足しただけの仮の形）"
-      }
+      },
+      "dependsOn": [
+        "model.gear.galdros.hi3d"
+      ],
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.heavy_blade.004",
@@ -234,7 +242,7 @@
       "type": "model",
       "use": "強化の 4 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼",
@@ -242,7 +250,12 @@
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/heavyBlade.ts buildHeavyBlade('shell', 4)（里鍛ちの断岳剣に、色の違う板と留め帯を足しただけの仮の形）"
-      }
+      },
+      "dependsOn": [
+        "model.gear.galdros.hi3d"
+      ],
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.heavy_blade.005",
@@ -250,7 +263,7 @@
       "type": "model",
       "use": "強化の 5 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼",
@@ -258,7 +271,12 @@
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/heavyBlade.ts buildHeavyBlade('shell', 5)（里鍛ちの断岳剣に、色の違う板と留め帯を足しただけの仮の形）"
-      }
+      },
+      "dependsOn": [
+        "model.gear.galdros.hi3d"
+      ],
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.monster.training_dummy",
@@ -685,7 +703,7 @@
       "type": "model",
       "use": "ガルドロスの素材の防具の見た目（2 段目。5 部位で共通の id。部位ごとに出し分ける）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "設定図（art.armor.galdros.t2.turnaround）を見て作る。正式モデルは未制作",
@@ -693,7 +711,12 @@
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/hunterArmor.ts buildHunterArmor()（単色の岩板と縁の晶脈を、体の骨へ付けた仮の形。図を貼っていない。革の帯・留め具は無い）"
-      }
+      },
+      "dependsOn": [
+        "model.gear.galdros.hi3d"
+      ],
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.armor.galdros.t3",
@@ -701,7 +724,7 @@
       "type": "model",
       "use": "ガルドロスの素材の防具の見た目（3 段目。5 部位で共通の id。部位ごとに出し分ける）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正面の 1 枚だけ（art.armor.galdros.tiers）。4 方向の図は無い。岩殻の板に、晶脈の筋と、左側の晶を足した形（v0.12.1）",
@@ -709,7 +732,12 @@
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/hunterArmor.ts buildHunterArmor()（単色の岩板と縁の晶脈を、体の骨へ付けた仮の形。図を貼っていない。革の帯・留め具は無い）"
-      }
+      },
+      "dependsOn": [
+        "model.gear.galdros.hi3d"
+      ],
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.armor.galdros.t4",
@@ -717,7 +745,7 @@
       "type": "model",
       "use": "ガルドロスの素材の防具の見た目（4 段目。5 部位で共通の id。部位ごとに出し分ける）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正面の 1 枚だけ（art.armor.galdros.tiers）。4 方向の図は無い。岩殻の板に、晶脈の筋と、左側の晶を足した形（v0.12.1）",
@@ -725,7 +753,12 @@
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/hunterArmor.ts buildHunterArmor()（単色の岩板と縁の晶脈を、体の骨へ付けた仮の形。図を貼っていない。革の帯・留め具は無い）"
-      }
+      },
+      "dependsOn": [
+        "model.gear.galdros.hi3d"
+      ],
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.armor.galdros.t5",
@@ -733,7 +766,7 @@
       "type": "model",
       "use": "ガルドロスの素材の防具の見た目（5 段目。5 部位で共通の id。部位ごとに出し分ける）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正面の 1 枚だけ（art.armor.galdros.tiers）。4 方向の図は無い。岩殻の板に、晶脈の筋と、左側の晶を足した形（v0.12.1）",
@@ -741,7 +774,12 @@
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/hunterArmor.ts buildHunterArmor()（単色の岩板と縁の晶脈を、体の骨へ付けた仮の形。図を貼っていない。革の帯・留め具は無い）"
-      }
+      },
+      "dependsOn": [
+        "model.gear.galdros.hi3d"
+      ],
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "art.npc.minagi",
@@ -834,7 +872,7 @@
       "type": "model",
       "use": "護刃の強化（工房で、里鍛ちから作る。v0.8.0）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -844,13 +882,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.guard_blade.001"
+        "model.weapon.guard_blade.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildGuardBladeSword() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.guard_blade.003",
@@ -858,7 +899,7 @@
       "type": "model",
       "use": "強化の 3 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -868,13 +909,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.guard_blade.001"
+        "model.weapon.guard_blade.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildGuardBladeSword() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.guard_blade.004",
@@ -882,7 +926,7 @@
       "type": "model",
       "use": "強化の 4 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -892,13 +936,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.guard_blade.001"
+        "model.weapon.guard_blade.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildGuardBladeSword() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.guard_blade.005",
@@ -906,7 +953,7 @@
       "type": "model",
       "use": "強化の 5 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -916,13 +963,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.guard_blade.001"
+        "model.weapon.guard_blade.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildGuardBladeSword() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.reap_scythe.001",
@@ -978,7 +1028,7 @@
       "type": "model",
       "use": "大槌の強化（工房で、里鍛ちから作る。v0.8.0）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -988,13 +1038,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.war_maul.001"
+        "model.weapon.war_maul.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildWarMaul() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.war_maul.003",
@@ -1002,7 +1055,7 @@
       "type": "model",
       "use": "強化の 3 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1012,13 +1065,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.war_maul.001"
+        "model.weapon.war_maul.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildWarMaul() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.war_maul.004",
@@ -1026,7 +1082,7 @@
       "type": "model",
       "use": "強化の 4 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1036,13 +1092,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.war_maul.001"
+        "model.weapon.war_maul.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildWarMaul() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.war_maul.005",
@@ -1050,7 +1109,7 @@
       "type": "model",
       "use": "強化の 5 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1060,13 +1119,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.war_maul.001"
+        "model.weapon.war_maul.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildWarMaul() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.twin_blades.001",
@@ -1098,7 +1160,7 @@
       "type": "model",
       "use": "双剣（2 本）の強化（工房で、里鍛ちから作る。v0.8.0）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1108,13 +1170,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.twin_blades.001"
+        "model.weapon.twin_blades.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildTwinBlade() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.twin_blades.003",
@@ -1122,7 +1187,7 @@
       "type": "model",
       "use": "強化の 3 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1132,13 +1197,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.twin_blades.001"
+        "model.weapon.twin_blades.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildTwinBlade() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.twin_blades.004",
@@ -1146,7 +1214,7 @@
       "type": "model",
       "use": "強化の 4 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1156,13 +1224,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.twin_blades.001"
+        "model.weapon.twin_blades.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildTwinBlade() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.twin_blades.005",
@@ -1170,7 +1241,7 @@
       "type": "model",
       "use": "強化の 5 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1180,13 +1251,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.twin_blades.001"
+        "model.weapon.twin_blades.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildTwinBlade() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.long_blade.001",
@@ -1218,7 +1292,7 @@
       "type": "model",
       "use": "太刀の強化（工房で、里鍛ちから作る。v0.8.0）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1228,13 +1302,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.long_blade.001"
+        "model.weapon.long_blade.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildLongBlade() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.long_blade.003",
@@ -1242,7 +1319,7 @@
       "type": "model",
       "use": "強化の 3 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1252,13 +1329,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.long_blade.001"
+        "model.weapon.long_blade.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildLongBlade() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.long_blade.004",
@@ -1266,7 +1346,7 @@
       "type": "model",
       "use": "強化の 4 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1276,13 +1356,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.long_blade.001"
+        "model.weapon.long_blade.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildLongBlade() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.long_blade.005",
@@ -1290,7 +1373,7 @@
       "type": "model",
       "use": "強化の 5 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1300,13 +1383,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.long_blade.001"
+        "model.weapon.long_blade.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildLongBlade() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "art.weapon.gojin",
@@ -1419,7 +1505,7 @@
       "type": "model",
       "use": "長尖槍の強化（工房で、里鍛ちから作る。v0.8.0）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1429,13 +1515,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.long_lance.001"
+        "model.weapon.long_lance.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildLance() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.long_lance.003",
@@ -1443,7 +1532,7 @@
       "type": "model",
       "use": "強化の 3 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1453,13 +1542,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.long_lance.001"
+        "model.weapon.long_lance.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildLance() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.long_lance.004",
@@ -1467,7 +1559,7 @@
       "type": "model",
       "use": "強化の 4 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1477,13 +1569,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.long_lance.001"
+        "model.weapon.long_lance.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildLance() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.long_lance.005",
@@ -1491,7 +1586,7 @@
       "type": "model",
       "use": "強化の 5 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1501,13 +1596,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.long_lance.001"
+        "model.weapon.long_lance.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildLance() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "tex.weapon.long_lance.lance",
@@ -1621,7 +1719,7 @@
       "type": "model",
       "use": "環弓の強化（工房で、里鍛ちから作る。v0.8.0）",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1631,13 +1729,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.ring_bow.001"
+        "model.weapon.ring_bow.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildBow() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.ring_bow.003",
@@ -1645,7 +1746,7 @@
       "type": "model",
       "use": "強化の 3 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1655,13 +1756,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.ring_bow.001"
+        "model.weapon.ring_bow.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildBow() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.ring_bow.004",
@@ -1669,7 +1773,7 @@
       "type": "model",
       "use": "強化の 4 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1679,13 +1783,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.ring_bow.001"
+        "model.weapon.ring_bow.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildBow() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.ring_bow.005",
@@ -1693,7 +1800,7 @@
       "type": "model",
       "use": "強化の 5 段目（工房で、1 つ前の段から作る。v0.9.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（設定画）→ Blender → Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -1703,13 +1810,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.ring_bow.001"
+        "model.weapon.ring_bow.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（buildBow() に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認"
+      "verification": "仮素材（v0.8.0）: 素材ビューアの静止画で、里鍛ちと見分けがつくことを確認。設定図が無いので見た目は未完成。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "tex.weapon.ring_bow.bow",
@@ -3727,7 +3837,7 @@
       "type": "model",
       "use": "響笛の強化の 2 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -3737,13 +3847,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.hunting_horn.001"
+        "model.weapon.hunting_horn.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.hunting_horn.003",
@@ -3751,7 +3864,7 @@
       "type": "model",
       "use": "響笛の強化の 3 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -3761,13 +3874,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.hunting_horn.001"
+        "model.weapon.hunting_horn.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.hunting_horn.004",
@@ -3775,7 +3891,7 @@
       "type": "model",
       "use": "響笛の強化の 4 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -3785,13 +3901,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.hunting_horn.001"
+        "model.weapon.hunting_horn.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.hunting_horn.005",
@@ -3799,7 +3918,7 @@
       "type": "model",
       "use": "響笛の強化の 5 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -3809,13 +3928,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.hunting_horn.001"
+        "model.weapon.hunting_horn.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.hunting_horn.ore.r1",
@@ -3989,7 +4111,7 @@
       "type": "model",
       "use": "銃槍の強化の 2 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -3999,13 +4121,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.gunlance.001"
+        "model.weapon.gunlance.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.gunlance.003",
@@ -4013,7 +4138,7 @@
       "type": "model",
       "use": "銃槍の強化の 3 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4023,13 +4148,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.gunlance.001"
+        "model.weapon.gunlance.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.gunlance.004",
@@ -4037,7 +4165,7 @@
       "type": "model",
       "use": "銃槍の強化の 4 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4047,13 +4175,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.gunlance.001"
+        "model.weapon.gunlance.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.gunlance.005",
@@ -4061,7 +4192,7 @@
       "type": "model",
       "use": "銃槍の強化の 5 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4071,13 +4202,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.gunlance.001"
+        "model.weapon.gunlance.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.gunlance.ore.r1",
@@ -4251,7 +4385,7 @@
       "type": "model",
       "use": "軽弩の強化の 2 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4261,13 +4395,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.light_bowgun.001"
+        "model.weapon.light_bowgun.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.light_bowgun.003",
@@ -4275,7 +4412,7 @@
       "type": "model",
       "use": "軽弩の強化の 3 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4285,13 +4422,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.light_bowgun.001"
+        "model.weapon.light_bowgun.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.light_bowgun.004",
@@ -4299,7 +4439,7 @@
       "type": "model",
       "use": "軽弩の強化の 4 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4309,13 +4449,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.light_bowgun.001"
+        "model.weapon.light_bowgun.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.light_bowgun.005",
@@ -4323,7 +4466,7 @@
       "type": "model",
       "use": "軽弩の強化の 5 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4333,13 +4476,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.light_bowgun.001"
+        "model.weapon.light_bowgun.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.light_bowgun.ore.r1",
@@ -4513,7 +4659,7 @@
       "type": "model",
       "use": "重弩の強化の 2 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4523,13 +4669,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.heavy_bowgun.001"
+        "model.weapon.heavy_bowgun.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.heavy_bowgun.003",
@@ -4537,7 +4686,7 @@
       "type": "model",
       "use": "重弩の強化の 3 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4547,13 +4696,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.heavy_bowgun.001"
+        "model.weapon.heavy_bowgun.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.heavy_bowgun.004",
@@ -4561,7 +4713,7 @@
       "type": "model",
       "use": "重弩の強化の 4 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4571,13 +4723,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.heavy_bowgun.001"
+        "model.weapon.heavy_bowgun.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.heavy_bowgun.005",
@@ -4585,7 +4740,7 @@
       "type": "model",
       "use": "重弩の強化の 5 段目（工房で、1 つ前の段から作る。v0.80.0）。元の形に、色の違う板を足した仮の形",
       "owner": "ChatGPT（#39 の形の案）→ Claude",
-      "status": "concept",
+      "status": "integrated",
       "version": 0,
       "path": null,
       "source": "正式モデルは未制作。設定図も未依頼（里鍛ちの形を流用している）",
@@ -4595,13 +4750,16 @@
       "bones": "なし",
       "clips": [],
       "dependsOn": [
-        "model.weapon.heavy_bowgun.001"
+        "model.weapon.heavy_bowgun.001",
+        "model.gear.galdros.hi3d"
       ],
       "placeholder": {
         "kind": "procedural",
         "source": "src/render/shellPlates.ts withShell()（里鍛ちの形に、単色の箱で岩の板と留め帯を足しただけの仮の形）"
       },
-      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認"
+      "verification": "仮素材（v0.80.0）: 設定図が無いので見た目は未完成。画面では未確認。実機では未確認",
+      "note": "v0.117.0（D-226）から、見た目は利用者の Hi3D の形（model.gear.galdros.hi3d）。placeholder は、形が読めるまでと読めない時、?galdrosGear=classic の時の形",
+      "sourcePath": "tools/galdros_gear"
     },
     {
       "id": "model.weapon.heavy_bowgun.ore.r1",
@@ -5871,6 +6029,30 @@
         "nv_death"
       ],
       "verification": "v0.113.0: 198,464 三角形・36 関節・31 の動き・11.8MB。体の形と絵は、利用者の Hi3D のモデルのまま（向きと大きさ 5.5 倍だけを合わせた）。重みは、骨の線からの近さ ÷ 線の太さで混ぜ、4 回ならす。戦闘データは npm run narvarg:bake が骨から作る。三角形の数は tools/narvarg/ensure_assets.py が確かめる。姿は CPU で皮を動かした絵（横・正面・上）で、動きごとに確かめた"
+    },
+    {
+      "id": "model.gear.galdros.hi3d",
+      "name": "ガルドロスの装備の形（Hi3D。武器 11 系統・盾 3・防具 5 部位）",
+      "type": "model",
+      "use": "岩殻・脈殻・晶殻・輝殻の武器（model.weapon.<系統>.002〜005）と防具（model.armor.galdros.t2〜t5）の見た目",
+      "owner": "利用者（形と絵 = Hi3D で作った並べ図 5 枚）／Claude（切り分け・向きと大きさ合わせ・絵の切り出し・防具の重み・組み込み。v0.117.0）",
+      "status": "integrated",
+      "version": 1,
+      "path": "assets/models/gear/galdros/manifest.json",
+      "sourcePath": "tools/galdros_gear",
+      "files": [
+        "build.py",
+        "ensure.mjs",
+        "README.md",
+        "hi3d_source/prepare.py"
+      ],
+      "source": "利用者が Hi3D で作った並べ図 5 枚（2026-12-01 に「次にガルロドスの装備類のモデルを実装して」と添付された 1.glb〜5.glb。どれも約 200 万三角形・絵 4K の PNG 2 枚・骨なし。SHA-256 7e0a8fe5… / a40a4264… / d3b3d2b2… / cd4f4055… / 9aa026c0…。リポジトリに無い）を、gltfpack 0.25 の -si 0.05 -noq で約 10 万三角形へ減らし、絵を 2048（色）と 1024（金属と粗さ）の JPEG へ直した art-source/gear/galdros/hi3d/sheet1〜5.glb（入れてある）。並べ図 1 と 3 は、断岳剣・護刃（剣と盾）・大槌・双剣の 2 つの版（1 = 岩殻・脈殻、3 = 晶殻・輝殻）。ゲームが読む 28 の GLB（public/assets/models/gear/galdros/。リポジトリに入れない）は npm run galdrosgear:build（tools/galdros_gear/build.py）が作る",
+      "terms": "本作オリジナル",
+      "dims": "武器: これまでの仮の形と同じ長さ（握り原点・+Y が先・-Z が刃）。盾: 原点は裏面の中央・+Z が表。防具: 体の座標（静止姿勢。身長 1.75m）",
+      "tris": 498656,
+      "bones": "武器はなし（socket_hand_r に握り原点）。防具は体の骨 17 本へ、描画（src/render/galdrosGear.ts）が重みを付ける",
+      "clips": [],
+      "verification": "v0.117.0: 素材ビューア（?armor=2&tier=2&family=…）で、11 系統を持った姿と、防具を着た前・横・後ろ・歩きを画面で確認。実機（iPhone）と、全部の技の動きの中の見た目は未確認"
     }
   ]
 }

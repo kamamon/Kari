@@ -3,7 +3,7 @@
 // 骨と socket の名前・向きは docs/animation-contract.md と揃える。
 //   root → pelvis → spine → chest → neck → head / 腕 / 脚、socket_hand_r / socket_hand_l / socket_back / socket_hip
 // 単位 m、Y 上、+Z 前。身長 1.75m。右手側は -X。
-import { Bone, BoxGeometry, BufferAttribute, BufferGeometry, ConeGeometry, CylinderGeometry, DataTexture, DoubleSide, Group, Line, LineBasicMaterial, Matrix4, Mesh, MeshLambertMaterial, Object3D, Quaternion, SRGBColorSpace, Skeleton, SkinnedMesh, SphereGeometry, TextureLoader, TorusGeometry, CircleGeometry, Vector3 } from 'three';
+import { Bone, BoxGeometry, BufferAttribute, BufferGeometry, ConeGeometry, CylinderGeometry, DataTexture, DoubleSide, Group, Line, LineBasicMaterial, type Material, Matrix4, Mesh, MeshLambertMaterial, Object3D, Quaternion, SRGBColorSpace, Skeleton, SkinnedMesh, SphereGeometry, TextureLoader, TorusGeometry, CircleGeometry, Vector3 } from 'three';
 import { assetUrl } from '../core/assets';
 import { BOW_STRING, buildArrow, buildBow } from './bow';
 import { buildGuardBladeShield, buildGuardBladeSword } from './guardBlade';
@@ -12,6 +12,8 @@ import { buildGreatShield, buildLance } from './lance';
 import { buildLongBlade, buildTwinBlade, buildWarMaul } from './forgedWeapons';
 import { buildHuntingHorn, buildGunlance, buildLightBowgun, buildHeavyBowgun } from './extraWeaponModels';
 import { withShell } from './shellPlates';
+import { GEAR_ARMOR, galdrosGearEnabled, galdrosWeapon, gearOffhandName, gearWeaponName, loadGearPiece, loadedGearPiece, skinGearArmor } from './galdrosGear';
+import { ARMOR_SLOTS } from '../data/schemas';
 import { HUNTER_ATLAS } from './hunterAtlas';
 import { armorLookKey, buildHunterArmor, type ArmorLook } from './hunterArmor';
 import { addAppearanceShader, deformBody, setLookColors, type AppearanceUniforms } from './appearance';
@@ -70,12 +72,15 @@ const SHELL_BASES: Record<string, () => WeaponModel> = {
   light_bowgun: buildLightBowgun,
   heavy_bowgun: buildHeavyBowgun,
 };
-for (const tier of [2, 3, 4, 5]) {
-  MODEL_BUILDERS[`model.weapon.heavy_blade.00${tier}`] = () => buildHeavyBlade('shell', tier);
-  for (const [fam, build] of Object.entries(SHELL_BASES)) MODEL_BUILDERS[`model.weapon.${fam}.00${tier}`] = () => withShell(build(), `model.weapon.${fam}.00${tier}`);
-  OFFHAND_MODEL_BUILDERS[`model.weapon.twin_blades.00${tier}`] = () => withShell(buildTwinBlade(), `model.weapon.twin_blades.00${tier}`);
-}
 const SHIELD_BUILDERS = { shield_small: buildGuardBladeShield, shield_great: buildGreatShield, blade_left: buildTwinBlade } as const;
+// v0.117.0（D-226）: ガルドロスの装備（岩殻〜輝殻）は、利用者の Hi3D の形（galdrosGear.ts）。読めるまでと読めない時は、これまでの仮の形
+for (const tier of [2, 3, 4, 5]) {
+  MODEL_BUILDERS[`model.weapon.heavy_blade.00${tier}`] = () => galdrosWeapon(buildHeavyBlade('shell', tier), gearWeaponName('heavy_blade', tier));
+  for (const [fam, build] of Object.entries(SHELL_BASES)) MODEL_BUILDERS[`model.weapon.${fam}.00${tier}`] = () => galdrosWeapon(withShell(build(), `model.weapon.${fam}.00${tier}`), gearWeaponName(fam, tier));
+  OFFHAND_MODEL_BUILDERS[`model.weapon.twin_blades.00${tier}`] = () => galdrosWeapon(withShell(buildTwinBlade(), `model.weapon.twin_blades.00${tier}`), gearOffhandName('twin_blades', tier)!);
+  OFFHAND_MODEL_BUILDERS[`model.weapon.guard_blade.00${tier}`] = () => galdrosWeapon(SHIELD_BUILDERS.shield_small(), gearOffhandName('guard_blade', tier)!);
+  for (const fam of ['long_lance', 'gunlance']) OFFHAND_MODEL_BUILDERS[`model.weapon.${fam}.00${tier}`] = () => galdrosWeapon(SHIELD_BUILDERS.shield_great(), gearOffhandName(fam, tier)!);
+}
 export type ShieldKind = keyof typeof SHIELD_BUILDERS;
 function gatherModel(model:WeaponModel,style:'ore'|'bone',rank:number):WeaponModel{
  const colors=style==='ore'?[0x6f838c,0x8db2be,0xacc9d0,0x8bc5d6]:[0xb6a17c,0xd0ba94,0xe2d4b4,0xece0c5];
@@ -172,6 +177,9 @@ export class HunterRig {
   lookColors: { skin: [number, number, number] | null; hair: [number, number, number] | null } = { skin: null, hair: null };
   /** いまの組み合わせの防具の形（体型で変える前）。体型が変わった時は、これを写して変える */
   private armorBase: { geos: BufferGeometry[]; glow: number; triangles: number } | null = null;
+  /** ガルドロスの段の部位の、Hi3D の形（重みを付けた写し。v0.117.0）と、いま着ている組み合わせ */
+  private armorGear: { geo: BufferGeometry; mat: Material; triangles: number }[] = [];
+  private armorLook: ArmorLook = {};
   /** 肌と髪の印の読み込み（検査用） */
   maskLoaded = false;
   armorTriangles = 0;
@@ -318,12 +326,23 @@ export class HunterRig {
    * 板は、体と同じ骨に付く別のメッシュ。胴の防具を着ている間は、里の外套（首まわりと肩の布）を描かない（設定図は外套なし）。
    */
   setArmor(look: ArmorLook): void {
-    const key = armorLookKey(look);
+    // v0.117.0（D-226）: ガルドロスの段（岩殻〜輝殻）の部位は、Hi3D の形が読めていれば、その形（読めるまでは、これまでの板）
+    const gearSlots = galdrosGearEnabled() ? ARMOR_SLOTS.filter((s) => { const t = look[s] ?? 1; return t >= 2 && t <= 5; }) : [];
+    const ready = gearSlots.filter((s) => GEAR_ARMOR[s].every((n) => loadedGearPiece(n)));
+    const key = armorLookKey(look) + (ready.length ? `|${ready.join(',')}` : '');
+    this.armorLook = { ...look };
     if (key === this.armorKey) return;
     this.armorKey = key;
-    const built = buildHunterArmor(look);
+    for (const s of gearSlots) if (!ready.includes(s)) for (const n of GEAR_ARMOR[s]) {
+      if (loadedGearPiece(n) === undefined) void loadGearPiece(n).then((p) => { if (p) { this.armorKey = ''; this.setArmor(this.armorLook); } });
+    }
+    const proc: ArmorLook = { ...look };
+    for (const s of ready) proc[s] = 1;
+    const built = buildHunterArmor(proc);
     for (const g of this.armorBase?.geos ?? []) g.dispose();
     this.armorBase = built ? { geos: [built.rock.build(), built.rim.build()], glow: built.glow, triangles: built.rock.triangles + built.rim.triangles } : null;
+    for (const g of this.armorGear) g.geo.dispose();
+    this.armorGear = ready.flatMap((s) => GEAR_ARMOR[s].map((n) => { const p = loadedGearPiece(n)!; return { geo: skinGearArmor(p, s, n), mat: p.material, triangles: p.triangles }; }));
     this.placeArmor();
     // 体の一部を描かない: 胴の防具を着ている間は外套、兜をかぶっている間は髪の束（体の絵の区画はそのまま。脱げば、また描く）
     const hide: [string, [number, number]][] = [];
@@ -351,10 +370,23 @@ export class HunterRig {
     for (const m of this.armorMeshes) {
       this.root.remove(m);
       m.geometry.dispose();
-      (m.material as MeshLambertMaterial).dispose();
+      // Hi3D の形の素材は、読み込んだ物を使い回す（捨てない）
+      if (m.material instanceof MeshLambertMaterial) m.material.dispose();
     }
     this.armorMeshes = [];
     this.armorTriangles = 0;
+    for (const [i, part] of this.armorGear.entries()) {
+      const g = part.geo.clone();
+      if (this.bodyAxes) deformBody(g, this.bodyAxes);
+      const m = new SkinnedMesh(g, part.mat);
+      m.name = `hunter_armor_gear_${i}`;
+      m.castShadow = true;
+      m.frustumCulled = false;
+      this.root.add(m);
+      m.bind(this.skeleton, new Matrix4());
+      this.armorMeshes.push(m);
+      this.armorTriangles += part.triangles;
+    }
     const base = this.armorBase;
     if (!base) return;
     const rockMat = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide });
@@ -370,7 +402,7 @@ export class HunterRig {
       m.bind(this.skeleton, new Matrix4());
       this.armorMeshes.push(m);
     }
-    this.armorTriangles = base.triangles;
+    this.armorTriangles += base.triangles;
   }
 
   /**
