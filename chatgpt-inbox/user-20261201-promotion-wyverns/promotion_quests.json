@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "contractType": "kari.quest-promotion-design",
+  "status": "accepted-art-and-design-runtime-pending",
+  "source": "利用者のB/F採用・四脚指定・両方討伐必須の指示。2026-12-01",
+  "notRuntimeData": true,
+  "note": "このファイルは制作の受け渡し契約。public/data/content.json の読み込み一覧へ直接追加しない。runtimeQuestDraft は配置を含まない未完成の雛形であり、遊べるクエストではない。",
+  "acceptedDecisions": {
+    "monsterIds": ["monster.valkedo", "monster.nelvika"],
+    "walkingLegsPerMonster": 4,
+    "wingsPerMonster": 2,
+    "wingsCountAsLegs": false,
+    "separateUrgentQuests": true,
+    "targetCountPerUrgent": 1,
+    "bothUrgentsRequired": true,
+    "captureCounts": false,
+    "clearOrder": "any",
+    "sameRunRequired": false
+  },
+  "proposalNotes": {
+    "rankId": "rank.1 は先行するPR62の★3案に合わせた提案。星から級を自動変換しない。",
+    "numbers": "35分・3回力尽きると失敗・報酬2200・目標15〜20分は調整前の提案。体力と技の威力は未決定。",
+    "prerequisites": "ドルメイアとグラバンツの両方を先に達成する案。既存mainにあるものとして扱わない。",
+    "migration": "旧セーブの★5以上からの迂回を避けるため、★4以上すべての受注へ同じ条件を適用する案。既存記録と所持品は保持する。"
+  },
+  "dependencies": [
+    {
+      "name": "★3のドルメイア・グラバンツ",
+      "pullRequest": "https://github.com/kamamon/Kari/pull/62",
+      "observedState": "open-draft-unmerged",
+      "observedHeadSha": "75d7f989692fbe81d29208ee2bd486130f6cf030",
+      "proposedSourceFile": "public/data/quests_rank3.json",
+      "questIds": ["quest.dormeya.r1", "quest.gravants.r1"],
+      "requiresBeforeEach": ["quest.alvoda.r1"],
+      "requiredForActivation": true,
+      "note": "PRの状態は確認時点。取り込み前に差分とIDを再確認する。今のmainには2件とも存在しない。"
+    }
+  ],
+  "urgentQuests": [
+    {
+      "selection": "B",
+      "targetCount": 1,
+      "runtimeQuestDraft": {
+        "id": "quest.urgent.valkedo",
+        "name": "赤き炉が峠を塞ぐ",
+        "kind": "slay",
+        "summary": "炉翼竜ヴァルケド1頭を討伐する。翼根と胸の発光を見て火を避け、過熱後の冷却を狙え。この緊急と「白き帷の向こうに」の両方を達成すると★4が解放される。",
+        "targetMonsterId": "monster.valkedo",
+        "rankId": "rank.1",
+        "requires": ["quest.dormeya.r1", "quest.gravants.r1"],
+        "timeLimitTicks": 126000,
+        "fieldTimeLimitTicks": 126000,
+        "maxFaints": 3,
+        "returnTicks": 3600,
+        "supplies": [
+          {"itemId": "item.heal_tonic", "count": 5},
+          {"itemId": "item.whetstone", "count": 3}
+        ],
+        "rewards": {"money": 2200, "items": []}
+      },
+      "locationProposal": {
+        "fieldId": "field.emberplateau",
+        "mapId": "map.emberplateau.survey",
+        "displayName": "燠脈台地",
+        "placementRule": "モデルの幅と翼幅が収まり、四脚が接地する広場を初期出現地点とする。巣・巡回・退避の経路を追加してから、monsterSpawnを実測した座標で埋める。"
+      },
+      "boardDraft": {
+        "questId": "quest.urgent.valkedo",
+        "stars": 3,
+        "lane": "promotion",
+        "client": "受付ミナギ",
+        "clearMinutes": [15, 20],
+        "text": "燠脈台地の峠で、炉翼竜が荷車の往来を止めています。翼の付け根が赤く光ったら正面を空け、熱を逃がす間に近づいてください。ヴァルケド1頭の討伐をお願いします。この緊急と「白き帷の向こうに」を両方達成すると★4へ進めます。順番はどちらからでも構いません。"
+      }
+    },
+    {
+      "selection": "F",
+      "targetCount": 1,
+      "runtimeQuestDraft": {
+        "id": "quest.urgent.nelvika",
+        "name": "白き帷の向こうに",
+        "kind": "slay",
+        "summary": "霜帷竜ネルヴィカ1頭を討伐する。霜の連撃を最後まで見届け、両翼を畳む隙を狙え。この緊急と「赤き炉が峠を塞ぐ」の両方を達成すると★4が解放される。",
+        "targetMonsterId": "monster.nelvika",
+        "rankId": "rank.1",
+        "requires": ["quest.dormeya.r1", "quest.gravants.r1"],
+        "timeLimitTicks": 126000,
+        "fieldTimeLimitTicks": 126000,
+        "maxFaints": 3,
+        "returnTicks": 3600,
+        "supplies": [
+          {"itemId": "item.heal_tonic", "count": 5},
+          {"itemId": "item.whetstone", "count": 3}
+        ],
+        "rewards": {"money": 2200, "items": []}
+      },
+      "locationProposal": {
+        "fieldId": "field.icegorge",
+        "mapId": "map.icegorge.survey",
+        "displayName": "氷帆峡谷",
+        "placementRule": "翼と四脚が氷壁へめり込まない広い棚を初期出現地点とする。巣・巡回・退避の経路を追加してから、monsterSpawnを実測した座標で埋める。"
+      },
+      "boardDraft": {
+        "questId": "quest.urgent.nelvika",
+        "stars": 3,
+        "lane": "promotion",
+        "client": "受付ミナギ",
+        "clearMinutes": [15, 20],
+        "text": "氷帆峡谷の渡り道が、白い翼の竜に塞がれました。霜の弾は続けて来ます。一発目の後に踏み込まず、両翼を畳む姿を見てから攻めてください。ネルヴィカ1頭の討伐をお願いします。この緊急と「赤き炉が峠を塞ぐ」を両方達成すると★4へ進めます。"
+      }
+    }
+  ],
+  "promotion": {
+    "id": "promotion.stars3to4",
+    "fromStars": 3,
+    "toStars": 4,
+    "condition": "all",
+    "requires": ["quest.urgent.valkedo", "quest.urgent.nelvika"],
+    "minimumClearCountEach": 1,
+    "completionSource": "progress.questClears",
+    "existingFunction": "src/save/profile.ts:questUnlocked",
+    "resultFunction": "src/save/profile.ts:settleRun",
+    "failurePolicy": "preserve-all-previous-quest-clears",
+    "repeatOneCanReplaceOther": false,
+    "autoCompleteMissingUrgents": false,
+    "activation": {
+      "runtimeEnabled": false,
+      "requiresBothMonstersPlayable": true,
+      "requiresPrerequisiteQuestsPresent": true,
+      "requiresBothUrgentsPlayable": true,
+      "requiresRoutesAndPlacementValidated": true,
+      "commitGateTogetherWithBothUrgents": true,
+      "applyToLoadedQuestBoardStarsAtLeast": 4,
+      "mergeStrategy": "append-unique-preserve-existing-requires",
+      "includeGeneratedQuests": true,
+      "preserveLowerStars": true,
+      "doNotGateByRankId": true
+    },
+    "legacySaveProposal": {
+      "preserveQuestClears": true,
+      "preserveEquipment": true,
+      "preserveItemsAndMoney": true,
+      "grantMissingUrgentClears": false,
+      "newAcceptanceAtStars4OrAboveRequiresBothUrgents": true,
+      "note": "既に★4以上を達成した記録も消さない。新条件を有効にした後の受注は、★4以上の全依頼で両緊急の達成を確認する。過去の達成をB/Fの討伐へ読み替えない。"
+    },
+    "minimumKnownStar4Targets": [
+      {"questId": "quest.basin.r2.001", "sourceFile": "public/data/quests.json"},
+      {"questId": "quest.spinegale.r2", "sourceFile": "public/data/quests_spinegale.json"},
+      {"questId": "quest.frostald.r2", "sourceFile": "public/data/quests_frostald.json"},
+      {"questId": "quest.venolka.r2", "sourceFile": "public/data/quests_venolka.json"},
+      {"questId": "quest.borgam.r2", "sourceFile": "public/data/quests_borgam.json"},
+      {"questId": "quest.delvas.r2", "sourceFile": "public/data/quests_delvas.json"},
+      {"questId": "quest.alvoda.r2", "sourceFile": "public/data/quests_alvoda.json"}
+    ],
+    "generatedQuestSources": [
+      "public/data/field_gathering.json",
+      "public/data/regional_gathering.json"
+    ],
+    "uiTextProposal": {
+      "locked": "★4解放には「赤き炉が峠を塞ぐ」と「白き帷の向こうに」の両方の討伐達成が必要です。",
+      "oneCleared": "緊急クエスト 1/2 達成。残る1件を討伐すると★4が解放されます。",
+      "bothCleared": "緊急クエスト 2/2 達成。★4が解放されました。"
+    }
+  },
+  "runtimeFieldsToResolveAtModelIntegration": [
+    "2種の戦闘用MonsterDef、骨・動作・技の軌道・被弾部位・loot",
+    "各フィールドのroutesと、地形・胴幅・翼幅を確認したmonsterSpawn",
+    "runtimeQuestDraftへのmapId・fieldId・monsterSpawnの組み込み",
+    "素材IDと報酬・剥ぎ取りの最終調整",
+    "content.jsonとquest_board.jsonへの登録、生成クエストを含む★4以上のrequires追加",
+    "Hi3Dモデルを使った討伐・失敗・再受注・旧セーブ・全武器の実行確認"
+  ]
+}

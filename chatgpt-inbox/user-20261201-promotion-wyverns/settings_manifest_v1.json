@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-12-01",
+  "status": "reference-art-and-equipment-design-proposal",
+  "generator": "OpenAI image generation (built-in)",
+  "runtimeImplemented": false,
+  "monsterAnatomy": {
+    "walkingLegs": 4,
+    "wings": 2
+  },
+  "equipmentDesign": {
+    "armorSets": [
+      "炉衛",
+      "白帷"
+    ],
+    "partsPerSet": 5,
+    "weaponFamiliesPerSet": 3,
+    "statsAndRecipes": "not-finalized"
+  },
+  "verification": "原画4枚の目視、四脚と双翼、装備前後、武器の種類、大盾・矢筒、主要文字、PNG読み込みを確認。装着・可動・実戦・Hi3D復元は未検証。",
+  "assets": [
+    {
+      "path": "valkedo/valkedo_setting_sheet_v1.png",
+      "monsterId": "monster.valkedo",
+      "role": "monster_setting_sheet",
+      "revision": 1,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2774485,
+      "sha256": "d8bfb52a0d1615c43289f5cf5194817209d756044b76368642f1be5506468bfd"
+    },
+    {
+      "path": "valkedo/valkedo_equipment_sheet_v1.png",
+      "monsterId": "monster.valkedo",
+      "role": "equipment_setting_sheet",
+      "revision": 1,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2685392,
+      "sha256": "7e3523daf8909b08233ad193cf7ff88cc11fe5a675518c58bf8e60c86e306599"
+    },
+    {
+      "path": "nelvika/nelvika_setting_sheet_v1.png",
+      "monsterId": "monster.nelvika",
+      "role": "monster_setting_sheet",
+      "revision": 1,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2926797,
+      "sha256": "d17fd45e41698d17b5f38a869005da7a8f52a8ff152ab061ce8bc5c6587d7333"
+    },
+    {
+      "path": "nelvika/nelvika_equipment_sheet_v2.png",
+      "monsterId": "monster.nelvika",
+      "role": "equipment_setting_sheet",
+      "revision": 2,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2428424,
+      "sha256": "26b7231e38b8d0eb28e8af7fff1e46a8f79a2d83918927d2fb79284b17619519"
+    }
+  ]
+}
