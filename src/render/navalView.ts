@@ -775,6 +775,95 @@ function buildBeast(): SeaBeast {
   return { group, body, bodyMat, head, jaw, eyes, hornR, hornStumpR, fins, flippers, flukeL, flukeR, frills };
 }
 
+// ---------------------------------------------------------------- Hi3D の体を曲げる（v0.121.0）
+/**
+ * まっすぐの形（頭が +Z・中心の線が y ≒ 0）の頂点を、節の道に沿って曲げる。骨は使わない。
+ * 頂点ごとに「頭からの割合 u・横 a・上 b」を覚え、毎フレーム、道の上の点と向き（横 S・上 U・前 T）へ置き直す。
+ */
+class BeastSkin {
+  readonly mesh: Mesh;
+  readonly mat: MeshStandardMaterial;
+  private u: Float32Array;
+  private a: Float32Array;
+  private b: Float32Array;
+  private n: Float32Array;
+  /** 背の棘・角（体の太さより上に出た所）の、壊した時に縮める割合（0 = 体の面まで） */
+  private spike: Float32Array;
+  private rb: Float32Array;
+  static readonly K = 120;
+  readonly fp = new Float32Array((BeastSkin.K + 1) * 3);
+  readonly fs = new Float32Array((BeastSkin.K + 1) * 3);
+  readonly fu = new Float32Array((BeastSkin.K + 1) * 3);
+  readonly ft = new Float32Array((BeastSkin.K + 1) * 3);
+
+  constructor(geo: BufferGeometry, material: MeshStandardMaterial) {
+    const g = geo.clone();
+    const pos = g.getAttribute('position') as BufferAttribute;
+    const nrm = g.getAttribute('normal') as BufferAttribute;
+    const count = pos.count;
+    let zmin = Infinity, zmax = -Infinity;
+    for (let i = 0; i < count; i++) { const z = pos.getZ(i); if (z < zmin) zmin = z; if (z > zmax) zmax = z; }
+    const L = zmax - zmin;
+    const K = BeastSkin.K;
+    // 中心の線の高さ（輪切りごとの高さの中央値を、少しならす）と、体の太さ（輪切りの |b| の 6 割の所）
+    const bins: number[][] = Array.from({ length: K + 1 }, () => []);
+    for (let i = 0; i < count; i++) bins[Math.round(((zmax - pos.getZ(i)) / L) * K)]!.push(pos.getY(i));
+    const med = (xs: number[]): number => { if (!xs.length) return 0; const v = [...xs].sort((p, q) => p - q); return v[Math.floor(v.length / 2)]!; };
+    const raw = bins.map(med);
+    const cy = raw.map((_, k) => { let s2 = 0, c = 0; for (let j = -4; j <= 4; j++) { const v = raw[k + j]; if (v !== undefined) { s2 += v; c++; } } return s2 / c; });
+    this.u = new Float32Array(count); this.a = new Float32Array(count); this.b = new Float32Array(count); this.n = new Float32Array(count * 3);
+    this.spike = new Float32Array(count); this.rb = new Float32Array(K + 1);
+    const absB: number[][] = Array.from({ length: K + 1 }, () => []);
+    for (let i = 0; i < count; i++) {
+      const u = (zmax - pos.getZ(i)) / L;
+      const k = Math.min(K, Math.round(u * K));
+      this.u[i] = u;
+      this.a[i] = -pos.getX(i);
+      this.b[i] = pos.getY(i) - cy[k]!;
+      absB[k]!.push(Math.hypot(this.a[i]!, this.b[i]!));
+      this.n[i * 3] = -nrm.getX(i); this.n[i * 3 + 1] = nrm.getY(i); this.n[i * 3 + 2] = nrm.getZ(i);
+    }
+    for (let k = 0; k <= K; k++) { const v = absB[k]!.sort((p, q) => p - q); this.rb[k] = v[Math.floor(v.length * 0.6)] ?? 0; }
+    for (let i = 0; i < count; i++) {
+      const r = this.rb[Math.min(K, Math.round(this.u[i]! * K))]!;
+      this.spike[i] = this.b[i]! > r * 1.1 ? 1 : 0;
+    }
+    this.mat = material.clone();
+    this.mat.emissive = new Color(0x3fd8c8);
+    this.mat.emissiveIntensity = 0;
+    this.mesh = new Mesh(g, this.mat);
+    this.mesh.frustumCulled = false;
+    this.mesh.castShadow = true;
+  }
+
+  /** 毎フレーム: 道の点と向き（fp・fs・fu・ft。描画が入れる）から形を作る。壊れた部位の棘を縮める */
+  update(broken: { head: boolean; fin: boolean; tail: boolean }): void {
+    const pos = this.mesh.geometry.getAttribute('position') as BufferAttribute;
+    const nrm = this.mesh.geometry.getAttribute('normal') as BufferAttribute;
+    const P = pos.array as Float32Array, N = nrm.array as Float32Array;
+    const { fp, fs, fu, ft } = this;
+    const K = BeastSkin.K;
+    for (let i = 0, n = this.u.length; i < n; i++) {
+      const x = this.u[i]! * K;
+      const k0 = Math.min(K - 1, Math.floor(x)), f = x - k0, g = 1 - f;
+      const j0 = k0 * 3, j1 = j0 + 3;
+      let a = this.a[i]!, b = this.b[i]!;
+      if (this.spike[i]) {
+        const u = this.u[i]!;
+        const r = this.rb[k0]!;
+        if ((broken.head && u < 0.14) || (broken.fin && u >= 0.14 && u < 0.62)) b = r + (b - r) * 0.3;
+      }
+      if (broken.tail && this.u[i]! > 0.9) a *= 0.55;
+      for (let c = 0; c < 3; c++) {
+        P[i * 3 + c] = fp[j0 + c]! * g + fp[j1 + c]! * f + (fs[j0 + c]! * g + fs[j1 + c]! * f) * a + (fu[j0 + c]! * g + fu[j1 + c]! * f) * b;
+        N[i * 3 + c] = (fs[j0 + c]! * g + fs[j1 + c]! * f) * this.n[i * 3]! + (fu[j0 + c]! * g + fu[j1 + c]! * f) * this.n[i * 3 + 1]! + (ft[j0 + c]! * g + ft[j1 + c]! * f) * this.n[i * 3 + 2]!;
+      }
+    }
+    pos.needsUpdate = true;
+    nrm.needsUpdate = true;
+  }
+}
+
 // ---------------------------------------------------------------- 本体
 interface Fx { mesh: Mesh; t: number; max: number; kind: 'ring' | 'column' | 'flash'; grow: number }
 
@@ -1047,6 +1136,8 @@ export class NavalView {
   private disposed = false;
   /** Hi3D の形を使っているか（帆と旗を揺らさない） */
   private hi3d = false;
+  /** Hi3D のアルドイド（読めたら） */
+  private skin: BeastSkin | null = null;
 
   /** 船・大砲・弩・槍・爆雷・小島を、Hi3D の形へ入れ替える（見た目だけ。当たり・位置の決まりは変えない） */
   private useModels(m: NavalPieces): void {
@@ -1105,6 +1196,11 @@ export class NavalView {
       this.scene.add(rock);
     });
     this.hi3d = true;
+    // 渦鰭竜アルドイド: 手続きの体を隠し、Hi3D の形を節の道に沿って曲げる
+    const B = this.beast;
+    for (const c of B.group.children) c.visible = false;
+    this.skin = new BeastSkin(m.aldoid.geometry, m.aldoid.material);
+    B.group.add(this.skin.mesh);
   }
 
   private splash(x: number, z: number, size: number): void {
@@ -1295,6 +1391,26 @@ export class NavalView {
     pos.needsUpdate = true;
     nrm.needsUpdate = true;
     B.body.geometry.computeBoundingSphere();
+    if (this.skin) {
+      // 頭の先（u = 0）から尾の先（u = 1）まで、K + 1 の所の点と向き（うねり・転がりは上と同じ）
+      const sk = this.skin, K = BeastSkin.K;
+      for (let k = 0; k <= K; k++) {
+        const u = k / K;
+        this.spine(u, P);
+        if (u + 0.01 <= 1) { this.spine(u + 0.01, Q); T.copy(P).sub(Q); } else { this.spine(u - 0.01, Q); T.copy(Q).sub(P); }
+        if (T.lengthSq() < 1e-6) T.set(Math.sin(m.yaw), 0, Math.cos(m.yaw));
+        T.normalize();
+        S.crossVectors(T, up);
+        if (S.lengthSq() < 1e-6) S.set(1, 0, 0);
+        S.normalize();
+        U.crossVectors(S, T).normalize();
+        if (roll) { S.applyAxisAngle(T, roll); U.applyAxisAngle(T, roll); }
+        P.addScaledVector(S, Math.sin(u * 9 - t * 4.2) * 0.35 * u * swimWave);
+        sk.fp.set([P.x, P.y, P.z], k * 3); sk.fs.set([S.x, S.y, S.z], k * 3); sk.fu.set([U.x, U.y, U.z], k * 3); sk.ft.set([T.x, T.y, T.z], k * 3);
+      }
+      sk.update({ head: !!m.parts.head?.broken, fin: !!m.parts.fin?.broken, tail: !!m.parts.tail?.broken });
+      sk.mat.emissiveIntensity = Math.max(0, this.flash - dt * 5) * 0.9 + (m.enraged && !this.refPose ? 0.18 + Math.sin(t * 6) * 0.08 : 0);
+    }
     // 当たった時に白く光る・怒ると光る斑点が強まる
     this.flash = Math.max(0, this.flash - dt * 5);
     B.bodyMat.emissiveIntensity = this.refPose ? 0.35 : (m.enraged ? 1.4 + Math.sin(t * 6) * 0.4 : 0.45) + this.flash * 1.5;
@@ -1496,6 +1612,12 @@ export class NavalView {
     const dist = 30, height = 12.5 + this.pitchOffset;
     const target = new Vector3(sx - Math.sin(this.camYaw) * dist, height, sz - Math.cos(this.camYaw) * dist);
     this.camPos.lerp(target, Math.min(1, dt * 4));
+    // 岩の小島の中へ入らない（小島の半径の 1.35 倍の外へ押し出す）
+    for (const isl of ISLETS) {
+      const dx = this.camPos.x - isl.x, dz = this.camPos.z - isl.z;
+      const d = Math.hypot(dx, dz), min = isl.r * 1.35;
+      if (d < min && d > 0.01) { this.camPos.x = isl.x + (dx / d) * min; this.camPos.z = isl.z + (dz / d) * min; }
+    }
     const look = new Vector3(sx + Math.sin(this.camYaw) * 14, 3, sz + Math.cos(this.camYaw) * 14);
     this.camLook.lerp(look, Math.min(1, dt * 5));
     this.shake = Math.max(0, this.shake - dt * 1.8);

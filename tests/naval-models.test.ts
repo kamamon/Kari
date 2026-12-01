@@ -14,13 +14,13 @@ const glb = (id: string) => {
 const size = (m: { min: number[]; max: number[] }) => m.max.map((v, i) => v - m.min[i]!);
 
 describe('海戦の物の Hi3D の形', () => {
-  it('6 つあり、法線と JPEG の絵を持ち、1 つ 4 万三角形まで', () => {
+  it('7 つあり、法線と JPEG の絵を持ち、1 つ 4 万三角形まで', () => {
     for (const id of NAVAL_MODELS) {
       const m = glb(id);
       expect(m.normals, id).toBe(true);
       expect(m.images, id).toEqual(['image/jpeg', 'image/jpeg']);
       expect(m.tris, id).toBeGreaterThan(5000);
-      expect(m.tris, id).toBeLessThan(40000);
+      expect(m.tris, id).toBeLessThan(id === 'aldoid' ? 60000 : 40000);
     }
   });
 
@@ -35,7 +35,10 @@ describe('海戦の物の Hi3D の形', () => {
     const isl = glb('islet');
     expect(Math.max(size(isl)[0]!, size(isl)[2]!)).toBeCloseTo(2, 2);
     for (const id of ['cannon', 'charge', 'islet', 'ballista']) expect(glb(id).min[1], id).toBeCloseTo(0, 3);
-    // 槍と船は、長い向きが Z
-    for (const id of ['ship', 'spear']) { const s = size(glb(id)); expect(s[2]!, id).toBeGreaterThan(s[0]!); }
+    const al = glb('aldoid');
+    expect(size(al)[2]).toBeCloseTo(34, 1);
+    expect(al.min[1] + al.max[1]).toBeCloseTo(0, 2);
+    // 槍と船とアルドイドは、長い向きが Z
+    for (const id of ['ship', 'spear', 'aldoid']) { const s = size(glb(id)); expect(s[2]!, id).toBeGreaterThan(s[0]!); }
   });
 });
