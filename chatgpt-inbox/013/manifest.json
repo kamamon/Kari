@@ -1,0 +1,720 @@
+{
+  "request": "013",
+  "repository": "kamamon/Kari",
+  "branch": "chatgpt/013-naval-hi3d",
+  "status": "draft_requires_revision",
+  "generation_mode": "built-in image_gen",
+  "native_minimum_requested_px": 2048,
+  "native_minimum_met": false,
+  "master_count": 8,
+  "directional_crop_count": 32,
+  "panel_order": [
+    [
+      "front",
+      "back"
+    ],
+    [
+      "left",
+      "right"
+    ]
+  ],
+  "processing": "Original generated PNG bytes copied unchanged; requested quadrant crops only. No resizing, upscaling, recoloring, background cleanup, compositing or geometry edits in code.",
+  "files": [
+    {
+      "file": "ship.png",
+      "role": "native_generated_master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "bytes": 1427563,
+      "sha256": "912bfa94e53a4d893a66d7868104443bb5581ff08f50bd59b5a0dfe58d3eef23",
+      "resampled": false,
+      "native_bytes_preserved": true
+    },
+    {
+      "file": "ship_front.png",
+      "role": "requested_directional_crop",
+      "view": "front",
+      "parent": "ship.png",
+      "crop_rect_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 298151,
+      "sha256": "2e762888e789b407d1fe3cb686066d6c9bb6fbd96ee4cc419df323769032798c",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "ship_back.png",
+      "role": "requested_directional_crop",
+      "view": "back",
+      "parent": "ship.png",
+      "crop_rect_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 295343,
+      "sha256": "197b2426e488981a13847b96227b8307d917aa536df45bcf4571a830e8ccde95",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "ship_left.png",
+      "role": "requested_directional_crop",
+      "view": "left",
+      "parent": "ship.png",
+      "crop_rect_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 311645,
+      "sha256": "b07880d7965f596bcaf1783a1cbd72155929322a23a7cff2dc6bd5455f37647c",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "ship_right.png",
+      "role": "requested_directional_crop",
+      "view": "right",
+      "parent": "ship.png",
+      "crop_rect_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 310501,
+      "sha256": "2d18fd0908da789925693a085af29f0030b9ef4ae81f467a1a09c8a5d8155bea",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "aldoid.png",
+      "role": "native_generated_master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "bytes": 1129400,
+      "sha256": "8cb5d25ed9ce38bceef2bc62aa0ffaf961071f908c20efd9b3a7bacd056fbdec",
+      "resampled": false,
+      "native_bytes_preserved": true
+    },
+    {
+      "file": "aldoid_front.png",
+      "role": "requested_directional_crop",
+      "view": "front",
+      "parent": "aldoid.png",
+      "crop_rect_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 198616,
+      "sha256": "0454ad851655eebb4201cb360b4843ff24a3d9741ef6f60c5bab5d03d30bd855",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "aldoid_back.png",
+      "role": "requested_directional_crop",
+      "view": "back",
+      "parent": "aldoid.png",
+      "crop_rect_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 195773,
+      "sha256": "21e20c4a39bdc78929a372db11f9c7df8fa056cc836e71a7493d6003dcd6db06",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "aldoid_left.png",
+      "role": "requested_directional_crop",
+      "view": "left",
+      "parent": "aldoid.png",
+      "crop_rect_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 223278,
+      "sha256": "422aa35eb3f8d59988b0a878e5bd07e93186a45c94702a4e721a086cc73ca4be",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "aldoid_right.png",
+      "role": "requested_directional_crop",
+      "view": "right",
+      "parent": "aldoid.png",
+      "crop_rect_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 221744,
+      "sha256": "4f1c80249239e930a6988f9e3fe5836689ecbdd8f6a0a9a5baf5966844e9a7c6",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "aldoid_head.png",
+      "role": "native_generated_master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "bytes": 1403924,
+      "sha256": "e73fc6f9b2de7148317085029daf48b29dc3bdcef95ce3a1a576f0e0f5b3ca73",
+      "resampled": false,
+      "native_bytes_preserved": true
+    },
+    {
+      "file": "aldoid_head_front.png",
+      "role": "requested_directional_crop",
+      "view": "front",
+      "parent": "aldoid_head.png",
+      "crop_rect_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 263787,
+      "sha256": "f818494a7a171afdd669f8f1db4f706e56cc7262ee8dc694256aaa41962a3b11",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "aldoid_head_back.png",
+      "role": "requested_directional_crop",
+      "view": "back",
+      "parent": "aldoid_head.png",
+      "crop_rect_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 252219,
+      "sha256": "fe26fed2fed3fdddf3c55bbf7d8ea61013c60908965e2b8959d3ee49af8b27ad",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "aldoid_head_left.png",
+      "role": "requested_directional_crop",
+      "view": "left",
+      "parent": "aldoid_head.png",
+      "crop_rect_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 315446,
+      "sha256": "79a4e74058047f7a9553714f119c5d8da0b65330ef8ddcf3e196685c6733d555",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "aldoid_head_right.png",
+      "role": "requested_directional_crop",
+      "view": "right",
+      "parent": "aldoid_head.png",
+      "crop_rect_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 310776,
+      "sha256": "da2875df99efb4e3b7046c30e31ae133b1ee07154cefbb341b704acbc538174e",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "islet.png",
+      "role": "native_generated_master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "bytes": 2557596,
+      "sha256": "5c8002b6130c63c4875d9c5c735b838b763287082671a2b811bbe38444b9414b",
+      "resampled": false,
+      "native_bytes_preserved": true
+    },
+    {
+      "file": "islet_front.png",
+      "role": "requested_directional_crop",
+      "view": "front",
+      "parent": "islet.png",
+      "crop_rect_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 557307,
+      "sha256": "dfb3c82bc2672e6408ac3f891db75730354d2ebccba04bbbc35e7a823dc32f7a",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "islet_back.png",
+      "role": "requested_directional_crop",
+      "view": "back",
+      "parent": "islet.png",
+      "crop_rect_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 554649,
+      "sha256": "b7e6391cf8a96d8be5aa82646691ecfb4b62fb82d1d7eef21611489e5cf9cf36",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "islet_left.png",
+      "role": "requested_directional_crop",
+      "view": "left",
+      "parent": "islet.png",
+      "crop_rect_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 548052,
+      "sha256": "1e1425e5a88bf983f5775854ed3237f85f603eb903f7d2119a7c6c4e7b4b796e",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "islet_right.png",
+      "role": "requested_directional_crop",
+      "view": "right",
+      "parent": "islet.png",
+      "crop_rect_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 548635,
+      "sha256": "17fcd3e5a29dba78597a21318c0f2fe8004e97b2a5c2cb7b0c13c6674568ea72",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "cannon.png",
+      "role": "native_generated_master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "bytes": 1577214,
+      "sha256": "3d00c317fd832cf342b1f086426f9fbd9e91fc76fbf60b72f9529c2e492a7e83",
+      "resampled": false,
+      "native_bytes_preserved": true
+    },
+    {
+      "file": "cannon_front.png",
+      "role": "requested_directional_crop",
+      "view": "front",
+      "parent": "cannon.png",
+      "crop_rect_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 305877,
+      "sha256": "91336df3f8cb8899f253f70f076ef1941ea7c7dd39857a5b0458e23e6375de9e",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "cannon_back.png",
+      "role": "requested_directional_crop",
+      "view": "back",
+      "parent": "cannon.png",
+      "crop_rect_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 306026,
+      "sha256": "2ebbb7aa250ebebf139bf8502fa10573471ea9b86b7c2020ef25baed1fc723f1",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "cannon_left.png",
+      "role": "requested_directional_crop",
+      "view": "left",
+      "parent": "cannon.png",
+      "crop_rect_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 358464,
+      "sha256": "85a37b4563aeac2d4e3d5eb29e9c036c6bfb899eade0352cc30a9f8e119ec49e",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "cannon_right.png",
+      "role": "requested_directional_crop",
+      "view": "right",
+      "parent": "cannon.png",
+      "crop_rect_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 358430,
+      "sha256": "137547d5a8669a4d73f566dd2cc74a3e9b7319d82d3f9b03c470b24dccb1a9ad",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "ballista.png",
+      "role": "native_generated_master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "bytes": 1643617,
+      "sha256": "1e091996789aa6eb7ca0123812419a64ff4e0378dd833843902e2d9b96fbab8b",
+      "resampled": false,
+      "native_bytes_preserved": true
+    },
+    {
+      "file": "ballista_front.png",
+      "role": "requested_directional_crop",
+      "view": "front",
+      "parent": "ballista.png",
+      "crop_rect_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 342811,
+      "sha256": "8133c84536b92e64ca8a3ab52e5fbb898d77e49887317e8f7a0e3c1976036ac2",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "ballista_back.png",
+      "role": "requested_directional_crop",
+      "view": "back",
+      "parent": "ballista.png",
+      "crop_rect_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 348774,
+      "sha256": "d8e8e1646cf464df259e7e0920ff23ff970a634b37333e5ec9c36131fe860b8b",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "ballista_left.png",
+      "role": "requested_directional_crop",
+      "view": "left",
+      "parent": "ballista.png",
+      "crop_rect_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 358336,
+      "sha256": "f13f28660233c6799dffaedaa2311a1059f16d94563d65b13ef663d8ac92d0b7",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "ballista_right.png",
+      "role": "requested_directional_crop",
+      "view": "right",
+      "parent": "ballista.png",
+      "crop_rect_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 354239,
+      "sha256": "a79e1a9133c14a14cd266e846ef7ec1b0c2dcae57ca46ffe1f2015d31730adff",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "spear.png",
+      "role": "native_generated_master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "bytes": 1067292,
+      "sha256": "e64f9a4848a1057e1a6d6861499d97e101624eb6061291a70eaab5b9b47f7e6f",
+      "resampled": false,
+      "native_bytes_preserved": true
+    },
+    {
+      "file": "spear_front.png",
+      "role": "requested_directional_crop",
+      "view": "front",
+      "parent": "spear.png",
+      "crop_rect_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 180878,
+      "sha256": "c4a3ff882ee1e5a88ece59e128832ff4aed70830ddcb59374bece0e3905c0cc9",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "spear_back.png",
+      "role": "requested_directional_crop",
+      "view": "back",
+      "parent": "spear.png",
+      "crop_rect_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 179718,
+      "sha256": "5494b8962799f5a6fb1dbc7322afd678233999b7f4db26f94c952e355bbb5392",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "spear_left.png",
+      "role": "requested_directional_crop",
+      "view": "left",
+      "parent": "spear.png",
+      "crop_rect_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 209958,
+      "sha256": "ee17a266c2dac5d0404c03e9158abc2e5e380d9dcd3503fdfbc8e0403e80bc9f",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "spear_right.png",
+      "role": "requested_directional_crop",
+      "view": "right",
+      "parent": "spear.png",
+      "crop_rect_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 207295,
+      "sha256": "61273042f439a6f9c179ab94fcceded0d562e7eeb7150448f0995d4c1f038297",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "charge.png",
+      "role": "native_generated_master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "bytes": 2216643,
+      "sha256": "57fac28df1387504642bb239c152684e689a0c4ee0313f474b2d67725a33aca8",
+      "resampled": false,
+      "native_bytes_preserved": true
+    },
+    {
+      "file": "charge_front.png",
+      "role": "requested_directional_crop",
+      "view": "front",
+      "parent": "charge.png",
+      "crop_rect_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 483005,
+      "sha256": "1cac140f2f76df5c7cdbab9326642b283c54b811bbde51bc5d08a1d3c9f075b7",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "charge_back.png",
+      "role": "requested_directional_crop",
+      "view": "back",
+      "parent": "charge.png",
+      "crop_rect_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 481241,
+      "sha256": "6e9fa2b30ba90f9e022739e64a1c8f19f1886282b0c4c290461c2cf82b0a7642",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "charge_left.png",
+      "role": "requested_directional_crop",
+      "view": "left",
+      "parent": "charge.png",
+      "crop_rect_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 485678,
+      "sha256": "78a8660f05d44ef7363ca468c84adb82057c449e7e1c7d8744e6fcbe453cde69",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    },
+    {
+      "file": "charge_right.png",
+      "role": "requested_directional_crop",
+      "view": "right",
+      "parent": "charge.png",
+      "crop_rect_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "bytes": 487102,
+      "sha256": "ef9e8a8b9d622eda6996a5dd0bc0efeaad675acc65c1f659e51090609fb06753",
+      "resampled": false,
+      "crop_pixels_equal_source": true
+    }
+  ]
+}

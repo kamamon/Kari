@@ -1,0 +1,390 @@
+{
+  "mode": "built-in image_gen; no CLI fallback",
+  "style_board": {
+    "repository_path": "art-source/board/style_board_v2.png",
+    "sha256": "5c209a7bd8115e3d1cb5bd94e211166e788613468eb3e44d3d0de4b8cbafdd72"
+  },
+  "ship": {
+    "asset": "ship",
+    "generation_mode": "built-in image_gen",
+    "original_path": "/workspace/scratch/d2bf8437c8b6/generated_images/exec-609c83c1-12d2-43f9-88c1-d41c866405d8.png",
+    "selected_path": "/workspace/scratch/d2bf8437c8b6/naval-art/ship/ship.png",
+    "native_resolution": [
+      1254,
+      1254
+    ],
+    "resampled": false,
+    "sha256": "912bfa94e53a4d893a66d7868104443bb5581ff08f50bd59b5a0dfe58d3eef23",
+    "versions": [
+      {
+        "version": 1,
+        "prompt": "Use case: stylized-concept. Asset type: production Hi3D image-to-3D source reference, original realistic fantasy hunting-village wooden fishing sailing ship, ONE exact immutable ship viewed four times. Generate a very large square PNG, native 2048 x 2048 or higher, maximum square resolution.\n\nCANVAS AND CAMERA: Pure solid white #FFFFFF, entirely blank except the ship. Four equally sized invisible quadrants in a strict 2x2 grid. Top left TRUE FRONT (look straight at bow), top right TRUE REAR (look straight at stern), bottom left TRUE LEFT side (bow points LEFT), bottom right TRUE RIGHT side (bow points RIGHT). Exact parallel orthographic elevations, zero perspective, no camera pitch, no three-quarter views, no top-down visibility. Same pixels-per-meter and local vertical baseline in ALL four cells; mast tips and bottom of keels align at the same height within their own cells. A front ship is naturally narrower than a side ship, do not independently enlarge it. Entire ship in each cell with clear white margins; no grid or border. The object is shown FOUR times, not different ships.\n\nDESIGN LOCK: A compact fishing ship with one dark natural wooden mast, tar-blackened wooden hull with clear curved planks and seams, one narrow muted red stripe around the waterline. Hull length 17m, hull width 6m, keel-to-mast-tip height 18m. Bowl-shaped hull and curved stem, compact curved transom, visible keel and central stern rudder, realistic heavy timber construction, not a giant warship. Exactly ONE large rectangular cream linen square sail, 10m wide by 8m high, hung from a single transverse yard at 16m height. Its small plain red emblem is ONE solid circular disc above exactly THREE stacked short wavy strokes. The sail is taut with a modest forward billow, identical position in all views. The square sail and yard lie ACROSS THE SHIP, perpendicular to keel: broad canvas face seen in front and rear, ONLY NARROW CURVED EDGE PROFILE in the side elevations. Never rotate the sail to face all cameras. Emblem readable front/rear (dye penetrates fabric); naturally invisible in edge-on sides. Omit fine rigging entirely; do not add extra masts or sails.\n\nDECK EQUIPMENT LOCK: Small roofed weathered oak cabin at the stern and one wooden steering wheel beside it. Exactly THREE black cast-iron cannons per side (SIX total), evenly spaced along bulwarks. Low warm oak carriages with four small wooden disc wheels, dark axle caps, slightly tapered black iron barrels with understated reinforcement rings. They point outward across the ship; in strict side elevations their muzzle circles are visible. At the BOW, one fixed heavy harpoon ballista: long warm oak central rail, pair of black iron bow arms across the deck, one taut string, low round swiveling pedestal. One straight dark iron harpoon loaded along ship centerline pointing ahead, brass diamond-shaped spearhead and one pair of backwards barbs. At the extreme STERN, exactly TEN small oak depth-charge barrels on ONE neat 5-column by 2-tier rack, each barrel with exactly TWO black iron hoops and a small fuse cap on top. Natural occlusion is correct, do not spread or move components between viewpoints to show them. All plank seams, equipment counts and positions, mild wear, sail emblem and proportions MUST be the same physical ship in every view.\n\nSTYLE: Finely painted realistic game-model reference, clean believable PBR materials: muted charcoal tar, weathered warm oak grain, linen fibers, restrained matte black iron corrosion, small subdued brass details. Original design, no recognizable existing franchise, no decorative figurehead, no people. Flat even soft frontal illumination, no strong highlights or cast shadows. No floor, ground plane, contact shadow, waterline graphic, water, spray, horizon, background scene, text, letters, numbers, labels or dimensions. White background also beneath the lowest keel. Prioritize correct orthographic structure and component consistency.\n"
+      },
+      {
+        "version": 2,
+        "prompt": "Edit the provided ship turnaround. Keep the exact ship design, materials, four directions, sail, emblem, cannons, harpoon ballista and ten-barrel rack. This is a TECHNICAL CORRECTION, not a redesign.\n\nOUTPUT SIZE IS CRITICAL: generate a new NATIVE 2048x2048 pixel square PNG (or larger), not 1254 pixels. Give the highest square resolution available. Do not add text.\n\nFIX THE SCALE AND LAYOUT ONLY: strict four EQUAL SQUARE quadrants divided invisibly at x=50% and y=50%. Each full ship must lie wholly inside its quadrant with at least 6% margin. Top-left bow-front, top-right stern-back, bottom-left bow-left side, bottom-right bow-right side. All four mast tips at EXACTLY 9% of the local quadrant height and all four keel bottoms at EXACTLY 91% of the local quadrant height. Thus all four depictions have IDENTICAL mast-tip-to-keel pixel heights. Reduce the previously oversized front and rear views to exactly the same pixels per meter as the side views; the front/rear ships MUST look visibly narrower. Side hull length is 17m; hull width is 6m; keel-to-mast-tip is 18m; sail yard span is 10m. When mast height is 82% cell height, side hull is approximately 77% cell width, front hull is approximately 27% cell width, sail face front/back approximately 46% cell width. Loaded harpoon should fit the available margin. No part may cross between quadrants.\n\nKeep proper level parallel orthographic views with ZERO look-down: front/rear broad square sail face, side views narrow forward-billowed canvas EDGE PROFILE. Same ship and same physical part positions in all views. Exactly three side-pointing cannons on each side. Ten identical small depth-charge barrels on the stern rack in 5 columns by 2 stacked tiers, not extra columns seen from the sides. White background #FFFFFF, flat soft illumination, no shadows, floor, water, text, labels, grid, perspective, dimensions, people or decorative extras.\n"
+      },
+      {
+        "version": 3,
+        "prompt": "Use this exact existing ship sheet as the edit target. Preserve design, colors, materials, positions, all four orthographic view directions, white background and all other details. Native 2048x2048 square preferred.\n\nOne goal: correct the four views to represent the SAME PHYSICAL MODEL at precisely the SAME SCALE. The upper front/rear views currently have mast-to-keel height 507 pixels and the lower side views have height 465 pixels. Reduce BOTH upper ship depictions UNIFORMLY to 91.7% of their current width and height, anchored at their mast tops. Do not change the two lower ships' size or location. In local quadrant coordinates, EVERY mast top must be at 10% of cell height and EVERY keel bottom at 84% of cell height. Front and rear keel bottoms must move upward to match the lower views' relative baseline. This means extra empty white space beneath ALL FOUR ships equally. Do not fill that white space by enlarging anything.\n\nKeep strict parallel level elevations, no added perspective. For physical consistency the single 10-barrel rack is 5 columns ACROSS the stern × 2 tiers. The top-right REAR view correctly shows all five columns of two barrels. In each lower SIDE view, the other columns are occluded: show ONLY ONE VISIBLE VERTICAL PAIR of barrels at the extreme stern, in a narrow rack seen from its edge. The same ten barrels still exist; don't add extra racks or delete the rear view's 5×2 arrangement.\n\nKeep each side's three cannons, one mast, one square cream sail with red disc and three waves (sail is edge-on in both side views), oak cabin/wheel, loaded brass-tipped harpoon ballista, red hull stripe, and dark wooden hull. No words, dimensions, labels, grid, floor, shadow, water, extra parts, characters, or altered design.\n"
+      }
+    ],
+    "style_reference_reviewed": "/workspace/scratch/3a03c36260d5/reference/style_board_v2.png",
+    "views": [
+      {
+        "view": "front",
+        "cell_xy": [
+          0,
+          0
+        ],
+        "foreground_bbox_at_threshold_220": [
+          184,
+          81,
+          443,
+          532
+        ],
+        "height": 451,
+        "width": 259
+      },
+      {
+        "view": "back",
+        "cell_xy": [
+          627,
+          0
+        ],
+        "foreground_bbox_at_threshold_220": [
+          184,
+          81,
+          442,
+          532
+        ],
+        "height": 451,
+        "width": 258
+      },
+      {
+        "view": "left",
+        "cell_xy": [
+          0,
+          627
+        ],
+        "foreground_bbox_at_threshold_220": [
+          48,
+          62,
+          562,
+          528
+        ],
+        "height": 466,
+        "width": 514
+      },
+      {
+        "view": "right",
+        "cell_xy": [
+          627,
+          627
+        ],
+        "foreground_bbox_at_threshold_220": [
+          65,
+          62,
+          579,
+          528
+        ],
+        "height": 466,
+        "width": 514
+      }
+    ],
+    "constraints_unmet": [
+      "Native output remains 1254x1254 despite 2048+ request; minimum 2048 not met.",
+      "Mast-to-keel height differs slightly: top views versus side views; exact equal scale and height alignment are not met.",
+      "Pixel-identical wear/plank seam alignment between views not guaranteed; exact physical occlusion/count reconstructed by Hi3D untested."
+    ],
+    "review_notes": [
+      "All four level elevation directions are in correct 2x2 locations and fully contained in cells.",
+      "One mast and one cream square sail, with the proper edge-on sail profile in side elevations.",
+      "Tarred hull with red band; exactly three visible muzzle circles in each side view.",
+      "Stern rack has five columns by two tiers visible from rear, one stacked pair visible edge-on in each side view.",
+      "Cabin, steering wheel, loaded bow ballista and brass-tipped harpoon present.",
+      "No text, water, cast shadows or additional subjects."
+    ]
+  },
+  "aldoid_and_head": {
+    "provider": "built-in image_gen.imagegen",
+    "style_board_reference": "/workspace/scratch/3a03c36260d5/reference/style_board_v2.png",
+    "requested_native_size": "2048x2048 or larger square",
+    "actual_native_size": [
+      1254,
+      1254
+    ],
+    "assets": [
+      {
+        "file": "aldoid.png",
+        "selected_source": "/workspace/scratch/d2bf8437c8b6/generated_images/exec-94eb74e4-55c4-4bd4-ac77-9db1ef427b21.png",
+        "iterations": [
+          {
+            "prompt": "Use case: stylized-concept\nAsset type: strict four-view production turnaround sheet for image-to-3D reconstruction, native 2048 x 2048 pixels minimum, square PNG.\nCreate an ORIGINAL immense aquatic eel-dragon called Aldoid, rendered like a highly detailed realistic game creature with physically credible overlapping scales, armor, bone and translucent fin membranes.\n\nThis is ONE creature shown in EXACTLY FOUR full-body ORTHOGRAPHIC ELEVATIONS in an invisible evenly divided 2 by 2 grid. Top-left: directly in front looking straight into its nose. Top-right: directly behind looking along its tail toward the back of the head. Bottom-left: exact LEFT side, head pointing to the LEFT. Bottom-right: exact RIGHT side, head pointing to the RIGHT. No panels, borders, labels, lines, text or decorations. Background pure flat white.\n\nGeometric construction: the creature is 34 meters long. Its complete centerline is a perfectly straight HORIZONTAL line from nose through the body to tail; zero serpentine bends, zero coiling, no lifted head, no posed tail. Its trunk is thick near the chest and gradually smoothly tapers to a long slender tail. The torso is truly eel-like, roughly 4m maximum body depth. The head is a 5m long low crocodilian armored skull, with the lower jaw almost fully shut and a thin interlocking row of sharp teeth showing. Exactly TWO long ivory bone horns grow above and behind the eyes and curve backward along the neck. Yellow eyes with narrow pupils. Fan-shaped folded gill frills behind each jaw. Dark deep blue-green overlapping dorsal armor and smaller scales; flanks graduate toward a pale warm cream underside covered in horizontal ventral scute bands. Exactly one neat row of small cyan bioluminescent spots along each flank, same arrangement on all views, subtle coloration without glow halos.\n\nExactly SEVEN distinct tall dorsal fins with gaps between them along the spine, starting just behind the skull and ending halfway along the total body length. Each fin is one shark-sail-like translucent teal membrane supported by several dark bone rays, NOT a horn or spine, and all seven must be individually countable in BOTH side elevations. Arrange seven evenly spaced, similarly shaped but gradually diminishing membrane sails. Absolutely no further back fins on the rear half of the tail. Exactly ONE pair of long paddle-shaped pectoral fins directly behind the gills, left and right, angled symmetrically slightly downward, no legs, no feet, no additional flipper pairs. At the very tip of the straight tail, a whale-like HORIZONTAL two-lobed tail fluke extends left and right, with slightly jagged scalloped outer edges. It must appear broadly spread in front/rear elevations and EDGE-ON as a thin horizontal blade in the two side elevations, NEVER a fish's vertical tail fin.\n\nCRITICAL DRAWING CONSISTENCY:\nUse the SAME pixels-per-meter scale, same vertical centerline position within each square quadrant, and identical anatomy and countable features in all four views. Each side view's 34m length spans about 880 pixels of its 1024px-wide quadrant, with white margins. Front and rear views are MUCH NARROWER at this same scale: their spread pectoral-fin width about one-third of the side-view length; do not enlarge front/rear views to fill their boxes. Side elevations are low wide silhouettes around the center of their lower quadrants. Front/rear silhouettes are centered at the same proportional elevation in their upper quadrants. Full unobstructed creature always entirely in frame. All objects isolated, no overlapping quadrants.\nCameras perfectly LEVEL at the centerline, exactly front/back/left/right; parallel projection with no perspective, no isometric or three-quarter angles, no top-down angle. Features on the far side are occluded naturally; front/back view should not falsely display the long body as a side view. Soft uniform flat frontal diffuse illumination, detailed but restrained realistic PBR-like surfaces. No cast shadow, no ambient shadow underneath, no floor, no horizon, no water, no splashes, no fog, no strong highlight, no motion effects, no extra creatures. Preserve pure white background everywhere. Native 2048x2048 output or larger square.",
+            "source": "exec-2a301aec-6e81-4784-a0c8-d648d1401b53.png"
+          },
+          {
+            "prompt": "Use case: precise-object-edit. Correct the attached 4-view Aldoid turnaround. Deliver a native 2048x2048 pixel PNG square or larger if available, maximize native resolution.\nCHANGE ONLY SCALE OF TOP TWO VIEWS AND SPACING. Keep this exact creature identity, shape, scales, colors, 7 separate dorsal membrane sails, two horns, gills, paired paddles, cyan spots and materials.\nThe upper front and back views are currently far too large compared with the two lower side views. REDUCE EACH TOP-ROW CREATURE TO EXACTLY 37% OF ITS CURRENT WIDTH AND 37% OF ITS CURRENT HEIGHT. Center each tiny end elevation in its own quadrant. This intentionally leaves very much white space. Each upper end elevation must be only about 26% as wide as either lower side elevation, and about the SAME HEIGHT as the lower side elevation, not 2 or 3 times taller.\nThe front and rear views must be true LEVEL orthographic elevations directly along the horizontal body axis; no looking downward. Their body axis at exactly the center of each quadrant. Front upper left, rear upper right.\nKeep bottom-left left view facing left and bottom-right right view facing right, but reduce both bottom views to 92% their current size so there is 4% white margin around each quadrant. Their horizontal body axis goes through the center of their quadrant. Preserve the perfectly straight eel body and all seven countable fins. The two horns are paired and symmetrical, nearly superimposed in each exact side view. Preserve the tail fluke horizontal like a whale, so it is seen edge-on in side view.\nKeep everything else the same. All four views must use equal pixels per meter, and front/rear views must now be small. Absolutely pure white background, no shadow, no floor, no text, no labels, no frame. Soft uniform diffuse frontal light. No new views or objects.",
+            "source": "exec-bd5b36f9-a855-4934-8a52-73e167dd5065.png"
+          },
+          {
+            "prompt": "Use case: precise-object-edit. Fix geometric consistency of this exact four-view production sheet without changing the creature identity.\nPreserve the two bottom side elevations essentially unchanged: perfectly straight eel-like 34m body, head left at bottom-left, head right at bottom-right, exactly seven discrete teal dorsal membrane sails, one paddle fin on each side, cream banded belly, cyan flank dots, two backwards ivory horns, nearly closed mouth. Preserve their existing scale, size and placement.\n\nCorrect ONLY the two small upper end elevations. They must be ORTHOGRAPHIC projections at CAMERA ELEVATION ZERO looking perfectly horizontally along the straight creature centerline. They currently look downward along the spine: eliminate that top-down tilt entirely. The long body should project into a compact low cross-section behind the nose or tail, not recede vertically down the page. The upper objects should be about 80% of their current overall height, keeping a width about 30% of a side-view length. Make their visible maximum height exactly match the height of the creature in each bottom side-view, so the pixels-per-meter is consistent. Move the visible nose-axis / tail-axis to the exact center of each upper quadrant, same proportional height as the horizontal body-axis of the bottom quadrants.\n\nThe top-right rear elevation is seen DIRECTLY horizontally FROM THE TAIL TIP. Its horizontally planar whale tail-fluke must appear as a narrow, wide, edge-on strip at mid-height, with a little central thickness and scalloped edge silhouette, NEVER a wide fan surface tilted toward the camera. The body and dorsal fin stack are behind this narrow tail silhouette. The two horns and paddle fins retain consistent anatomical positions behind. In the top-left front elevation, nose tip at quadrant center, the seven dorsal fins align one behind another rather than displaying their top surfaces. Front and rear silhouettes are intentionally small with ample white space.\n\nKeep exactly four views, no other objects. Pure white untextured background, no text, no annotations, no floor, no shadow, no water or dramatic light. Detailed realistic game materials. Native maximum square resolution, requested 2048x2048 or above.",
+            "source": "exec-efa56d91-ea6d-4a38-821b-d6f2b77cb317.png"
+          },
+          {
+            "prompt": "Use case: precise-object-edit. Make one anatomically precise correction to the canonical whole-body Aldoid four-view sheet.\nPRESERVE EVERYTHING except the longitudinal spacing of the seven dorsal fins: all four view positions and scales, front and rear end-view sizes, straight long body, head, two ivory horns, jaw, gills, one pair paddle fins, cyan spot rows, horizontal whale tail, textures, colors, white background and soft flat light remain unchanged.\n\nCORRECTION: The seven dorsal membrane sails currently extend too far back (about two-thirds of total nose-to-tail length). They MUST stop at the EXACT MIDPOINT of the total nose-to-tail length. Place EXACTLY SEVEN individual separate tall teal membrane sails in a closer-spaced row, beginning directly behind the head and ending exactly halfway from nose tip to tail tip. All of the REAR HALF of the creature, from that midpoint to tail tip, must be completely smooth-backed, with NO dorsal fins or spikes. Fit all seven by narrowing their bases and reducing the spaces between them, not by deleting one. Keep their heights and membrane colors/materials consistent with the current design; seven visible distinct sail tips and seven separate bases with narrow visible gaps.\nIn the bottom-left LEFT view, the head points left; keep fin1 immediately behind the head near the neck, but fin7 must finish at the center of that long creature's nose-to-tail span, significantly to the LEFT of its current last fin. In the bottom-right RIGHT view, mirror the same true anatomical placement: fin1 near the head on the right, fin7 finishes at the midpoint, significantly to the RIGHT of its current last fin. Count SEVEN fins per profile, neither6 nor8. Front and back should remain visually unchanged because the fin stack is aligned longitudinally.\n\nExactly four orthographic views in2x2, front upper-left/rear upper-right/left lower-left/right lower-right. No camera changes. No text, no dimensions, no shadow, floor or water. Keep maximum native square PNG resolution, requested2048x2048 or above.",
+            "source": "exec-94eb74e4-55c4-4bd4-ac77-9db1ef427b21.png"
+          }
+        ]
+      },
+      {
+        "file": "aldoid_head.png",
+        "selected_source": "/workspace/scratch/d2bf8437c8b6/generated_images/exec-093a917f-b743-4e88-af1c-3144501f695c.png",
+        "iterations": [
+          {
+            "prompt": "Use case: identity-preserve.\nAsset type: close-up head-only FOUR-VIEW orthographic reference sheet for image-to-3D modeling, maximum native square PNG resolution, requested 2048x2048 pixels or above.\nInput image is the canonical whole-body design of Aldoid. Make a separate magnified detail sheet of EXACTLY THIS SAME CREATURE'S HEAD ONLY, NOT a different creature. Extract the head's anatomy from the reference side and front views and retain it. Cut cleanly at the base of the neck immediately behind the fan-shaped gill frills. A dry neutral modeling section, no blood or exposed tissues. No body, no pectoral fins, no dorsal fins, no tail.\n\nLayout: exactly four separate renderings of the same head in an invisible equal 2x2 grid on a perfectly PURE WHITE background. TOP LEFT = exact head-on FRONT. TOP RIGHT = exact REAR of the neck stump looking toward the rear of skull, no face in rear view. BOTTOM LEFT = exact LEFT side, nose pointing LEFT. BOTTOM RIGHT = exact RIGHT side, nose pointing RIGHT. All four at SAME PIXELS-PER-METER and same head-axis height within each quadrant. Side views have a long snout so their widths naturally exceed front/rear widths; do not enlarge front/back independently. Each fits entirely in its quadrant with margins. Horns never clipped, gills never clipped. No dividing lines, no labels, no border, no text.\n\nCanonical identity to preserve from attached reference: long LOW crocodile-like armored skull, not a bulky upright dragon muzzle; streamlined low horizontal nasal bridge, small overlapping angular dark blue-green head scales and broad armored brow plates, yellow amber eyes with narrow pupils, extremely subtle cyan accents close to cheek/neck but no invented glowing ornaments. Almost CLOSED jaws, with one thin orderly interlocking row of small pointed ivory teeth visible in the seam; no wide open snarl. Cream bone-beige lower jaw and cream cross-banded short throat. Exactly TWO smooth, long, slightly ridged ivory bone horns grow from paired bases above/behind the eyes and sweep smoothly BACKWARD toward the neck, no forehead horn and no extra spikes. Both horns have the same length and are closely superimposed in a true side elevation. On each side behind the jaw is a fan-shaped folded beige/teal gill frill, with dark teal edging and fine visible radial struts, preserve the shape and location from the reference. Entire head axis horizontal, no tilting up, down or into a 3/4 view. The neck stump is understated, matching the body's dark teal perimeter and pale cream lower edge. Rear view shows a simple neutral closed flat cut plane, no internal anatomy.\n\nLighting perfectly soft and uniform from each camera, detailed realistic game material rendition. Fine sharp overlapping scales, natural bone ridging, intricate gill folds without overdesign. Four views must show the exact same skull contours, horns, teeth and scale/plate arrangement. Strict LEVEL camera, zero pitch, zero perspective, orthographic technical elevations. NO top surfaces revealed by looking down, no isometric views, no photographic perspective. Pure white untextured background. NO shadows, floor, water, horizon, splash, glow bloom, strong highlights, text, dimensions or extra objects.",
+            "source": "exec-88e89ee1-a432-4947-9524-4c69a91c8373.png"
+          },
+          {
+            "prompt": "Use case: precise-object-edit. This is the canonical Aldoid HEAD-ONLY four-view sheet. Fix ONLY the two upper views. Keep both lower side views completely unchanged, same pose, scale, head outline, bone horns, gill fans, materials and details.\n\n1. Upper front and upper rear currently have extra paired teal paddle flippers jutting out from below the gill fans. REMOVE those extra flippers entirely. This is HEAD ONLY cut immediately behind the gills, no pectoral fins. Preserve just ONE fan-shaped gill frill on each side of the head, matching the single gill fan visible in each lower side view. No double gill fans, no arms, no paddles.\n\n2. Both upper camera angles look down. Replace them with perfectly LEVEL zero-pitch ORTHOGRAPHIC elevations. Upper left: a straight head-on view with nose pointing directly at viewer, showing the low crocodilian nose, yellow eyes, cream jaw and two receding backwards bone horns. Do not see the long top of the head receding downward in the image. Upper right: a true straight REAR view looking forward into the flat cut end of the neck. The cut end faces directly toward the camera, appears as an upright oval in the middle of the silhouette, NOT a horizontal ellipse at the bottom. The low head extends behind and is largely occluded by that neck end. The paired horns and gills are visible symmetrically around its outline. Do not render a bent-down neck. No body length between cut and head.\n\n3. Enforce same pixels-per-meter as the unchanged side views. The upper heads should be smaller than now: total height about the SAME as the lower heads, and width significantly narrower than the side heads' length. The nose axis in front and the center of the neck cut in rear should align to the horizontal centerline of each square quadrant, just as the noses do in the bottom quadrants. Maintain generous white margins.\n\nExactly four views remain in 2x2, top-left front/top-right back/bottom-left left with nose left/bottom-right right with nose right. Same creature identity. Pure white background, no text, lines, floor, shadows, water, other objects. Uniform soft frontal lighting. Native maximum square PNG resolution requested2048x2048 or larger.",
+            "source": "exec-29f9ffaa-0ecc-4925-ab66-c85c27b19477.png"
+          },
+          {
+            "prompt": "Use case: precise-object-edit. Make ONLY ONE COMPOSITION CHANGE to this exact head-only four-view sheet. Keep the head design, rendering, dimensions, scale, color, lighting and the two bottom images entirely identical.\nMove EACH OF THE TWO TOP-ROW HEADS STRAIGHT UP by exactly 8% of the full canvas height (about100pixels in this1254pixel square). Do not scale, rotate or redraw them. Their current nose/neck-axis is too low; moving them up places the front nose tip and rear neck-section center at y=25% of the full square image, matching the head centerline at y=75% in the bottom row. The top-row horn tips should then be at approximately y=10.5% of full canvas height. Keep their horizontal centers unchanged at x=25% and75%.\nEverything else is preserved. No text, no extra flippers, no added views, no new objects, no shadows, no floor, pure white background. Exactly four views in2x2. Preserve the lower side heads in exactly their present positions and sizes. Export at maximum native square PNG resolution requested2048x2048, do not introduce blank borders or other changes.",
+            "source": "exec-093a917f-b743-4e88-af1c-3144501f695c.png"
+          }
+        ]
+      }
+    ],
+    "verification": {
+      "visual_checks": [
+        "Four views in requested 2x2 positions",
+        "Left profile faces left and right profile faces right",
+        "No captions, water, floor or cast shadows seen",
+        "Whole body straight, not serpentine",
+        "Seven separate dorsal fins countable in each side view",
+        "Two ivory horns, cream belly, cyan spot rows, fan gills",
+        "Head identity uses selected whole-body image reference; extra pectoral flippers removed from head sheet",
+        "Final whole-body edit compresses all seven dorsal fins to end approximately at body midpoint. Seven still countable per side.",
+        "Head upper front/rear images moved up to align nose/neck axis with lower profile nose-axis."
+      ],
+      "limitations": [
+        "Native images remain 1254x1254 despite requesting >=2048. Originals retained without upscale.",
+        "Diffusion drawings are not strict projections from one 3D mesh; exact scale, height registration, every scale/spot and fine anatomy across views are not guaranteed.",
+        "Whole-body front/rear views were corrected for scale/angle, but small projection and pectoral-fin pose differences remain.",
+        "Hi3D model reconstruction and practical import have not been tested.",
+        "Head/detail scales and fine patterns remain illustrative approximations rather than identical geometry and pixel registration.",
+        "Background appears white, but corner pixels contain very subtle 253-255 grayscale variation (median254), so it is not a mathematically uniform #FFFFFF raster. Native image preserved without color edits."
+      ]
+    }
+  },
+  "islet_and_charge_initial": {
+    "islet": "Use case: stylized-concept. Asset type: Hi3D image-to-3D source reference for an original realistic hunting game. Make one native high resolution square 2048 by 2048 pixel or larger PNG image.\nExactly four views of THE SAME SINGLE OBJECT on a pure solid white #FFFFFF background, in an evenly spaced 2 by 2 layout with invisible grid: top-left FRONT, top-right BACK, bottom-left LEFT side, bottom-right RIGHT side. These are NOT four variants. Each cell square occupies one quarter of the canvas. Small clear white margins, no overlap across cells. Each view is a strict orthographic elevation at horizontal eye level: no perspective, no three-quarter angle, no overhead view, no looking down, all vertical lines upright. Same pixels per meter across every view, identical object height and vertical baseline in each cell. Show the entire object uncut. Stable real three-dimensional geometry, corresponding details must continue around the object in all four views. Detailed semi-photoreal PBR game concept rendering, realistic wear, legible material, soft even frontal ambient lighting. White background with no floor, no cast shadow, no grounding shadow, no halo, no water, no splash, no scenery, no labels, no letters, no border, no dividing line, no dimension marks. Do not paint text even for directions. No additional small objects or detail insets.\nSubject: one approximately 22 meter wide, 20 meter high, 23 meter deep weathered grey-brown rocky sea islet, full uninterrupted mass all the way down to root/base, no water hiding base. A believable eroded sea stack with irregular but stable interlocking strata, deep vertical cracks and broad step-like ledges. Dense readable gritty rock texture and chipped planes. Sparse olive green grass clumps and moss confined to upper third, no trees or shrubs. Not a floating game tile; no manufactured square foundation. The rock's full root has a natural rough irregular underside and no flat crop line. Single connected rock mass. Front silhouette has a broad main summit a little left of center and a lower shoulder to the right; back silhouette reverses those positions, side views reveal its appropriate depth. Keep this same asymmetrical rock topology and specific ledges/cracks consistent after each 90-degree rotation. Front/back at 22m width, side views approximately 23m width and all heights exactly 20m. Occupy roughly 85 percent of each cell's width/height. All four views at same scale. Physical material appearance matches original hand-worked natural-stone realistic fantasy world, muted taupe and slate with low saturation moss.",
+    "charge": "Use case: stylized-concept. Asset type: Hi3D image-to-3D source reference for an original realistic hunting game. Make one native high resolution square 2048 by 2048 pixel or larger PNG image.\nExactly four views of THE SAME SINGLE OBJECT on a pure solid white #FFFFFF background, in an evenly spaced 2 by 2 layout with invisible grid: top-left FRONT, top-right BACK, bottom-left LEFT side, bottom-right RIGHT side. These are NOT four variants. Each cell square occupies one quarter of the canvas. Small clear white margins, no overlap across cells. Each view is a strict orthographic elevation at horizontal eye level: no perspective, no three-quarter angle, no overhead view, no looking down, all vertical lines upright. Same pixels per meter across every view, identical object height and vertical baseline in each cell. Show the entire object uncut. Stable real three-dimensional geometry, corresponding details must continue around the object in all four views. Detailed semi-photoreal PBR game concept rendering, realistic wear, legible material, soft even frontal ambient lighting. White background with no floor, no cast shadow, no grounding shadow, no halo, no water, no splash, no scenery, no labels, no letters, no border, no dividing line, no dimension marks. Do not paint text even for directions. No additional small objects or detail insets.\nSubject: a single upright wooden depth-charge BARREL, 0.80m maximum diameter by 0.85m high, with exactly TWO broad blackened iron hoop bands. Warm grey-brown oak staves, vertical wood grain, slightly bulging staves center and narrower rim endpoints, simple wooden stave head, realistic fine cracks and iron oxidation. Each of the exactly two broad metal bands has one neat small overlap fastening with visible two flat rivets. Place bands around the body at approximately 23 percent and 77 percent height, NO third band, no metal bands wrapping the lid, no extra ring at the bottom or top. Single small dark iron cylindrical fuse mouth/cap centered on top, no visible fuse cord or flame, no holes or exposed contents. Four views are side elevations, NOT top/bottom. Barrel stands vertically in all four. At perfectly horizontal orthographic camera, top lid must be almost entirely edge-on with only the cap projecting above it, no top ellipse, no down-looking angle. All four silhouettes and both band heights match exactly. Introduce one vertical stave seam near front center as registration feature, rotate stave details correctly instead of changing them randomly. Realistic PBR game surface, restrained warm oak, dark cool iron, neutral soft light. No iconography, no text, no handles, no ropes, no scene, no deck. All four views approximately 80% cell height, all aligned equally."
+  },
+  "islet_edit": "Use case: precise-object-edit. Edit this exact islet reference sheet, preserve its specific grey-brown rocky shapes, ledges, fractures, pale stone details and subdued upper moss and grass. Four orthographic rotations of the same single rock mass in the same 2x2 order. Fix ONLY scale consistency and camera elevation. FINAL CANVAS NATIVE 2048x2048 pixels or larger, square, not a thumbnail. Equal 1024 square cells, same camera scale and same vertical base and summit limits in all four cells. In each cell the rock's 20m height must occupy exactly 820 pixels; front/back22m width 902px, left/right23m width943px. Keep small margins. Summit at local y102 and root at local y922 in all four. The bottom row currently looks taller: correct it to the exact same apparent height as the top row, preserving actual geometry and not stretching. Orthographic view from ground-level, zero pitch, no elevated camera. No visible horizontal ledge top surfaces looking down: only sloping faces visible in level elevations. Keep the whole base and apex uncut. TOP LEFT front; TOP RIGHT back; BOTTOM LEFT left face; BOTTOM RIGHT right face. Topology must stay the same rock after90 degree rotations; no four independent rocks. Background exactly pure solid #FFFFFF blank white with no grey, no color noise, no floor, no water, no contact shadows or cast shadow, no text, no grid, no dimensions or labels. Realistic textured stone, uniform soft frontal light, restrained values. Every outside empty pixel is perfectly white. No new objects.\n",
+  "cannon_initial": {
+    "name": "cannon",
+    "prompt": "Use case: stylized-concept. Asset type: Hi3D input, original game prop, realistic 3D game PBR materials. Output a native 2048 x 2048 pixel square PNG, maximum high quality. Exactly four views of the SAME single object, 2x2 layout on pure RGB white blank background, with no visible panel borders or text. Top-left is FRONT; top-right is BACK; bottom-left is LEFT side with the weapon aiming horizontally toward the LEFT edge; bottom-right is RIGHT side with the weapon aiming horizontally toward the RIGHT edge. Strict engineering orthographic elevations: camera is perfectly level, parallel projection, zero perspective, zero yaw in each named axis, no view from above. Four views have the exact SAME scale in pixels per meter, same vertical datum and physical design. Center within each equal square quadrant, about 10% clear margins. Front/back are narrower than side views, do NOT enlarge to fill. Readable natural material microtexture. Flat evenly lit soft frontal illumination, no cast shadows, no floor, no ground contact shading, no horizon, no water, no effects, no measurement marks, no dimension lines, no symbols or writing, no detached detail inserts, no extra props. Realistic volumetric forms with restrained diffuse shading, no strong highlights. Every view fully contained. The original object should be physically identical at every angle, same counts of parts, wood boards, wheels, metal rings and fastening arrangement.\nSubject: one small naval cannon and its four-wheel wooden gun carriage, treated as ONE assembled object, overall length 2.3 meters, height about 0.9m, carriage width about 1.1m. Black cast iron cannon barrel with one circular dark muzzle, slight taper from breech to muzzle, minimal concentric reinforcement rings, subtle rust and use wear, no decoration or crest. Solid rounded closed breech and one small cascabel knob. Warm muted weathered oak carriage consisting of two thick shaped side cheeks, simple transverse axles, exactly FOUR short solid wooden truck wheels: two wheels on left side and two on right side, dark iron axle caps. Barrel is exactly horizontal at the same height in every view. True front sees circular bore centered above the narrow carriage, front wheel pair, rear pair correctly occluded. True rear sees rounded closed breech and cascabel, NOT another bore. Side views show exactly two circular wheel discs because the far pair overlaps them. Orthographic projection must not show the inside upper surface of the carriage or the tops of wheels. Front and rear silhouettes same overall carriage width and wheel height. Same natural oak and black iron aesthetic throughout. No gun powder, cannon balls, rope or ship.",
+    "mode": "built-in image_gen",
+    "native_size_requested": [
+      2048,
+      2048
+    ]
+  },
+  "cannon_rejected_edit": {
+    "name": "cannon_edit",
+    "prompt": "Use case: precise-object-edit. Correct the supplied videogame cannon reference. Preserve the beautiful natural oak wood, black cast iron, exactly four wooden carriage wheels, muzzle and breech details of the lower two side views. Only correct the view projection and scale so all four views are true level orthographic elevations of the exact same object at the SAME scale. Final image native 2048 x 2048 or larger square PNG. Top-left must look directly into circular muzzle from its center height, zero downward angle. Top-right must look directly at the closed breech with small knob from exactly the same height, no muzzle opening. The upper views must be as SHORT in screen height as the side views, not enlarged: current upper row is roughly 30% too tall. Front/rear show two thin vertical wheel silhouettes on either side, their axle centers at the same height as lower-row wheels within their own quadrant. Do not show the top faces of the carriage boards, axles or interior bed. No wheel contact shadows. Bottom-left remains exact side pointing left, bottom-right exact side pointing right, and both keep the same oak carriage and black cannon identity. Move lower side views inward enough to maintain about 8% blank margin in each quarter. The center of each object is at the center of its quadrant, same relative baseline in each. Strict white background, no text labels, measurement marks, borders, floor or cast shadows. Do not add parts or extra wheel circles. This is exterior appearance artwork of an original fictional game prop, not manufacturing instructions.",
+    "mode": "built-in image_gen",
+    "native_size_requested": [
+      2048,
+      2048
+    ]
+  },
+  "cannon_safer_rejected_edit": {
+    "asset": "cannon_safe",
+    "generation_mode": "built-in image_gen",
+    "reference_path": "/workspace/scratch/d2bf8437c8b6/naval-art/props/cannon.png",
+    "prompt_file": "cannon-safe-prompt.txt",
+    "status": "blocked_no_output",
+    "attempt_count": 1,
+    "requested_material_change": "Entirely solid molded-resin inert display prop; sealed black-painted front disc; immovable decorative wheels; no real-world mechanism or construction measurements.",
+    "error_type": "image_generation_user_error",
+    "error_code": "moderation_blocked",
+    "moderation_stage": "output",
+    "category": "illicit",
+    "request_id": "d48a6e51-a7b7-4682-b8ce-9dae9ead3e2b",
+    "note": "No image returned; stopped without retry as requested. Existing cannon.png is unmodified."
+  },
+  "ballista_rejected_initial": {
+    "name": "ballista",
+    "prompt": "Use case: stylized-concept. Asset type: Hi3D input, original game prop, realistic 3D game PBR materials. Output a native 2048 x 2048 pixel square PNG, maximum high quality. Exactly four views of the SAME single object, 2x2 layout on pure RGB white blank background, with no visible panel borders or text. Top-left is FRONT; top-right is BACK; bottom-left is LEFT side with the weapon aiming horizontally toward the LEFT edge; bottom-right is RIGHT side with the weapon aiming horizontally toward the RIGHT edge. Strict engineering orthographic elevations: camera is perfectly level, parallel projection, zero perspective, zero yaw in each named axis, no view from above. Four views have the exact SAME scale in pixels per meter, same vertical datum and physical design. Center within each equal square quadrant, about 10% clear margins. Front/back are narrower than side views, do NOT enlarge to fill. Readable natural material microtexture. Flat evenly lit soft frontal illumination, no cast shadows, no floor, no ground contact shading, no horizon, no water, no effects, no measurement marks, no dimension lines, no symbols or writing, no detached detail inserts, no extra props. Realistic volumetric forms with restrained diffuse shading, no strong highlights. Every view fully contained. The original object should be physically identical at every angle, same counts of parts, wood boards, wheels, metal rings and fastening arrangement.\nSubject: one large ship-bow mounted harpoon ballista, assembled and loaded. Overall transverse bow width 3.7m, axial length 4.4m, height 1.5m. Sturdy long central weathered warm oak guide rail and two parallel wooden frame supports mounted on one low circular wooden-and-iron rotating pedestal. Broad black wrought-iron bow arms symmetrically curved backward toward the shooting rail, one continuous taut bowstring from the tips to the drawn central catch. Exactly ONE straight long dark iron harpoon loaded on the rail. Its forward tip is a brass central leaf-shaped blade with exactly one backward-facing barb on each side, a matched pair. The shaft is straight dark iron, not wooden, no rope. Rectangular oak rail supports, a small rear catch, black iron corner bracing. FRONT means viewer looks directly down the harpoon shaft at its tip, seeing the bow span full width; BACK means viewing from the rear catch along the shaft, bow span full width. The sideways views show the actual foreshortened near and far arms of the same transverse bow, NOT a second bow rotated to face the viewer. No elevated camera: the circular pivot base appears side-on in every view, not as a visible top ellipse. Maintain exact 3.7 to 4.4 width-to-length proportions across front and side views, and exact 1.5m height in all four views. No wheels, no shield, no extra bolts, no loose ammunition, no background ship.",
+    "mode": "built-in image_gen",
+    "native_size_requested": [
+      2048,
+      2048
+    ]
+  },
+  "ballista_rejected_exterior": {
+    "name": "ballista",
+    "prompt": "Use case: stylized-concept. Create an original medieval fantasy videogame prop appearance reference, a purely fictional decorative ship ballista model with a large loaded harpoon. This is artwork for a videogame, not a fabrication or functional diagram. Show only exterior appearance, no cutaways, instructions, dimensions, mechanisms, annotations or explanatory text. Native 2048 x 2048 square PNG. Four views of the SAME assembled prop in a 2x2 layout on completely plain pure white. Upper left: direct FRONT view, with spear tip facing directly toward viewer and bow arms visibly spreading left and right. Upper right: direct REAR view. Bottom left: exact LEFT side elevation, harpoon pointing left. Bottom right: exact RIGHT side elevation, harpoon pointing right. Uniform physically consistent scale and height across all views; all views completely contained, 10% white margins; top-row front/rear silhouettes slightly narrower than lower side silhouettes. Perfectly level orthographic side and end elevations without perspective or camera tilt; do not look down at it. The prop has a long central muted warm oak body atop a low circular pivot pedestal, broad curved dark iron bow arms, visible taut bowstring, and a straight dark iron fantasy harpoon with a brass diamond-shaped decorative tip and one backward-facing brass prong at either side. Matching old oak frame, dark iron corner braces. Broad low proportions: widest bow span about 85% of complete side length, height about one third of its length. Realistic game material textures: muted oak grain, slightly weathered black iron, restrained matte brass. Same part counts and details in every view. Even soft frontal light, no harsh lighting, no shadow, no floor, no water, no people, no labels, no borders. The circular base must be a side silhouette in all views; do not draw its top ellipse. No detached close-ups or second projectile. High-quality believable external game asset appearance.",
+    "mode": "built-in image_gen",
+    "purpose": "fictional videogame prop exterior, not functional instructions",
+    "previous": "initial output moderation illicit false positive",
+    "native_size_requested": [
+      2048,
+      2048
+    ]
+  },
+  "ballista_nonfunctional_alternative": "Create a purely artistic catalog image of a NONFUNCTIONAL miniature theatrical fantasy naval ballista PROP, with a visibly blunt harmless dummy harpoon. This is a display-only resin sculpture for a videogame model, not an actual weapon and not an engineering plan. Molded solid decorative parts do not move; no working mechanism, no trigger, no firing catch, no real tension, no sharp edges. The miniature is painted to resemble warm weathered oak and dark wrought iron. Broad decorative curved bow arms on either side of a long solid wooden-looking body, sitting on a round squat pedestal. A thin straight cosmetic cord is molded in place. A long blunt dark dummy shaft rests visibly along the body; its rounded brass-colored front has two soft rounded swept-back decorative prongs. Exterior surface only, absolutely no internal diagram or technical explanation. The front silhouette spans wide and low; the side silhouette is a little longer than front width. Make FOUR product views of this SAME sculpture on one square white canvas in a 2x2 arrangement. Upper-left direct front with blunt dummy tip toward viewer, upper-right direct rear, lower-left direct left profile with dummy tip toward screen-left, lower-right direct right profile with dummy tip toward screen-right. Camera level in every view; parallel projection; no top view, no perspective, not looking downward. Identical scale and height for all four depictions; all completely visible with modest white margins. Realistic painted-resin textures imitate oak grain, soft weathering on black iron paint and subdued brass paint. Same materials and identical shape in all four views, no variants. Clean pure white background, no floor, shadows, labels, lines, dimensions, letters, symbols or other objects. Even soft light. Native high resolution square PNG,2048 by2048 pixels or larger.\n",
+  "ballista_alternative_edit": {
+    "name": "ballista_safe_edit",
+    "prompt": "Use case: precise-object-edit. Edit this supplied NONFUNCTIONAL resin theatrical display sculpture ONLY to correct the four-view camera projection and visual scale. It remains the same solid decorative fantasy naval ballista stage PROP with a visibly BLUNT harmless dummy rod, rounded brass-painted tip, and two soft rounded decorative prongs. Molded solid parts, no working internals, no trigger, no firing mechanism, no real tension or sharp edges; do not add functionality. It is a miniature appearance maquette, not a blueprint. Keep the oak/black-iron/brass PAINT look, overall decorative external shapes, same part counts, low round pedestal and blunt dummy rod.\nThe upper front and rear are currently viewed from too high. Replace ONLY their view projection with perfectly level direct end-on product views: upper-left looks straight into the blunt rod tip, upper-right straight at the rear of the sculpture. No looking down the long central body, no visible upper long surfaces, no ellipse of the pedestal top. The long body must be foreshortened to an end silhouette. Make the upper front/back silhouette width approximately 85 percent of the lower side silhouette length, and set all four object silhouettes to the SAME height and SAME relative vertical position within their four equal quadrants. The lower-left must point the blunt tip left; lower-right must point it right. These must be true level side elevations of the same sculpture, with transverse decorative arms foreshortened consistently, not different versions of the object. Think four product turntable photos from exactly level height with parallel projection. Show each complete object with equal moderate white margin.\nAbsolutely blank pure-white square canvas. No text, no drawing markings, no borders, no dimensions, no floor, no cast shadows. Even gentle frontal illumination. Preserve visibly harmless rounded contours and solid toy construction. Original native output requested 2048 x 2048 pixels, not upscaled. No measurements or operational explanations anywhere in the picture.",
+    "mode": "built-in image_gen",
+    "source_reference": "/workspace/scratch/d2bf8437c8b6/generated_images/exec-4a5265c9-38df-4fda-8907-68af0b0b247b.png",
+    "scope": "camera and scale correction of a nonfunctional solid-resin stage prop",
+    "deviations_from_original_request": [
+      "Nonfunctional decorative replica",
+      "Blunt rounded dummy projectile",
+      "Solid resin painted as oak/iron/brass, no moving mechanisms"
+    ],
+    "native_size_requested": [
+      2048,
+      2048
+    ]
+  },
+  "spear_nonfunctional_alternative": {
+    "name": "spear_safe",
+    "prompt": "Use case: identity-preserve. Reference is a NONFUNCTIONAL resin theatrical display sculpture for a videogame appearance model. Create an exterior product turnaround of ONLY its harmless blunt dummy rod, detached from the display stand. The reference is for appearance identity only; do not include any of the stand, decorative bow, pedestal or cord. This is a solid, lightweight-looking resin stage prop with no sharp edges, no metal blade and no functionality. Paint imitates a straight dark iron-colored shaft and a rounded brass-colored front ornament, with exactly two soft rounded swept-back decorative prongs. Preserve the rounded bulbous front tip and simple straight dark shaft of the reference. There must be no functional weapon detail, no instructions, no measurements, no mechanism.\nOne square canvas, exactly FOUR views of this SAME single harmless dummy rod arranged in an unmarked 2 by 2 layout. Upper-left: true direct front looking at rounded tip along the axis; upper-right: true direct rear looking at plain blunt shaft end along the axis. Upper two show small circular/end-on silhouettes; NO long vertical or diagonal shaft. Bottom-left: true horizontal left profile with rounded front toward screen LEFT; bottom-right: true horizontal right profile with rounded front toward screen RIGHT. Side views have the rod straight, horizontal, completely contained. Use EXACTLY the same pixels-per-unit scale for all four product views: upper end-on views must stay tiny, proportional to the dummy's small width, and must NOT be enlarged. Four views centered in their equal quadrants, exact same relative axis height. Lower side lengths about 80 percent of the width of each quadrant. Match visible rounded decorative prong positions consistently under actual rotation; do not rotate them independently to face the viewer.\nTrue orthographic level camera, no perspective, no tilt, no view from above. Matte dark paint, muted brass paint, realistic subtle painted-resin texture, soft even frontal light. Perfectly white empty background, no text, no lines, no borders, no labels, no floor, no shadows, no water, no other items. Ask for native high-resolution square PNG 2048 by 2048 pixels or larger. This is appearance artwork of a visibly harmless nonfunctional exhibition prop.",
+    "mode": "built-in image_gen",
+    "source_reference": "/workspace/scratch/d2bf8437c8b6/generated_images/exec-c133a8cf-cbc0-4aea-baba-4ce6f9c2ea44.png",
+    "scope": "nonfunctional solid-resin blunt dummy rod only, identity from final ballista replica",
+    "deviations_from_original_request": [
+      "Nonfunctional decorative replica",
+      "Blunt rounded dummy projectile and rounded prongs",
+      "Painted resin instead of iron/brass construction"
+    ],
+    "native_size_requested": [
+      2048,
+      2048
+    ]
+  },
+  "props_generation_errors": [
+    {
+      "asset": "ballista",
+      "attempt": 1,
+      "prompt_file": "ballista_prompt.json",
+      "request_id": "0a814731-05bb-4257-bdbc-551d17b4d40c",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "illicit"
+      ]
+    },
+    {
+      "asset": "ballista",
+      "attempt": 2,
+      "prompt_file": "ballista_prompt_v2.json",
+      "request_id": "6d926902-3911-4f1b-971b-c7e87caf0da4",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "illicit"
+      ],
+      "materially_safer_change": "Only fictional videogame exterior appearance, no fabrication, exact dimensions, cutaways or mechanical details."
+    },
+    {
+      "asset": "cannon_edit",
+      "attempt": 1,
+      "prompt_file": "cannon_edit_prompt.json",
+      "request_id": "856a4e0a-4e4a-4374-a717-eea9d9f9ab81",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "illicit"
+      ]
+    },
+    {
+      "asset": "spear",
+      "attempt": 1,
+      "prompt_file": "spear_prompt.json",
+      "request_id": "4e3326d2-afe6-48db-bec1-f09b03a97082",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "illicit"
+      ]
+    }
+  ],
+  "props_final_provenance_and_qa": {
+    "mode": "built-in image_gen",
+    "files": {
+      "ballista.png": {
+        "source": "/workspace/scratch/d2bf8437c8b6/generated_images/exec-c133a8cf-cbc0-4aea-baba-4ce6f9c2ea44.png",
+        "source_reference": "/workspace/scratch/d2bf8437c8b6/generated_images/exec-4a5265c9-38df-4fda-8907-68af0b0b247b.png",
+        "prompts": [
+          "ballista_safe_original_prompt.txt",
+          "ballista_safe_edit_prompt.json"
+        ],
+        "passed": [
+          "four named view quadrants in correct order",
+          "left profile points left, right profile points right",
+          "whole object contained on pure white, no text or floor",
+          "level camera greatly improved vs safe original",
+          "front width about88percent of side length, close to requested85percent",
+          "front and both side object heights approximately330pixels; rear is somewhat taller"
+        ],
+        "known_issues": [
+          "Native1254 square below minimum2048; preserved unmodified.",
+          "Nonfunctional solid resin theatrical replica, painted to imitate oak/black iron/brass; not originally requested functional-material depiction.",
+          "Rounded blunt dummy rod and rounded prongs instead of sharp brass barbs.",
+          "Decorative bow shapes show a broad curled face in side views; strict single-object geometry under rotation not certified.",
+          "Rear decorative tip rises about20pixels higher than front view.",
+          "Object baseline within upper versus lower equal quadrants differs by approximately50pixels.",
+          "Minor elevated visibility remains at pedestal bevel/upper plinth; not exact engineering orthographic.",
+          "The replica differs from the sharp harpoon and simpler arm design drawn on ship.png."
+        ],
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "bytes": 1643617,
+        "sha256": "1e091996789aa6eb7ca0123812419a64ff4e0378dd833843902e2d9b96fbab8b"
+      },
+      "spear.png": {
+        "source": "/workspace/scratch/d2bf8437c8b6/generated_images/exec-af45225c-5aa4-48a0-b9ca-bf30c1eceb7f.png",
+        "source_reference": "/workspace/scratch/d2bf8437c8b6/naval-art/props/ballista.png",
+        "prompts": [
+          "spear_safe_prompt.json"
+        ],
+        "passed": [
+          "four views in requested layout",
+          "top front and rear are small end-on views without long tilted shaft",
+          "side profiles point left and right, full length contained",
+          "same blunt dummy type as ballista replica, no stand or other items",
+          "white background no text floor shadow"
+        ],
+        "known_issues": [
+          "Native1254 square below minimum2048; preserved unmodified.",
+          "Nonfunctional solid resin dummy with blunt rounded tip and rounded prongs instead of requested iron/brass sharp harpoon.",
+          "End-view scale imperfect: ornamental span around115pixels versus about137pixels in side views.",
+          "Same dummy identity generally preserved but front prongs oriented vertically here while ballista end view suggests horizontal spread; exact angular correspondence unresolved.",
+          "Relative object axis height differs slightly between top and bottom quadrants.",
+          "Cross-view exact scratch/texture consistency not certified."
+        ],
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "bytes": 1067292,
+        "sha256": "e64f9a4848a1057e1a6d6861499d97e101624eb6061291a70eaab5b9b47f7e6f"
+      }
+    },
+    "not_verified": [
+      "Hi3D conversion",
+      "3D geometric reconstruction",
+      "game integration"
+    ],
+    "rejected_original_designs_log": "generation_errors.json"
+  }
+}

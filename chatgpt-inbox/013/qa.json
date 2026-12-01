@@ -1,0 +1,962 @@
+{
+  "status": "draft_requires_revision",
+  "measured": {
+    "ship": {
+      "native_size": [
+        1254,
+        1254
+      ],
+      "minimum_2048_met": false,
+      "quadrants": {
+        "front": {
+          "crop_rect_xyxy": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            184,
+            81,
+            443,
+            532
+          ],
+          "foreground_margins_px": [
+            184,
+            81,
+            184,
+            95
+          ],
+          "corner_rgb": [
+            255,
+            255,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "back": {
+          "crop_rect_xyxy": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            184,
+            81,
+            442,
+            532
+          ],
+          "foreground_margins_px": [
+            184,
+            81,
+            185,
+            95
+          ],
+          "corner_rgb": [
+            255,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "left": {
+          "crop_rect_xyxy": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            48,
+            62,
+            562,
+            528
+          ],
+          "foreground_margins_px": [
+            48,
+            62,
+            65,
+            99
+          ],
+          "corner_rgb": [
+            254,
+            255,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "right": {
+          "crop_rect_xyxy": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            65,
+            62,
+            579,
+            528
+          ],
+          "foreground_margins_px": [
+            65,
+            62,
+            48,
+            99
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        }
+      }
+    },
+    "aldoid": {
+      "native_size": [
+        1254,
+        1254
+      ],
+      "minimum_2048_met": false,
+      "quadrants": {
+        "front": {
+          "crop_rect_xyxy": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            221,
+            236,
+            407,
+            388
+          ],
+          "foreground_margins_px": [
+            221,
+            236,
+            220,
+            239
+          ],
+          "corner_rgb": [
+            253,
+            253,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "back": {
+          "crop_rect_xyxy": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            219,
+            236,
+            407,
+            388
+          ],
+          "foreground_margins_px": [
+            219,
+            236,
+            220,
+            239
+          ],
+          "corner_rgb": [
+            255,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "left": {
+          "crop_rect_xyxy": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            48,
+            241,
+            582,
+            371
+          ],
+          "foreground_margins_px": [
+            48,
+            241,
+            45,
+            256
+          ],
+          "corner_rgb": [
+            255,
+            254,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "right": {
+          "crop_rect_xyxy": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            45,
+            242,
+            579,
+            371
+          ],
+          "foreground_margins_px": [
+            45,
+            242,
+            48,
+            256
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        }
+      }
+    },
+    "aldoid_head": {
+      "native_size": [
+        1254,
+        1254
+      ],
+      "minimum_2048_met": false,
+      "quadrants": {
+        "front": {
+          "crop_rect_xyxy": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            188,
+            128,
+            480,
+            389
+          ],
+          "foreground_margins_px": [
+            188,
+            128,
+            147,
+            238
+          ],
+          "corner_rgb": [
+            255,
+            255,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "back": {
+          "crop_rect_xyxy": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            146,
+            131,
+            438,
+            390
+          ],
+          "foreground_margins_px": [
+            146,
+            131,
+            189,
+            237
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "left": {
+          "crop_rect_xyxy": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            57,
+            127,
+            569,
+            440
+          ],
+          "foreground_margins_px": [
+            57,
+            127,
+            58,
+            187
+          ],
+          "corner_rgb": [
+            254,
+            255,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "right": {
+          "crop_rect_xyxy": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            56,
+            127,
+            567,
+            440
+          ],
+          "foreground_margins_px": [
+            56,
+            127,
+            60,
+            187
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        }
+      }
+    },
+    "islet": {
+      "native_size": [
+        1254,
+        1254
+      ],
+      "minimum_2048_met": false,
+      "quadrants": {
+        "front": {
+          "crop_rect_xyxy": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            22,
+            74,
+            605,
+            596
+          ],
+          "foreground_margins_px": [
+            22,
+            74,
+            22,
+            31
+          ],
+          "corner_rgb": [
+            253,
+            254,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "back": {
+          "crop_rect_xyxy": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            22,
+            71,
+            609,
+            596
+          ],
+          "foreground_margins_px": [
+            22,
+            71,
+            18,
+            31
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "left": {
+          "crop_rect_xyxy": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            16,
+            52,
+            594,
+            588
+          ],
+          "foreground_margins_px": [
+            16,
+            52,
+            33,
+            39
+          ],
+          "corner_rgb": [
+            255,
+            255,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "right": {
+          "crop_rect_xyxy": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            31,
+            53,
+            610,
+            587
+          ],
+          "foreground_margins_px": [
+            31,
+            53,
+            17,
+            40
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        }
+      }
+    },
+    "cannon": {
+      "native_size": [
+        1254,
+        1254
+      ],
+      "minimum_2048_met": false,
+      "quadrants": {
+        "front": {
+          "crop_rect_xyxy": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            147,
+            145,
+            478,
+            544
+          ],
+          "foreground_margins_px": [
+            147,
+            145,
+            149,
+            83
+          ],
+          "corner_rgb": [
+            254,
+            253,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "back": {
+          "crop_rect_xyxy": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            150,
+            148,
+            481,
+            545
+          ],
+          "foreground_margins_px": [
+            150,
+            148,
+            146,
+            82
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "left": {
+          "crop_rect_xyxy": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            26,
+            200,
+            580,
+            511
+          ],
+          "foreground_margins_px": [
+            26,
+            200,
+            47,
+            116
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "right": {
+          "crop_rect_xyxy": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            47,
+            199,
+            601,
+            511
+          ],
+          "foreground_margins_px": [
+            47,
+            199,
+            26,
+            116
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        }
+      }
+    },
+    "ballista": {
+      "native_size": [
+        1254,
+        1254
+      ],
+      "minimum_2048_met": false,
+      "quadrants": {
+        "front": {
+          "crop_rect_xyxy": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            61,
+            200,
+            574,
+            530
+          ],
+          "foreground_margins_px": [
+            61,
+            200,
+            53,
+            97
+          ],
+          "corner_rgb": [
+            253,
+            253,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "back": {
+          "crop_rect_xyxy": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            46,
+            179,
+            562,
+            530
+          ],
+          "foreground_margins_px": [
+            46,
+            179,
+            65,
+            97
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "left": {
+          "crop_rect_xyxy": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            20,
+            143,
+            601,
+            476
+          ],
+          "foreground_margins_px": [
+            20,
+            143,
+            26,
+            151
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "right": {
+          "crop_rect_xyxy": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            25,
+            143,
+            607,
+            476
+          ],
+          "foreground_margins_px": [
+            25,
+            143,
+            20,
+            151
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        }
+      }
+    },
+    "spear": {
+      "native_size": [
+        1254,
+        1254
+      ],
+      "minimum_2048_met": false,
+      "quadrants": {
+        "front": {
+          "crop_rect_xyxy": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            282,
+            255,
+            346,
+            372
+          ],
+          "foreground_margins_px": [
+            282,
+            255,
+            281,
+            255
+          ],
+          "corner_rgb": [
+            254,
+            255,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "back": {
+          "crop_rect_xyxy": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            285,
+            256,
+            341,
+            371
+          ],
+          "foreground_margins_px": [
+            285,
+            256,
+            286,
+            256
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "left": {
+          "crop_rect_xyxy": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            46,
+            218,
+            572,
+            357
+          ],
+          "foreground_margins_px": [
+            46,
+            218,
+            55,
+            270
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "right": {
+          "crop_rect_xyxy": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            55,
+            218,
+            581,
+            357
+          ],
+          "foreground_margins_px": [
+            55,
+            218,
+            46,
+            270
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        }
+      }
+    },
+    "charge": {
+      "native_size": [
+        1254,
+        1254
+      ],
+      "minimum_2048_met": false,
+      "quadrants": {
+        "front": {
+          "crop_rect_xyxy": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            93,
+            24,
+            535,
+            592
+          ],
+          "foreground_margins_px": [
+            93,
+            24,
+            92,
+            35
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            255
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "back": {
+          "crop_rect_xyxy": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "foreground_bbox_threshold240": [
+            92,
+            24,
+            535,
+            592
+          ],
+          "foreground_margins_px": [
+            92,
+            24,
+            92,
+            35
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "left": {
+          "crop_rect_xyxy": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            92,
+            24,
+            535,
+            592
+          ],
+          "foreground_margins_px": [
+            92,
+            24,
+            92,
+            35
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        },
+        "right": {
+          "crop_rect_xyxy": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "foreground_bbox_threshold240": [
+            92,
+            24,
+            537,
+            592
+          ],
+          "foreground_margins_px": [
+            92,
+            24,
+            90,
+            35
+          ],
+          "corner_rgb": [
+            254,
+            254,
+            254
+          ],
+          "crop_pixels_equal_source": true
+        }
+      }
+    }
+  },
+  "limitations_and_observations": {
+    "common": [
+      "最低2048×2048は未達。生成ツールは指定を変えても1254×1254を返したため原寸のまま保持。",
+      "背景は見た目白だが空白画素にRGB253〜255前後の微小な濃淡があり、一様な#FFFFFFではない。",
+      "同一3Dメッシュの投影ではないため、厳密な縮尺・高さ基準・木目・傷・鱗までの完全一致は未保証。",
+      "Hi3Dに実際に投入しての復元品質は未確認。"
+    ],
+    "ship": [
+      "マスト先端から竜骨までが前後451px、左右466pxで約3.3%の高さ差。象限内の高さ基準にも差。",
+      "1マスト・1帆・円と3波・側面3門ずつ・艫の樽5列×2段は目視確認。帆は側面から厚みと膨らみだけが見える。"
+    ],
+    "aldoid": [
+      "7枚の背鰭を頭後方〜全長のほぼ中央へ収める修正済み。",
+      "前後像の縮尺と胸鰭の角度、各図の高さ基準に小さな違いが残る。"
+    ],
+    "aldoid_head": [
+      "全身原画を参照して生成。余分な胸鰭を除去し、上段の高さ位置を修正済み。",
+      "角の開き、鱗や襞の細部、頭部の厳密な投影一致は未確認。"
+    ],
+    "islet": [
+      "段の上面が見えているため、完全な水平カメラとは断定できない。",
+      "上下段の高さ・位置に差があり、亀裂や段の一つの立体としての完全対応は未確認。"
+    ],
+    "cannon": [
+      "正面・背面に見下ろしが残り、台車の上面が見える。",
+      "正背面と側面には約25〜30%の縮尺差が残る。修正は画像生成ツールのoutput moderation / illicitで拒否された。",
+      "非機能の樹脂舞台小道具という安全な代替での修正も拒否されたため、初稿を保持。"
+    ],
+    "ballista": [
+      "原依頼の弩単体生成が自動判定に拒否されたため、非機能の塗装樹脂製舞台小道具として生成した代替案。",
+      "銛の先端と返しは丸い。鉄・真鍮の外観を模した塗装として描画。船の鋭い銛とは一致しない。",
+      "前後左右で装飾弓腕の投影が厳密に一致せず、背面先端の高さと上下段の位置に差。"
+    ],
+    "spear": [
+      "任意追加。ballista.pngを参照した非機能の丸いダミー銛の外観。鋭い鉄銛ではない。",
+      "上段の正背面と下段の側面には縮尺差。弩正面と銛単体正面の飾りの向きに不一致。"
+    ],
+    "charge": [
+      "鉄帯2本と上部口金、各図のほぼ同じ外形寸法を確認。",
+      "木目や板の継ぎ目の細部までの完全一致は未確認。"
+    ]
+  },
+  "checks": {
+    "master_png_count": 8,
+    "directional_png_count": 32,
+    "source_master_byte_identity": true,
+    "all_crop_pixels_match_source": true,
+    "all_threshold240_foreground_inside_crops": true,
+    "node_version": "v24.22.3",
+    "npm_ci": "passed; added 50 packages in 2 seconds",
+    "game_code_tests": "not applicable: image/document-only inbox change",
+    "bestiary_import_dry": "not applicable: no monster import JSON"
+  }
+}
