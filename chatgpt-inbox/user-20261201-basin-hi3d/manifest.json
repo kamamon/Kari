@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "project": "VEILBOUND HUNTERS",
+  "field_id": "field.basin",
+  "name": "風礫盆地",
+  "date": "2026-12-01",
+  "source_commit": "782cd710c51ab7551e3704e13248d8c3a3507739",
+  "source_basin_blob": "d639b8c3c964c3260ecbf9d1736f46cee3cdd1b9",
+  "source_basin_sha256": "3f7a37b98d89ff9604596e1be51dc05d0a80a83688ae580ef360cf4d3c9df7db",
+  "generated_images": 12,
+  "individual_area_images": 11,
+  "scenic_overview_images": 1,
+  "source_derived_connection_maps": 1,
+  "areas": 11,
+  "connections_bidirectional": 14,
+  "large_monster_connections": 8,
+  "human_only_connections": 6,
+  "generation_method": "built-in image_gen; edits also through image_gen; no CLI fallback",
+  "note": "Image geometry is a visual proposal; exact exit coordinates, boundaries, obstacles and traversability remain governed by source_geometry.json and original basin.json. No Hi3D model has been generated or verified.",
+  "assets": [
+    {
+      "file": "images/00_basin_overview.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 4012629,
+      "sha256": "754940906401d45174f18742dbff2f8d120fa97d975b967b66d1c12c0cc7800a"
+    },
+    {
+      "file": "images/01_camp.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3463257,
+      "sha256": "1fe69d00c229a84e1d4b1ea76f74d38a9fa8124c05074d8c44310a8cf3ac7790"
+    },
+    {
+      "file": "images/02_a1_gravel_slope.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3355539,
+      "sha256": "3a3883eec8ef84bb570a54e7876d1e0f5d164941d48e51b9632dfdeb41ca6bb3"
+    },
+    {
+      "file": "images/03_a2_wind_meadow.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3166773,
+      "sha256": "7a37600e8e9383e72ce22aab4d62d3301c463249bc94562d6f16bd90d5294ebd"
+    },
+    {
+      "file": "images/04_a3_rock_plain_v2.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3261063,
+      "sha256": "4f5e925386004ef6871f7ee564a2904d8ce16fa7b38ba502a9a3980c73118b75"
+    },
+    {
+      "file": "images/05_a4_split_rock_hill.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3136685,
+      "sha256": "31eca3e624e08ae232627584e319c62611dbf9aa52794f68e3d1e97bd1592457"
+    },
+    {
+      "file": "images/06_a5_dry_stream_v2.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3265273,
+      "sha256": "825b4fcb5adb0a0d3f0d7ad2111688a82817d553e77c63f5d9d11666979e7f0c"
+    },
+    {
+      "file": "images/07_a6_mineral_outcrop.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3204472,
+      "sha256": "b84ff4faec9cd80d3daaddca4ae6238f8f485f7b2302e972f405e35ecabc4cae"
+    },
+    {
+      "file": "images/08_a7_north_plateau.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3405771,
+      "sha256": "60756c3de3498f38bd9366b8d4e0e753fc5da99cd51ba63ba88a53661426e9f5"
+    },
+    {
+      "file": "images/09_a8_collapse_gorge.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3206872,
+      "sha256": "d8b5aa85e852e0dc0efd2e24bd5223da38cd97a042c008b95f93ec268b0098b7"
+    },
+    {
+      "file": "images/10_a9_west_gravel.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3353767,
+      "sha256": "f6097a2cdf7df96a0d2d6efa17200509294757e348b854b405995e5f6387b64c"
+    },
+    {
+      "file": "images/11_a10_crystal_hollow.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "size_bytes": 3031325,
+      "sha256": "bbf28e5b80827594c82eae643673d239531402105ddeaa6b1a6f3bfd82682ce1"
+    },
+    {
+      "file": "reference/12_basin_connections.png",
+      "size_bytes": 359677,
+      "sha256": "3d903df721df9889d2e027a5c544a621354607354c14cd08cade68734d9ecbbd",
+      "width": 2520,
+      "height": 1980,
+      "format": "PNG"
+    },
+    {
+      "file": "reference/12_basin_connections.svg",
+      "size_bytes": 201212,
+      "sha256": "0edfa89c82c701ce8fe26b4c54df6164cb24c83f56b245ae02fbe01c043f4a1b"
+    },
+    {
+      "file": "reference/source_geometry.json",
+      "size_bytes": 338130,
+      "sha256": "8f85024a2e810fb44c33705e5044d6422e7dc2a2bacdcb454b2b9e6fbf9a1299"
+    }
+  ],
+  "validation": {
+    "png_integrity": "13 PNG files readable",
+    "individual_resolution": "1536x1024",
+    "overview_resolution": "1536x1024",
+    "source_diagram_resolution": "2520x1980",
+    "visual_review": "All 12 generated images reviewed; a3 east exit and a5 west exit revised to v2",
+    "topology": "11 areas, 14 reciprocal connections, 8 large-monster and 6 human-only",
+    "dependencies": "npm ci --no-audit --no-fund passed with Node v24.22.3",
+    "hi3d_conversion": "not performed",
+    "game_integration": "not performed"
+  }
+}
