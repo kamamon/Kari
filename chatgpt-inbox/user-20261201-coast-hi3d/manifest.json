@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "project": "VEILBOUND HUNTERS",
+  "field_id": "field.coast",
+  "name": "硝砂海岸",
+  "date": "2026-12-01",
+  "source_commit": "a1188cc2e9b48aacd8fff15032420da696724283",
+  "source_field_path": "public/data/fields/coast.json",
+  "source_field_blob": "cc026430e344d35e1b2b014c6bbd9963e625ced9",
+  "source_field_sha256": "9f1e2f93a9bfaccfa6d19939800ed9aadf5b15e7fefd9a667a85b408004cdf85",
+  "source_delvas_path": "public/data/monsters/delvas.json",
+  "source_delvas_blob": "297e01ad6e304af2a9bd91117e64ebf0979660c2",
+  "source_delvas_generator_path": "tools/delvas/bake_delvas.py",
+  "source_delvas_generator_blob": "447ba64751b65132c20bbc699d04e39a362e533c",
+  "generated_images": 11,
+  "individual_area_images": 10,
+  "scenic_overview_images": 1,
+  "source_derived_connection_maps": 1,
+  "areas": 10,
+  "connections_bidirectional": 12,
+  "large_monster_connections": 9,
+  "human_only_connections": 3,
+  "generation_method": "built-in image_gen; no CLI fallback; no image corrections required after visual QA",
+  "diagram_method": "Deterministic Matplotlib schematic from pinned source connectivity and permissions. Card positions are schematic, not geography. Original coordinates are preserved separately in source_geometry.json.",
+  "source_material_contract": {
+    "monster_id": "monster.delvas",
+    "representation": "whole-area eligibility identifiers, not sand polygon masks",
+    "burrowGrounds": [
+      "field.coast/a2",
+      "field.coast/a3",
+      "field.coast/a4",
+      "field.coast/a8",
+      "field.coast/a9",
+      "map.coast.survey"
+    ],
+    "soft_sand_areas": [
+      "a2",
+      "a3",
+      "a4",
+      "a8",
+      "a9"
+    ],
+    "hard_floor_areas": [
+      "a5",
+      "a6",
+      "a7"
+    ],
+    "legacy_scope": "map.coast.survey is a legacy standalone map identifier; it does not permit burrowing in every field.coast area.",
+    "large_passage_a5_preserved": true,
+    "runtime_routes": {
+      "monster.delvas": {
+        "start": "a3",
+        "roam": [
+          "a3",
+          "a2",
+          "a6",
+          "a7"
+        ],
+        "nest": "a9"
+      }
+    },
+    "source_rocks_total": 27,
+    "source_rocks_by_area": {
+      "camp": 0,
+      "a1": 3,
+      "a2": 3,
+      "a3": 3,
+      "a4": 3,
+      "a5": 3,
+      "a6": 3,
+      "a7": 3,
+      "a8": 3,
+      "a9": 3
+    },
+    "source_values_status": "Exact original rocks, shapes, bounds, exits, arrivals, reciprocal permissions and routes verified against the pinned source."
+  },
+  "note": "Images are visual proposals, not completed or verified Hi3D meshes. Existing coast hunting/routes/scenery and Delvas ground eligibility are preserved as integration constraints.",
+  "limits": [
+    "Generated pixels do not guarantee exact dimensions, source vertices, exit coordinates, terrain heights, water depths, collision, or traversability.",
+    "The scenic overview and schematic graph do not establish geographic cardinal directions or physical distances between source areas.",
+    "The source burrowGrounds list is monster-owned whole-area eligibility. It is not a coordinate polygon or material-based ground query.",
+    "Water/seabed and cave roofs need separate 3D inspection. Foam, reflections, lighting, sky and fog are not geometry instructions.",
+    "No Hi3D conversion, GLB validation, game integration, combat/navigation test, or iPhone performance validation was performed for this image delivery.",
+    "The manifest does not hash itself; its checksum is recorded in the ZIP package validation report."
+  ],
+  "assets": [
+    {
+      "file": "HI3D_INSTRUCTIONS.txt",
+      "size_bytes": 6847,
+      "sha256": "e15e7cb427c49682f74b6fd791e5008ad447e80218c23fd57b16ac0389c99736"
+    },
+    {
+      "file": "README.md",
+      "size_bytes": 13917,
+      "sha256": "efae951a76e02cc7dd83764eee37bbbf6cf7b1a561debad3d19b4317abe50edd"
+    },
+    {
+      "file": "generation_prompts.json",
+      "size_bytes": 42421,
+      "sha256": "ed7ba2ce878089e02dc530549400fffafc982a58d27014d2a084eb3291de5c59"
+    },
+    {
+      "file": "images/00_coast_overview.png",
+      "size_bytes": 3997618,
+      "sha256": "25f8c6df610dbbee77e8ffc2d0eadf0f3786587201f2ddb7f01370f7e0559152",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/01_camp.png",
+      "size_bytes": 2771068,
+      "sha256": "3797164d2bf6ab983cdbc05e020bdf115e450dc345e4d717f65c51f2eaecce34",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/02_a1_sand_passage.png",
+      "size_bytes": 2912009,
+      "sha256": "c7b9d4e09c86c44dd1f4343b3f88320a4c64128e9378d896718c48ac20f5d18b",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/03_a2_white_sand_beach.png",
+      "size_bytes": 2542369,
+      "sha256": "6c6745f7a786d4f83306ee3f7867944e1d5343c9bcd38fb765513aa7a1bcf0ec",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/04_a3_tidal_gully.png",
+      "size_bytes": 2724293,
+      "sha256": "de84618ff7205352004b243c499c38f9fbd28562aa394f0f3f8c13591cec2ef0",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/05_a4_silica_cliff.png",
+      "size_bytes": 2776266,
+      "sha256": "ec734bdae8733bfac03d73cb9345a5e760ab7b6df5c2cb52d9141df3d13536e1",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/06_a5_low_sea_corridor.png",
+      "size_bytes": 2580129,
+      "sha256": "87072efaaaeae53a8bff04ac1cbb31ee36d3611ab0a4798443d7e2da6fdb0c2d",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/07_a6_daylit_cave_floor.png",
+      "size_bytes": 3026559,
+      "sha256": "c1cac4afca95c7409c6d305f5f41c8ec510a4ebd45f4dcad887f442db407a600",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/08_a7_beach_ledge.png",
+      "size_bytes": 2921887,
+      "sha256": "2a7e212aefc77afa37b40eb75a9113f048d9caa1d3d8fa34d48eeb80fcaf149c",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/09_a8_split_sea_stack.png",
+      "size_bytes": 2695112,
+      "sha256": "6acb04e8910d83b441e31d20f843e990389177c23d9c063564b944084270535a",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/10_a9_inner_sand_bed.png",
+      "size_bytes": 2858796,
+      "sha256": "c1e485b03f005e6ed0613f6c88168e018d2e6f828311457178e3f6152fbaade5",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "reference/11_coast_connections.png",
+      "size_bytes": 336608,
+      "sha256": "997e9883c283e33f6a84248a2c33543c30fbaad1cb0c10607eca343a31aca53c",
+      "width": 2700,
+      "height": 1800,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "file": "reference/11_coast_connections.svg",
+      "size_bytes": 191386,
+      "sha256": "1d23559b9ec5907b7a7b3127e335240fc4ca18de240c1c7ab187a939e4ced3dc"
+    },
+    {
+      "file": "reference/source_geometry.json",
+      "size_bytes": 142281,
+      "sha256": "e13f8f407ba19aa5254a882866f056e473c05d4d0553b6889186cc87c3db4465"
+    }
+  ],
+  "visual_qa": {
+    "all_generated_images_reviewed": true,
+    "reviewed_images": 11,
+    "individual_images_reviewed": 10,
+    "overview_reviewed": true,
+    "connection_diagram_reviewed": true,
+    "criteria": [
+      "Complete terrain and readable exits",
+      "Usable central floor and cave-floor visibility",
+      "Soft sand versus hard rock floor contract",
+      "Consistent coastal palette and materials"
+    ],
+    "individual_result": "All 10 individual area references passed final visual review",
+    "corrections": [],
+    "documentation_alignment": [
+      "Area a4 wording changed to a broadly open sand floor",
+      "Area a8 wording changed to a large split sea stack, without claiming an oblique cleft"
+    ],
+    "scope": "Visual suitability as modeling references only; no metric or generated-mesh guarantee."
+  },
+  "validation": {
+    "png_integrity": "12 PNG files fully decoded (11 generated + 1 deterministic connection diagram)",
+    "individual_resolution": "1536x1024 RGB",
+    "overview_resolution": "1536x1024 RGB",
+    "source_diagram_resolution": "2700x1800",
+    "json_integrity": "All package JSON files parsed successfully",
+    "svg_integrity": "Connection SVG parsed successfully",
+    "relative_readme_links": "All local file links resolve inside the package",
+    "topology": "10 areas, 12 reciprocal connections, 9 large-monster and 3 human-only; a5 remains large-permitted",
+    "source_rocks": "27 rocks preserved exactly: camp 0; a1 through a9 each 3",
+    "source_burrow_contract": "Both recorded burrowGrounds lists match the pinned monster definition, including legacy map scope",
+    "source_blob_identity": "Canonical source bytes match the pinned Git blob SHA before SHA-256 recording",
+    "dependencies": {
+      "command": "npm ci",
+      "node_version": "v24.22.3",
+      "result": "passed",
+      "evidence": "Repository publishing agent reported successful command completion"
+    },
+    "game_tests": "not run; only image and handoff artifacts are changed",
+    "zip_integrity": "CRC checked with ZipFile.testzip(); every member payload compared with its staged original",
+    "hi3d_conversion": "not performed",
+    "game_integration": "not performed"
+  }
+}
