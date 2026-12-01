@@ -17,6 +17,9 @@ from scipy.sparse.csgraph import dijkstra
 from scipy.spatial.transform import Rotation as R
 
 P = Path(__file__).resolve().parent
+import sys  # noqa: E402
+sys.path.insert(0, str(P.parent))
+import gaitkit  # noqa: E402
 ROOT = P.parent.parent
 SOURCE = ROOT / 'art-source/monster/grabog/hi3d/grabog_hi3d.glb'
 S = 5.5            # 届いたモデルの長さ 1 → 全長 5.5m（全幅 5.2m・全高 3.3m）
@@ -54,7 +57,7 @@ TONGUE = ['tongue_1', 'tongue_2', 'tongue_3', 'tongue_4']
 
 def digest():
     h = hashlib.sha256()
-    for f in (P / 'build_grabog.py', SOURCE):
+    for f in (P / 'build_grabog.py', P.parent / 'gaitkit.py', SOURCE):
         h.update(f.name.encode()); h.update(f.read_bytes())
     return h.hexdigest()
 
@@ -276,9 +279,23 @@ ATT = {
 CLIPS = {'idle': 180, 'walk': 96, 'trot': 60, 'sprint': 48, 'limp': 120, 'turn_l': 84, 'turn_r': 84, 'pivot_l': 108, 'pivot_r': 108,
          'roar': 150, 'threat': 130, 'retreat': 100, **{k: v[0] for k, v in ATT.items()},
          'flinch_body': 56, 'topple': 196, 'stun': 144, 'sleep': 180, 'trap': 180, 'paralysis': 144, 'capture': 140, 'death': 198}
+# 技の移動: 名前 → (距離 m, 向き °, 動き始める tick, 止まる tick)。戦闘データ（bake_grabog.py）はここから読む（v0.116.0 から。足の運びにも使う）
+MOVES = {
+    'bite': (1.4, 0, 30, 46), 'slap_l': (.4, 0, 32, 44), 'slap_r': (.4, 0, 32, 44),
+    'hop_crush': (8.0, 0, 56, 84), 'leap': (11.0, 0, 88, 128), 'hop_rush': (13.5, 0, 34, 176),
+    'retreat': (5.0, 180, 14, 58),
+}
+# 技で体が進む間の足の運び（tools/gaitkit.py の travel_steps）: 名前 → (1 周の tick, 歩み方, 足を上げる高さ m)。跳ぶ間（air）は足さない
+TRAVEL = {'bite': (26, 'walk', .3), 'hop_rush': (30, 'trot', .3), 'retreat': (24, 'trot', .35), 'hop_crush': (28, 'trot', .3), 'leap': (28, 'trot', .3)}
 LOOP = {'idle', 'walk', 'trot', 'sprint', 'limp', 'stun', 'sleep', 'trap', 'paralysis'}
 # 歩き・跳ねの 1 周で進む距離（m）。描画（src/render/grabogRig.ts の STRIDE）と同じ値
-STRIDE = {'walk': 1.9, 'limp': 1.3, 'trot': 3.4, 'sprint': 4.8}
+# v0.116.0（D-225）: 歩きの足の運びは tools/gaitkit.py（支えの間は足が地面で止まる）。跳ね（trot・sprint）は、地面に着いている間（着いて
+# から次の踏み切りまで = 周期の 4 割）に、足が体に対して前から後ろへ下がる（地面では止まる）
+HALF = {'walk': .6, 'limp': .42}
+STRIDE = {**{k: round(gaitkit.stride(h, gaitkit.QUAD['walk'][1]), 3) for k, h in HALF.items()}, 'trot': 3.4, 'sprint': 4.8}
+HOP_GROUND = .4
+# 胴を下げてよい量（m。これより下げると、腹が地面へ沈む）
+BELLY = .18
 LEGS = [('fore', 'l'), ('fore', 'r'), ('hind', 'l'), ('hind', 'r')]
 # 後隙の構え（低くかがんで、頭を下げる）
 REC = dict(dy=-.62, pitch=.14, head=.12, jaw=.02)
@@ -301,10 +318,10 @@ def params(name, t, D):
     k['throat'] = 1 + .05 * breath
     k['dy'] = .02 * breath
 
-    def gait(amount, phase_shift=0., lift=.32, stride=.45):
-        for i, lg in enumerate(LEGS):
-            phi = ph + {('fore', 'l'): 0, ('hind', 'r'): PI / 2, ('fore', 'r'): PI, ('hind', 'l'): 3 * PI / 2}[lg] + phase_shift
-            legs[lg]['off'] = legs[lg]['off'] + np.array([0, max(0., math.sin(phi)) * lift * amount, stride * math.cos(phi) * amount])
+    def gait(half, lift=.32):
+        """足の運び（tools/gaitkit.py の四足の歩き）"""
+        for lg, (y, z) in gaitkit.quad_offsets('walk', t / D, half, lift).items():
+            legs[lg]['off'] = legs[lg]['off'] + np.array([0, y, z])
 
     def hop(t0, t1, height, crouch=.5, back=1.0, slam=0.):
         """t0 で跳び、t1 で着く。足は空中で体に付いていく（後脚は後ろへ伸びる）"""
@@ -323,7 +340,7 @@ def params(name, t, D):
 
     if name in ('walk', 'limp', 'turn_l', 'turn_r', 'pivot_l', 'pivot_r'):
         amt = {'walk': 1., 'limp': .7, 'turn_l': .7, 'turn_r': .7, 'pivot_l': .8, 'pivot_r': .8}[name]
-        gait(amt)
+        gait(HALF.get(name, .4), .32 * amt)
         k['roll'] = .05 * math.sin(ph) * amt
         k['yaw'] = .06 * math.sin(ph) * amt
         k['dy'] += .06 * abs(math.sin(ph * 2)) * amt
@@ -334,6 +351,12 @@ def params(name, t, D):
             k['head'] = .12 + .05 * dip
     if name in ('trot', 'sprint'):
         hop(D * .25, D * .85, 1.0 if name == 'trot' else 1.5, crouch=.3, back=.9 if name == 'trot' else 1.3)
+        # 足は、地面に着いている間（.85 → 1 → .25）は前の端から後ろの端へ下がり（地面では止まる）、跳んでいる間に前へ戻る（v0.116.0）
+        L = STRIDE[name] * HOP_GROUND
+        u = (t / D - .85) % 1
+        z = L / 2 - L * u / HOP_GROUND if u < HOP_GROUND else -L / 2 + L * smooth((u - HOP_GROUND) / (1 - HOP_GROUND))
+        for lg in LEGS:
+            legs[lg]['off'] = legs[lg]['off'] + np.array([0, 0, z])
         # 跳ねの周期の端（着いた後）は、次の踏み切りへつながる
         k['dy'] -= .25 * env(t, 0, 2, 4, D * .2)
     if name == 'roar':
@@ -443,6 +466,15 @@ def params(name, t, D):
             legs[lg]['off'] = legs[lg]['off'] * (1 - rec)
             legs[lg]['air'] *= 1 - rec
             legs[lg]['flat'] *= 1 - rec
+    if name in TRAVEL:
+        # 技で体が進む間、地面の足をワールドで止め、振りで次の着く所へ運ぶ（v0.116.0。D-225）。跳んでいる脚（air）には足さない
+        dist, ang, m0, m1 = MOVES[name]
+        sgn = -1 if ang == 180 else 1
+        s_ = lambda tt: sgn * gaitkit.curve_at([[0, 0], [m0, 0], [m1, dist]], tt)
+        cyc, kind, lft = TRAVEL[name]
+        table, duty = gaitkit.QUAD[kind]
+        for lg, (y, z) in gaitkit.travel_steps(t, s_, cyc, table, duty, lft).items():
+            legs[lg]['off'] = legs[lg]['off'] + (1 - legs[lg]['air']) * np.array([0, y, z])
     if name == 'flinch_body':
         v = math.sin(PI * t / D)
         k['head'] -= .2 * v; k['roll'] += .1 * v * math.sin(ph * 2); k['dy'] -= .2 * v; k['jaw'] = .4 * v
@@ -470,6 +502,11 @@ def params(name, t, D):
     if name in ('trap', 'paralysis'):
         f = 8 if name == 'paralysis' else 3
         k['roll'] += .05 * math.sin(ph * f); k['head'] += .05 * math.sin(ph * f * 1.3); k['jaw'] = .2; k['dy'] -= .2
+    # 腹は地面より下へ沈めない（v0.116.0。D-225。かがむ・着地・後隙の構えで、腹が地面へめり込んでいた）: 下げる量の上限。
+    # 下げ切れない分は、前へ傾けて頭を下げる（後隙に頭が低く来るように）
+    if name not in ('sleep', 'capture', 'death', 'topple') and k['dy'] < -BELLY:
+        k['pitch'] += .35 * (-BELLY - k['dy'])
+        k['dy'] = -BELLY
     return k, legs
 
 
@@ -541,7 +578,7 @@ def pose(name, t, D):
         planted = rest[e] + lg['off']
         attached = body_w[:3, :3] @ (rest[e] - rest[J['body']] + lg['off']) + body_w[:3, 3]
         target = planted * (1 - lg['air']) + attached * lg['air']
-        if lg['air'] < .5: target[1] = max(target[1], rest[e][1] - .05)
+        target[1] = max(target[1], rest[e][1] - .05)   # 足は地面より下へ行かない（v0.116.0。体に付いて空にある時も）
         pa = PARENT[a]
         wp = worlds()[pa]
         tgt = rest[pa] + wp[:3, :3].T @ (target - wp[:3, 3])   # 親の基準の座標へ

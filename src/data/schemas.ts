@@ -58,6 +58,11 @@ export interface HitWindowDef {
   reaction?: 'flinch' | 'knockdown';
   /** 当たった時にためる状態異常（防御した時はためない） */
   status?: StatusHit;
+  /**
+   * 属性の技（v0.116.0。D-224）: 威力の monsterElementShare の分が、この属性になり（ハンターの耐性で変わる）、当たると属性やられが付く。
+   * 省くと物理だけ（属性を持つ種でも、噛みつき・尾などは物理）。読み込みが public/data/element_attacks.json から書く
+   */
+  element?: ElementId;
 }
 
 export interface CancelWindowDef {
@@ -1392,6 +1397,8 @@ export interface ContentIndex {
     naval?: string;
     /** 属性と状態異常の決まり（v0.33.0） */
     elements: string;
+    /** 属性の技（v0.116.0。D-224）: 種ごとの属性の技の名前。読み込みが当たりへ属性を書く */
+    elementAttacks?: string;
     /** 装備の希少度の決まり（v0.84.0） */
     gearRarity?: string;
     /** 防具の技能（v0.33.0。npm run equipment:gen の出力） */

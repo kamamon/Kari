@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.115.0",
+  "contentVersion": "0.116.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -206,6 +206,7 @@
     "bestiary": "bestiary.json",
     "story": "story.json",
     "board": "quest_board.json",
+    "elementAttacks": "element_attacks.json",
     "support": "support.json",
     "deliveries": "deliveries.json",
     "appearance": "appearance.json",

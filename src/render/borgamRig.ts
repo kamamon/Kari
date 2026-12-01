@@ -4,6 +4,7 @@
 // 足したもの: 帯電の量で結晶の光り方が変わる・壊した結晶が欠ける・命中の光は結晶の光に足す。
 // v0.104.0（D-213。docs/spec.md の 42 章）から、体の形と絵は、利用者が Hi3D で作ったモデル（Hi3D-5）を tools/borgam/hi3d_build.py が
 // いまの骨 92 本へ付けたもの（borgam_hi3d.glb。骨・動きは同じ GLB から写してある）。読めない時と `?borgam=classic` は、これまでの体（ChatGPT の V2）。
+import { fixLocomotion, LEG_LAYER, LegLayer, LOCO_FIX } from './locoFix';
 import { AnimationMixer, type AnimationAction, Color, Group, LoopOnce, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, type Object3D, SkinnedMesh, SphereGeometry, SRGBColorSpace, Vector3 } from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
@@ -20,7 +21,8 @@ const HI3D_MATERIAL = 'hi3d_body';
 /** Hi3D の体の結晶の部位（頂点の値 _crystal の 1 つ目の番号。tools/borgam/hi3d_build.py の CRYSTAL_PARTS と同じ並び） */
 const HI3D_CRYSTAL_PARTS = ['back', 'arm_l', 'arm_r'] as const;
 /** 歩き・走りの 1 周で進む距離 (m)。動きの歩幅（tools/borgam/build_borgam.py の gait）から。足が滑らないように、進んだ距離で動きを送る */
-const STRIDE: Record<string, number> = { bg_limp: 1.05, bg_walk: 1.52, bg_trot: 2.1, bg_sprint: 2.86 };
+/** 歩幅は、直した動き（locoFix.ts）を測った値（足が地面で止まる。v0.116.0） */
+const STRIDE: Record<string, number> = { bg_limp: 1.03, bg_walk: 1.74, bg_trot: 2.63, bg_sprint: 2.86 };
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
 const STUN_TICKS = 144;
 
@@ -62,6 +64,8 @@ export class BorgamRig implements MonsterRig {
   private readonly pending = new Mesh(new SphereGeometry(0.5, 12, 8), new MeshStandardMaterial({ color: 0x777777 }));
   private model: Group | null = null;
   private mixer: AnimationMixer | null = null;
+  /** 突進などの間、脚を走りの動きへ寄せる（v0.116.0。locoFix.ts） */
+  private legLayer: LegLayer | null = null;
   private clips = new Map<string, AnimationAction>();
   private active: AnimationAction | null = null;
   private cycle = 0;
@@ -129,7 +133,9 @@ export class BorgamRig implements MonsterRig {
       this.pending.material.dispose();
       this.model = model;
       this.root.add(model);
-      this.mixer = new AnimationMixer(model);
+      this.mixer = new AnimationMixer(model); this.legLayer = new LegLayer(model, g.animations, LEG_LAYER.borgam!);
+      // v0.116.0（D-225）: 歩き・走りの足の運びを直す（地面の足が後ろへ下がる向きへ。src/render/locoFix.ts）
+      fixLocomotion(g.animations, LOCO_FIX.borgam);
       for (const clip of g.animations) this.clips.set(clip.name, this.mixer.clipAction(clip));
       this.root.userData.ready = true;
     }).catch((e) => { this.root.userData.assetError = String(e); console.error('Borgam model missing or invalid', e); });
@@ -178,7 +184,7 @@ export class BorgamRig implements MonsterRig {
     action.enabled = true;
     action.paused = false;
     action.time = loop ? (tick / 60) % duration : Math.min(duration - 0.00001, Math.max(0, tick / 60));
-    this.mixer.update(0);
+    this.mixer.update(0); this.legLayer?.apply(m.action?.def.clip ?? null, moved, c.dt, this.cycle);
 
     // 壊した結晶は欠ける（骨を縮める。動きは結晶の骨を動かさないので、毎フレーム掛け直す）。
     // Hi3D の体は、結晶に骨の重みが無いので、部位ごとに暗くして縮める（シェーダー。0 → 1 へ 0.3 秒で）

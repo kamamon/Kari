@@ -122,6 +122,8 @@ function lockCenter(def: MonsterDef): { x: number; y: number; z: number } {
 }
 
 /** 飛び道具の種類ごとの色: 予告の輪、飛ぶ物、光、当たった時の粉と火花 */
+/** 属性やられの粒の色（v0.116.0） */
+const BLIGHT_FX: Record<string, [number, number, number]> = { fire: [1, 0.5, 0.2], water: [0.4, 0.65, 1], thunder: [1, 0.92, 0.35], ice: [0.7, 0.9, 1], wind: [0.65, 0.95, 0.7], mist: [0.85, 0.88, 0.92] };
 const HAZARD_COLORS: Record<HazardLook, { ring: number; ball: number; glow: number; dust: [number, number, number]; spark: [number, number, number] }> = {
   rock: { ring: 0xff7a3a, ball: 0x80847a, glow: 0, dust: [0.6, 0.6, 0.55], spark: [0.9, 0.85, 0.7] },
   mud: { ring: 0xc08040, ball: 0x5a4028, glow: 0, dust: [0.42, 0.32, 0.22], spark: [0.55, 0.42, 0.3] },
@@ -495,6 +497,12 @@ export class GameView {
     /** その場所の地面の高さ（v0.46.0 の起伏。足元の砂ぼこり・輪を地面に合わせる） */
     const gy = (x: number, z: number): number => sim.world.groundHeight(x, z);
     const byId = (id: string): MonsterState | undefined => sim.monsters.find((x) => x.id === id);
+    // 属性やられ（v0.116.0）が続く間: 狩人のまわりに、ときどき属性の色の粒（描画だけ。乱数は描画の側）
+    const bl = sim.player.blight;
+    if (bl && Math.random() < 0.18) {
+      const p = sim.player.pos;
+      this.dust.emit(2, { x: p.x, y: p.y + 0.6 + Math.random() * 1.0, z: p.z }, 0.6, 0.5, bl.kind === 'fire' ? 0.9 : 0.6, BLIGHT_FX[bl.kind]!, 0.45);
+    }
     for (const e of events) {
       // その出来事の主のモンスター（無ければ 1 体の標的）
       const m = ('target' in e && typeof e.target === 'string' ? byId(e.target) : 'actor' in e ? byId(e.actor) : undefined) ?? sim.main ?? sim.monsters[0];
@@ -589,6 +597,15 @@ export class GameView {
           this.sparks.emit(12, e.pos, 4, 1.5, 0.35, [1, 0.5, 0.4]);
           this.cam.addShake(0.5);
           break;
+        case 'blight': {
+          // 属性やられ（v0.116.0）が付いた: 狩人のまわりに、その属性の色の粒（続く間の粒は update の blightFx）
+          if (!e.on) break;
+          const c = BLIGHT_FX[e.kind];
+          const at = { x: sim.player.pos.x, y: sim.player.pos.y + 1.1, z: sim.player.pos.z };
+          this.sparks.emit(20, at, 3.5, 1.5, 0.5, c);
+          this.dust.emit(14, at, 1.6, 0.8, 0.9, c, 0.5);
+          break;
+        }
         case 'charge_level': {
           const tip = this.bladePoint(1);
           this.sparks.emit(8 + e.level * 4, tip, 2.2, 1, 0.4, [1, 0.85, 0.5]);

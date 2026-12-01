@@ -1,4 +1,5 @@
 import { AnimationMixer, type AnimationAction, Group, LoopOnce, Mesh, SkinnedMesh, Vector3, MeshStandardMaterial, SphereGeometry } from 'three';
+import { fixLocomotion, LEG_LAYER, LegLayer, LOCO_FIX } from './locoFix';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
 import { renderTick } from '../game/action';
@@ -30,6 +31,8 @@ export class FrostaldRig implements MonsterRig {
   private readonly pending = new Mesh(new SphereGeometry(.35, 12, 8), new MeshStandardMaterial({color: 0x999999}));
   private model: Group | null = null;
   private mixer: AnimationMixer | null = null;
+  /** 突進などの間、脚を走りの動きへ寄せる（v0.116.0。locoFix.ts） */
+  private legLayer: LegLayer | null = null;
   private clips = new Map<string, AnimationAction>();
   private active: AnimationAction | null = null;
   private cycle = 0;
@@ -55,7 +58,9 @@ export class FrostaldRig implements MonsterRig {
         if(o instanceof SkinnedMesh) o.frustumCulled = false;
       });
       this.root.remove(this.pending); this.pending.geometry.dispose(); this.pending.material.dispose();
-      this.model = model; this.root.add(model); this.mixer = new AnimationMixer(model);
+      this.model = model; this.root.add(model); this.mixer = new AnimationMixer(model); this.legLayer = new LegLayer(model, g.animations, LEG_LAYER.frostald!);
+      // v0.116.0（D-225）: 歩き・走りの足の運びを直す（地面の足が後ろへ下がる向きへ。src/render/locoFix.ts）
+      fixLocomotion(g.animations, LOCO_FIX.frostald);
       for (const clip of g.animations) this.clips.set(clip.name, this.mixer.clipAction(clip));
     }).catch(e => { this.root.userData.assetError = String(e); console.error('Frostald model missing or invalid', e); });
   }
@@ -82,13 +87,14 @@ export class FrostaldRig implements MonsterRig {
     } else if(moved>.001){
       const speed=moved/Math.max(c.dt,.001);
       name=m.roam?.limping?'fa_limp':speed>5?'fa_sprint':speed>3.2?'fa_trot':'fa_walk';
-      const stride=name==='fa_sprint'?2.9:name==='fa_trot'?2.1:1.65;
+      // 歩幅は、直した動き（locoFix.ts）を測った値（足が地面で止まる。v0.116.0）
+      const stride=name==='fa_sprint'?2.22:name==='fa_trot'?2.12:name==='fa_limp'?1.24:1.64;
       tick=this.cycle/stride*(this.clips.get(name)?.getClip().duration??.8)*60;
     } else tick=c.time*60;
     const action=this.clips.get(name)??this.clips.get('fa_idle'); if(!action) return;
     if(this.active!==action){this.active?.stop();this.active=action;action.reset().setLoop(LoopOnce,1);action.clampWhenFinished=true;action.play();}
     const duration=action.getClip().duration;
-    action.enabled=true;action.paused=false;action.time=loop?(tick/60)%duration:Math.min(duration-0.00001,Math.max(0,tick/60));this.mixer.update(0);
+    action.enabled=true;action.paused=false;action.time=loop?(tick/60)%duration:Math.min(duration-0.00001,Math.max(0,tick/60));this.mixer.update(0); this.legLayer?.apply(m.action?.def.clip ?? null, moved, c.dt, this.cycle);
     const ti=m.def.parts.findIndex(x=>x.id==='tail');const cut=ti>=0&&m.parts[ti]?.severed===true;
     this.tail=cut; this.model.getObjectByName('tail_05')?.scale.setScalar(cut ? .001 : 1);
     const mi=m.def.parts.findIndex(x=>x.id==='mane'); const broken=mi>=0&&!!m.parts[mi]?.broken;

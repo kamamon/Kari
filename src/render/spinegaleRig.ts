@@ -1,4 +1,5 @@
 import { AnimationMixer, type AnimationAction, Group, LoopOnce, Mesh, SkinnedMesh, Vector3, MeshStandardMaterial, SphereGeometry } from 'three';
+import { LEG_LAYER, LegLayer } from './locoFix';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { assetUrl } from '../core/assets';
@@ -69,6 +70,8 @@ export class SpinegaleRig implements MonsterRig {
   private readonly pending = new Mesh(new SphereGeometry(.35, 12, 8), new MeshStandardMaterial({color: 0x999999}));
   private model: Group | null = null;
   private mixer: AnimationMixer | null = null;
+  /** 突進などの間、脚を走りの動きへ寄せる（v0.116.0。locoFix.ts） */
+  private legLayer: LegLayer | null = null;
   private clips = new Map<string, AnimationAction>();
   private active: AnimationAction | null = null;
   private cycle = 0;
@@ -95,7 +98,7 @@ export class SpinegaleRig implements MonsterRig {
         if(o instanceof SkinnedMesh) o.frustumCulled = false;
       });
       this.root.remove(this.pending); this.pending.geometry.dispose(); this.pending.material.dispose();
-      this.model = model; this.root.add(model); this.mixer = new AnimationMixer(model);
+      this.model = model; this.root.add(model); this.mixer = new AnimationMixer(model); this.legLayer = new LegLayer(model, g.animations, LEG_LAYER.spinegale!);
       for (const clip of g.animations) this.clips.set(clip.name, this.mixer.clipAction(clip));
     }).catch(e => { this.root.userData.assetError = String(e); console.error('Spinegale model missing or invalid', e); });
   }
@@ -128,13 +131,14 @@ export class SpinegaleRig implements MonsterRig {
     } else if(moved>.001){
       const speed=moved/Math.max(c.dt,.001);
       name=m.roam?.limping?'sg_limp':speed>5?'sg_sprint':speed>3.2?'sg_trot':'sg_walk';
-      const stride=name==='sg_sprint'?2.3:name==='sg_trot'?1.7:1.3;
+      // 歩幅は、動きを測った値（足が地面で止まる。v0.116.0。それまでは短く、足が地面を後ろへ滑っていた）。亜種の倍率は cycle の側で割ってある
+      const stride=name==='sg_sprint'?3.24:name==='sg_trot'?2.69:name==='sg_limp'?1.21:1.76;
       tick=this.cycle/stride*(this.clips.get(name)?.getClip().duration??.8)*60;
     } else tick=c.time*60;
     const action=this.clips.get(name)??this.clips.get('sg_idle'); if(!action) return;
     if(this.active!==action){this.active?.stop();this.active=action;action.reset().setLoop(LoopOnce,1);action.clampWhenFinished=true;action.play();}
     const duration=action.getClip().duration;
-    action.enabled=true;action.paused=false;action.time=loop?(tick/60)%duration:Math.min(duration-0.00001,Math.max(0,tick/60));this.mixer.update(0);
+    action.enabled=true;action.paused=false;action.time=loop?(tick/60)%duration:Math.min(duration-0.00001,Math.max(0,tick/60));this.mixer.update(0); this.legLayer?.apply(m.action?.def.clip ?? null, moved, c.dt, this.cycle);
     const ti=m.def.parts.findIndex(x=>x.id==='tail');const cut=ti>=0&&m.parts[ti]?.severed===true;
     if(cut!==this.tail){this.tail=cut;this.model.getObjectByName('tail_05')?.scale.setScalar(cut ? .001 : 1);}
     this.flash=Math.max(0,this.flash-c.dt);

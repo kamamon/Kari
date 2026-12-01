@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "note": "属性の技（v0.116.0。利用者の指示 2026-12-01「属性攻撃もするようにして」。D-224。docs/spec.md の 50 章）。種ごとに、属性の技の名前（技の id の最後のことば）を書く。読み込みが、その技の当たりの全部へ、種の属性（monsters/*.json の element）を書く（hitWindows の element）。属性の技は、威力の elements.json の monsterElementShare の分が属性になり（狩人の耐性で変わる）、当たると属性やられが付く。ここに無い技（噛みつき・尾・突進など）は物理だけ。地面の判定（hazards）は、これまでどおり、属性を持つ種のものは全部、属性の技。属性の無い種（ガルドロス・スパインゲイル・ヴェノルカ・デルヴァス・グラバンツ）は書かない。値は Kari の仮の決め",
+  "attacks": {
+    "monster.alvoda": [
+      "water_jet",
+      "water_sweep_l",
+      "water_sweep_r",
+      "water_burst",
+      "back_splash"
+    ],
+    "monster.aragnel": [
+      "gust",
+      "backstep_gust",
+      "silk_triple",
+      "web_rain"
+    ],
+    "monster.borgam": [
+      "shock_l",
+      "shock_r",
+      "thunder_burst",
+      "thunder_slam"
+    ],
+    "monster.frostald": [
+      "slide",
+      "roll_l",
+      "roll_r"
+    ],
+    "monster.grabog": [
+      "spit",
+      "croak_blast"
+    ],
+    "monster.ignavorg": [
+      "breath",
+      "breath_triple",
+      "backstep_breath",
+      "hover_rain",
+      "dive"
+    ],
+    "monster.narvarg": [
+      "breath",
+      "breath_triple",
+      "backstep_breath",
+      "belly_slide"
+    ],
+    "monster.rimegale": [
+      "double_bite",
+      "triple_dash"
+    ],
+    "monster.veilarn": [
+      "breath",
+      "breath_triple",
+      "backstep_breath",
+      "hover_rain"
+    ]
+  }
+}

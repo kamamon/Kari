@@ -5,6 +5,7 @@
 // 地面を割って出る時の土ぼこり。どれも描画だけ（当たりは変えない）。
 // v0.103.0（D-212。docs/spec.md の 36.9）から、体の形と絵は、利用者が Hi3D で作ったモデル（delvas_hi3d.glb。tools/delvas/hi3d_build.py が、
 // 同じ骨 67・動き 42 へ付けたもの）。読めなければ、これまでの体（delvas_game.glb）で続ける。`?delvas=classic` で、これまでの体。
+import { fixLocomotion, LEG_LAYER, LegLayer, LOCO_FIX } from './locoFix';
 import { AnimationMixer, type AnimationAction, Color, Group, InstancedMesh, LoopOnce, Matrix4, Mesh, MeshStandardMaterial, type Object3D, Quaternion, SkinnedMesh, SphereGeometry, Vector3 } from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
@@ -17,7 +18,8 @@ export const DELVAS_MODEL = 'assets/models/monsters/delvas_game.glb';
 /** 利用者の Hi3D のモデルを、同じ骨と動きへ付けたもの（npm run delvas:build が作る。v0.99.0） */
 export const DELVAS_HI3D_MODEL = 'assets/models/monsters/delvas_hi3d.glb';
 /** 歩き・走りの 1 周で進む距離 (m)。足が滑らないように、進んだ距離で動きを送る（ChatGPT の値） */
-const STRIDE: Record<string, number> = { dv_walk: 1.35, dv_run: 2.45, dv_limp: 0.93 };
+/** 歩幅は、直した動き（locoFix.ts）を測った値（足が地面で止まる。v0.116.0） */
+const STRIDE: Record<string, number> = { dv_walk: 1.08, dv_run: 1.57, dv_limp: 0.59 };
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
 const STUN_TICKS = 144;
 /** 砂煙を出す間隔（秒）。潜っている間と、潜る前・出る時 */
@@ -90,6 +92,8 @@ export class DelvasRig implements MonsterRig {
   readonly root = new Group();
   private readonly pending = new Mesh(new SphereGeometry(0.5, 12, 8), new MeshStandardMaterial({ color: 0x777777 }));
   private mixer: AnimationMixer | null = null;
+  /** 突進などの間、脚を走りの動きへ寄せる（v0.116.0。locoFix.ts） */
+  private legLayer: LegLayer | null = null;
   private clips = new Map<string, AnimationAction>();
   private current: AnimationAction | null = null;
   private readonly bones = new Map<string, Object3D>();
@@ -151,7 +155,9 @@ export class DelvasRig implements MonsterRig {
       this.pending.geometry.dispose();
       this.pending.material.dispose();
       this.root.add(g.scene);
-      this.mixer = new AnimationMixer(g.scene);
+      this.mixer = new AnimationMixer(g.scene); this.legLayer = new LegLayer(g.scene, g.animations, LEG_LAYER.delvas!);
+      // v0.116.0（D-225）: 歩き・走りの足の運びを直す（地面の足が後ろへ下がる向きへ。src/render/locoFix.ts）
+      fixLocomotion(g.animations, LOCO_FIX.delvas);
       for (const c of g.animations) this.clips.set(c.name, this.mixer.clipAction(c));
       this.root.userData.ready = true;
     }).catch((e) => { this.root.userData.assetError = String(e); console.error('Delvas model missing or invalid', e); });
@@ -214,7 +220,7 @@ export class DelvasRig implements MonsterRig {
         action.setEffectiveWeight(1 - w);
       }
     } else action.setEffectiveWeight(1);
-    this.mixer.update(0);
+    this.mixer.update(0); this.legLayer?.apply(m.action?.def.clip ?? null, moved, c.dt, this.cycle);
 
     // 壊した所は縮む（骨。動きは、この骨の大きさを動かさないので、毎フレーム掛け直す）
     for (const [i, part] of m.def.parts.entries()) {

@@ -39,7 +39,7 @@ export interface FrameStats {
   frames: FrameSummary;
 }
 
-const AILMENT_NAMES: Record<string, string> = { poison: '毒', para: '麻痺', sleep: '睡眠', stun: '気絶' };
+const AILMENT_NAMES: Record<string, string> = { poison: '毒', para: '麻痺', sleep: '睡眠', stun: '気絶', 'blight-fire': '火やられ', 'blight-water': '水やられ', 'blight-thunder': '雷やられ', 'blight-ice': '氷やられ', 'blight-wind': '風やられ', 'blight-mist': '霧やられ' };
 
 export class Hud {
   readonly root: HTMLElement;
@@ -499,7 +499,8 @@ export class Hud {
       this.stBar.classList.toggle('demon', p.demon);
     });
     const disabled = p.mode === 'hurt' && p.hurt && (p.hurt.kind === 'para' || p.hurt.kind === 'sleep' || p.hurt.kind === 'stun') ? p.hurt.kind : '';
-    const tags = [p.ailment.poisonTicks > 0 ? 'poison' : '', disabled].filter(Boolean).join(' ');
+    // 属性やられ（v0.116.0）も、同じ欄に出す（blight-火 など）
+    const tags = [p.ailment.poisonTicks > 0 ? 'poison' : '', p.blight ? `blight-${p.blight.kind}` : '', disabled].filter(Boolean).join(' ');
     this.set('ailments', tags, () => {
       this.ailments.textContent = '';
       for (const k of tags ? tags.split(' ') : []) {

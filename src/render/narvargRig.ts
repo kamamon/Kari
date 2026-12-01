@@ -13,7 +13,7 @@ import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 export const NARVARG_MODEL = 'assets/models/monsters/narvarg_game.glb';
 const PRE = 'nv_';
 /** 歩き・走りの 1 周で進む距離 (m)。tools/narvarg/build_narvarg.py の STRIDE と同じ。足が滑らないように、進んだ距離で動きを送る */
-const STRIDE: Record<string, number> = { limp: 1.6, walk: 2.4, trot: 4.2, sprint: 5.8 };
+const STRIDE: Record<string, number> = { limp: 1.132, walk: 1.618, trot: 2.538, sprint: 3.85 };
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
 const STUN_TICKS = 144;
 /** 壊した尾びれの骨の倍率（欠けて小さくなる） */

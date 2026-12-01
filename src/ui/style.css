@@ -70,6 +70,13 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .hud-ailments { display: flex; gap: 4px; min-height: 0; }
 .hud-ailments .ail { font: 600 11px/1 system-ui, sans-serif; padding: 3px 6px; border-radius: 3px; color: #fff; letter-spacing: 0.05em; }
 .ail-poison { background: #7a4a9a; }
+/* 属性やられ（v0.116.0） */
+.ail-blight-fire { background: #b8461e; }
+.ail-blight-water { background: #2f6fa8; }
+.ail-blight-thunder { background: #a8901e; }
+.ail-blight-ice { background: #4a8fb0; }
+.ail-blight-wind { background: #4f8a5e; }
+.ail-blight-mist { background: #7d8a96; }
 .ail-para { background: #b09a2a; }
 .ail-sleep { background: #4a6aa0; }
 .ail-stun { background: #a0663a; }

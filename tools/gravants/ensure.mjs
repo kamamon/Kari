@@ -18,7 +18,7 @@ const run = (exe, args) => {
 const probe = 'import numpy,scipy,PIL';
 const valid = (exe) => spawnSync(exe, ['-c', probe], { stdio: 'ignore' }).status === 0;
 const outs = ['gravants_hi3d.glb', 'gravants_hi3d_game.glb'].map((f) => join(root, 'public/assets/models/monsters', f));
-const inputs = ['tools/gravants/build.py', 'art-source/monster/gravants/hi3d/gravants_hi3d_mesh.npz', 'art-source/monster/gravants/hi3d/gravants_hi3d_game_mesh.npz']
+const inputs = ['tools/gravants/build.py', 'tools/gaitkit.py', 'art-source/monster/gravants/hi3d/gravants_hi3d_mesh.npz', 'art-source/monster/gravants/hi3d/gravants_hi3d_game_mesh.npz']
   .map((f) => join(root, f));
 const stampFile = join(root, 'tools/out/gravants/stamp.json');
 const hash = createHash('sha256');

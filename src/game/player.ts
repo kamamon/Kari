@@ -3,7 +3,7 @@
 import { DEG, angleDiff, forwardOf, smoothstep, turnToward, v3, yawOf, type V3 } from '../core/math';
 import type { SeededRng } from '../core/seededRng';
 import type { GearEffects } from './gear';
-import { STATUS_KINDS, type ClimbDef, type VaultDef, type FieldDef, type ActionDef, type CancelWindowDef, type Content, type GuardDef, type HazardDef, type ItemDef, type ItemStack, type MonsterDef, type ShootDef, type StatusHit, type StatusKind, type StatusTuning, type WeaponDef, type WeaponFamilyDef } from '../data/schemas';
+import { STATUS_KINDS, type ClimbDef, type VaultDef, type FieldDef, type ActionDef, type CancelWindowDef, type Content, type GuardDef, type HazardDef, type ItemDef, type ItemStack, type MonsterDef, type ShootDef, type ElementId, type StatusHit, type StatusKind, type StatusTuning, type WeaponDef, type WeaponFamilyDef } from '../data/schemas';
 import { inWindow, newRun, type ActionRun } from './action';
 import { edgeStage } from './combat';
 import type { SimEvent } from './events';
@@ -45,6 +45,12 @@ export interface PlayerState {
   hurt: { kind: HurtKind; tick: number; duration: number; dirYaw: number } | null;
   /** 状態異常（v0.17.0）: 毒の残り時間と、種類ごとにためた値 */
   ailment: { poisonTicks: number; build: Record<StatusKind, number> };
+  /**
+   * 属性やられ（v0.116.0。D-224。docs/spec.md の 50 章）: 属性の技を受けると付く（1 つだけ。新しいものが前のものと入れ替わる）。
+   * 火 = 体力が少しずつ減る（回避 1 回で残りが減る）・水 = スタミナの戻りが遅い・雷 = 被弾で気絶がたまる・氷 = スタミナの減りが多い・
+   * 風 = 足が重い（歩く・走る速さ）・霧 = 狙いが霞む（会心が下がる）。ticks は残り
+   */
+  blight: { kind: ElementId; ticks: number } | null;
   deadTicks: number;
   invulnTicks: number;
   /**
@@ -233,6 +239,7 @@ export function createPlayer(content: Content, spawn: { x: number; z: number; ya
     drop: null,
     land: null,
     vault: null,
+    blight: null,
   };
 }
 
@@ -290,6 +297,16 @@ function stepAilment(p: PlayerState, ctx: SimCtx): void {
     if (a.poisonTicks % S.poison.intervalTicks === 0 && p.hp > 1) p.hp = Math.max(1, p.hp - S.poison.damage);
     if (a.poisonTicks === 0) ctx.emit({ type: 'status', kind: 'poison', on: false });
   }
+  // 属性やられ（v0.116.0）: 火は少しずつ体力が減る（1 は残す）。どれも時間で消える
+  const b = p.blight;
+  if (b) {
+    b.ticks--;
+    if (b.kind === 'fire' && b.ticks % BLIGHT.fire.intervalTicks === 0 && p.hp > 1) p.hp = Math.max(1, p.hp - BLIGHT.fire.damage);
+    if (b.ticks <= 0) {
+      p.blight = null;
+      ctx.emit({ type: 'blight', kind: b.kind, on: false });
+    }
+  }
 }
 export const familyOf = (p: PlayerState, c: Content): WeaponFamilyDef => c.families.get(weaponOf(p, c).family)!;
 
@@ -316,6 +333,8 @@ function consume(p: PlayerState, key: keyof PlayerState['buffer']): boolean {
 }
 
 function spendStamina(p: PlayerState, amount: number, ctx: SimCtx): void {
+  // 氷やられ（v0.116.0）: スタミナの減りが多い
+  if (blightOf(p, 'ice')) amount *= BLIGHT.ice.staminaScale;
   p.stamina = Math.max(0, p.stamina - amount);
   p.staminaDelay = ctx.content.player.staminaRegenDelayTicks;
 }
@@ -477,6 +496,8 @@ function tryStartRoll(p: PlayerState, inp: InputFrame, ctx: SimCtx): boolean {
   run.moveYaw = dir;
   run.fixedDir = true;
   run.dirIndex = dirIndex;
+  // 火やられ（v0.116.0）: 転がると火が消えていく（2G と同じく、回避 3 回ほどで消える）
+  if (p.blight?.kind === 'fire') p.blight.ticks = Math.max(1, p.blight.ticks - BLIGHT.fire.rollCut);
   return true;
 }
 
@@ -1016,6 +1037,8 @@ function stepFree(p: PlayerState, inp: InputFrame, ctx: SimCtx): void {
     speed = (sprint ? T.sprintSpeed : T.walkSpeed) * mag;
     turnRate = T.turnDegPerSec;
   }
+  // 風やられ（v0.116.0）: 足が重い
+  if (blightOf(p, 'wind')) speed *= BLIGHT.wind.moveScale;
   p.yaw = turnToward(p.yaw, want, (turnRate * DEG) / 60);
   const d = speed / 60;
   ctx.world.move(p.pos, T.radius, Math.sin(want) * d, Math.cos(want) * d, ctx.blockers());
@@ -1288,7 +1311,7 @@ export function stepPlayer(p: PlayerState, inp: InputFrame, ctx: SimCtx): void {
   // スタミナ: 消費が終わってから待ち時間を置いて回復（猛りの間は戻らない）
   if (p.mode !== 'dead' && !p.sprinting && !p.demon) {
     if (p.staminaDelay > 0) p.staminaDelay--;
-    else if (p.stamina < T.maxStamina) p.stamina = Math.min(T.maxStamina, p.stamina + (T.staminaRegenPerSec * ctx.gear.staminaRegen * hornRegen(p)) / 60);
+    else if (p.stamina < T.maxStamina) p.stamina = Math.min(T.maxStamina, p.stamina + (T.staminaRegenPerSec * ctx.gear.staminaRegen * hornRegen(p) * (blightOf(p, 'water') ? BLIGHT.water.regenScale : 1)) / 60);
   }
   if (p.exhausted && p.stamina >= T.sprintRestartStamina) p.exhausted = false;
 }
@@ -1301,7 +1324,38 @@ export interface IncomingHit {
   reaction: 'flinch' | 'knockdown';
   /** 当たった時（防御していない時）にためる状態異常 */
   status?: StatusHit;
+  /** 属性の技（v0.116.0）: 当たると属性やられが付く（防具のその属性の耐性で、短くなる・付かない） */
+  element?: ElementId;
 }
+
+/** 属性やられの決まり（v0.116.0。値は Kari の仮の値）。ticks = 長さ（耐性 0 の時） */
+export const BLIGHT = {
+  fire: { ticks: 480, intervalTicks: 40, damage: 1, rollCut: 180 },
+  water: { ticks: 720, regenScale: 0.3 },
+  thunder: { ticks: 600, stunPower: 32 },
+  ice: { ticks: 720, staminaScale: 1.5 },
+  wind: { ticks: 480, moveScale: 0.85 },
+  mist: { ticks: 600, critPenalty: 25 },
+  /** 耐性がこれ以上なら付かない。長さは (1 - 耐性 / span) 倍（負の耐性では長くなる。0.4〜1.6 倍） */
+  immuneResist: 15,
+  span: 30,
+} as const;
+
+export const BLIGHT_NAMES: Record<ElementId, string> = { fire: '火やられ', water: '水やられ', thunder: '雷やられ', ice: '氷やられ', wind: '風やられ', mist: '霧やられ' };
+
+/** 属性やられを付ける（防具の耐性で、短くなる・付かない）。付いたら知らせる */
+export function applyBlight(p: PlayerState, el: ElementId, ctx: SimCtx): void {
+  if (p.mode === 'dead') return;
+  const r = ctx.gear.resist[el] ?? 0;
+  if (r >= BLIGHT.immuneResist) return;
+  const ticks = Math.round(BLIGHT[el].ticks * Math.min(1.6, Math.max(0.4, 1 - r / BLIGHT.span)));
+  const had = p.blight?.kind;
+  p.blight = { kind: el, ticks };
+  if (had !== el) ctx.emit({ type: 'blight', kind: el, on: true });
+}
+
+/** 属性やられの効き目の倍率（ほかの所から読む）。やられていなければ 1 */
+export const blightOf = (p: PlayerState, el: ElementId): boolean => p.blight?.kind === el && p.blight.ticks > 0;
 
 export type HitOutcome = 'ignored' | 'evaded' | 'guarded' | 'guard_break' | 'hit';
 
@@ -1389,7 +1443,11 @@ export function resolveIncomingHit(p: PlayerState, hit: IncomingHit, ctx: SimCtx
   if (p.hurt && (p.hurt.kind === 'para' || p.hurt.kind === 'sleep' || p.hurt.kind === 'stun')) ctx.emit({ type: 'status', kind: p.hurt.kind, on: false });
   p.hurt = { kind: hit.reaction, tick: 0, duration: knock ? T.knockdownTicks : T.flinchTicks, dirYaw: toAttacker + Math.PI };
   if (knock) p.invulnTicks = T.knockdownInvulnTicks;
+  // 雷やられの間は、被弾で気絶がたまる（v0.116.0）
+  const thunder = blightOf(p, 'thunder');
   if (hit.status) applyStatus(p, hit.status, ctx);
+  if (thunder && p.mode === 'hurt' && p.hurt?.kind !== 'stun') applyStatus(p, { kind: 'stun', power: BLIGHT.thunder.stunPower }, ctx);
+  if (hit.element) applyBlight(p, hit.element, ctx);
   return 'hit';
 }
 

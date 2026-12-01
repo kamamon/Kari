@@ -1,4 +1,5 @@
 import { AnimationMixer, type AnimationAction, Group, LoopOnce, Mesh, SkinnedMesh, Vector3, MeshStandardMaterial, SphereGeometry } from 'three';
+import { fixLocomotion, LEG_LAYER, LegLayer, LOCO_FIX } from './locoFix';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
 import { renderTick } from '../game/action';
@@ -30,6 +31,8 @@ export class VenolkaRig implements MonsterRig {
   private readonly pending = new Mesh(new SphereGeometry(.35, 12, 8), new MeshStandardMaterial({color: 0x999999}));
   private model: Group | null = null;
   private mixer: AnimationMixer | null = null;
+  /** 突進などの間、脚を走りの動きへ寄せる（v0.116.0。locoFix.ts） */
+  private legLayer: LegLayer | null = null;
   private clips = new Map<string, AnimationAction>();
   private active: AnimationAction | null = null;
   private cycle = 0;
@@ -54,7 +57,9 @@ export class VenolkaRig implements MonsterRig {
         if(o instanceof SkinnedMesh) o.frustumCulled = false;
       });
       this.root.remove(this.pending); this.pending.geometry.dispose(); this.pending.material.dispose();
-      this.model = model; this.root.add(model); this.mixer = new AnimationMixer(model);
+      this.model = model; this.root.add(model); this.mixer = new AnimationMixer(model); this.legLayer = new LegLayer(model, g.animations, LEG_LAYER.venolka!);
+      // v0.116.0（D-225）: 歩き・走りの足の運びを直す（地面の足が後ろへ下がる向きへ。src/render/locoFix.ts）
+      fixLocomotion(g.animations, LOCO_FIX.venolka);
       for (const clip of g.animations) this.clips.set(clip.name, this.mixer.clipAction(clip));
     }).catch(e => { this.root.userData.assetError = String(e); console.error('Venolka model missing or invalid', e); });
   }
@@ -81,13 +86,14 @@ export class VenolkaRig implements MonsterRig {
     } else if(moved>.001){
       const speed=moved/Math.max(c.dt,.001);
       name=m.roam?.limping?'vn_limp':speed>5?'vn_sprint':speed>3.2?'vn_trot':'vn_walk';
-      const stride=name==='vn_sprint'?2.9:name==='vn_trot'?2.1:1.65;
+      // 歩幅は、直した動き（locoFix.ts）を測った値（足が地面で止まる。v0.116.0）
+      const stride=name==='vn_sprint'?2.77:name==='vn_trot'?3.01:name==='vn_limp'?1.04:1.86;
       tick=this.cycle/stride*(this.clips.get(name)?.getClip().duration??.8)*60;
     } else tick=c.time*60;
     const action=this.clips.get(name)??this.clips.get('vn_idle'); if(!action) return;
     if(this.active!==action){this.active?.stop();this.active=action;action.reset().setLoop(LoopOnce,1);action.clampWhenFinished=true;action.play();}
     const duration=action.getClip().duration;
-    action.enabled=true;action.paused=false;action.time=loop?(tick/60)%duration:Math.min(duration-0.00001,Math.max(0,tick/60));this.mixer.update(0);
+    action.enabled=true;action.paused=false;action.time=loop?(tick/60)%duration:Math.min(duration-0.00001,Math.max(0,tick/60));this.mixer.update(0); this.legLayer?.apply(m.action?.def.clip ?? null, moved, c.dt, this.cycle);
     const broken=(id:string)=>{const i=m.def.parts.findIndex(x=>x.id===id);return i>=0&&!!m.parts[i]?.broken;};
     // Keep the articulated wing skeleton intact; damage reduces airborne moves in simulation.
     for(const side of ['l','r']){

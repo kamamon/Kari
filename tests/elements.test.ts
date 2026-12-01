@@ -101,14 +101,14 @@ describe('装備の効き目（技能・耐性）', () => {
     expect(critChance(content, { ...sharp, affinity: -20 }, keen, 0.7)).toBe(-10);
   });
 
-  it('受ける攻撃: 属性を持つ種は 30% が属性の項。(物理 + 属性 × (1 - 耐性/100)) の倍率。属性の無い種は 1', () => {
+  it('受ける攻撃: 属性の技は 50% が属性の項（v0.116.0 から。それまでは種の攻撃の全部が 30%）。(物理 + 属性 × (1 - 耐性/100)) の倍率。属性の無い種は 1', () => {
     const g = computeGear(content, content.weapons.get('weapon.heavy_blade.001')!, galdrosSet(2));
     // フロストアルドは氷の種: 岩殻一式は氷の耐性が 0 なので、倍率は 1（30% が属性の項でも、耐性 0 なら変わらない）
     const sv = content.monsters.get('monster.frostald')!;
     expect(sv.element).toBe('ice');
     expect(incomingElementScale(content, sv, g)).toBe(1);
-    expect(incomingElementScale(content, { ...sv, element: 'thunder' }, g)).toBeCloseTo(0.7 + 0.3 * 0.85, 12);
-    expect(incomingElementScale(content, { ...sv, element: 'fire' }, g)).toBeCloseTo(0.7 + 0.3 * 1.1, 12);
+    expect(incomingElementScale(content, { ...sv, element: 'thunder' }, g)).toBeCloseTo(0.5 + 0.5 * 0.85, 12);
+    expect(incomingElementScale(content, { ...sv, element: 'fire' }, g)).toBeCloseTo(0.5 + 0.5 * 1.1, 12);
     expect(incomingElementScale(content, content.monsters.get('monster.galdros')!, g)).toBe(1);
   });
 });
@@ -341,12 +341,19 @@ describe('受ける攻撃と、防具の技能（simulation）', () => {
     throw new Error('噛みつきが当たらなかった');
   };
 
-  it('属性を持つ種の攻撃は、耐性で変わる（岩殻一式: 火 -10 で増え、雷 +15 で減る。属性の無い種は同じ）', () => {
+  it('属性の技（当たりの element）は、耐性で変わる（岩殻一式: 火 -10 で増え、雷 +15 で減る）。属性を持つ種でも、属性の技でなければ物理だけ（v0.116.0。D-224）', () => {
     const def = 100 / (100 + 30);
-    const as = (el: 'fire' | 'thunder' | null): number => firstBite(el ? withMonster('monster.galdros', (d) => ({ ...d, element: el })) : content, galdrosSet(2));
-    expect(as(null)).toBe(Math.floor(24 * def + 1e-9));
-    expect(as('fire')).toBe(Math.floor(24 * (0.7 + 0.3 * 1.1) * def + 1e-9));
-    expect(as('thunder')).toBe(Math.floor(24 * (0.7 + 0.3 * 0.85) * def + 1e-9));
+    const as = (el: 'fire' | 'thunder' | null, elemental: boolean): number => {
+      const c = el ? withMonster('monster.galdros', (d) => ({ ...d, element: el })) : content;
+      const bite = content.actions.get('monster.galdros.bite')!;
+      const saved = bite.hitWindows.map((h) => h.element);
+      if (elemental && el) for (const h of bite.hitWindows) h.element = el;
+      try { return firstBite(c, galdrosSet(2)); } finally { bite.hitWindows.forEach((h, i) => { h.element = saved[i]; }); }
+    };
+    expect(as(null, false)).toBe(Math.floor(24 * def + 1e-9));
+    expect(as('fire', false)).toBe(Math.floor(24 * def + 1e-9));
+    expect(as('fire', true)).toBe(Math.floor(24 * (0.5 + 0.5 * 1.1) * def + 1e-9));
+    expect(as('thunder', true)).toBe(Math.floor(24 * (0.5 + 0.5 * 0.85) * def + 1e-9));
   });
 
   it('受ける値は小数のまま渡し、分かれた後で 1 回だけ切り捨てる（72.864 の防御崩れ × 0.7 → 51、ふつうに受けて 72）', () => {

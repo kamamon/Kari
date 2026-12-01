@@ -15,7 +15,7 @@ import { applyDamageToMonster, createMonster, monsterBlockers, monsterInGround, 
 import { questTimeLimitTicks } from './field';
 import { addMember, createHerdGroup, herdArea, herdHurt, livingMembers, slotOf, stepHerdGroup, type HerdGroup } from './herd';
 import { createRoam } from './roam';
-import { createPlayer, familyOf, playerHurtCapsule, resolveIncomingHit, setSpirit, stepPlayer, weaponOf, type PlayerState, type SimCtx } from './player';
+import { BLIGHT, createPlayer, familyOf, playerHurtCapsule, resolveIncomingHit, setSpirit, stepPlayer, weaponOf, type PlayerState, type SimCtx } from './player';
 import { aimDir, aimEye, aimTarget } from './aim';
 import { trackSegment, sampleTrack } from './tracks';
 import { HORN_ATTACK_SCALE, isBowgun, shellAction } from './extraWeapons';
@@ -645,7 +645,7 @@ export class Simulation implements SimCtx {
       if (Math.hypot(p.pos.x - h.x, p.pos.z - h.z) > h.radius + this.content.player.radius * 0.5) continue;
       // 属性を持つ種の飛ばすもの（v0.33.0）: 属性の分は、ハンターの耐性で変わる。怒りは掛けない（これまでどおり）
       const elem = h.element ? incomingElementScale(this.content, { element: h.element } as MonsterDef, this.gear) : 1;
-      const outcome = resolveIncomingHit(p, { attackerPos: { x: h.x, y: 0, z: h.z }, baseDamage: h.baseDamage * elem * this.monsterAttackScale * this.defenseScale, guardable: false, guardCost: 0, reaction: h.reaction, status: h.status ?? undefined }, this);
+      const outcome = resolveIncomingHit(p, { attackerPos: { x: h.x, y: 0, z: h.z }, baseDamage: h.baseDamage * elem * this.monsterAttackScale * this.defenseScale, guardable: false, guardCost: 0, reaction: h.reaction, status: h.status ?? undefined, ...(h.element ? { element: h.element } : {}) }, this);
       if (outcome !== 'evaded' && outcome !== 'ignored') h.hit = true;
     }
     this.hazards = this.hazards.filter((h) => h.warn > 0 || h.active > 0);
@@ -1324,7 +1324,9 @@ export class Simulation implements SimCtx {
     // 会心率は武器の会心 + 急所観察（物理の肉質が境目以上の時）。上限は critCap（v0.33.0）
     const roll = this.rng.next() * 100;
     const T = C.player;
-    const chance = h.fixedShell ? 0 : critChance(C, weapon, g, hitzone);
+    // 霧やられ（v0.116.0）: 狙いが霞み、会心が下がる（負の会心にはしない）
+    const base = h.fixedShell ? 0 : critChance(C, weapon, g, hitzone);
+    const chance = this.player.blight?.kind === 'mist' && base > 0 ? Math.max(0, base - BLIGHT.mist.critPenalty) : base;
     let crit = 0;
     if (chance > 0 && roll < chance) crit = 1;
     else if (chance < 0 && roll < -chance) crit = -1;
@@ -1553,11 +1555,13 @@ export class Simulation implements SimCtx {
           {
             attackerPos: m.pos,
             // (物理 + 属性 × (1 - 耐性/100)) × 防御 × 段階 × 怒り を、小数のまま渡す（切り捨ては resolveIncomingHit で 1 回だけ。v0.33.0）
-            baseDamage: (hw.baseDamage ?? 0) * incomingElementScale(this.content, m.def, this.gear) * this.monsterAttackScale * this.defenseScale * (m.enraged && m.def.rage ? m.def.rage.damageScale : 1),
+            // v0.116.0（D-224）: 属性の分は、属性の技（hw.element）だけ。噛みつき・尾などは物理だけ
+            baseDamage: (hw.baseDamage ?? 0) * (hw.element ? incomingElementScale(this.content, { element: hw.element } as MonsterDef, this.gear) : 1) * this.monsterAttackScale * this.defenseScale * (m.enraged && m.def.rage ? m.def.rage.damageScale : 1),
             guardable: hw.guardable ?? true,
             guardCost: hw.guardCost ?? 20,
             reaction: hw.reaction ?? 'flinch',
             status: hw.status,
+            ...(hw.element ? { element: hw.element } : {}),
           },
           this,
         );
@@ -1593,6 +1597,7 @@ export class Simulation implements SimCtx {
       p.guard ? `${p.guard.phase}:${p.guard.tick}` : '-',
       p.hurt ? `${p.hurt.kind}:${p.hurt.tick}` : '-',
       `${p.ailment.poisonTicks}:${STATUS_KINDS.map((k) => p.ailment.build[k].toFixed(3)).join(',')}`,
+      p.blight ? `${p.blight.kind}:${p.blight.ticks}` : '-',
       this.rng.state,
       this.totalDamage,
       this.hitCount,

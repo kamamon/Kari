@@ -165,10 +165,7 @@ HAZARDS = {
     'fluke_slam': [(0, 16, 6, 1.4, 6.5, 'around', None)],
 }
 # 技の移動: 名前 → (距離 m, 向き °, 動き始める tick, 止まる tick)
-MOVES = {
-    'bite': (1.8, 0, 32, 48), 'charge': (16.0, 0, 52, 176), 'belly_slide': (20.0, 0, 104, 196),
-    'backstep_breath': (6.0, 180, 18, 56), 'retreat': (6.0, 180, 20, 56), 'body_press': (1.4, 0, 66, 80),
-}
+from build_narvarg import MOVES  # noqa: E402  （v0.116.0: 足の運びと同じ表を使う）
 SPINS = {'turn_l': (90, 6, 72), 'turn_r': (-90, 6, 72), 'pivot_l': (180, 6, 96), 'pivot_r': (-180, 6, 96), 'fluke_sweep': (360, 56, 100)}
 BRAKE = {'charge': (52, 176), 'belly_slide': (104, 196)}
 ORDER = [*ATTACKS, 'turn_l', 'turn_r', 'pivot_l', 'pivot_r', 'roar', 'threat', 'retreat']

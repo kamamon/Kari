@@ -12,7 +12,7 @@ import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 
 export const GRABOG_MODEL = 'assets/models/monsters/grabog_game.glb';
 /** 歩き・跳ねの 1 周で進む距離 (m)。tools/grabog/build_grabog.py の STRIDE と同じ。足が滑らないように、進んだ距離で動きを送る */
-const STRIDE: Record<string, number> = { gb_limp: 1.3, gb_walk: 1.9, gb_trot: 3.4, gb_sprint: 4.8 };
+const STRIDE: Record<string, number> = { gb_limp: 1.235, gb_walk: 1.765, gb_trot: 3.4, gb_sprint: 4.8 }; // v0.116.0: 足が地面で止まる歩み（tools/gaitkit.py）
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
 const STUN_TICKS = 144;
 /** 壊した鳴き袋の大きさ（骨の倍率に掛ける） */

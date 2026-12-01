@@ -37,6 +37,9 @@ from PIL import Image
 from scipy import sparse
 from scipy.spatial.transform import Rotation
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import gaitkit  # noqa: E402
+
 Image.MAX_IMAGE_PIXELS = None
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC_DIR = ROOT / 'art-source/monster/gravants/hi3d'
@@ -128,6 +131,47 @@ def smooth(x):
     return x * x * (3 - 2 * x)
 
 
+# 歩みの足の動く長さの半分（m）。描画の歩幅（src/render/gravantsRig.ts の STRIDE）は STRIDE の値
+LOCO_HALF = {'walk': .75, 'run': .95, 'limp': .5}
+STRIDE = {'walk': round(gaitkit.stride(.75, gaitkit.QUAD['walk'][1]), 3), 'run': round(gaitkit.stride(.95, gaitkit.QUAD['trot'][1]), 3),
+          'limp': round(gaitkit.stride(.5, gaitkit.QUAD['walk'][1]), 3)}
+
+
+def _align(a, b):
+    a = a / np.linalg.norm(a); b = b / np.linalg.norm(b)
+    v = np.cross(a, b); c = float(np.clip(a @ b, -1, 1))
+    if np.linalg.norm(v) < 1e-9: return Rotation.identity()
+    return Rotation.from_rotvec(v / np.linalg.norm(v) * math.acos(c))
+
+
+def leg_ik(k, s, target_foot, E, W):
+    """脚（付け根 upper → 肘 elbow → 手首 wrist → 足 foot）の足を target_foot（ワールド）へ置く: 付け根と肘の回転を解き、
+    足首から先は、体の傾きによらず基準の向き（足の裏を地面へ）。E（ローカルのオイラー角）を書き換える"""
+    up, el, wr, ft = (J[f'{k}_{x}_{s}'] for x in ('upper', 'elbow', 'wrist', 'foot'))
+    pa = PAR[up]
+    Rp = W[pa][:3, :3]; Pp = W[pa][:3, 3]
+    hip = LOCAL[up]                                      # 親の座標での付け根
+    tw = target_foot - (REST[ft] - REST[wr])             # 足首の行き先（足は足首の真下のまま）
+    tgt = Rp.T @ (tw - Pp)                               # 親の座標へ
+    knee0, end0 = LOCAL[el], LOCAL[el] + LOCAL[wr]       # 付け根からの、基準の肘と足首
+    L1, L2 = np.linalg.norm(knee0), np.linalg.norm(LOCAL[wr])
+    v = tgt - hip
+    length = float(np.clip(np.linalg.norm(v), abs(L1 - L2) + 1e-3, L1 + L2 - 1e-3))
+    axis = v / max(np.linalg.norm(v), 1e-9)
+    a0 = end0 / np.linalg.norm(end0)
+    pz = knee0 - a0 * (knee0 @ a0)                       # 肘の向き = 基準の姿の向きを保つ
+    pole = pz - axis * (pz @ axis)
+    pole = pole / max(np.linalg.norm(pole), 1e-9)
+    x = (L1 * L1 - L2 * L2 + length * length) / (2 * length)
+    K = axis * x + pole * math.sqrt(max(0., L1 * L1 - x * x))
+    Eend = axis * length
+    q_up = _align(knee0, K)
+    # 肘の回転は、付け根の回転の後の向きで: world(el) = q_up · q_el。q_el = q_up⁻¹ · align(基準の下腿, 解いた下腿)
+    q_el = q_up.inv() * _align(LOCAL[wr], Eend - K)
+    q_wr = (Rotation.from_matrix(Rp) * q_up * q_el).inv()   # 足首から先は、ワールドで基準の向き
+    E[up] = q_up.as_euler('XYZ'); E[el] = q_el.as_euler('XYZ'); E[wr] = q_wr.as_euler('XYZ')
+
+
 def pose(n, t):
     """動き n の tick t の姿勢。返り値: 位置（親から）・回転（四元数）・大きさ・ワールドの行列。#62 の振り付けに、尾・胴の揺れを足した"""
     D = DURS[n]
@@ -175,29 +219,21 @@ def pose(n, t):
                 rot('chest', 0, s * .2 * power)
                 rot('body', 0, s * .06 * power)
             if n in ('charge', 'shoulder_ram'):
+                # 脚は、下の fk の後で、技の移動の曲線に合わせて IK で運ぶ（v0.116.0）
                 v = pre if t < a else 1 - smooth((t - b) / 12)
                 rot('head', .28 * v)
                 shift('body', -.16 * v)
-                for k in ('fore', 'hind'):
-                    for s in ('l', 'r'):
-                        w = math.sin(t * .27 + (math.pi if s == 'l' else 0) + (math.pi if k == 'hind' else 0)) * v
-                        rot(f'{k}_upper_{s}', .31 * w)
-                        rot(f'{k}_elbow_{s}', -.17 * w)
+                rot('body', 0, 0, .03 * math.sin(t * .27) * v)
                 tail(.08 * v, -.12 * v, t * .27)
                 if n == 'shoulder_ram':
                     rot('body', 0, .22 * power, 0)
         if n.startswith('horn') or n.startswith('stomp'):
             tail(.05, 0, t * .05)
     elif n in ('walk', 'run', 'limp', 'turn_l', 'turn_r', 'pivot_l', 'pivot_r'):
-        amp = .46 if n == 'run' else .16 if n == 'limp' else .26
+        # v0.116.0（D-225）: 脚は、足の行き先（tools/gaitkit.py の歩み。支えの間は地面で止まる）へ IK で運ぶ（下の fk の後。それまでは
+        # 脚の付け根を振るだけで、地面の足が横と前へ滑っていた）。胴は、足の着く拍で上下する
         shift('body', .045 * math.sin(4 * math.pi * u) * (1.6 if n == 'run' else 1))
         rot('body', 0, 0, .025 * wave * (1.5 if n == 'run' else 1))
-        for k in ('fore', 'hind'):
-            for s in ('l', 'r'):
-                w = math.sin(2 * math.pi * u + (math.pi if s == 'l' else 0) + (math.pi if k == 'hind' else 0))
-                a = amp * (.45 if n == 'limp' and s == 'r' else 1)
-                rot(f'{k}_upper_{s}', a * w)
-                rot(f'{k}_elbow_{s}', -.25 * a * max(0., w))
         rot('head', .04 * wave, .03 * math.sin(2 * math.pi * u + 1.2))
         tail(.09 if n != 'run' else .06, -.04 if n == 'run' else 0., 2 * math.pi * u)
         if n == 'limp':
@@ -256,6 +292,28 @@ def pose(n, t):
             W[i] = W[pa] @ h if pa >= 0 else h
         return Q, W
     Q, W = fk()
+    if n in ATK:
+        # 技の間、攻める脚（踏みつけ・蹴り）のほかの足は、地面に止める（胴をひねる・持ち上げる時に、足が地面を滑らない）。
+        # 技で体が進む間（技の移動の曲線 = 戦闘データと同じ）は、足をワールドで止め、振りで次の着く所へ運ぶ（v0.116.0。D-225）
+        _, D_, a_, b_, *_r = ATK[n]
+        mv = ATK[n][9]
+        s_ = lambda tt: (1 if mv > 0 else -1) * gaitkit.curve_at([[0, 0], [a_ - 12, 0], [b_, abs(mv)]], tt)
+        cyc, kind, lift = (34, 'trot', .5) if abs(mv) > 3 else (30, 'walk', .3)
+        table, duty = gaitkit.QUAD[kind]
+        acting = {'stomp_l': ('fore', 'l'), 'stomp_r': ('fore', 'r'), 'kick_l': ('hind', 'l'), 'kick_r': ('hind', 'r')}.get(n)
+        for (k, s), (y, z) in gaitkit.travel_steps(t, s_, cyc, table, duty, lift).items():
+            if (k, s) == acting and t < b_ + 14: continue
+            leg_ik(k, s, REST[J[f'{k}_foot_{s}']] + np.array([0., y, z]), E, W)
+        Q, W = fk()
+    if n in LOCO_HALF or n in ('turn_l', 'turn_r', 'pivot_l', 'pivot_r'):
+        kind = 'trot' if n == 'run' else 'walk'
+        half = LOCO_HALF.get(n, .3)
+        lift = {'walk': .32, 'run': .45, 'limp': .22}.get(n, .25)
+        for (k, s), (y, z) in gaitkit.quad_offsets(kind, u, half, lift).items():
+            if n == 'limp' and s == 'r' and k == 'hind':
+                y, z = y * .5, z * .55     # 痛めた右の後脚は、小さく運ぶ
+            leg_ik(k, s, REST[J[f'{k}_foot_{s}']] + np.array([0., y, z]), E, W)
+        Q, W = fk()
     # 足が地面へ沈む姿勢では、その脚を外へ開いて、足を地面の上へ戻す（胴を下げる・傾ける動きの全部。開く量は二分法で最小に）
     for k in ('fore', 'hind'):
         for s, sg in (('l', 1), ('r', -1)):

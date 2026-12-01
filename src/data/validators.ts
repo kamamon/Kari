@@ -1592,6 +1592,21 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
     const q = content.quests.get(b.questId);
     if (q && !q.board) q.board = b;
   }
+  // 属性の技（v0.116.0。D-224。docs/spec.md の 50 章）: 種の属性を、書いた技の当たりの全部へ
+  if (index.files.elementAttacks) {
+    const ea = (await get(index.files.elementAttacks)) as { schemaVersion: number; attacks: Record<string, string[]> };
+    checkVersion(index.files.elementAttacks, ea.schemaVersion, errors);
+    for (const [mid, names] of Object.entries(ea.attacks ?? {})) {
+      const m = content.monsters.get(mid);
+      if (!m) { errors.push(`element_attacks: 種 ${mid} が無い`); continue; }
+      if (!m.element) { errors.push(`element_attacks: 種 ${mid} は属性を持たない`); continue; }
+      for (const n of names) {
+        const a = content.actions.get(`${mid}.${n}`);
+        if (!a || a.hitWindows.length === 0) { errors.push(`element_attacks: ${mid}.${n} は当たりのある技ではない`); continue; }
+        for (const hw of a.hitWindows) hw.element = m.element;
+      }
+    }
+  }
   // 星の関所（v0.110.0。D-219。docs/spec.md の 46.4）: ★4 の依頼は、★3 の緊急の 2 件の後
   for (const gate of content.board.starGates ?? []) {
     for (const id of gate.requires) {

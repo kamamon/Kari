@@ -16,10 +16,11 @@ import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 export type WyvernKind = 'veilarn' | 'ignavorg' | 'aragnel';
 /** 種ごとの、モデルの場所と動きの名前の頭 */
 const KINDS: Record<WyvernKind, { model: string; prefix: string; rageGlow: boolean; stride: Record<string, number> }> = {
-  veilarn: { model: 'assets/models/monsters/veilarn_game.glb', prefix: 'vl_', rageGlow: false, stride: { limp: 1.8, walk: 2.6, trot: 4.6, sprint: 6.4 } },
-  ignavorg: { model: 'assets/models/monsters/ignavorg_game.glb', prefix: 'ig_', rageGlow: true, stride: { limp: 1.8, walk: 2.6, trot: 4.6, sprint: 6.4 } },
+  // 歩幅（1 周で進む m）は、モデルの extras.stride（道具の STRIDE。v0.116.0 から足が地面で止まる歩み）を先に使う。下は読めない時の値
+  veilarn: { model: 'assets/models/monsters/veilarn_game.glb', prefix: 'vl_', rageGlow: false, stride: { limp: 1.853, walk: 2.647, trot: 4.231, sprint: 6.0 } },
+  ignavorg: { model: 'assets/models/monsters/ignavorg_game.glb', prefix: 'ig_', rageGlow: true, stride: { limp: 1.853, walk: 2.647, trot: 4.231, sprint: 6.0 } },
   // 歩幅は tools/aragnel/build_aragnel.py の STRIDE と同じ
-  aragnel: { model: 'assets/models/monsters/aragnel_game.glb', prefix: 'ag_', rageGlow: false, stride: { limp: 1.6, walk: 2.4, trot: 4.2, sprint: 6.0 } },
+  aragnel: { model: 'assets/models/monsters/aragnel_game.glb', prefix: 'ag_', rageGlow: false, stride: { limp: 1.613, walk: 2.258, trot: 3.6, sprint: 4.545 } },
 };
 export const WYVERN_IDS: Record<string, WyvernKind> = { 'monster.veilarn': 'veilarn', 'monster.ignavorg': 'ignavorg', 'monster.aragnel': 'aragnel' };
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
@@ -58,10 +59,12 @@ export class WyvernRig implements MonsterRig {
   private readonly mats: { mat: MeshStandardMaterial; base: Color }[] = [];
   private readonly fingers: Record<'l' | 'r', Object3D[]> = { l: [], r: [] };
   private cap: Object3D | null = null;
+  private stride: Record<string, number>;
   private readonly pre: string;
 
   constructor(private readonly kind: WyvernKind) {
     this.pre = KINDS[kind].prefix;
+    this.stride = KINDS[kind].stride;
     this.pending.position.y = 2.4;
     this.root.add(this.pending);
     // 読み込んだ場面を、この体のものにする（20 万三角形を複製しない）。次の個体は、あらためて読む
@@ -69,6 +72,8 @@ export class WyvernRig implements MonsterRig {
     cached[kind] = null;
     void owned.then((g) => {
       const model = g.scene;
+      const ex = (g.parser.json as { extras?: { stride?: Record<string, number> } }).extras?.stride;
+      if (ex) this.stride = { ...this.stride, ...ex };
       model.traverse((o) => {
         const m = /^wing_f\d_([lr])$/.exec(o.name);
         if (m) this.fingers[m[1] as 'l' | 'r'].push(o);
@@ -132,7 +137,7 @@ export class WyvernRig implements MonsterRig {
       const speed = moved / Math.max(c.dt, 0.001);
       const gait = m.roam?.limping ? 'limp' : speed > 5.4 ? 'sprint' : speed > 3.8 ? 'trot' : 'walk';
       name = pre + gait;
-      stride = KINDS[this.kind].stride[gait]!;
+      stride = this.stride[gait]!;
       tick = (this.cycle / stride) * (this.clips.get(name)?.getClip().duration ?? 1) * 60;
     } else tick = c.time * 60;
     const action = this.clips.get(name) ?? this.clips.get(pre + 'idle');

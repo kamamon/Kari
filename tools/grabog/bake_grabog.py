@@ -154,11 +154,9 @@ HAZARDS = {
     'spit': (17, 5, 1.4, 1.6, 'line', B('snout', 0, -.2, .2)),
 }
 # 技の移動: 名前 → (距離 m, 向き °, 動き始める tick, 止まる tick)
-MOVES = {
-    'bite': (1.4, 0, 30, 46), 'slap_l': (.4, 0, 32, 44), 'slap_r': (.4, 0, 32, 44),
-    'hop_crush': (8.0, 0, 56, 84), 'leap': (11.0, 0, 88, 128), 'hop_rush': (13.5, 0, 34, 176),
-    'retreat': (5.0, 180, 14, 58),
-}
+import sys  # noqa: E402
+sys.path.insert(0, str(P))
+from build_grabog import MOVES  # noqa: E402,F811  表は build_grabog.py（足の運びと同じ表。v0.116.0）
 # 向きを変える動き: 名前 → (回る °（左が +）, 始め, 終わり)
 SPINS = {'turn_l': (90, 6, 72), 'turn_r': (-90, 6, 72), 'pivot_l': (180, 6, 96), 'pivot_r': (-180, 6, 96), 'spin': (360, 58, 98)}
 # 長く跳び続ける技の制動（突進の制動と同じ扱い。D-163）

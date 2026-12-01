@@ -3,6 +3,7 @@
 // もとは ChatGPT の integration/alvodaRig.ts（delvasRig.ts と同じ作り）。simulation の状態を読んで、動きと時刻を選ぶだけ（値を書き戻さない）。
 // 水流の技は、当たりの判定と同じ軌道（技データの shapeTrack）の上に、水の柱を描く（見えている所と当たる所が同じ）。
 // 足したもの（Claude）: 水流の柱の太さの揺れと先のしぶき・潜っている間の水面の波の輪と、入る時・出る時の水しぶき（どれも描画だけ）。
+import { fixLocomotion, LEG_LAYER, LegLayer, LOCO_FIX } from './locoFix';
 import { AnimationMixer, type AnimationAction, Color, CylinderGeometry, DoubleSide, Group, LoopOnce, Mesh, MeshBasicMaterial, MeshStandardMaterial, type Object3D, RingGeometry, SkinnedMesh, SphereGeometry, Vector3 } from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { assetUrl } from '../core/assets';
@@ -14,7 +15,8 @@ import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 
 export const ALVODA_MODEL = 'assets/models/monsters/alvoda_game.glb';
 /** 歩き・走りの 1 周で進む距離 (m)。足が滑らないように、進んだ距離で動きを送る（ChatGPT の値） */
-const STRIDE: Record<string, number> = { av_walk: 1.35, av_run: 2.45, av_limp: 0.93 };
+/** 歩幅は、直した動き（locoFix.ts）を測った値（足が地面で止まる。v0.116.0） */
+const STRIDE: Record<string, number> = { av_walk: 1.56, av_run: 2.32, av_limp: 0.83 };
 /** 気絶の動きの長さ（tick。追従の表 states.stun と同じ） */
 const STUN_TICKS = 144;
 /** 水の柱を描く技（動きの名前） */
@@ -47,6 +49,8 @@ export class AlvodaRig implements MonsterRig {
   readonly root = new Group();
   private readonly pending = new Mesh(new SphereGeometry(0.5, 12, 8), new MeshStandardMaterial({ color: 0x777777 }));
   private mixer: AnimationMixer | null = null;
+  /** 突進などの間、脚を走りの動きへ寄せる（v0.116.0。locoFix.ts） */
+  private legLayer: LegLayer | null = null;
   private clips = new Map<string, AnimationAction>();
   private current: AnimationAction | null = null;
   private readonly mats = new Map<MeshStandardMaterial, { emissive: Color; color: Color }>();
@@ -96,7 +100,9 @@ export class AlvodaRig implements MonsterRig {
       this.pending.geometry.dispose();
       this.pending.material.dispose();
       this.root.add(g.scene);
-      this.mixer = new AnimationMixer(g.scene);
+      this.mixer = new AnimationMixer(g.scene); this.legLayer = new LegLayer(g.scene, g.animations, LEG_LAYER.alvoda!);
+      // v0.116.0（D-225）: 歩き・走りの足の運びを直す（地面の足が後ろへ下がる向きへ。src/render/locoFix.ts）
+      fixLocomotion(g.animations, LOCO_FIX.alvoda);
       for (const c of g.animations) this.clips.set(c.name, this.mixer.clipAction(c));
       this.root.userData.ready = true;
     }).catch((e) => { this.root.userData.assetError = String(e); console.error('Alvoda model missing or invalid', e); });
@@ -145,7 +151,7 @@ export class AlvodaRig implements MonsterRig {
     action.enabled = true;
     action.paused = false;
     action.time = loop ? (tick / 60) % duration : Math.min(duration - 0.00001, Math.max(0, tick / 60));
-    this.mixer.update(0);
+    this.mixer.update(0); this.legLayer?.apply(m.action?.def.clip ?? null, moved, c.dt, this.cycle);
 
     // 水流: 当たりの判定が出ている間、その軌道（技データの shapeTrack）の上に、水の柱を描く
     this.beam.visible = this.core.visible = false;

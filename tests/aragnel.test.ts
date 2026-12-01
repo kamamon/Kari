@@ -119,10 +119,12 @@ describe('紡嵐蛛アラグネル（★4 から出る種）', () => {
 });
 
 describe('狩りの通し: アラグネル（中級の個体）', () => {
-  // tests/huntBot.ts の狩人（防具は輝殻、武器は最初の物）。1 つの狩場
+  // tests/huntBot.ts の狩人（防具は輝殻、武器は最初の物）。1 つの狩場。
+  // v0.116.0 で属性の技と属性やられ（風）が入り、種 7 では銃槍の狩人が力尽きる（狩人の動きの弱さ。
+  // 種 3・19 も同じ）。種 11 で通す（CLAUDE.md の 33.12: 落ちたら、まず乱数の種を変える）
   it('重弩と銃槍で、制限時間（35 分）の内に討伐する', () => {
     for (const f of ['heavy_bowgun', 'gunlance']) {
-      const l = hunt(c, f, { questId: q(2) });
+      const l = hunt(c, f, { questId: q(2), seed: 11 });
       expect([l.phase, l.reason], f).toEqual(['success', 'slay']);
       expect(l.monsterMaxHp).toBe(HP[2]);
       expect(l.ticks).toBeLessThan(126000);

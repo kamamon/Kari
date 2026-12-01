@@ -28,7 +28,7 @@ P = Path(__file__).parent
 ROOT = P.parent.parent
 sys.path.insert(0, str(P))
 from species import SPECIES  # noqa: E402
-from build_wyvern import FLIGHT  # noqa: E402
+from build_wyvern import FLIGHT, moves_of  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--species', required=True, choices=sorted(SPECIES))
@@ -172,10 +172,7 @@ HAZARDS = {
 }
 HAZARD_TICK = {'hover_rain': 140}
 # 技の移動: 名前 → (距離 m, 向き °, 動き始める tick, 止まる tick)
-MOVES = {
-    'bite': (1.8, 0, 32, 48), 'charge': (19.0 if FIRE else 17.0, 0, 52, 176), 'dive': (18.0, 0, 150, 190),
-    'backstep_breath': (7.0, 180, 16, 60), 'retreat': (7.0, 180, 14, 60), 'stomp': (1.2, 0, 66, 80),
-}
+MOVES = moves_of(KEY)   # 表は build_wyvern.py（足の運びと同じ表。v0.116.0）
 SPINS = {'turn_l': (90, 6, 72), 'turn_r': (-90, 6, 72), 'pivot_l': (180, 6, 96), 'pivot_r': (-180, 6, 96), 'tail_spin': (360, 56, 100)}
 BRAKE = {'charge': (52, 176)}
 ORDER = [*ATTACKS, 'turn_l', 'turn_r', 'pivot_l', 'pivot_r', 'roar', 'threat', 'retreat']

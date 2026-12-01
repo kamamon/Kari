@@ -15,12 +15,16 @@ import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 export function gravantsModelPath(search = typeof window === 'undefined' ? '' : window.location.search): string {
   return new URLSearchParams(search).get('gravantsQuality') === 'game' ? 'assets/models/monsters/gravants_hi3d_game.glb' : 'assets/models/monsters/gravants_hi3d.glb';
 }
-/** 歩き・走りの 1 周で進む距離 (m)。足が滑らないように、進んだ距離で動きを送る（脚の長さ 約 2m・振り幅から） */
-const STRIDE: Record<string, number> = { gv_walk: 2.4, gv_run: 4.0, gv_limp: 1.4 };
+/** 歩幅（1 周で進む m）。tools/gravants/build.py の STRIDE（v0.116.0 から、足を IK で地面に止める歩み）と同じ */
+const STRIDE: Record<string, number> = { gv_walk: 2.206, gv_run: 3.654, gv_limp: 1.471 };
 /** 角を壊した時に、角の骨を縮める割合（先が折れて、短く太い根元が残る見た目） */
 const HORN_BROKEN = 0.55;
 /** 歩きの 1 周のうち、足が地面に着く所（0〜1。前左・前右・後左・後右）。足音と土ぼこり（描画だけ） */
-const FOOTFALLS: [string, number][] = [['fore_foot_l', 0.25], ['fore_foot_r', 0.75], ['hind_foot_l', 0.75], ['hind_foot_r', 0.25]];
+/** 足が着く拍（1 周の中の位置）。tools/gaitkit.py の歩み（歩き = 後左 → 前左 → 後右 → 前右、走り = 対角の 2 本ずつ）。v0.116.0 */
+const FOOTFALLS: Record<string, [string, number][]> = {
+  walk: [['hind_foot_l', 0.0], ['fore_foot_l', 0.25], ['hind_foot_r', 0.5], ['fore_foot_r', 0.75]],
+  run: [['fore_foot_l', 0.0], ['hind_foot_r', 0.0], ['fore_foot_r', 0.5], ['hind_foot_l', 0.5]],
+};
 
 let cached: Promise<GLTF> | null = null;
 function load(): Promise<GLTF> {
@@ -101,7 +105,7 @@ export class GravantsRig implements MonsterRig {
       // 足が地面に着いた所で、足音と土ぼこり
       const ph = (this.cycle / STRIDE[name]!) % 1;
       if (c.fx) {
-        for (const [bone, at] of FOOTFALLS) {
+        for (const [bone, at] of FOOTFALLS[name === 'gv_run' ? 'run' : 'walk']!) {
           const crossed = this.phase <= ph ? this.phase < at && at <= ph : this.phase < at || at <= ph;
           if (!crossed) continue;
           const b = this.bones.get(bone);

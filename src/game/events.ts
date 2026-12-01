@@ -88,6 +88,8 @@ export type SimEvent =
   | { type: 'player_hurt'; damage: number; reaction: 'flinch' | 'knockdown'; pos: V3 }
   /** 状態異常が付いた（on）・消えた。sleep / para / stun は動けない間、poison は体力が減っていく間 */
   | { type: 'status'; kind: StatusKind; on: boolean }
+  /** 属性やられ（v0.116.0）が付いた・消えた */
+  | { type: 'blight'; kind: ElementId; on: boolean }
   | { type: 'guard'; damage: number; pos: V3 }
   | { type: 'parry'; kind: 'parry' | 'counter'; pos: V3 }
   /** 猛り（双剣。v0.54.0）に入った・解けた。reason: toggle = 固有ボタン / stamina = スタミナが尽きた / sheathe = 抜刀していない（納刀・登攀など）・力尽きた */

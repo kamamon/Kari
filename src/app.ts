@@ -11,7 +11,7 @@ import { FIELD_GATHER_LABEL } from './data/fieldGathering';
 import { isCarriedLoot, pouchStacks } from './save/classicBox';
 import { Btn, type InputFrame } from './game/inputFrame';
 import { firstMismatch, runReplay } from './game/replay';
-import { aimsDuring, familyOf } from './game/player';
+import { aimsDuring, BLIGHT_NAMES, familyOf } from './game/player';
 import { isBowgun } from './game/extraWeapons';
 import { Simulation, type SimOptions } from './game/sim';
 import { GamepadInput } from './input/gamepad';
@@ -65,6 +65,11 @@ const RESULT_DELAY_TICKS = { success: 50, failed: 90 };
 
 /** 状態異常が付いた時の知らせ */
 const STATUS_TOAST: Record<string, string> = { poison: '毒を受けた', para: '体が痺れて動けない', sleep: '眠ってしまった', stun: '気を失った' };
+/** 属性やられ（v0.116.0）の知らせ */
+const BLIGHT_TOAST: Record<string, string> = {
+  fire: '火やられ: 体が焼ける（回避で転がると消える）', water: '水やられ: スタミナが戻りにくい', thunder: '雷やられ: 被弾で気を失いやすい',
+  ice: '氷やられ: スタミナの減りが多い', wind: '風やられ: 足が重い', mist: '霧やられ: 狙いが霞む（会心が下がる）',
+};
 
 export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
   private sim!: Simulation;
@@ -1077,6 +1082,13 @@ export class App implements MenuHost, BaseHost, ResultHost, LooksHost {
             play('status_on');
             this.hud.toast(STATUS_TOAST[e.kind]);
           } else if (e.kind === 'poison') this.hud.toast('毒が抜けた');
+          break;
+        case 'blight':
+          // 属性やられ（v0.116.0）: 付いた時に音と知らせ。消えた時は知らせだけ
+          if (e.on) {
+            play('status_on');
+            this.hud.toast(BLIGHT_TOAST[e.kind]);
+          } else this.hud.toast(`${BLIGHT_NAMES[e.kind]}が治った`);
           break;
         case 'evade':
           play('evade');

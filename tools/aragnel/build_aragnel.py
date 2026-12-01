@@ -13,7 +13,9 @@ from scipy.spatial.transform import Rotation as R
 
 P = Path(__file__).resolve().parent
 sys.path.insert(0, str(P))
+sys.path.insert(0, str(P.parent))
 from species import SP  # noqa: E402
+import gaitkit  # noqa: E402
 
 PI = math.pi
 ID = np.array([0., 0., 0., 1.])
@@ -56,7 +58,7 @@ class Rig:
 
 def digest():
     h = hashlib.sha256()
-    for f in (P / 'build_aragnel.py', P / 'species.py', SP['source']):
+    for f in (P / 'build_aragnel.py', P / 'species.py', P.parent / 'gaitkit.py', SP['source']):
         h.update(f.name.encode()); h.update(f.read_bytes())
     return h.hexdigest()
 
@@ -189,9 +191,19 @@ ATT = {
 CLIPS = {'idle': 180, 'walk': 96, 'trot': 60, 'sprint': 44, 'limp': 120, 'turn_l': 84, 'turn_r': 84, 'pivot_l': 108, 'pivot_r': 108,
          'roar': 164, 'threat': 132, 'retreat': 110, **{k: v[0] for k, v in ATT.items()},
          'flinch_body': 56, 'topple': 196, 'stun': 144, 'sleep': 180, 'trap': 180, 'paralysis': 144, 'capture': 140, 'death': 198}
+# 技の移動: 名前 → (距離 m, 向き °, 動き始める tick, 止まる tick)。戦闘データ（bake_aragnel.py）はここから読む（v0.116.0 から。足の運びにも使う）
+MOVES = {
+    'bite': (2.0, 0, 30, 46), 'pounce': (13.0, 0, 58, 86), 'charge': (18.0, 0, 50, 172), 'abd_slam': (1.0, 0, 86, 100),
+    'backstep_gust': (7.0, 180, 14, 52), 'retreat': (7.5, 180, 16, 54), 'stomp': (1.0, 0, 70, 80),
+}
+# 技で体が進む間の足の運び（tools/gaitkit.py の travel_steps）: 名前 → (1 周の tick, 支えの割合, 足を上げる高さ m)
+TRAVEL = {'bite': (24, .55, .35), 'charge': (30, .45, .6), 'pounce': (30, .5, .4), 'abd_slam': (28, .6, .3), 'backstep_gust': (24, .5, .4), 'retreat': (24, .5, .4), 'stomp': (28, .6, .3)}
 LOOP = {'idle', 'walk', 'trot', 'sprint', 'limp', 'stun', 'sleep', 'trap', 'paralysis'}
 # 歩き・走りの 1 周で進む距離（m）。描画（src/render/wyvernRig.ts の STRIDE の aragnel）と同じ値
-STRIDE = {'walk': 2.4, 'limp': 1.6, 'trot': 4.2, 'sprint': 6.0}
+# v0.116.0（D-225）: 足の運びは tools/gaitkit.py の step（支えの間は足が地面で止まる）。10 本の脚は、交互の 2 組に、前から後ろへの波
+HALF = {'walk': .7, 'limp': .5, 'trot': .9, 'sprint': 1.0}
+DUTY = {'walk': .62, 'limp': .62, 'trot': .5, 'sprint': .44}
+STRIDE = {k: round(gaitkit.stride(HALF[k], DUTY[k]), 3) for k in HALF}
 # 後隙の構え（頭胸部を下げ、頭を地面の近くへ。腹は後ろへ倒す）
 REC = dict(dy=-.75, pitch=.14, head=.18, fang=.25, abd=-.25)
 # 歩みの位相: 左右と前後で交互（1・3・5 の左と 2・4 の右が同じ組）。前から後ろへ少しずつ遅らせる（波）
@@ -226,10 +238,11 @@ def params(name, t, D):
         legs[lg]['flat'] = max(legs[lg]['flat'], a * .7)
         legs[lg]['off'] = legs[lg]['off'] + a * np.asarray(off, float)
 
-    def gait(amount, lift_=.42, stride=.55, phase=ph):
+    def gait(half, duty, lift_=.42, u=None):
+        """足の運び（tools/gaitkit.py）: 支えの間は足が地面で止まり、振りで前へ戻す"""
         for (i, s) in LEGS:
-            phi = phase + leg_phase(i, s)
-            legs[(i, s)]['off'] = legs[(i, s)]['off'] + np.array([0, max(0., math.sin(phi)) * lift_ * amount, stride * math.cos(phi) * amount])
+            y, z = gaitkit.step((t / D if u is None else u) - leg_phase(i, s) / (2 * PI) + 1, duty, half, lift_)
+            legs[(i, s)]['off'] = legs[(i, s)]['off'] + np.array([0, y, z])
 
     def curl(a, roll_kick=0.):
         """脚を体の下へ縮める（死ぬ・倒れる。a = 0〜1）"""
@@ -250,7 +263,8 @@ def params(name, t, D):
 
     if name in ('walk', 'limp', 'turn_l', 'turn_r', 'pivot_l', 'pivot_r', 'trot', 'sprint'):
         amt = {'walk': 1., 'limp': .7, 'turn_l': .7, 'turn_r': .7, 'pivot_l': .8, 'pivot_r': .8, 'trot': 1.2, 'sprint': 1.4}[name]
-        gait(amt)
+        gk = name if name in HALF else 'walk'
+        gait(HALF.get(name, .45), DUTY[gk], lift_={'walk': .42, 'limp': .3, 'trot': .5, 'sprint': .6}[gk])
         k['roll'] = .03 * math.sin(ph * 2) * amt
         k['dy'] += .06 * abs(math.sin(ph * 2)) * amt - (.18 if name in ('trot', 'sprint') else 0)
         k['abd'] += .05 * math.sin(ph * 2 + .6) * amt + (-.18 if name in ('trot', 'sprint') else 0)
@@ -360,7 +374,6 @@ def params(name, t, D):
             prep = env(t, 0, 20, 40, 52)
             run = env(t, 46, 56, 168, 186)
             k['dy'] -= .3 * prep + .15 * run; k['pitch'] += .1 * run; k['fang'] = .7 * run; k['abd'] -= .3 * run
-            gait(1.45 * run, phase=2 * PI * t / 30)
             k['roll'] += .03 * math.sin(4 * PI * t / 30) * run
             k['pitch'] -= .15 * env(t, 168, 176, 184, 200)
         elif name == 'stomp':
@@ -379,6 +392,15 @@ def params(name, t, D):
             legs[lg]['off'] = legs[lg]['off'] * (1 - rec)
             legs[lg]['air'] *= 1 - rec
             legs[lg]['flat'] *= 1 - rec
+    if name in TRAVEL:
+        # 技で体が進む間、地面の足をワールドで止め、振りで次の着く所へ運ぶ（v0.116.0。D-225）。空にある脚には足さない
+        dist, ang, m0, m1 = MOVES[name]
+        sgn = -1 if ang == 180 else 1
+        s_ = lambda tt: sgn * gaitkit.curve_at([[0, 0], [m0, 0], [m1, dist]], tt)
+        cyc, duty, lft = TRAVEL[name]
+        ph_ = {lg: (leg_phase(*lg) / (2 * PI)) % 1 for lg in LEGS}
+        for lg, (y, z) in gaitkit.travel_steps(t, s_, cyc, ph_, duty, lft).items():
+            legs[lg]['off'] = legs[lg]['off'] + (1 - legs[lg]['air']) * np.array([0, y, z])
     if name == 'flinch_body':
         v = math.sin(PI * t / D)
         k['pitch'] -= .2 * v; k['roll'] += .08 * v * math.sin(ph * 2); k['dy'] += .15 * v; k['fang'] = .6 * v; k['abd'] -= .3 * v
@@ -474,7 +496,7 @@ def pose(X, name, t, D):
         planted = rest[e] + lg['off']
         attached = body_w[:3, :3] @ (rest[e] - rest[J['body']] + lg['off']) + body_w[:3, 3]
         target = planted * (1 - lg['air']) + attached * lg['air']
-        if lg['air'] < .5: target[1] = max(target[1], rest[e][1] - .05)
+        target[1] = max(target[1], rest[e][1] - .05)   # 足は地面より下へ行かない（v0.116.0。体に付いて空にある時も）
         pa = PARENT[a]
         wp = W0[pa]
         tgt = rest[pa] + wp[:3, :3].T @ (target - wp[:3, 3])   # 親（頭胸部）の基準の座標へ

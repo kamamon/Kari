@@ -28,6 +28,7 @@ P = Path(__file__).parent
 ROOT = P.parent.parent
 sys.path.insert(0, str(P))
 from species import SP as sp  # noqa: E402
+from build_aragnel import MOVES  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--model', type=Path)
@@ -146,7 +147,7 @@ ATTACKS = {
     'bite': (22, 'cut', HEAD, B('head', 0, -.5, 1.6), R_HEAD * 1.1, POISON),
     'pounce': (28, 'blunt', *BODY, R_BODY * 1.3, None),
     'abd_slam': (30, 'blunt', B('abd_2'), CAP_END, R_ABD * 1.15, None),
-    'gust': (18, 'blunt', *GUST, 1.2, None),
+    'gust': (16, 'blunt', *GUST, 1.2, None),
     'silk_triple': (14, 'blunt', *GUST, .9, None),
     'backstep_gust': (16, 'blunt', *GUST, 1.0, None),
     'web_rain': (12, 'blunt', B('abd_1'), CAP_END, R_ABD, None),
@@ -159,17 +160,13 @@ for s, _ in SIDES:
 # 地面の判定: 名前 → [(区間の何番目, 威力, 数, 半径, 散らばり, 並べ方, 打ち出す所)]。見た目は灰白（糸と風）
 LOOK = 'ash'
 HAZARDS = {
-    'gust': [(0, 16, 5, 1.5, 1.6, 'line', B('head', 0, 0, .8))],
+    'gust': [(0, 14, 5, 1.5, 1.6, 'line', B('head', 0, 0, .8))],
     'silk_triple': [(i, 13, 3, 1.2, 1.5, 'line', B('head', 0, 0, .8)) for i in range(3)],
-    'backstep_gust': [(0, 14, 4, 1.3, 1.5, 'line', B('head', 0, 0, .8))],
-    'web_rain': [(None, 15, 6, 1.5, 7.5, 'around', None)],
+    'backstep_gust': [(0, 12, 4, 1.3, 1.5, 'line', B('head', 0, 0, .8))],
+    'web_rain': [(None, 13, 6, 1.5, 7.5, 'around', None)],
 }
 HAZARD_TICK = {'web_rain': 150}
 # 技の移動: 名前 → (距離 m, 向き °, 動き始める tick, 止まる tick)
-MOVES = {
-    'bite': (2.0, 0, 30, 46), 'pounce': (13.0, 0, 58, 86), 'charge': (18.0, 0, 50, 172), 'abd_slam': (1.0, 0, 86, 100),
-    'backstep_gust': (7.0, 180, 14, 52), 'retreat': (7.5, 180, 16, 54), 'stomp': (1.0, 0, 70, 80),
-}
 SPINS = {'turn_l': (90, 6, 72), 'turn_r': (-90, 6, 72), 'pivot_l': (180, 6, 96), 'pivot_r': (-180, 6, 96), 'spin': (360, 58, 94)}
 BRAKE = {'charge': (50, 172)}
 ORDER = [*ATTACKS, 'turn_l', 'turn_r', 'pivot_l', 'pivot_r', 'roar', 'threat', 'retreat']

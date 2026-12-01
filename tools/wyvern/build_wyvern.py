@@ -15,7 +15,9 @@ from scipy.spatial.transform import Rotation as R
 
 P = Path(__file__).resolve().parent
 sys.path.insert(0, str(P))
+sys.path.insert(0, str(P.parent))
 from species import SPECIES  # noqa: E402
+import gaitkit  # noqa: E402
 
 PI = math.pi
 ID = np.array([0., 0., 0., 1.])
@@ -63,7 +65,7 @@ class Species:
 
     def digest(self):
         h = hashlib.sha256()
-        for f in (P / 'build_wyvern.py', P / 'species.py', self.sp['source']):
+        for f in (P / 'build_wyvern.py', P / 'species.py', P.parent / 'gaitkit.py', self.sp['source']):
             h.update(f.name.encode()); h.update(f.read_bytes())
         return h.hexdigest()
 
@@ -221,9 +223,23 @@ CLIPS = {'idle': 180, 'walk': 110, 'trot': 66, 'sprint': 52, 'limp': 130, 'turn_
 # 飛んでエリアを移る時の、飛び去る・降りてくる長さ（tick）と、高さ・速さ（v0.111.0）。モンスターのデータの flight へ bake_wyvern.py が写す。
 # 描画は、飛び去る間は fly を t、降りてくる間は OUT + t の時刻で回すので、飛び立つの終わり = fly の 0、降り立つの始め = fly の (OUT + IN) mod 36 へ、つないである
 FLIGHT = dict(outTicks=150, inTicks=150, hover=6.0, climb=16.0, cruise=14.0, inDist=26.0)
+# 技の移動: 名前 → (距離 m, 向き °, 動き始める tick, 止まる tick)。戦闘データ（bake_wyvern.py）はここから読む（v0.116.0 から。足の運びにも使う）
+def moves_of(key):
+    fire = SPECIES[key]['element'] == 'fire'
+    return {'bite': (1.8, 0, 32, 48), 'charge': (19.0 if fire else 17.0, 0, 52, 176), 'dive': (18.0, 0, 150, 190),
+            'backstep_breath': (7.0, 180, 16, 60), 'retreat': (7.0, 180, 14, 60), 'stomp': (1.2, 0, 66, 80)}
+
+
+# 技で体が進む間の足の運び（tools/gaitkit.py の travel_steps）: 名前 → (1 周の tick, 歩み方, 足を上げる高さ m)
+TRAVEL = {'bite': (26, 'walk', .4), 'charge': (40, 'sprint', .65), 'dive': (24, 'trot', .5), 'backstep_breath': (26, 'trot', .5),
+          'retreat': (26, 'trot', .5), 'stomp': (30, 'walk', .35)}
+_MOVES = {}
 LOOP = {'idle', 'walk', 'trot', 'sprint', 'limp', 'stun', 'sleep', 'trap', 'paralysis', 'fly'}
 # 歩き・走りの 1 周で進む距離（m）。描画（src/render/wyvernRig.ts の STRIDE）と同じ値
-STRIDE = {'walk': 2.6, 'limp': 1.8, 'trot': 4.6, 'sprint': 6.4}
+# v0.116.0（D-225）: 足の運びは tools/gaitkit.py（支えの間は足が地面で止まる）。足の動く長さの半分 HALF と、支えの割合から歩幅を出す
+HALF = {'walk': .9, 'limp': .63, 'trot': 1.1, 'sprint': 1.2}
+GAIT_OF = {'walk': 'walk', 'limp': 'walk', 'trot': 'trot', 'sprint': 'sprint'}
+STRIDE = {k: round(gaitkit.stride(h, gaitkit.QUAD[GAIT_OF[k]][1]), 3) for k, h in HALF.items()}
 LEGS = [('fore', 'l'), ('fore', 'r'), ('hind', 'l'), ('hind', 'r')]
 # 後隙の構え（首を下げ、頭を地面の近くへ）
 REC = dict(dy=-.45, pitch=.10, neck=.62, head=.22, jaw=.08)
@@ -258,6 +274,19 @@ def params(name, t, D):
     return params_(name, t, D)
 
 
+def travel(name, t, legs):
+    """技で体が進む間（技の移動の曲線）、地面の足をワールドで止め、振りで次の着く所へ運ぶ（v0.116.0。D-225）。空にある脚には足さない"""
+    if name not in TRAVEL or name not in _MOVES: return
+    dist, ang, m0, m1 = _MOVES[name]
+    sgn = -1 if ang == 180 else 1
+    s = lambda tt: sgn * gaitkit.curve_at([[0, 0], [m0, 0], [m1, dist]], tt)
+    cyc, kind, lift = TRAVEL[name]
+    table, duty = gaitkit.QUAD[kind]
+    for lg, (y, z) in gaitkit.travel_steps(t, s, cyc, table, duty, lift).items():
+        w = 1 - legs[lg]['air']
+        legs[lg]['off'] = legs[lg]['off'] + w * np.array([0, y, z])
+
+
 def params_(name, t, D):
     ph = 2 * PI * t / D
     k = dict(dy=0., dz=0., pitch=0., yaw=0., roll=0., neck=0., nyaw=0., head=0., hyaw=0., jaw=0., tyaw=0., tpitch=0.)
@@ -281,10 +310,10 @@ def params_(name, t, D):
         k['dy'] += e * .08 * f
         return e
 
-    def gait(amount, lift=.45, stride=.6):
-        for lg in LEGS:
-            phi = ph + {('fore', 'l'): 0, ('hind', 'r'): PI / 2, ('fore', 'r'): PI, ('hind', 'l'): 3 * PI / 2}[lg]
-            legs[lg]['off'] = legs[lg]['off'] + np.array([0, max(0., math.sin(phi)) * lift * amount, stride * math.cos(phi) * amount])
+    def gait(half, kind='walk', lift=.45, u=None):
+        """足の運び（tools/gaitkit.py）: 支えの間は足が地面で止まり、振りで前へ戻す。half = 足の動く長さの半分 (m)"""
+        for lg, (y, z) in gaitkit.quad_offsets(kind, t / D if u is None else u, half, lift).items():
+            legs[lg]['off'] = legs[lg]['off'] + np.array([0, y, z])
 
     def fly(t0, t1, height, t2, t3):
         """t0〜t1 で height (m) まで上がり、t2〜t3 で下りる。上がっている間、脚は体に付いていく"""
@@ -300,7 +329,8 @@ def params_(name, t, D):
 
     if name in ('walk', 'limp', 'turn_l', 'turn_r', 'pivot_l', 'pivot_r', 'trot', 'sprint'):
         amt = {'walk': 1., 'limp': .7, 'turn_l': .7, 'turn_r': .7, 'pivot_l': .8, 'pivot_r': .8, 'trot': 1.25, 'sprint': 1.5}[name]
-        gait(amt)
+        gk = name if name in ('trot', 'sprint') else 'walk'
+        gait(HALF.get(name, .5), gk, lift={'walk': .45, 'trot': .55, 'sprint': .7}[gk] * (.8 if name == 'limp' else 1))
         k['roll'] = .04 * math.sin(ph) * amt
         k['yaw'] = .05 * math.sin(ph) * amt
         k['dy'] += .08 * abs(math.sin(ph * 2)) * amt - (.15 if name in ('trot', 'sprint') else 0)
@@ -405,9 +435,6 @@ def params_(name, t, D):
             run = env(t, 46, 56, 172, 190)
             k['neck'] += .3 * prep + .4 * run; k['head'] -= .1 * prep; k['jaw'] = .35 * run; k['dy'] -= .3 * prep
             phr = 2 * PI * t / 40
-            for lg in LEGS:
-                phi = phr + {('fore', 'l'): 0, ('hind', 'r'): PI / 2, ('fore', 'r'): PI, ('hind', 'l'): 3 * PI / 2}[lg]
-                legs[lg]['off'] = legs[lg]['off'] + run * np.array([0, max(0., math.sin(phi)) * .6, .6 * math.cos(phi)])
             k['dy'] += run * (.1 * abs(math.sin(phr * 2)) - .15)
             k['roll'] += .05 * math.sin(phr) * run
             k['tyaw'] += .15 * math.sin(phr + .8) * run
@@ -464,6 +491,7 @@ def params_(name, t, D):
             legs[lg]['off'] = legs[lg]['off'] * (1 - rec)
             legs[lg]['air'] *= 1 - rec
             legs[lg]['flat'] *= 1 - rec
+    travel(name, t, legs)
     if name == 'flinch_body':
         v = math.sin(PI * t / D)
         k['neck'] -= .3 * v; k['head'] -= .2 * v; k['roll'] += .08 * v * math.sin(ph * 2); k['dy'] -= .15 * v; k['jaw'] = .45 * v
@@ -528,6 +556,8 @@ LIMB = {'fore': ('shoulder', 'elbow', 'wrist'), 'hind': ('hip', 'knee', 'ankle')
 
 
 def pose(X, name, t, D):
+    global _MOVES
+    _MOVES = moves_of(X.key)
     k, wing, legs = params(name, t, D)
     J, rest, LOCAL, PARENT = X.J, X.rest, X.LOCAL, X.PARENT
     nb = len(X.BONES)
@@ -571,7 +601,7 @@ def pose(X, name, t, D):
         planted = rest[e] + lg['off']
         attached = body_w[:3, :3] @ (rest[e] - rest[J['body']] + lg['off']) + body_w[:3, 3]
         target = planted * (1 - lg['air']) + attached * lg['air']
-        if lg['air'] < .5: target[1] = max(target[1], rest[e][1] - .05)
+        target[1] = max(target[1], rest[e][1] - .05)   # 足は地面より下へ行かない（v0.116.0。体に付いて空にある時も）
         pa = PARENT[a]
         wp = worlds()[pa]
         tgt = rest[pa] + wp[:3, :3].T @ (target - wp[:3, 3])   # 親の基準の座標へ
