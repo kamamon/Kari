@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "project": "VEILBOUND HUNTERS",
+  "field_id": "field.wetland",
+  "name": "根絡み湿原",
+  "date": "2026-12-01",
+  "source_commit": "e9654b073261b8b7baae1bf72326c60689673b34",
+  "source_field_path": "public/data/fields/wetland.json",
+  "source_field_blob": "4f85103d7f6a5eecdeea12c57deffb7c66bc7888",
+  "source_field_sha256": "a67b6c949eb9795024dd8c961428cc37aff74b23b4c19d1b85a54f6762f199da",
+  "generated_images": 11,
+  "individual_area_images": 10,
+  "scenic_overview_images": 1,
+  "source_derived_connection_maps": 1,
+  "areas": 10,
+  "connections_bidirectional": 13,
+  "large_monster_connections": 8,
+  "human_only_connections": 5,
+  "generation_method": "built-in image_gen; all edits also through image_gen; no CLI fallback",
+  "diagram_method": "Deterministic Matplotlib schematic from the pinned source adjacency and permissions. Card positions are schematic, not geography. Exact source coordinates are preserved separately in source_geometry.json.",
+  "note": "Images are visual proposals, not completed or verified Hi3D meshes. The source field has existing hunts/routes/scenery; its terrain data remains provisional. Preserve the source graph and adjust final geometry and collision explicitly.",
+  "limits": [
+    "Generated pixels do not guarantee exact metric dimensions, source vertices, exit coordinates, terrain heights, water depths, collision, or traversability.",
+    "The scenic overview and schematic graph do not establish real-world cardinal geography or distances between temporary source area coordinates.",
+    "No Hi3D conversion, GLB validation, game integration, collision/navigation test, or iPhone performance validation was performed in this image-delivery task.",
+    "The manifest does not hash itself; its checksum is verified in the ZIP package integrity report."
+  ],
+  "assets": [
+    {
+      "file": "HI3D_INSTRUCTIONS.txt",
+      "size_bytes": 5667,
+      "sha256": "e534118ae77ae8eb5fc2caccd533fd99e1417d6c568160496179ba16183476d0"
+    },
+    {
+      "file": "README.md",
+      "size_bytes": 12679,
+      "sha256": "2c4846c0a9b94d10e58cc8dcdf2b2597bd875034f69427b3ed5f6dcbcf0591b0"
+    },
+    {
+      "file": "generation_prompts.json",
+      "size_bytes": 40182,
+      "sha256": "58b5552b093128f050aacc15f65e4a428731c00fc332cb706c9e841e22db9619"
+    },
+    {
+      "file": "images/00_wetland_overview.png",
+      "size_bytes": 4170574,
+      "sha256": "b22c0cef61628ed241e9bdceb8d2dc02bcc820eaead793a219070150354ac6a0",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/01_camp.png",
+      "size_bytes": 2919773,
+      "sha256": "36a02382a15a2f1e7a52b4de9322067f62e032cccc88e00db70facbf08a573df",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/02_a1_root_entrance.png",
+      "size_bytes": 2954009,
+      "sha256": "34e25fda7c4950f1997442527c46409a8f9751737cd7c301accaa52648c8b35e",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/03_a2_dry_island.png",
+      "size_bytes": 3261497,
+      "sha256": "352f76cee53f40b8744aacc44dd2b23f104c0243e2a1c8e797faace4c354d1df",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/04_a3_mirror_pool.png",
+      "size_bytes": 3373810,
+      "sha256": "48350aab2a752d9dbe53e3c5d75b50f4eeaf7c9ffb53229679f77711737dedad",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/05_a4_great_root_island.png",
+      "size_bytes": 3078111,
+      "sha256": "26c928ae5640de9f8a7ad271a8cdd074d50afb0146c8ff0923a1565b797147a9",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/06_a5_firefly_path.png",
+      "size_bytes": 2600470,
+      "sha256": "582377c17980954d84c1d7ff25fa4f06794a296a4a5746f227cabc1bffabd2f9",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/07_a6_split_root_floor.png",
+      "size_bytes": 2845019,
+      "sha256": "616c2529a62ea54e97465dfb732d57be3daa701266d829173b4b5824702475a4",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/08_a7_south_shallows.png",
+      "size_bytes": 3128497,
+      "sha256": "962755119f333d84953582c0268b149135628701fe290740b1654bea60730247",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/09_a8_moss_crossing.png",
+      "size_bytes": 3226468,
+      "sha256": "ff3a5fdb5ce5b68b9e2ebb4a12f6ae26db1ab9006b49350946cd0f8479da1793",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "images/10_a9_root_nest.png",
+      "size_bytes": 3374939,
+      "sha256": "7fa69531e5b9018cbec9dddd2e1078a47fbbad504bed45122d287f4fa0c4ebe3",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "file": "reference/11_wetland_connections.png",
+      "size_bytes": 302754,
+      "sha256": "33cf4ca80f43e23723b447716b1ca64402c83ac73288b2d689d116d25f02e97c",
+      "width": 2700,
+      "height": 1710,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "file": "reference/11_wetland_connections.svg",
+      "size_bytes": 184949,
+      "sha256": "ac3e2b0f96560a3eadbde0854086bf8bb89215707ceefceb89326b944992169d"
+    },
+    {
+      "file": "reference/source_geometry.json",
+      "size_bytes": 132383,
+      "sha256": "415db61175b94cbdaf111e86e1f45c404138f69db6773af3831799e98fb2a34a"
+    }
+  ],
+  "visual_qa": {
+    "all_generated_images_reviewed": true,
+    "reviewed_images": 11,
+    "individual_images_reviewed": 10,
+    "overview_reviewed": true,
+    "connection_diagram_reviewed": true,
+    "criteria": [
+      "Complete terrain silhouette and visible margins",
+      "Readable floor and exits",
+      "Roots/vegetation do not obscure most of the usable ground",
+      "Consistent wetland material and color direction"
+    ],
+    "corrections": [
+      {
+        "area_id": "camp",
+        "file": "images/01_camp.png",
+        "change": "Pulled camera back to preserve margins around the complete terrain and exit; replaced a frame-clipped tall trunk with a fully visible low weathered stump.",
+        "final_visual_review": "passed"
+      },
+      {
+        "area_id": "a5",
+        "file": "images/06_a5_firefly_path.png",
+        "change": "Pulled camera back so the broken stump tip, terrain boundary, and trail exits are fully inside the frame with warm-white margin.",
+        "final_visual_review": "passed"
+      }
+    ],
+    "scope": "Visual suitability as modeling reference only; no metric or generated-mesh guarantee."
+  },
+  "validation": {
+    "png_integrity": "12 PNG files fully decoded (11 generated + 1 deterministic connection diagram)",
+    "individual_resolution": "1536x1024 RGB",
+    "overview_resolution": "1536x1024 RGB",
+    "source_diagram_resolution": "2700x1710",
+    "json_integrity": "All package JSON files parsed successfully",
+    "relative_readme_links": "All local file links resolve inside the package",
+    "topology": "10 areas, 13 reciprocal connections, 8 large-monster and 5 human-only; exact source outlines, bounds and exits preserved in JSON",
+    "source_blob_identity": "Canonical source bytes match the pinned Git blob SHA before SHA-256 recording",
+    "dependencies": {
+      "command": "npm ci --no-audit --no-fund",
+      "node_version": "v24.22.3",
+      "result": "passed",
+      "evidence": "Repository publishing agent reported successful command completion"
+    },
+    "game_tests": "not run; this change contains only image and handoff artifacts",
+    "zip_integrity": "CRC checked with ZipFile.testzip(); every member payload compared with the staged original",
+    "hi3d_conversion": "not performed",
+    "game_integration": "not performed"
+  }
+}
