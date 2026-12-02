@@ -1,0 +1,1902 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.borgam.r1",
+      "name": "雷腕断剣",
+      "family": "heavy_blade",
+      "attack": 83,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.guard_blade.borgam.r1",
+      "name": "雷腕護刃",
+      "family": "guard_blade",
+      "attack": 80,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.twin_blades.borgam.r1",
+      "name": "双雷爪",
+      "family": "twin_blades",
+      "attack": 78,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_blade.borgam.r1",
+      "name": "雷牙流刀",
+      "family": "long_blade",
+      "attack": 82,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.war_maul.borgam.r1",
+      "name": "雷腕砕槌",
+      "family": "war_maul",
+      "attack": 84,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_lance.borgam.r1",
+      "name": "雷牙尖槍",
+      "family": "long_lance",
+      "attack": 83,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.ring_bow.borgam.r1",
+      "name": "雷晶環弓",
+      "family": "ring_bow",
+      "attack": 80,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.hunting_horn.borgam.r1",
+      "name": "雷鳴響笛",
+      "family": "hunting_horn",
+      "attack": 83,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.gunlance.borgam.r1",
+      "name": "雷腕銃槍",
+      "family": "gunlance",
+      "attack": 83,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.light_bowgun.borgam.r1",
+      "name": "雷晶軽弩",
+      "family": "light_bowgun",
+      "attack": 79,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_bowgun.borgam.r1",
+      "name": "雷腕重弩",
+      "family": "heavy_bowgun",
+      "attack": 85,
+      "element": {
+        "type": "thunder",
+        "value": 18
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_blade.borgam.r2",
+      "name": "轟腕断剣",
+      "family": "heavy_blade",
+      "attack": 97,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.borgam.r2",
+      "name": "轟雷護刃",
+      "family": "guard_blade",
+      "attack": 94,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.borgam.r2",
+      "name": "双轟爪",
+      "family": "twin_blades",
+      "attack": 92,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.borgam.r2",
+      "name": "轟牙流刀",
+      "family": "long_blade",
+      "attack": 96,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.borgam.r2",
+      "name": "轟腕重槌",
+      "family": "war_maul",
+      "attack": 98,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.borgam.r2",
+      "name": "轟牙穿槍",
+      "family": "long_lance",
+      "attack": 97,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.borgam.r2",
+      "name": "轟晶環弓",
+      "family": "ring_bow",
+      "attack": 94,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.borgam.r2",
+      "name": "轟鳴奏笛",
+      "family": "hunting_horn",
+      "attack": 97,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.borgam.r2",
+      "name": "轟腕砲槍",
+      "family": "gunlance",
+      "attack": 97,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.borgam.r2",
+      "name": "轟晶速弩",
+      "family": "light_bowgun",
+      "attack": 93,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.borgam.r2",
+      "name": "轟腕重砲",
+      "family": "heavy_bowgun",
+      "attack": 99,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.borgam.r3",
+      "name": "雷核絶断",
+      "family": "heavy_blade",
+      "attack": 113,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.borgam.r3",
+      "name": "雷核護刃",
+      "family": "guard_blade",
+      "attack": 109,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.borgam.r3",
+      "name": "雷核双牙",
+      "family": "twin_blades",
+      "attack": 107,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.borgam.r3",
+      "name": "雷核閃刀",
+      "family": "long_blade",
+      "attack": 111,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.borgam.r3",
+      "name": "雷核轟槌",
+      "family": "war_maul",
+      "attack": 114,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.borgam.r3",
+      "name": "雷核天槍",
+      "family": "long_lance",
+      "attack": 113,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.borgam.r3",
+      "name": "雷核天弓",
+      "family": "ring_bow",
+      "attack": 109,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.borgam.r3",
+      "name": "雷核響奏",
+      "family": "hunting_horn",
+      "attack": 113,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.borgam.r3",
+      "name": "雷核轟槍",
+      "family": "gunlance",
+      "attack": 113,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.borgam.r3",
+      "name": "雷核閃弩",
+      "family": "light_bowgun",
+      "attack": 108,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.borgam.r3",
+      "name": "雷核轟弩",
+      "family": "heavy_bowgun",
+      "attack": 115,
+      "element": {
+        "type": "thunder",
+        "value": 38
+      },
+      "affinity": 3,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.borgam.r1",
+      "slot": "head",
+      "name": "雷腕頭冠",
+      "defense": 10,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.borgam.r1",
+      "slot": "chest",
+      "name": "雷腕胴鎧",
+      "defense": 10,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.borgam.r1",
+      "slot": "arms",
+      "name": "雷腕腕甲",
+      "defense": 9,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.borgam.r1",
+      "slot": "waist",
+      "name": "雷腕腰帯",
+      "defense": 9,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.borgam.r1",
+      "slot": "legs",
+      "name": "雷腕脚装",
+      "defense": 10,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.borgam.r2",
+      "slot": "head",
+      "name": "轟腕頭冠",
+      "defense": 20,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.borgam.r2",
+      "slot": "chest",
+      "name": "轟腕胴鎧",
+      "defense": 20,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.borgam.r2",
+      "slot": "arms",
+      "name": "轟腕腕甲",
+      "defense": 20,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.borgam.r2",
+      "slot": "waist",
+      "name": "轟腕腰帯",
+      "defense": 20,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.borgam.r2",
+      "slot": "legs",
+      "name": "轟腕脚装",
+      "defense": 20,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.borgam.r3",
+      "slot": "head",
+      "name": "雷核天冠",
+      "defense": 37,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.borgam.r3",
+      "slot": "chest",
+      "name": "雷核晶鎧",
+      "defense": 37,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.borgam.r3",
+      "slot": "arms",
+      "name": "雷核剛腕",
+      "defense": 37,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.borgam.r3",
+      "slot": "waist",
+      "name": "雷核腰甲",
+      "defense": 37,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.borgam.r3",
+      "slot": "legs",
+      "name": "雷核踏脚",
+      "defense": 37,
+      "resist": {
+        "thunder": 3,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.borgam",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.borgam.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.tusk.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.tusk.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.borgam.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.borgam.r1",
+      "cost": {
+        "money": 900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.borgam.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.borgam.r1",
+      "cost": {
+        "money": 480,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.mane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.borgam.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.borgam.r1",
+      "cost": {
+        "money": 480,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.borgam.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.borgam.r1",
+      "cost": {
+        "money": 480,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.borgam.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.borgam.r1",
+      "cost": {
+        "money": 480,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.borgam.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.borgam.r1",
+      "cost": {
+        "money": 480,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.tusk.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.heavy_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.guard_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.twin_blades.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.long_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.tusk.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.war_maul.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.long_lance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.tusk.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.ring_bow.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.hunting_horn.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.gunlance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.light_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.heavy_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.borgam.r2",
+      "cost": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.head.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.borgam.r2",
+      "cost": {
+        "money": 1150,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.mane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.chest.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.borgam.r2",
+      "cost": {
+        "money": 1150,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.arms.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.borgam.r2",
+      "cost": {
+        "money": 1150,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.claw.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.waist.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.borgam.r2",
+      "cost": {
+        "money": 1150,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.legs.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.borgam.r2",
+      "cost": {
+        "money": 1150,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.tusk.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.borgam.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.tusk.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.tusk.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.mane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.borgam.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.borgam.r3",
+      "cost": {
+        "money": 3800,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.borgam.r3",
+      "cost": {
+        "money": 2300,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.back_crystal.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.borgam.r3",
+      "cost": {
+        "money": 2300,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.arm_plate.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.borgam.core.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.borgam.r3",
+      "cost": {
+        "money": 2300,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.borgam.r3",
+      "cost": {
+        "money": 2300,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.crystal.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.borgam.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.borgam.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.borgam.r3",
+      "cost": {
+        "money": 2300,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.borgam.tusk.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.borgam.r2"
+    }
+  ]
+}

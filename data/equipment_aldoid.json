@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.aldoid.r2",
+      "name": "渦鰭断剣",
+      "family": "heavy_blade",
+      "attack": 100,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.aldoid.r2",
+      "name": "渦鰭護刃",
+      "family": "guard_blade",
+      "attack": 97,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.aldoid.r2",
+      "name": "双渦牙",
+      "family": "twin_blades",
+      "attack": 95,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.aldoid.r2",
+      "name": "渦潮流刀",
+      "family": "long_blade",
+      "attack": 99,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.aldoid.r2",
+      "name": "渦甲砕槌",
+      "family": "war_maul",
+      "attack": 101,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.aldoid.r2",
+      "name": "渦牙尖槍",
+      "family": "long_lance",
+      "attack": 100,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.aldoid.r2",
+      "name": "渦鰭環弓",
+      "family": "ring_bow",
+      "attack": 97,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.aldoid.r2",
+      "name": "潮鳴響笛",
+      "family": "hunting_horn",
+      "attack": 100,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.aldoid.r2",
+      "name": "渦甲銃槍",
+      "family": "gunlance",
+      "attack": 100,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.aldoid.r2",
+      "name": "渦鰭軽弩",
+      "family": "light_bowgun",
+      "attack": 96,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.aldoid.r2",
+      "name": "渦甲重弩",
+      "family": "heavy_bowgun",
+      "attack": 102,
+      "element": {
+        "type": "water",
+        "value": 27
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.aldoid.r2",
+      "slot": "head",
+      "name": "渦鰭兜",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "thunder": -3,
+        "fire": 1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "points": 1
+      },
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.aldoid.r2",
+      "slot": "chest",
+      "name": "渦甲胴",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "thunder": -3,
+        "fire": 1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.aldoid.r2",
+      "slot": "arms",
+      "name": "渦甲篭手",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "thunder": -3,
+        "fire": 1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "points": 1
+      },
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.aldoid.r2",
+      "slot": "waist",
+      "name": "渦鰭腰巻",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "thunder": -3,
+        "fire": 1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "water",
+        "points": 1
+      },
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.aldoid.r2",
+      "slot": "legs",
+      "name": "渦鰭脚甲",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "thunder": -3,
+        "fire": 1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.aldoid",
+      "rankId": "rank.2"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.aldoid.heavy_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aldoid.pearl.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.guard_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.fin.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.twin_blades.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.long_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.fin.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.war_maul.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.fin.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.long_lance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.ring_bow.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.fin.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.hunting_horn.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.gunlance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.fin.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aldoid.pearl.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.light_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.fin.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.aldoid.heavy_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.aldoid.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 4
+          },
+          {
+            "itemId": "mat.aldoid.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.aldoid.pearl.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aldoid.head.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.aldoid.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aldoid.fang.r2",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aldoid.chest.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.aldoid.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aldoid.arms.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.aldoid.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aldoid.shell.r2",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aldoid.waist.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.aldoid.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aldoid.fin.r2",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.aldoid.legs.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.aldoid.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.aldoid.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.aldoid.tail.r2",
+            "count": 2
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1257 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.durgand.r2",
+      "name": "轟嚢断剣",
+      "family": "heavy_blade",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.guard_blade.durgand.r2",
+      "name": "轟嚢護刃",
+      "family": "guard_blade",
+      "attack": 101,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.twin_blades.durgand.r2",
+      "name": "双轟爪",
+      "family": "twin_blades",
+      "attack": 99,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.long_blade.durgand.r2",
+      "name": "轟爪流刀",
+      "family": "long_blade",
+      "attack": 103,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.war_maul.durgand.r2",
+      "name": "轟嚢砕槌",
+      "family": "war_maul",
+      "attack": 105,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.long_lance.durgand.r2",
+      "name": "轟牙尖槍",
+      "family": "long_lance",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.ring_bow.durgand.r2",
+      "name": "轟嚢環弓",
+      "family": "ring_bow",
+      "attack": 101,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.durgand.r2",
+      "name": "轟鳴響笛",
+      "family": "hunting_horn",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.gunlance.durgand.r2",
+      "name": "轟嚢銃槍",
+      "family": "gunlance",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.durgand.r2",
+      "name": "轟嚢軽弩",
+      "family": "light_bowgun",
+      "attack": 100,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.durgand.r2",
+      "name": "轟嚢重弩",
+      "family": "heavy_bowgun",
+      "attack": 106,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.durgand",
+      "rankId": "rank.2",
+      "element": {
+        "type": "wind",
+        "value": 32
+      }
+    },
+    {
+      "id": "weapon.heavy_blade.durgand.r3",
+      "name": "鉛雲絶断",
+      "family": "heavy_blade",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.guard_blade.durgand.r3",
+      "name": "鉛雲護刃",
+      "family": "guard_blade",
+      "attack": 116,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.twin_blades.durgand.r3",
+      "name": "鉛雲双牙",
+      "family": "twin_blades",
+      "attack": 114,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.long_blade.durgand.r3",
+      "name": "鉛雲閃刀",
+      "family": "long_blade",
+      "attack": 118,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.war_maul.durgand.r3",
+      "name": "鉛雲轟槌",
+      "family": "war_maul",
+      "attack": 121,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.long_lance.durgand.r3",
+      "name": "鉛雲天槍",
+      "family": "long_lance",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.ring_bow.durgand.r3",
+      "name": "鉛雲天弓",
+      "family": "ring_bow",
+      "attack": 116,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.durgand.r3",
+      "name": "鉛雲響奏",
+      "family": "hunting_horn",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.gunlance.durgand.r3",
+      "name": "鉛雲轟槍",
+      "family": "gunlance",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.durgand.r3",
+      "name": "鉛雲閃弩",
+      "family": "light_bowgun",
+      "attack": 115,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.durgand.r3",
+      "name": "鉛雲轟弩",
+      "family": "heavy_bowgun",
+      "attack": 122,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.durgand",
+      "rankId": "rank.3",
+      "element": {
+        "type": "wind",
+        "value": 45
+      }
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.durgand.r2",
+      "slot": "head",
+      "name": "轟嚢頭甲",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "stun",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.durgand.r2",
+      "slot": "chest",
+      "name": "轟嚢胴衣",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.durgand.r2",
+      "slot": "arms",
+      "name": "轟嚢腕甲",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.durgand.r2",
+      "slot": "waist",
+      "name": "轟嚢腰帯",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.durgand.r2",
+      "slot": "legs",
+      "name": "轟嚢脚装",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.durgand.r3",
+      "slot": "head",
+      "name": "鉛雲天冠",
+      "defense": 42,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "stun",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.durgand.r3",
+      "slot": "chest",
+      "name": "鉛雲毛衣",
+      "defense": 42,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.durgand.r3",
+      "slot": "arms",
+      "name": "鉛雲剛腕",
+      "defense": 42,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.durgand.r3",
+      "slot": "waist",
+      "name": "鉛雲腰甲",
+      "defense": 42,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.durgand.r3",
+      "slot": "legs",
+      "name": "鉛雲踏脚",
+      "defense": 42,
+      "resist": {
+        "wind": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.durgand",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.durgand.heavy_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.guard_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.twin_blades.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.long_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.war_maul.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.sac.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.long_lance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.ring_bow.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.hunting_horn.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.sac.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.gunlance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.light_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.durgand.heavy_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.durgand.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.sac.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.durgand.head.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.durgand.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.fang.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.durgand.chest.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.durgand.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.durgand.arms.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.durgand.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.durgand.waist.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.durgand.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.sac.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.durgand.legs.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.durgand.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.claw.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.sac.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.sac.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.durgand.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.durgand.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.durgand.sac.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.durgand.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.durgand.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.fang.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.durgand.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.durgand.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.mane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.durgand.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.durgand.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.durgand.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.durgand.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.durgand.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.sac.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.durgand.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.durgand.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.durgand.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.durgand.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.durgand.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.durgand.r2"
+    }
+  ]
+}

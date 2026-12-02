@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "tables": [
+    {
+      "id": "loot.gravants",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "weight": 34
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "weight": 24
+          },
+          {
+            "itemId": "mat.gravants.hoof.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "weight": 6
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "weight": 28
+          },
+          {
+            "itemId": "mat.gravants.plate.r1",
+            "weight": 22
+          },
+          {
+            "itemId": "mat.gravants.hoof.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.bone.r1",
+            "weight": 20
+          },
+          {
+            "itemId": "mat.gravants.horn.r1",
+            "weight": 12
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.bone.r1",
+              "weight": 65
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 35
+            }
+          ]
+        },
+        "horn": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.horn.r1",
+              "weight": 78
+            },
+            {
+              "itemId": "mat.gravants.plate.r1",
+              "weight": 22
+            }
+          ]
+        },
+        "back": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.plate.r1",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 25
+            }
+          ]
+        },
+        "fore_l": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.hoof.r1",
+              "weight": 72
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 28
+            }
+          ]
+        },
+        "fore_r": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.hoof.r1",
+              "weight": 72
+            },
+            {
+              "itemId": "mat.gravants.hide.r1",
+              "weight": 28
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loot.gravants.r2",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "weight": 34
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "weight": 24
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "weight": 6
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "weight": 28
+          },
+          {
+            "itemId": "mat.gravants.plate.r2",
+            "weight": 22
+          },
+          {
+            "itemId": "mat.gravants.hoof.r2",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.bone.r2",
+            "weight": 20
+          },
+          {
+            "itemId": "mat.gravants.horn.r2",
+            "weight": 12
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.bone.r2",
+              "weight": 65
+            },
+            {
+              "itemId": "mat.gravants.hide.r2",
+              "weight": 35
+            }
+          ]
+        },
+        "horn": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.horn.r2",
+              "weight": 78
+            },
+            {
+              "itemId": "mat.gravants.plate.r2",
+              "weight": 22
+            }
+          ]
+        },
+        "back": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.plate.r2",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r2",
+              "weight": 25
+            }
+          ]
+        },
+        "fore_l": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.hoof.r2",
+              "weight": 72
+            },
+            {
+              "itemId": "mat.gravants.hide.r2",
+              "weight": 28
+            }
+          ]
+        },
+        "fore_r": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.hoof.r2",
+              "weight": 72
+            },
+            {
+              "itemId": "mat.gravants.hide.r2",
+              "weight": 28
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loot.gravants.r3",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "weight": 34
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "weight": 24
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "weight": 6
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "weight": 28
+          },
+          {
+            "itemId": "mat.gravants.plate.r3",
+            "weight": 22
+          },
+          {
+            "itemId": "mat.gravants.hoof.r3",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.gravants.bone.r3",
+            "weight": 20
+          },
+          {
+            "itemId": "mat.gravants.horn.r3",
+            "weight": 12
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.bone.r3",
+              "weight": 65
+            },
+            {
+              "itemId": "mat.gravants.hide.r3",
+              "weight": 35
+            }
+          ]
+        },
+        "horn": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.horn.r3",
+              "weight": 78
+            },
+            {
+              "itemId": "mat.gravants.plate.r3",
+              "weight": 22
+            }
+          ]
+        },
+        "back": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.plate.r3",
+              "weight": 75
+            },
+            {
+              "itemId": "mat.gravants.hide.r3",
+              "weight": 25
+            }
+          ]
+        },
+        "fore_l": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.hoof.r3",
+              "weight": 72
+            },
+            {
+              "itemId": "mat.gravants.hide.r3",
+              "weight": 28
+            }
+          ]
+        },
+        "fore_r": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.gravants.hoof.r3",
+              "weight": 72
+            },
+            {
+              "itemId": "mat.gravants.hide.r3",
+              "weight": 28
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

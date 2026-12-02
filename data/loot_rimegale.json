@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "tables": [
+    {
+      "id": "loot.rimegale",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.rimegale.scale.r2",
+            "weight": 32
+          },
+          {
+            "itemId": "mat.rimegale.claw.r2",
+            "weight": 23
+          },
+          {
+            "itemId": "mat.rimegale.spine.r2",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.rimegale.dewlap.r2",
+            "weight": 10
+          },
+          {
+            "itemId": "mat.rimegale.tendon.r2",
+            "weight": 10
+          },
+          {
+            "itemId": "mat.rimegale.crest_bone.r2",
+            "weight": 6
+          },
+          {
+            "itemId": "mat.rimegale.frost_core.r2",
+            "weight": 1
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.rimegale.scale.r2",
+            "weight": 23
+          },
+          {
+            "itemId": "mat.rimegale.claw.r2",
+            "weight": 14
+          },
+          {
+            "itemId": "mat.rimegale.spine.r2",
+            "weight": 11
+          },
+          {
+            "itemId": "mat.rimegale.dewlap.r2",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.rimegale.tail_fan.r2",
+            "weight": 8
+          },
+          {
+            "itemId": "mat.rimegale.tendon.r2",
+            "weight": 17
+          },
+          {
+            "itemId": "mat.rimegale.crest_bone.r2",
+            "weight": 8
+          },
+          {
+            "itemId": "mat.rimegale.frost_core.r2",
+            "weight": 3
+          }
+        ]
+      },
+      "severed": {
+        "tail": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.tail_fan.r2",
+              "weight": 80
+            },
+            {
+              "itemId": "mat.rimegale.scale.r2",
+              "weight": 20
+            }
+          ]
+        }
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.crest_bone.r2",
+              "weight": 50
+            },
+            {
+              "itemId": "mat.rimegale.spine.r2",
+              "weight": 40
+            },
+            {
+              "itemId": "mat.rimegale.scale.r2",
+              "weight": 10
+            }
+          ]
+        },
+        "dewlap": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.dewlap.r2",
+              "weight": 100
+            }
+          ]
+        },
+        "spine": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.spine.r2",
+              "weight": 100
+            }
+          ]
+        },
+        "legs": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.claw.r2",
+              "weight": 60
+            },
+            {
+              "itemId": "mat.rimegale.tendon.r2",
+              "weight": 37
+            },
+            {
+              "itemId": "mat.rimegale.frost_core.r2",
+              "weight": 3
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "note": "海戦（v0.114.0。利用者の指示 2026-12-01「初級終了後に海戦が解禁される」。D-223。docs/spec.md の 49 章）。武器は使わず、船を操って海の大型を狩る。初級の最後の緊急を終えると、里の水音の庭の漁師ハマトに話しかけて船を出せる。攻めは 3 つ: 舷側の大砲（左右。横腹を向けて撃つ）・船首の槍（正面へ 1 本。長い装填。突進の最中に当てると気絶）・船尾の爆雷（後ろへ落とし、少し沈んでから爆ぜる。潜っている相手に効く）。剥ぎ取りは無く、終わった時の報酬で素材がもらえる（部位を壊すと増える）。各級の解放ごとに、新しい海のモンスターを 1 体足す（hunts の unlock.rankCleared）。値はどれも Kari の仮の値（机上と自動の操縦で確かめた）。",
+  "fisherNpcId": "npc.hamato",
+  "ship": {
+    "hull": 1000,
+    "speeds": [-3, 0, 4.5, 7.5, 11],
+    "speedNames": ["後進", "停止", "微速", "半速", "全速"],
+    "accel": 1.6,
+    "decel": 2.6,
+    "turn": 0.52,
+    "turnStill": 0.16,
+    "cannon": { "reload": 3.2, "damage": 26, "partDamage": 30, "minRange": 8, "maxRange": 64, "arcDeg": 42, "balls": 3 },
+    "harpoon": { "reload": 12, "damage": 190, "partDamage": 260, "speed": 80, "range": 62, "stunSec": 5.5 },
+    "charge": { "stock": 10, "interval": 1.1, "fuse": 2.2, "radius": 9, "damage": 160, "partDamage": 90, "surfaceFactor": 0.45, "selfDamage": 50, "selfRadius": 5.5 },
+    "repair": { "uses": 2, "amount": 300, "seconds": 4 }
+  },
+  "monsters": [
+    {
+      "id": "sea.aldoid",
+      "name": "アルドイド",
+      "title": "渦鰭竜",
+      "hp": 7600,
+      "rageAt": 0.5,
+      "length": 34,
+      "nodes": 15,
+      "swim": 8.5,
+      "dive": 12,
+      "parts": [
+        { "id": "head", "name": "頭", "hp": 950 },
+        { "id": "fin", "name": "背鰭", "hp": 800 },
+        { "id": "tail", "name": "尾鰭", "hp": 850 }
+      ],
+      "attacks": {
+        "rise": { "damage": 160, "radius": 5, "warnSec": 2.0 },
+        "charge": { "damage": 130, "speed": 19, "windSec": 1.6, "dashSec": 2.6 },
+        "jet": { "damage": 110, "range": 58, "width": 3.6, "windSec": 1.7, "brokenRange": 38, "brokenDamage": 80 },
+        "tail": { "damage": 130, "radius": 6.5, "windSec": 1.2, "reach": 15 },
+        "whirl": { "damagePerSec": 10, "radius": 26, "core": 8, "pull": 3.2, "seconds": 9, "brokenSeconds": 5 }
+      }
+    }
+  ],
+  "hunts": [
+    {
+      "id": "naval.aldoid.r2",
+      "monsterId": "sea.aldoid",
+      "name": "渦の沖に棲む長き影",
+      "unlock": { "rankCleared": "rank.1" },
+      "rankId": "rank.2",
+      "timeLimitSec": 1200,
+      "client": "漁師ハマト",
+      "text": "沖の漁場に渦が巻くようになって、網が戻ってこねえ。渦の真ん中に、船より長い影が潜ってるのを見た。あんたの腕なら、陸の獣だけじゃなく海の主も相手にできるはずだ。船は貸す。大砲は舷側から、槍は舳先から、爆雷は艫から落とせ。海の上じゃ剥ぎ取りはできねえから、仕留めたら漁師仲間が引き揚げて、獲れた分を渡す。",
+      "rewards": {
+        "money": 2600,
+        "fixed": [
+          { "itemId": "mat.aldoid.scale.r2", "count": 4 },
+          { "itemId": "mat.aldoid.shell.r2", "count": 2 }
+        ],
+        "draws": 3,
+        "table": [
+          { "itemId": "mat.aldoid.scale.r2", "count": 2, "weight": 30 },
+          { "itemId": "mat.aldoid.shell.r2", "count": 1, "weight": 26 },
+          { "itemId": "mat.aldoid.fang.r2", "count": 1, "weight": 16 },
+          { "itemId": "mat.aldoid.fin.r2", "count": 1, "weight": 14 },
+          { "itemId": "mat.aldoid.tail.r2", "count": 1, "weight": 9 },
+          { "itemId": "mat.aldoid.pearl.r2", "count": 1, "weight": 5 }
+        ]
+      },
+      "breakRewards": {
+        "head": [{ "itemId": "mat.aldoid.fang.r2", "count": 2 }],
+        "fin": [{ "itemId": "mat.aldoid.fin.r2", "count": 2 }],
+        "tail": [{ "itemId": "mat.aldoid.tail.r2", "count": 2 }]
+      }
+    }
+  ]
+}

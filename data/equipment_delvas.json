@@ -1,0 +1,1899 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.delvas.r1",
+      "name": "砂潜断剣",
+      "family": "heavy_blade",
+      "attack": 86,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.guard_blade.delvas.r1",
+      "name": "砂潜護刃",
+      "family": "guard_blade",
+      "attack": 83,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.twin_blades.delvas.r1",
+      "name": "双掘爪",
+      "family": "twin_blades",
+      "attack": 81,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_blade.delvas.r1",
+      "name": "砂牙流刀",
+      "family": "long_blade",
+      "attack": 85,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.war_maul.delvas.r1",
+      "name": "砂潜砕槌",
+      "family": "war_maul",
+      "attack": 87,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_lance.delvas.r1",
+      "name": "砂牙尖槍",
+      "family": "long_lance",
+      "attack": 86,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.ring_bow.delvas.r1",
+      "name": "砂鱗環弓",
+      "family": "ring_bow",
+      "attack": 83,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.hunting_horn.delvas.r1",
+      "name": "砂鳴響笛",
+      "family": "hunting_horn",
+      "attack": 86,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.gunlance.delvas.r1",
+      "name": "砂潜銃槍",
+      "family": "gunlance",
+      "attack": 86,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.light_bowgun.delvas.r1",
+      "name": "砂鱗軽弩",
+      "family": "light_bowgun",
+      "attack": 82,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_bowgun.delvas.r1",
+      "name": "砂潜重弩",
+      "family": "heavy_bowgun",
+      "attack": 88,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_blade.delvas.r2",
+      "name": "穿砂断剣",
+      "family": "heavy_blade",
+      "attack": 100,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.delvas.r2",
+      "name": "穿砂護刃",
+      "family": "guard_blade",
+      "attack": 97,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.delvas.r2",
+      "name": "双穿爪",
+      "family": "twin_blades",
+      "attack": 95,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.delvas.r2",
+      "name": "穿牙流刀",
+      "family": "long_blade",
+      "attack": 99,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.delvas.r2",
+      "name": "穿砂重槌",
+      "family": "war_maul",
+      "attack": 101,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.delvas.r2",
+      "name": "穿牙穿槍",
+      "family": "long_lance",
+      "attack": 100,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.delvas.r2",
+      "name": "穿鱗環弓",
+      "family": "ring_bow",
+      "attack": 97,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.delvas.r2",
+      "name": "穿鳴奏笛",
+      "family": "hunting_horn",
+      "attack": 100,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.delvas.r2",
+      "name": "穿砂砲槍",
+      "family": "gunlance",
+      "attack": 100,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.delvas.r2",
+      "name": "穿鱗速弩",
+      "family": "light_bowgun",
+      "attack": 96,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.delvas.r2",
+      "name": "穿砂重砲",
+      "family": "heavy_bowgun",
+      "attack": 102,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.delvas.r3",
+      "name": "砂淵絶断",
+      "family": "heavy_blade",
+      "attack": 116,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.delvas.r3",
+      "name": "砂淵護刃",
+      "family": "guard_blade",
+      "attack": 112,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.delvas.r3",
+      "name": "砂淵双牙",
+      "family": "twin_blades",
+      "attack": 110,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.delvas.r3",
+      "name": "砂淵閃刀",
+      "family": "long_blade",
+      "attack": 114,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.delvas.r3",
+      "name": "砂淵轟槌",
+      "family": "war_maul",
+      "attack": 117,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.delvas.r3",
+      "name": "砂淵天槍",
+      "family": "long_lance",
+      "attack": 116,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.delvas.r3",
+      "name": "砂淵天弓",
+      "family": "ring_bow",
+      "attack": 112,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.delvas.r3",
+      "name": "砂淵響奏",
+      "family": "hunting_horn",
+      "attack": 116,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.delvas.r3",
+      "name": "砂淵轟槍",
+      "family": "gunlance",
+      "attack": 116,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.delvas.r3",
+      "name": "砂淵閃弩",
+      "family": "light_bowgun",
+      "attack": 111,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.delvas.r3",
+      "name": "砂淵轟弩",
+      "family": "heavy_bowgun",
+      "attack": 118,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 10,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.delvas.r1",
+      "slot": "head",
+      "name": "砂潜頭甲",
+      "defense": 11,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.delvas.r1",
+      "slot": "chest",
+      "name": "砂潜胴鎧",
+      "defense": 11,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.delvas.r1",
+      "slot": "arms",
+      "name": "砂潜腕甲",
+      "defense": 10,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "part_damage",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.delvas.r1",
+      "slot": "waist",
+      "name": "砂潜腰帯",
+      "defense": 10,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.delvas.r1",
+      "slot": "legs",
+      "name": "砂潜脚装",
+      "defense": 11,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "part_damage",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.delvas.r2",
+      "slot": "head",
+      "name": "穿砂頭甲",
+      "defense": 21,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.delvas.r2",
+      "slot": "chest",
+      "name": "穿砂胴鎧",
+      "defense": 21,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.delvas.r2",
+      "slot": "arms",
+      "name": "穿砂腕甲",
+      "defense": 21,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "part_damage",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.delvas.r2",
+      "slot": "waist",
+      "name": "穿砂腰帯",
+      "defense": 21,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.delvas.r2",
+      "slot": "legs",
+      "name": "穿砂脚装",
+      "defense": 21,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "part_damage",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.delvas.r3",
+      "slot": "head",
+      "name": "砂淵天冠",
+      "defense": 38,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.delvas.r3",
+      "slot": "chest",
+      "name": "砂淵鱗鎧",
+      "defense": 38,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.delvas.r3",
+      "slot": "arms",
+      "name": "砂淵剛爪",
+      "defense": 38,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "part_damage",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.delvas.r3",
+      "slot": "waist",
+      "name": "砂淵腰甲",
+      "defense": 38,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "weak_crit",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.delvas.r3",
+      "slot": "legs",
+      "name": "砂淵踏脚",
+      "defense": 38,
+      "resist": {
+        "thunder": 2,
+        "water": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "part_damage",
+        "points": 1
+      },
+      "series": "series.delvas",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.delvas.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.delvas.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.delvas.r1",
+      "cost": {
+        "money": 950,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.delvas.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.delvas.r1",
+      "cost": {
+        "money": 500,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.crest.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.delvas.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.delvas.r1",
+      "cost": {
+        "money": 500,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.delvas.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.delvas.r1",
+      "cost": {
+        "money": 500,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.delvas.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.delvas.r1",
+      "cost": {
+        "money": 500,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.delvas.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.delvas.r1",
+      "cost": {
+        "money": 500,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.fang.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.heavy_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.guard_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.twin_blades.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.long_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.war_maul.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.long_lance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.ring_bow.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.hunting_horn.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.gunlance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.light_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.heavy_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.delvas.r2",
+      "cost": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.head.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.delvas.r2",
+      "cost": {
+        "money": 1200,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.crest.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.chest.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.delvas.r2",
+      "cost": {
+        "money": 1200,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.arms.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.delvas.r2",
+      "cost": {
+        "money": 1200,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.claw.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.waist.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.delvas.r2",
+      "cost": {
+        "money": 1200,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.legs.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.delvas.r2",
+      "cost": {
+        "money": 1200,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.fang.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.delvas.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.crest.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.fang.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.delvas.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.delvas.r3",
+      "cost": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.delvas.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.delvas.r3",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.crest.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.delvas.r3",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.delvas.sand_gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.delvas.r3",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.delvas.r3",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.belly.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.delvas.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.delvas.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.delvas.r3",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.delvas.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.delvas.fang.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.delvas.r2"
+    }
+  ]
+}

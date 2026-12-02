@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "id": "quest.gravants.r1",
+      "name": "石鎧の足音",
+      "kind": "hunt",
+      "summary": "風礫盆地の石鎧獣を狩猟せよ。重突進は横へ避け、石角と前脚を狙え。背甲は硬い。",
+      "mapId": "map.basin.training",
+      "fieldId": "field.basin",
+      "targetMonsterId": "monster.gravants",
+      "rankId": "rank.1",
+      "requires": [
+        "quest.alvoda.r1"
+      ],
+      "monsterSpawn": {
+        "x": 4,
+        "z": 15,
+        "yaw": 2.6
+      },
+      "timeLimitTicks": 90000,
+      "fieldTimeLimitTicks": 90000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r1",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1.0
+    },
+    {
+      "id": "quest.gravants.r2",
+      "name": "岩原を砕く石角",
+      "kind": "hunt",
+      "summary": "風礫盆地の石鎧獣を狩猟せよ。重突進は横へ避け、石角と前脚を狙え。背甲は硬い。",
+      "mapId": "map.basin.training",
+      "fieldId": "field.basin",
+      "targetMonsterId": "monster.gravants",
+      "rankId": "rank.2",
+      "requires": [
+        "quest.basin.003",
+        "quest.gravants.r1"
+      ],
+      "monsterSpawn": {
+        "x": 4,
+        "z": 15,
+        "yaw": 2.6
+      },
+      "timeLimitTicks": 126000,
+      "fieldTimeLimitTicks": 126000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 3000,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r2",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1.18
+    },
+    {
+      "id": "quest.gravants.r3",
+      "name": "巌を背負う獣",
+      "kind": "hunt",
+      "summary": "風礫盆地の石鎧獣を狩猟せよ。重突進は横へ避け、石角と前脚を狙え。背甲は硬い。",
+      "mapId": "map.basin.training",
+      "fieldId": "field.basin",
+      "targetMonsterId": "monster.gravants",
+      "rankId": "rank.3",
+      "requires": [
+        "quest.basin.r2.001",
+        "quest.gravants.r2"
+      ],
+      "monsterSpawn": {
+        "x": 4,
+        "z": 15,
+        "yaw": 2.6
+      },
+      "timeLimitTicks": 162000,
+      "fieldTimeLimitTicks": 162000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 4600,
+        "items": [
+          {
+            "itemId": "mat.gravants.hide.r3",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1.36
+    }
+  ]
+}

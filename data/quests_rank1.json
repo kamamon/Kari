@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "id": "quest.galdros_juv.r1",
+      "name": "掘り跡に集う小岩",
+      "kind": "slay",
+      "summary": "風礫盆地の掘り跡に、岩殻獣の幼体が群れている。荷車の道を空けるため、三頭を討伐せよ。",
+      "mapId": "map.basin.training",
+      "fieldId": "field.basin",
+      "targetMonsterId": "monster.galdros_juv",
+      "targets": [
+        {
+          "monsterId": "monster.galdros_juv",
+          "count": 3
+        }
+      ],
+      "rankId": "rank.1",
+      "monsterSpawn": {
+        "x": 0,
+        "z": 6,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 54000,
+      "fieldTimeLimitTicks": 54000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 300,
+        "items": [
+          {
+            "itemId": "mat.galdros.shell_shard",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 0.45
+    },
+    {
+      "id": "quest.spinegale_juv.r1",
+      "name": "疾棘の若い群れ",
+      "kind": "slay",
+      "summary": "盆地の草場に、疾棘竜の幼体の群れが入り込んだ。すばしこい群れを追い、四頭を討伐せよ。",
+      "mapId": "map.basin.training",
+      "fieldId": "field.basin",
+      "targetMonsterId": "monster.spinegale_juv",
+      "targets": [
+        {
+          "monsterId": "monster.spinegale_juv",
+          "count": 4
+        }
+      ],
+      "rankId": "rank.1",
+      "monsterSpawn": {
+        "x": 0,
+        "z": 6,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 54000,
+      "fieldTimeLimitTicks": 54000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 450,
+        "items": [
+          {
+            "itemId": "mat.spinegale.scale.r1",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 0.5
+    },
+    {
+      "id": "quest.rimegale.r1",
+      "name": "霜の疾棘、氷谷を駆ける",
+      "kind": "hunt",
+      "summary": "白霧氷谷に、霜をまとった大柄な疾棘竜が現れた。原種より一回り大きく、氷を帯びた牙と爪に備えて狩猟せよ。",
+      "mapId": "map.whitefrost.survey",
+      "fieldId": "field.whitefrost",
+      "targetMonsterId": "monster.rimegale",
+      "rankId": "rank.1",
+      "monsterSpawn": {
+        "x": 900,
+        "z": 5.9,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 108000,
+      "fieldTimeLimitTicks": 108000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 6
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.rimegale.scale.r1",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1.05
+    },
+    {
+      "id": "quest.aragnel.r1",
+      "name": "灰繭に掛かる影",
+      "kind": "hunt",
+      "summary": "灰繭窪地の繭木に、腹を立てた大きな蜘蛛が糸を張った。毒の牙と、腹の漏斗から吹く風と糸に備え、狩猟せよ。",
+      "mapId": "map.ashcocoon.survey",
+      "fieldId": "field.ashcocoon",
+      "targetMonsterId": "monster.aragnel",
+      "rankId": "rank.1",
+      "monsterSpawn": {
+        "x": 900,
+        "z": 16,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 126000,
+      "fieldTimeLimitTicks": 126000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 8
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 4
+        }
+      ],
+      "rewards": {
+        "money": 2000,
+        "items": [
+          {
+            "itemId": "mat.aragnel.shell.r1",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    },
+    {
+      "id": "quest.narvarg.r1",
+      "name": "鉛雲に響く氷の鬚",
+      "kind": "hunt",
+      "summary": "鉛雲高地の霜の窪みに、白い鬚の大きな獣が居着いた。尾びれの叩きつけと腹滑りに備え、狩猟せよ。",
+      "mapId": "map.leadcloud.survey",
+      "fieldId": "field.leadcloud",
+      "targetMonsterId": "monster.narvarg",
+      "rankId": "rank.1",
+      "monsterSpawn": {
+        "x": 900,
+        "z": 16,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 126000,
+      "fieldTimeLimitTicks": 126000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 8
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 4
+        }
+      ],
+      "rewards": {
+        "money": 1900,
+        "items": [
+          {
+            "itemId": "mat.narvarg.fur.r1",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    }
+  ]
+}

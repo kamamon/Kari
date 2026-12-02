@@ -1,0 +1,1573 @@
+{
+  "schemaVersion": 1,
+  "note": "里の商店（v0.12.0、docs/spec.md 19 章）。goods = 売っている道具と値段（通貨）。holdMax = 1 つの道具を持っておける数。sell = 素材の買い取り値（ここに無い素材は売れない）。値段はすべて机上の値。",
+  "holdMax": 99,
+  "goods": [
+    {
+      "itemId": "item.heal_tonic",
+      "price": 60
+    },
+    {
+      "itemId": "item.whetstone",
+      "price": 40
+    },
+    {
+      "itemId": "item.calm_orb",
+      "price": 150
+    },
+    {
+      "itemId": "item.marker_orb",
+      "price": 90
+    },
+    {
+      "itemId": "item.bind_trap",
+      "price": 300
+    },
+    {
+      "itemId": "item.power_coating",
+      "price": 30
+    },
+    {
+      "itemId": "item.antidote",
+      "price": 90
+    }
+  ],
+  "sell": [
+    {
+      "itemId": "mat.galdros.shell_shard",
+      "price": 20
+    },
+    {
+      "itemId": "mat.galdros.hard_bone",
+      "price": 25
+    },
+    {
+      "itemId": "mat.galdros.bronze_vein",
+      "price": 35
+    },
+    {
+      "itemId": "mat.galdros.foreleg_plate",
+      "price": 40
+    },
+    {
+      "itemId": "mat.galdros.veined_shell",
+      "price": 70
+    },
+    {
+      "itemId": "mat.galdros.tail_crystal",
+      "price": 90
+    },
+    {
+      "itemId": "mat.galdros.crystal_shell",
+      "price": 140
+    },
+    {
+      "itemId": "mat.galdros.bronze_lump",
+      "price": 180
+    },
+    {
+      "itemId": "mat.galdros.radiant_shell",
+      "price": 280
+    },
+    {
+      "itemId": "mat.galdros.pulse_core",
+      "price": 360
+    },
+    {
+      "itemId": "mat.hub.yamatsuno_wool",
+      "price": 18
+    },
+    {
+      "itemId": "mat.hub.ashihane_egg",
+      "price": 16
+    },
+    {
+      "itemId": "mat.hub.packbeast_sheath",
+      "price": 38
+    },
+    {
+      "itemId": "mat.spinegale.scale.r1",
+      "price": 38
+    },
+    {
+      "itemId": "mat.spinegale.claw.r1",
+      "price": 52
+    },
+    {
+      "itemId": "mat.spinegale.spine.r1",
+      "price": 56
+    },
+    {
+      "itemId": "mat.spinegale.dewlap.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.spinegale.tail_fan.r1",
+      "price": 85
+    },
+    {
+      "itemId": "mat.spinegale.tendon.r1",
+      "price": 72
+    },
+    {
+      "itemId": "mat.spinegale.scale.r2",
+      "price": 68
+    },
+    {
+      "itemId": "mat.spinegale.claw.r2",
+      "price": 94
+    },
+    {
+      "itemId": "mat.spinegale.spine.r2",
+      "price": 101
+    },
+    {
+      "itemId": "mat.spinegale.dewlap.r2",
+      "price": 126
+    },
+    {
+      "itemId": "mat.spinegale.tail_fan.r2",
+      "price": 153
+    },
+    {
+      "itemId": "mat.spinegale.tendon.r2",
+      "price": 130
+    },
+    {
+      "itemId": "mat.spinegale.crest_bone.r2",
+      "price": 216
+    },
+    {
+      "itemId": "mat.spinegale.scale.r3",
+      "price": 114
+    },
+    {
+      "itemId": "mat.spinegale.claw.r3",
+      "price": 156
+    },
+    {
+      "itemId": "mat.spinegale.spine.r3",
+      "price": 168
+    },
+    {
+      "itemId": "mat.spinegale.dewlap.r3",
+      "price": 210
+    },
+    {
+      "itemId": "mat.spinegale.tail_fan.r3",
+      "price": 255
+    },
+    {
+      "itemId": "mat.spinegale.tendon.r3",
+      "price": 216
+    },
+    {
+      "itemId": "mat.spinegale.crest_bone.r3",
+      "price": 360
+    },
+    {
+      "itemId": "mat.spinegale.sprint_core.r3",
+      "price": 1950
+    },
+    {
+      "itemId": "mat.rimegale.scale.r2",
+      "price": 80
+    },
+    {
+      "itemId": "mat.rimegale.claw.r2",
+      "price": 110
+    },
+    {
+      "itemId": "mat.rimegale.spine.r2",
+      "price": 118
+    },
+    {
+      "itemId": "mat.rimegale.dewlap.r2",
+      "price": 148
+    },
+    {
+      "itemId": "mat.rimegale.tail_fan.r2",
+      "price": 180
+    },
+    {
+      "itemId": "mat.rimegale.tendon.r2",
+      "price": 152
+    },
+    {
+      "itemId": "mat.rimegale.crest_bone.r2",
+      "price": 255
+    },
+    {
+      "itemId": "mat.rimegale.frost_core.r2",
+      "price": 420
+    },
+    {
+      "itemId": "mat.frostald.scale.r1",
+      "price": 55
+    },
+    {
+      "itemId": "mat.frostald.claw.r1",
+      "price": 55
+    },
+    {
+      "itemId": "mat.frostald.mane.r1",
+      "price": 55
+    },
+    {
+      "itemId": "mat.frostald.brine.r1",
+      "price": 55
+    },
+    {
+      "itemId": "mat.frostald.tail.r1",
+      "price": 55
+    },
+    {
+      "itemId": "mat.frostald.bone.r1",
+      "price": 55
+    },
+    {
+      "itemId": "mat.frostald.scale.r2",
+      "price": 99
+    },
+    {
+      "itemId": "mat.frostald.claw.r2",
+      "price": 99
+    },
+    {
+      "itemId": "mat.frostald.mane.r2",
+      "price": 99
+    },
+    {
+      "itemId": "mat.frostald.brine.r2",
+      "price": 99
+    },
+    {
+      "itemId": "mat.frostald.tail.r2",
+      "price": 99
+    },
+    {
+      "itemId": "mat.frostald.bone.r2",
+      "price": 99
+    },
+    {
+      "itemId": "mat.frostald.crown.r2",
+      "price": 216
+    },
+    {
+      "itemId": "mat.frostald.scale.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.frostald.claw.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.frostald.mane.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.frostald.brine.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.frostald.tail.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.frostald.bone.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.frostald.crown.r3",
+      "price": 360
+    },
+    {
+      "itemId": "mat.frostald.core.r3",
+      "price": 1950
+    },
+    {
+      "itemId": "mat.venolka.scale.r1",
+      "price": 35
+    },
+    {
+      "itemId": "mat.venolka.claw.r1",
+      "price": 42
+    },
+    {
+      "itemId": "mat.venolka.feather.r1",
+      "price": 46
+    },
+    {
+      "itemId": "mat.venolka.sac.r1",
+      "price": 63
+    },
+    {
+      "itemId": "mat.venolka.tail_plume.r1",
+      "price": 53
+    },
+    {
+      "itemId": "mat.venolka.membrane.r1",
+      "price": 42
+    },
+    {
+      "itemId": "mat.venolka.scale.r2",
+      "price": 60
+    },
+    {
+      "itemId": "mat.venolka.claw.r2",
+      "price": 72
+    },
+    {
+      "itemId": "mat.venolka.feather.r2",
+      "price": 78
+    },
+    {
+      "itemId": "mat.venolka.sac.r2",
+      "price": 108
+    },
+    {
+      "itemId": "mat.venolka.tail_plume.r2",
+      "price": 90
+    },
+    {
+      "itemId": "mat.venolka.membrane.r2",
+      "price": 72
+    },
+    {
+      "itemId": "mat.venolka.crest.r2",
+      "price": 126
+    },
+    {
+      "itemId": "mat.venolka.scale.r3",
+      "price": 115
+    },
+    {
+      "itemId": "mat.venolka.claw.r3",
+      "price": 138
+    },
+    {
+      "itemId": "mat.venolka.feather.r3",
+      "price": 150
+    },
+    {
+      "itemId": "mat.venolka.sac.r3",
+      "price": 207
+    },
+    {
+      "itemId": "mat.venolka.tail_plume.r3",
+      "price": 173
+    },
+    {
+      "itemId": "mat.venolka.membrane.r3",
+      "price": 138
+    },
+    {
+      "itemId": "mat.venolka.crest.r3",
+      "price": 242
+    },
+    {
+      "itemId": "mat.venolka.core.r3",
+      "price": 460
+    },
+    {
+      "itemId": "mat.borgam.fur.r1",
+      "price": 38
+    },
+    {
+      "itemId": "mat.borgam.claw.r1",
+      "price": 44
+    },
+    {
+      "itemId": "mat.borgam.tusk.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.borgam.mane.r1",
+      "price": 46
+    },
+    {
+      "itemId": "mat.borgam.arm_plate.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.borgam.crystal.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.borgam.fur.r2",
+      "price": 65
+    },
+    {
+      "itemId": "mat.borgam.claw.r2",
+      "price": 76
+    },
+    {
+      "itemId": "mat.borgam.tusk.r2",
+      "price": 86
+    },
+    {
+      "itemId": "mat.borgam.mane.r2",
+      "price": 79
+    },
+    {
+      "itemId": "mat.borgam.arm_plate.r2",
+      "price": 83
+    },
+    {
+      "itemId": "mat.borgam.crystal.r2",
+      "price": 114
+    },
+    {
+      "itemId": "mat.borgam.back_crystal.r2",
+      "price": 127
+    },
+    {
+      "itemId": "mat.borgam.fur.r3",
+      "price": 125
+    },
+    {
+      "itemId": "mat.borgam.claw.r3",
+      "price": 145
+    },
+    {
+      "itemId": "mat.borgam.tusk.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.borgam.mane.r3",
+      "price": 152
+    },
+    {
+      "itemId": "mat.borgam.arm_plate.r3",
+      "price": 158
+    },
+    {
+      "itemId": "mat.borgam.crystal.r3",
+      "price": 218
+    },
+    {
+      "itemId": "mat.borgam.back_crystal.r3",
+      "price": 244
+    },
+    {
+      "itemId": "mat.borgam.core.r3",
+      "price": 480
+    },
+    {
+      "itemId": "mat.delvas.scale.r1",
+      "price": 40
+    },
+    {
+      "itemId": "mat.delvas.fang.r1",
+      "price": 52
+    },
+    {
+      "itemId": "mat.delvas.claw.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.delvas.crest.r1",
+      "price": 56
+    },
+    {
+      "itemId": "mat.delvas.belly.r1",
+      "price": 44
+    },
+    {
+      "itemId": "mat.delvas.sand_gland.r1",
+      "price": 78
+    },
+    {
+      "itemId": "mat.delvas.scale.r2",
+      "price": 69
+    },
+    {
+      "itemId": "mat.delvas.fang.r2",
+      "price": 89
+    },
+    {
+      "itemId": "mat.delvas.claw.r2",
+      "price": 83
+    },
+    {
+      "itemId": "mat.delvas.crest.r2",
+      "price": 96
+    },
+    {
+      "itemId": "mat.delvas.belly.r2",
+      "price": 76
+    },
+    {
+      "itemId": "mat.delvas.sand_gland.r2",
+      "price": 134
+    },
+    {
+      "itemId": "mat.delvas.scale.r3",
+      "price": 132
+    },
+    {
+      "itemId": "mat.delvas.fang.r3",
+      "price": 172
+    },
+    {
+      "itemId": "mat.delvas.claw.r3",
+      "price": 158
+    },
+    {
+      "itemId": "mat.delvas.crest.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.delvas.belly.r3",
+      "price": 145
+    },
+    {
+      "itemId": "mat.delvas.sand_gland.r3",
+      "price": 257
+    },
+    {
+      "itemId": "mat.alvoda.scale.r1",
+      "price": 42
+    },
+    {
+      "itemId": "mat.alvoda.fang.r1",
+      "price": 54
+    },
+    {
+      "itemId": "mat.alvoda.claw.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.alvoda.sail.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.alvoda.tail_fin.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.alvoda.sac.r1",
+      "price": 82
+    },
+    {
+      "itemId": "mat.alvoda.scale.r2",
+      "price": 72
+    },
+    {
+      "itemId": "mat.alvoda.fang.r2",
+      "price": 93
+    },
+    {
+      "itemId": "mat.alvoda.claw.r2",
+      "price": 86
+    },
+    {
+      "itemId": "mat.alvoda.sail.r2",
+      "price": 103
+    },
+    {
+      "itemId": "mat.alvoda.tail_fin.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.alvoda.sac.r2",
+      "price": 141
+    },
+    {
+      "itemId": "mat.alvoda.scale.r3",
+      "price": 139
+    },
+    {
+      "itemId": "mat.alvoda.fang.r3",
+      "price": 178
+    },
+    {
+      "itemId": "mat.alvoda.claw.r3",
+      "price": 165
+    },
+    {
+      "itemId": "mat.alvoda.sail.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.alvoda.tail_fin.r3",
+      "price": 191
+    },
+    {
+      "itemId": "mat.alvoda.sac.r3",
+      "price": 271
+    },
+    {
+      "itemId": "mat.gravants.hide.r1",
+      "price": 40
+    },
+    {
+      "itemId": "mat.gravants.plate.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.gravants.hoof.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.gravants.bone.r1",
+      "price": 46
+    },
+    {
+      "itemId": "mat.gravants.horn.r1",
+      "price": 120
+    },
+    {
+      "itemId": "mat.gravants.hide.r2",
+      "price": 88
+    },
+    {
+      "itemId": "mat.gravants.plate.r2",
+      "price": 106
+    },
+    {
+      "itemId": "mat.gravants.hoof.r2",
+      "price": 110
+    },
+    {
+      "itemId": "mat.gravants.bone.r2",
+      "price": 101
+    },
+    {
+      "itemId": "mat.gravants.horn.r2",
+      "price": 264
+    },
+    {
+      "itemId": "mat.gravants.hide.r3",
+      "price": 176
+    },
+    {
+      "itemId": "mat.gravants.plate.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.gravants.hoof.r3",
+      "price": 220
+    },
+    {
+      "itemId": "mat.gravants.bone.r3",
+      "price": 202
+    },
+    {
+      "itemId": "mat.gravants.horn.r3",
+      "price": 528
+    },
+    {
+      "itemId": "mat.grabog.hide.r1",
+      "price": 40
+    },
+    {
+      "itemId": "mat.grabog.horn.r1",
+      "price": 56
+    },
+    {
+      "itemId": "mat.grabog.tongue.r1",
+      "price": 52
+    },
+    {
+      "itemId": "mat.grabog.sac.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.grabog.web.r1",
+      "price": 46
+    },
+    {
+      "itemId": "mat.grabog.gland.r1",
+      "price": 72
+    },
+    {
+      "itemId": "mat.grabog.hide.r2",
+      "price": 80
+    },
+    {
+      "itemId": "mat.grabog.horn.r2",
+      "price": 112
+    },
+    {
+      "itemId": "mat.grabog.tongue.r2",
+      "price": 104
+    },
+    {
+      "itemId": "mat.grabog.sac.r2",
+      "price": 120
+    },
+    {
+      "itemId": "mat.grabog.web.r2",
+      "price": 92
+    },
+    {
+      "itemId": "mat.grabog.gland.r2",
+      "price": 144
+    },
+    {
+      "itemId": "mat.grabog.hide.r3",
+      "price": 128
+    },
+    {
+      "itemId": "mat.grabog.horn.r3",
+      "price": 179
+    },
+    {
+      "itemId": "mat.grabog.tongue.r3",
+      "price": 166
+    },
+    {
+      "itemId": "mat.grabog.sac.r3",
+      "price": 192
+    },
+    {
+      "itemId": "mat.grabog.web.r3",
+      "price": 147
+    },
+    {
+      "itemId": "mat.grabog.gland.r3",
+      "price": 230
+    },
+    {
+      "itemId": "mat.veilarn.scale.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.veilarn.claw.r1",
+      "price": 62
+    },
+    {
+      "itemId": "mat.veilarn.membrane.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.veilarn.horn.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.veilarn.tail.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.veilarn.gland.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.veilarn.scale.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.veilarn.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.veilarn.membrane.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.veilarn.horn.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.veilarn.tail.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.veilarn.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.veilarn.scale.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.veilarn.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.veilarn.membrane.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.veilarn.horn.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.veilarn.tail.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.veilarn.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.ignavorg.scale.r1",
+      "price": 50
+    },
+    {
+      "itemId": "mat.ignavorg.claw.r1",
+      "price": 62
+    },
+    {
+      "itemId": "mat.ignavorg.membrane.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.ignavorg.shell.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.ignavorg.tail.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.ignavorg.gland.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.ignavorg.scale.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.ignavorg.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.ignavorg.membrane.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.ignavorg.shell.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.ignavorg.tail.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.ignavorg.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.ignavorg.scale.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.ignavorg.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.ignavorg.membrane.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.ignavorg.shell.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.ignavorg.tail.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.ignavorg.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.aragnel.shell.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.aragnel.fang.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.aragnel.leg.r2",
+      "price": 118
+    },
+    {
+      "itemId": "mat.aragnel.silk.r2",
+      "price": 112
+    },
+    {
+      "itemId": "mat.aragnel.cap.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.aragnel.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.aragnel.shell.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.aragnel.fang.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.aragnel.leg.r3",
+      "price": 188
+    },
+    {
+      "itemId": "mat.aragnel.silk.r3",
+      "price": 180
+    },
+    {
+      "itemId": "mat.aragnel.cap.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.aragnel.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.narvarg.fur.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.narvarg.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.narvarg.whisker.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.narvarg.fluke.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.narvarg.tail.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.narvarg.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.narvarg.fur.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.narvarg.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.narvarg.whisker.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.narvarg.fluke.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.narvarg.tail.r3",
+      "price": 186
+    },
+    {
+      "itemId": "mat.narvarg.gland.r3",
+      "price": 269
+    },
+    {
+      "itemId": "mat.aldoid.scale.r2",
+      "price": 84
+    },
+    {
+      "itemId": "mat.aldoid.shell.r2",
+      "price": 104
+    },
+    {
+      "itemId": "mat.aldoid.fin.r2",
+      "price": 110
+    },
+    {
+      "itemId": "mat.aldoid.fang.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.aldoid.tail.r2",
+      "price": 130
+    },
+    {
+      "itemId": "mat.aldoid.pearl.r2",
+      "price": 420
+    },
+    {
+      "itemId": "mat.rimegale.scale.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.rimegale.claw.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.rimegale.spine.r1",
+      "price": 71
+    },
+    {
+      "itemId": "mat.rimegale.dewlap.r1",
+      "price": 89
+    },
+    {
+      "itemId": "mat.rimegale.tail_fan.r1",
+      "price": 108
+    },
+    {
+      "itemId": "mat.rimegale.tendon.r1",
+      "price": 91
+    },
+    {
+      "itemId": "mat.aragnel.shell.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.aragnel.fang.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.aragnel.leg.r1",
+      "price": 71
+    },
+    {
+      "itemId": "mat.aragnel.silk.r1",
+      "price": 67
+    },
+    {
+      "itemId": "mat.aragnel.cap.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.aragnel.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.narvarg.fur.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.narvarg.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.narvarg.whisker.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.narvarg.fluke.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.narvarg.tail.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.narvarg.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.durgand.hide.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.durgand.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.durgand.fang.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.durgand.sac.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.durgand.mane.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.durgand.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.nazrok.hide.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.nazrok.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.nazrok.snout.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.nazrok.tail.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.nazrok.bone.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.nazrok.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.skorva.scale.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.skorva.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.skorva.fang.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.skorva.stinger.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.skorva.tail.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.skorva.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.balkadon.hide.r1",
+      "price": 60
+    },
+    {
+      "itemId": "mat.balkadon.claw.r1",
+      "price": 74
+    },
+    {
+      "itemId": "mat.balkadon.plate.r1",
+      "price": 70
+    },
+    {
+      "itemId": "mat.balkadon.tail.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.balkadon.bone.r1",
+      "price": 79
+    },
+    {
+      "itemId": "mat.balkadon.gland.r1",
+      "price": 101
+    },
+    {
+      "itemId": "mat.durgand.hide.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.durgand.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.durgand.fang.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.durgand.sac.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.durgand.mane.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.durgand.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.durgand.hide.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.durgand.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.durgand.fang.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.durgand.sac.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.durgand.mane.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.durgand.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.nazrok.hide.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.nazrok.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.nazrok.snout.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.nazrok.tail.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.nazrok.bone.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.nazrok.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.nazrok.hide.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.nazrok.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.nazrok.snout.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.nazrok.tail.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.nazrok.bone.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.nazrok.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.skorva.scale.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.skorva.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.skorva.fang.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.skorva.stinger.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.skorva.tail.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.skorva.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.skorva.scale.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.skorva.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.skorva.fang.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.skorva.stinger.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.skorva.tail.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.skorva.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.balkadon.hide.r2",
+      "price": 100
+    },
+    {
+      "itemId": "mat.balkadon.claw.r2",
+      "price": 124
+    },
+    {
+      "itemId": "mat.balkadon.plate.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.balkadon.tail.r2",
+      "price": 140
+    },
+    {
+      "itemId": "mat.balkadon.bone.r2",
+      "price": 132
+    },
+    {
+      "itemId": "mat.balkadon.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.balkadon.hide.r3",
+      "price": 160
+    },
+    {
+      "itemId": "mat.balkadon.claw.r3",
+      "price": 198
+    },
+    {
+      "itemId": "mat.balkadon.plate.r3",
+      "price": 185
+    },
+    {
+      "itemId": "mat.balkadon.tail.r3",
+      "price": 224
+    },
+    {
+      "itemId": "mat.balkadon.bone.r3",
+      "price": 211
+    },
+    {
+      "itemId": "mat.balkadon.gland.r3",
+      "price": 268
+    },
+    {
+      "itemId": "mat.murgant.fur.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.murgant.shell.r1",
+      "price": 81
+    },
+    {
+      "itemId": "mat.murgant.horn.r1",
+      "price": 75
+    },
+    {
+      "itemId": "mat.murgant.bone.r1",
+      "price": 81
+    },
+    {
+      "itemId": "mat.murgant.gland.r1",
+      "price": 105
+    },
+    {
+      "itemId": "mat.murgant.core.r1",
+      "price": 132
+    },
+    {
+      "itemId": "mat.murgant.fur.r2",
+      "price": 110
+    },
+    {
+      "itemId": "mat.murgant.shell.r2",
+      "price": 135
+    },
+    {
+      "itemId": "mat.murgant.horn.r2",
+      "price": 125
+    },
+    {
+      "itemId": "mat.murgant.bone.r2",
+      "price": 135
+    },
+    {
+      "itemId": "mat.murgant.gland.r2",
+      "price": 175
+    },
+    {
+      "itemId": "mat.murgant.core.r2",
+      "price": 220
+    },
+    {
+      "itemId": "mat.murgant.fur.r3",
+      "price": 176
+    },
+    {
+      "itemId": "mat.murgant.shell.r3",
+      "price": 216
+    },
+    {
+      "itemId": "mat.murgant.horn.r3",
+      "price": 200
+    },
+    {
+      "itemId": "mat.murgant.bone.r3",
+      "price": 216
+    },
+    {
+      "itemId": "mat.murgant.gland.r3",
+      "price": 280
+    },
+    {
+      "itemId": "mat.murgant.core.r3",
+      "price": 352
+    },
+    {
+      "itemId": "mat.lamelzard.hide.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.lamelzard.claw.r1",
+      "price": 64
+    },
+    {
+      "itemId": "mat.lamelzard.scale.r1",
+      "price": 72
+    },
+    {
+      "itemId": "mat.lamelzard.fan.r1",
+      "price": 68
+    },
+    {
+      "itemId": "mat.lamelzard.tail.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.lamelzard.gland.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.lamelzard.hide.r2",
+      "price": 96
+    },
+    {
+      "itemId": "mat.lamelzard.claw.r2",
+      "price": 128
+    },
+    {
+      "itemId": "mat.lamelzard.scale.r2",
+      "price": 144
+    },
+    {
+      "itemId": "mat.lamelzard.fan.r2",
+      "price": 136
+    },
+    {
+      "itemId": "mat.lamelzard.tail.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.lamelzard.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.lamelzard.hide.r3",
+      "price": 154
+    },
+    {
+      "itemId": "mat.lamelzard.claw.r3",
+      "price": 205
+    },
+    {
+      "itemId": "mat.lamelzard.scale.r3",
+      "price": 230
+    },
+    {
+      "itemId": "mat.lamelzard.fan.r3",
+      "price": 218
+    },
+    {
+      "itemId": "mat.lamelzard.tail.r3",
+      "price": 186
+    },
+    {
+      "itemId": "mat.lamelzard.gland.r3",
+      "price": 269
+    },
+    {
+      "itemId": "mat.organos.hide.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.organos.claw.r1",
+      "price": 64
+    },
+    {
+      "itemId": "mat.organos.pipe.r1",
+      "price": 72
+    },
+    {
+      "itemId": "mat.organos.sac.r1",
+      "price": 68
+    },
+    {
+      "itemId": "mat.organos.quill.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.organos.marrow.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.organos.hide.r2",
+      "price": 96
+    },
+    {
+      "itemId": "mat.organos.claw.r2",
+      "price": 128
+    },
+    {
+      "itemId": "mat.organos.pipe.r2",
+      "price": 144
+    },
+    {
+      "itemId": "mat.organos.sac.r2",
+      "price": 136
+    },
+    {
+      "itemId": "mat.organos.quill.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.organos.marrow.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.organos.hide.r3",
+      "price": 154
+    },
+    {
+      "itemId": "mat.organos.claw.r3",
+      "price": 205
+    },
+    {
+      "itemId": "mat.organos.pipe.r3",
+      "price": 230
+    },
+    {
+      "itemId": "mat.organos.sac.r3",
+      "price": 218
+    },
+    {
+      "itemId": "mat.organos.quill.r3",
+      "price": 186
+    },
+    {
+      "itemId": "mat.organos.marrow.r3",
+      "price": 269
+    }
+  ]
+}

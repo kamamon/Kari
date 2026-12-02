@@ -1,0 +1,1926 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.veilarn.r1",
+      "name": "霧翼断剣",
+      "family": "heavy_blade",
+      "attack": 88,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.guard_blade.veilarn.r1",
+      "name": "霧翼護刃",
+      "family": "guard_blade",
+      "attack": 85,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.twin_blades.veilarn.r1",
+      "name": "双霧爪",
+      "family": "twin_blades",
+      "attack": 83,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_blade.veilarn.r1",
+      "name": "霧爪流刀",
+      "family": "long_blade",
+      "attack": 87,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.war_maul.veilarn.r1",
+      "name": "霧翼砕槌",
+      "family": "war_maul",
+      "attack": 89,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_lance.veilarn.r1",
+      "name": "霧角尖槍",
+      "family": "long_lance",
+      "attack": 88,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.ring_bow.veilarn.r1",
+      "name": "霧膜環弓",
+      "family": "ring_bow",
+      "attack": 85,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.hunting_horn.veilarn.r1",
+      "name": "霧鳴響笛",
+      "family": "hunting_horn",
+      "attack": 88,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.gunlance.veilarn.r1",
+      "name": "霧翼銃槍",
+      "family": "gunlance",
+      "attack": 88,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.light_bowgun.veilarn.r1",
+      "name": "霧膜軽弩",
+      "family": "light_bowgun",
+      "attack": 84,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_bowgun.veilarn.r1",
+      "name": "霧翼重弩",
+      "family": "heavy_bowgun",
+      "attack": 90,
+      "element": {
+        "type": "mist",
+        "value": 24
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_blade.veilarn.r2",
+      "name": "白霧断剣",
+      "family": "heavy_blade",
+      "attack": 102,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.veilarn.r2",
+      "name": "白霧護刃",
+      "family": "guard_blade",
+      "attack": 99,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.veilarn.r2",
+      "name": "双白爪",
+      "family": "twin_blades",
+      "attack": 97,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.veilarn.r2",
+      "name": "白角流刀",
+      "family": "long_blade",
+      "attack": 101,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.veilarn.r2",
+      "name": "白霧重槌",
+      "family": "war_maul",
+      "attack": 103,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.veilarn.r2",
+      "name": "白角穿槍",
+      "family": "long_lance",
+      "attack": 102,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.veilarn.r2",
+      "name": "白膜環弓",
+      "family": "ring_bow",
+      "attack": 99,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.veilarn.r2",
+      "name": "白鳴奏笛",
+      "family": "hunting_horn",
+      "attack": 102,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.veilarn.r2",
+      "name": "白霧砲槍",
+      "family": "gunlance",
+      "attack": 102,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.veilarn.r2",
+      "name": "白膜速弩",
+      "family": "light_bowgun",
+      "attack": 98,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.veilarn.r2",
+      "name": "白霧重砲",
+      "family": "heavy_bowgun",
+      "attack": 104,
+      "element": {
+        "type": "mist",
+        "value": 33
+      },
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.veilarn.r3",
+      "name": "環谷絶断",
+      "family": "heavy_blade",
+      "attack": 118,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.veilarn.r3",
+      "name": "環谷護刃",
+      "family": "guard_blade",
+      "attack": 114,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.veilarn.r3",
+      "name": "環谷双牙",
+      "family": "twin_blades",
+      "attack": 112,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.veilarn.r3",
+      "name": "環谷閃刀",
+      "family": "long_blade",
+      "attack": 116,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.veilarn.r3",
+      "name": "環谷轟槌",
+      "family": "war_maul",
+      "attack": 119,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.veilarn.r3",
+      "name": "環谷天槍",
+      "family": "long_lance",
+      "attack": 118,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.veilarn.r3",
+      "name": "環谷天弓",
+      "family": "ring_bow",
+      "attack": 114,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.veilarn.r3",
+      "name": "環谷響奏",
+      "family": "hunting_horn",
+      "attack": 118,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.veilarn.r3",
+      "name": "環谷轟槍",
+      "family": "gunlance",
+      "attack": 118,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.veilarn.r3",
+      "name": "環谷閃弩",
+      "family": "light_bowgun",
+      "attack": 113,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.veilarn.r3",
+      "name": "環谷轟弩",
+      "family": "heavy_bowgun",
+      "attack": 120,
+      "element": {
+        "type": "mist",
+        "value": 46
+      },
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.veilarn.r1",
+      "slot": "head",
+      "name": "霧翼頭冠",
+      "defense": 14,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "sleep",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.veilarn.r1",
+      "slot": "chest",
+      "name": "霧翼胴衣",
+      "defense": 15,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.veilarn.r1",
+      "slot": "arms",
+      "name": "霧翼腕甲",
+      "defense": 14,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.veilarn.r1",
+      "slot": "waist",
+      "name": "霧翼腰帯",
+      "defense": 13,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.veilarn.r1",
+      "slot": "legs",
+      "name": "霧翼脚装",
+      "defense": 14,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.veilarn.r2",
+      "slot": "head",
+      "name": "白霧頭冠",
+      "defense": 24,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "sleep",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.veilarn.r2",
+      "slot": "chest",
+      "name": "白霧胴衣",
+      "defense": 24,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.veilarn.r2",
+      "slot": "arms",
+      "name": "白霧腕甲",
+      "defense": 24,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.veilarn.r2",
+      "slot": "waist",
+      "name": "白霧腰帯",
+      "defense": 24,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.veilarn.r2",
+      "slot": "legs",
+      "name": "白霧脚装",
+      "defense": 24,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.veilarn.r3",
+      "slot": "head",
+      "name": "環谷天冠",
+      "defense": 41,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "sleep",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.veilarn.r3",
+      "slot": "chest",
+      "name": "環谷翼衣",
+      "defense": 41,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.veilarn.r3",
+      "slot": "arms",
+      "name": "環谷剛腕",
+      "defense": 41,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.veilarn.r3",
+      "slot": "waist",
+      "name": "環谷腰甲",
+      "defense": 41,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "mist",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.veilarn.r3",
+      "slot": "legs",
+      "name": "環谷踏脚",
+      "defense": 41,
+      "resist": {
+        "mist": 3,
+        "ice": 1,
+        "fire": -2,
+        "wind": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.veilarn",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.veilarn.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.veilarn.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.veilarn.r1",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.veilarn.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.veilarn.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.veilarn.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.veilarn.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.veilarn.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.veilarn.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.veilarn.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.veilarn.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.veilarn.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.veilarn.r1",
+      "cost": {
+        "money": 700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.tail.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.heavy_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.guard_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.twin_blades.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.long_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.war_maul.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.long_lance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.ring_bow.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.hunting_horn.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.gunlance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.light_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.heavy_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.veilarn.r2",
+      "cost": {
+        "money": 2400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.head.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.veilarn.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.horn.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.chest.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.veilarn.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.arms.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.veilarn.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.waist.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.veilarn.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.legs.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.veilarn.r2",
+      "cost": {
+        "money": 1400,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.tail.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.veilarn.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.veilarn.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.veilarn.r3",
+      "cost": {
+        "money": 4500,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.veilarn.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.veilarn.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.horn.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.veilarn.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.veilarn.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.veilarn.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.veilarn.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.membrane.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.veilarn.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.veilarn.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.veilarn.r3",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.veilarn.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.veilarn.tail.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.veilarn.r2"
+    }
+  ]
+}

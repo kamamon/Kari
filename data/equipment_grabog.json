@@ -1,0 +1,2037 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.grabog.r1",
+      "name": "沼呑断剣",
+      "family": "heavy_blade",
+      "attack": 84,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.guard_blade.grabog.r1",
+      "name": "沼呑護刃",
+      "family": "guard_blade",
+      "attack": 81,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.twin_blades.grabog.r1",
+      "name": "双沼爪",
+      "family": "twin_blades",
+      "attack": 79,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.long_blade.grabog.r1",
+      "name": "沼舌流刀",
+      "family": "long_blade",
+      "attack": 83,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.war_maul.grabog.r1",
+      "name": "沼呑砕槌",
+      "family": "war_maul",
+      "attack": 85,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.long_lance.grabog.r1",
+      "name": "沼角尖槍",
+      "family": "long_lance",
+      "attack": 84,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.ring_bow.grabog.r1",
+      "name": "沼皮環弓",
+      "family": "ring_bow",
+      "attack": 81,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.grabog.r1",
+      "name": "沼鳴響笛",
+      "family": "hunting_horn",
+      "attack": 84,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.gunlance.grabog.r1",
+      "name": "沼呑銃槍",
+      "family": "gunlance",
+      "attack": 84,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.grabog.r1",
+      "name": "沼皮軽弩",
+      "family": "light_bowgun",
+      "attack": 80,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.grabog.r1",
+      "name": "沼呑重弩",
+      "family": "heavy_bowgun",
+      "attack": 86,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.grabog",
+      "rankId": "rank.1",
+      "status": {
+        "kind": "para",
+        "potency": 18
+      }
+    },
+    {
+      "id": "weapon.heavy_blade.grabog.r2",
+      "name": "濁沢断剣",
+      "family": "heavy_blade",
+      "attack": 98,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.guard_blade.grabog.r2",
+      "name": "濁沢護刃",
+      "family": "guard_blade",
+      "attack": 95,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.twin_blades.grabog.r2",
+      "name": "双濁爪",
+      "family": "twin_blades",
+      "attack": 93,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.long_blade.grabog.r2",
+      "name": "濁舌流刀",
+      "family": "long_blade",
+      "attack": 97,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.war_maul.grabog.r2",
+      "name": "濁沢重槌",
+      "family": "war_maul",
+      "attack": 99,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.long_lance.grabog.r2",
+      "name": "濁角穿槍",
+      "family": "long_lance",
+      "attack": 98,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.ring_bow.grabog.r2",
+      "name": "濁皮環弓",
+      "family": "ring_bow",
+      "attack": 95,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.grabog.r2",
+      "name": "濁鳴奏笛",
+      "family": "hunting_horn",
+      "attack": 98,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.gunlance.grabog.r2",
+      "name": "濁沢砲槍",
+      "family": "gunlance",
+      "attack": 98,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.grabog.r2",
+      "name": "濁皮速弩",
+      "family": "light_bowgun",
+      "attack": 94,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.grabog.r2",
+      "name": "濁沢重砲",
+      "family": "heavy_bowgun",
+      "attack": 100,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.grabog",
+      "rankId": "rank.2",
+      "status": {
+        "kind": "para",
+        "potency": 25
+      }
+    },
+    {
+      "id": "weapon.heavy_blade.grabog.r3",
+      "name": "沈根絶断",
+      "family": "heavy_blade",
+      "attack": 114,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.guard_blade.grabog.r3",
+      "name": "沈根護刃",
+      "family": "guard_blade",
+      "attack": 110,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.twin_blades.grabog.r3",
+      "name": "沈根双牙",
+      "family": "twin_blades",
+      "attack": 108,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.long_blade.grabog.r3",
+      "name": "沈根閃刀",
+      "family": "long_blade",
+      "attack": 112,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.war_maul.grabog.r3",
+      "name": "沈根轟槌",
+      "family": "war_maul",
+      "attack": 115,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.long_lance.grabog.r3",
+      "name": "沈根天槍",
+      "family": "long_lance",
+      "attack": 114,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.ring_bow.grabog.r3",
+      "name": "沈根天弓",
+      "family": "ring_bow",
+      "attack": 110,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.grabog.r3",
+      "name": "沈根響奏",
+      "family": "hunting_horn",
+      "attack": 114,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.gunlance.grabog.r3",
+      "name": "沈根轟槍",
+      "family": "gunlance",
+      "attack": 114,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.grabog.r3",
+      "name": "沈根閃弩",
+      "family": "light_bowgun",
+      "attack": 109,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.grabog.r3",
+      "name": "沈根轟弩",
+      "family": "heavy_bowgun",
+      "attack": 116,
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.grabog",
+      "rankId": "rank.3",
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.grabog.r1",
+      "slot": "head",
+      "name": "沼呑頭甲",
+      "defense": 12,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.grabog.r1",
+      "slot": "chest",
+      "name": "沼呑胴衣",
+      "defense": 12,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.grabog.r1",
+      "slot": "arms",
+      "name": "沼呑腕甲",
+      "defense": 11,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.grabog.r1",
+      "slot": "waist",
+      "name": "沼呑腰帯",
+      "defense": 11,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.grabog.r1",
+      "slot": "legs",
+      "name": "沼呑脚装",
+      "defense": 11,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.grabog.r2",
+      "slot": "head",
+      "name": "濁沢頭甲",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.grabog.r2",
+      "slot": "chest",
+      "name": "濁沢胴衣",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.grabog.r2",
+      "slot": "arms",
+      "name": "濁沢腕甲",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.grabog.r2",
+      "slot": "waist",
+      "name": "濁沢腰帯",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.grabog.r2",
+      "slot": "legs",
+      "name": "濁沢脚装",
+      "defense": 22,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.grabog.r3",
+      "slot": "head",
+      "name": "沈根天冠",
+      "defense": 39,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.grabog.r3",
+      "slot": "chest",
+      "name": "沈根袋鎧",
+      "defense": 39,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.grabog.r3",
+      "slot": "arms",
+      "name": "沈根剛腕",
+      "defense": 39,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.grabog.r3",
+      "slot": "waist",
+      "name": "沈根腰甲",
+      "defense": 39,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.grabog.r3",
+      "slot": "legs",
+      "name": "沈根踏脚",
+      "defense": 39,
+      "resist": {
+        "water": 3,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.grabog",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.grabog.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.grabog.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.grabog.r1",
+      "cost": {
+        "money": 1000,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.grabog.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.grabog.r1",
+      "cost": {
+        "money": 520,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.horn.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.grabog.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.grabog.r1",
+      "cost": {
+        "money": 520,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.sac.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.grabog.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.grabog.r1",
+      "cost": {
+        "money": 520,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.grabog.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.grabog.r1",
+      "cost": {
+        "money": 520,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.tongue.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.grabog.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.grabog.r1",
+      "cost": {
+        "money": 520,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.heavy_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.guard_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.twin_blades.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.long_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.war_maul.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.long_lance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.ring_bow.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.hunting_horn.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.gunlance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.light_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.heavy_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.grabog.r2",
+      "cost": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.head.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.grabog.r2",
+      "cost": {
+        "money": 1250,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.horn.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.chest.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.grabog.r2",
+      "cost": {
+        "money": 1250,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.sac.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.arms.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.grabog.r2",
+      "cost": {
+        "money": 1250,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.waist.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.grabog.r2",
+      "cost": {
+        "money": 1250,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.tongue.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.legs.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.grabog.r2",
+      "cost": {
+        "money": 1250,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.grabog.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.tongue.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.grabog.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.grabog.r3",
+      "cost": {
+        "money": 4200,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.grabog.sac.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.grabog.r3",
+      "cost": {
+        "money": 2500,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.horn.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.grabog.r3",
+      "cost": {
+        "money": 2500,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.sac.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.grabog.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.grabog.r3",
+      "cost": {
+        "money": 2500,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.grabog.r3",
+      "cost": {
+        "money": 2500,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.tongue.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.grabog.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.grabog.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.grabog.r3",
+      "cost": {
+        "money": 2500,
+        "items": [
+          {
+            "itemId": "mat.grabog.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.grabog.web.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.grabog.r2"
+    }
+  ]
+}

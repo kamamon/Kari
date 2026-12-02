@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "id": "monster.spinegale_juv",
+  "name": "疾棘竜の幼体 スパインリット",
+  "rigFamily": "biped_wing",
+  "assetId": "model.monster.spinegale",
+  "hp": 200,
+  "bodyRadius": 0.68,
+  "turnDegPerSec": 110,
+  "scale": 0.5,
+  "moveSpeed": 2.8,
+  "captureAllowed": false,
+  "weak": [
+    "ice",
+    "water"
+  ],
+  "resist": [],
+  "lootId": "loot.spinegale_juv",
+  "respawnTicks": null,
+  "breakStaggerTicks": 40,
+  "collision": [
+    {
+      "z": 0,
+      "r": 0.58
+    },
+    {
+      "z": -0.8,
+      "r": 0.44
+    }
+  ],
+  "approach": {
+    "stopDist": 2.3,
+    "faceDeg": 50
+  },
+  "turnSteps": {
+    "faceDeg": 50,
+    "backDeg": 130,
+    "left": "monster.spinegale_juv.turn_l",
+    "right": "monster.spinegale_juv.turn_r",
+    "backLeft": "monster.spinegale_juv.pivot_l",
+    "backRight": "monster.spinegale_juv.pivot_r"
+  },
+  "discover": null,
+  "parts": [
+    {
+      "id": "head",
+      "name": "頭の冠棘",
+      "hitzone": {
+        "cut": 0.8,
+        "blunt": 0.85,
+        "shot": 0.7
+      },
+      "elementZone": 0.2,
+      "breakDurability": 140,
+      "material": "shell",
+      "flinch": {
+        "threshold": 42,
+        "growth": 60,
+        "ticks": 46
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            1.87,
+            1.18
+          ],
+          "b": [
+            0,
+            1.8,
+            1.67
+          ],
+          "r": 0.23
+        }
+      ],
+      "head": true,
+      "brokenHitzone": {
+        "cut": 0.75,
+        "blunt": 0.7999999999999999,
+        "shot": 0.65
+      }
+    },
+    {
+      "id": "dewlap",
+      "name": "喉袋",
+      "hitzone": {
+        "cut": 0.9,
+        "blunt": 0.8,
+        "shot": 0.8
+      },
+      "elementZone": 0.2,
+      "breakDurability": 160,
+      "material": "hide",
+      "flinch": {
+        "threshold": 42,
+        "growth": 60,
+        "ticks": 46
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            1.49,
+            0.91
+          ],
+          "b": [
+            0,
+            1.15,
+            1
+          ],
+          "r": 0.19
+        }
+      ],
+      "brokenHitzone": {
+        "cut": 0.85,
+        "blunt": 0.75,
+        "shot": 0.75
+      }
+    },
+    {
+      "id": "spine",
+      "name": "背棘",
+      "hitzone": {
+        "cut": 0.5,
+        "blunt": 0.65,
+        "shot": 0.45
+      },
+      "elementZone": 0.2,
+      "breakDurability": 180,
+      "material": "shell",
+      "flinch": {
+        "threshold": 42,
+        "growth": 60,
+        "ticks": 46
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            1.86,
+            0.62
+          ],
+          "b": [
+            0,
+            1.86,
+            -0.66
+          ],
+          "r": 0.21
+        }
+      ],
+      "brokenHitzone": {
+        "cut": 0.44999999999999996,
+        "blunt": 0.6,
+        "shot": 0.4
+      }
+    },
+    {
+      "id": "legs",
+      "name": "後脚",
+      "hitzone": {
+        "cut": 0.65,
+        "blunt": 0.7,
+        "shot": 0.55
+      },
+      "elementZone": 0.2,
+      "breakDurability": 180,
+      "material": "hide",
+      "flinch": {
+        "threshold": 54,
+        "growth": 60,
+        "ticks": 120,
+        "topple": true
+      },
+      "shapes": [
+        {
+          "a": [
+            0.265,
+            1.2,
+            -0.3
+          ],
+          "b": [
+            0.33,
+            0.41,
+            -0.42
+          ],
+          "r": 0.19
+        },
+        {
+          "a": [
+            -0.265,
+            1.2,
+            -0.3
+          ],
+          "b": [
+            -0.33,
+            0.41,
+            -0.42
+          ],
+          "r": 0.19
+        },
+        {
+          "a": [
+            0.33,
+            0.41,
+            -0.42
+          ],
+          "b": [
+            0.33,
+            0.045,
+            0.33
+          ],
+          "r": 0.12
+        },
+        {
+          "a": [
+            -0.33,
+            0.41,
+            -0.42
+          ],
+          "b": [
+            -0.33,
+            0.045,
+            0.33
+          ],
+          "r": 0.12
+        }
+      ],
+      "brokenHitzone": {
+        "cut": 0.6,
+        "blunt": 0.65,
+        "shot": 0.5
+      }
+    },
+    {
+      "id": "tail",
+      "name": "尾扇",
+      "hitzone": {
+        "cut": 0.7,
+        "blunt": 0.55,
+        "shot": 0.6
+      },
+      "elementZone": 0.2,
+      "breakDurability": null,
+      "material": "shell",
+      "flinch": {
+        "threshold": 42,
+        "growth": 60,
+        "ticks": 46
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            1.42189,
+            -0.928
+          ],
+          "b": [
+            0,
+            1.45308,
+            -1.882
+          ],
+          "r": 0.2
+        },
+        {
+          "a": [
+            0,
+            1.45308,
+            -1.882
+          ],
+          "b": [
+            0,
+            1.39563,
+            -2.836
+          ],
+          "r": 0.15
+        },
+        {
+          "a": [
+            0,
+            1.39563,
+            -2.836
+          ],
+          "b": [
+            0,
+            1.32,
+            -3.992
+          ],
+          "r": 0.2
+        }
+      ],
+      "sever": {
+        "threshold": 200,
+        "staggerTicks": 92,
+        "shapesAfter": [
+          {
+            "a": [
+              0,
+              1.42189,
+              -0.928
+            ],
+            "b": [
+              0,
+              1.45308,
+              -1.882
+            ],
+            "r": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "body",
+      "name": "胴",
+      "hitzone": {
+        "cut": 0.6,
+        "blunt": 0.6,
+        "shot": 0.55
+      },
+      "elementZone": 0.2,
+      "breakDurability": null,
+      "material": "hide",
+      "flinch": {
+        "threshold": 42,
+        "growth": 60,
+        "ticks": 46
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            1.17,
+            -0.36
+          ],
+          "b": [
+            0,
+            1.47,
+            0.42
+          ],
+          "r": 0.4
+        },
+        {
+          "a": [
+            0,
+            1.47,
+            0.42
+          ],
+          "b": [
+            0,
+            1.84,
+            0.94
+          ],
+          "r": 0.25
+        }
+      ]
+    }
+  ],
+  "ai": {
+    "aggroRange": 200,
+    "cooldownTicks": [
+      70,
+      130
+    ],
+    "choices": [
+      {
+        "actionId": "monster.spinegale_juv.bite",
+        "minDist": 0,
+        "maxDist": 2.6,
+        "maxAngleDeg": 40,
+        "weight": 3
+      },
+      {
+        "actionId": "monster.spinegale_juv.dash",
+        "minDist": 5,
+        "maxDist": 13,
+        "maxAngleDeg": 30,
+        "weight": 3,
+        "cooldownTicks": 240,
+        "clearAhead": 8
+      },
+      {
+        "actionId": "monster.spinegale_juv.pounce",
+        "minDist": 3.5,
+        "maxDist": 7.5,
+        "maxAngleDeg": 35,
+        "weight": 3,
+        "cooldownTicks": 180,
+        "clearAhead": 4
+      },
+      {
+        "actionId": "monster.spinegale_juv.tail_sweep_l",
+        "minDist": 0,
+        "maxDist": 4.5,
+        "maxAngleDeg": 180,
+        "weight": 2,
+        "cooldownTicks": 180,
+        "side": "left",
+        "minAngleDeg": 60,
+        "ifSevered": {
+          "partId": "tail",
+          "actionId": "monster.spinegale_juv.tail_sweep_l_short"
+        }
+      },
+      {
+        "actionId": "monster.spinegale_juv.tail_sweep_r",
+        "minDist": 0,
+        "maxDist": 4.5,
+        "maxAngleDeg": 180,
+        "weight": 2,
+        "cooldownTicks": 180,
+        "side": "right",
+        "minAngleDeg": 60,
+        "ifSevered": {
+          "partId": "tail",
+          "actionId": "monster.spinegale_juv.tail_sweep_r_short"
+        }
+      },
+      {
+        "actionId": "monster.spinegale_juv.turn_bite",
+        "minDist": 0,
+        "maxDist": 2.5,
+        "maxAngleDeg": 85,
+        "weight": 2,
+        "cooldownTicks": 120
+      },
+      {
+        "actionId": "monster.spinegale_juv.backstep",
+        "minDist": 0,
+        "maxDist": 2.4,
+        "maxAngleDeg": 180,
+        "weight": 1,
+        "cooldownTicks": 420
+      }
+    ]
+  },
+  "parentId": "monster.spinegale",
+  "herd": {
+    "size": [
+      3,
+      5
+    ],
+    "spacing": 3.2,
+    "alertRange": 24,
+    "fleeRange": 13,
+    "fleeSpeedScale": 1.5,
+    "fleeTicks": 300,
+    "fightChance": 0.3,
+    "fightTicks": [
+      150,
+      360
+    ],
+    "scatter": false
+  }
+}

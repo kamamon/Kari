@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "id": "quest.borgam.r1",
+      "name": "淡光に轟く雷腕",
+      "kind": "hunt",
+      "summary": "霧灯樹海で雷腕獣を狩れ。腕の叩きつけと雷に注意し、腕の結晶を狙え。",
+      "mapId": "map.mistforest.survey",
+      "fieldId": "field.mistforest",
+      "targetMonsterId": "monster.borgam",
+      "rankId": "rank.1",
+      "requires": [
+        "quest.venolka.r1"
+      ],
+      "monsterSpawn": {
+        "x": 900,
+        "z": 9.5,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 72000,
+      "fieldTimeLimitTicks": 72000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 1050,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r1",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1
+    },
+    {
+      "id": "quest.borgam.r2",
+      "name": "樹海を震わす剛腕",
+      "kind": "hunt",
+      "summary": "帯電した腕の雷撃を見切り、両腕と背の結晶を壊して狩猟せよ。",
+      "mapId": "map.mistforest.survey",
+      "fieldId": "field.mistforest",
+      "targetMonsterId": "monster.borgam",
+      "rankId": "rank.2",
+      "requires": [
+        "quest.basin.003",
+        "quest.borgam.r1"
+      ],
+      "monsterSpawn": {
+        "x": 900,
+        "z": 9.5,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 108000,
+      "fieldTimeLimitTicks": 108000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 2100,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r2",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1.1923076923076923
+    },
+    {
+      "id": "quest.borgam.r3",
+      "name": "雷核、樹冠を裂く",
+      "kind": "hunt",
+      "summary": "雷を溜め込んだ成体。放電の後の隙を突き、霧灯樹海を取り戻せ。",
+      "mapId": "map.mistforest.survey",
+      "fieldId": "field.mistforest",
+      "targetMonsterId": "monster.borgam",
+      "rankId": "rank.3",
+      "requires": [
+        "quest.basin.r2.001",
+        "quest.borgam.r2"
+      ],
+      "monsterSpawn": {
+        "x": 900,
+        "z": 9.5,
+        "yaw": 3.141592653589793
+      },
+      "timeLimitTicks": 144000,
+      "fieldTimeLimitTicks": 144000,
+      "maxFaints": 3,
+      "returnTicks": 3600,
+      "supplies": [
+        {
+          "itemId": "item.heal_tonic",
+          "count": 5
+        },
+        {
+          "itemId": "item.bind_trap",
+          "count": 1
+        },
+        {
+          "itemId": "item.calm_orb",
+          "count": 3
+        },
+        {
+          "itemId": "item.whetstone",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "money": 4000,
+        "items": [
+          {
+            "itemId": "mat.borgam.fur.r3",
+            "count": 1
+          }
+        ]
+      },
+      "monsterAttackScale": 1.272727272727273
+    }
+  ]
+}

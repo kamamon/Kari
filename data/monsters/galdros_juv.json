@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "id": "monster.galdros_juv",
+  "name": "岩殻獣の幼体 コルドピル",
+  "rigFamily": "quadruped_heavy",
+  "assetId": "model.monster.galdros",
+  "hp": 260,
+  "bodyRadius": 1.5,
+  "turnDegPerSec": 65,
+  "scale": 0.6,
+  "moveSpeed": 2.4,
+  "captureAllowed": false,
+  "weak": [
+    "fire"
+  ],
+  "resist": [
+    "thunder"
+  ],
+  "lootId": "loot.galdros_juv",
+  "respawnTicks": null,
+  "breakStaggerTicks": 40,
+  "collision": [
+    {
+      "z": 0,
+      "r": 1.45
+    },
+    {
+      "z": 1.15,
+      "r": 1.05
+    },
+    {
+      "z": -1.15,
+      "r": 1.05
+    }
+  ],
+  "approach": {
+    "stopDist": 3.4,
+    "faceDeg": 55
+  },
+  "turnSteps": {
+    "faceDeg": 50,
+    "backDeg": 130,
+    "left": "monster.galdros_juv.turn_l90",
+    "right": "monster.galdros_juv.turn_r90",
+    "backLeft": "monster.galdros_juv.turn_l180",
+    "backRight": "monster.galdros_juv.turn_r180"
+  },
+  "discover": null,
+  "parts": [
+    {
+      "id": "head",
+      "name": "頭",
+      "hitzone": {
+        "cut": 0.8,
+        "blunt": 0.9,
+        "shot": 0.7
+      },
+      "brokenHitzone": {
+        "cut": 0.75,
+        "blunt": 0.85,
+        "shot": 0.65
+      },
+      "elementZone": 0.2,
+      "breakDurability": 220,
+      "material": "rock",
+      "head": true,
+      "flinch": {
+        "threshold": 54,
+        "growth": 60,
+        "ticks": 50
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            1.66,
+            2
+          ],
+          "r": 0.5
+        },
+        {
+          "a": [
+            0,
+            1.52,
+            2.36
+          ],
+          "r": 0.3
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "name": "尾",
+      "hitzone": {
+        "cut": 0.7,
+        "blunt": 0.55,
+        "shot": 0.6
+      },
+      "elementZone": 0.15,
+      "breakDurability": null,
+      "material": "hide",
+      "flinch": {
+        "threshold": 48,
+        "growth": 60,
+        "ticks": 46
+      },
+      "sever": {
+        "threshold": 260,
+        "staggerTicks": 110,
+        "shapesAfter": [
+          {
+            "a": [
+              0,
+              0.95,
+              -1.6
+            ],
+            "b": [
+              0,
+              0.8,
+              -2.1
+            ],
+            "r": 0.32
+          }
+        ]
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            0.95,
+            -1.6
+          ],
+          "b": [
+            0,
+            0.7,
+            -2.9
+          ],
+          "r": 0.33
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "name": "背殻",
+      "hitzone": {
+        "cut": 0.4,
+        "blunt": 0.55,
+        "shot": 0.35
+      },
+      "brokenHitzone": {
+        "cut": 0.45,
+        "blunt": 0.55,
+        "shot": 0.4
+      },
+      "elementZone": 0.1,
+      "breakDurability": 320,
+      "material": "shell",
+      "flinch": {
+        "threshold": 72,
+        "growth": 80,
+        "ticks": 46
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            1.9,
+            0.9
+          ],
+          "b": [
+            0,
+            1.9,
+            -1
+          ],
+          "r": 0.62
+        }
+      ]
+    },
+    {
+      "id": "foreleg",
+      "name": "前脚",
+      "hitzone": {
+        "cut": 0.53,
+        "blunt": 0.57,
+        "shot": 0.45
+      },
+      "elementZone": 0.1,
+      "breakDurability": null,
+      "material": "rock",
+      "flinch": {
+        "threshold": 60,
+        "growth": 110,
+        "ticks": 190,
+        "topple": true
+      },
+      "shapes": [
+        {
+          "a": [
+            1,
+            0.3,
+            1.05
+          ],
+          "b": [
+            1,
+            1.1,
+            1.05
+          ],
+          "r": 0.42
+        },
+        {
+          "a": [
+            -1,
+            0.3,
+            1.05
+          ],
+          "b": [
+            -1,
+            1.1,
+            1.05
+          ],
+          "r": 0.42
+        }
+      ]
+    },
+    {
+      "id": "hindleg",
+      "name": "後脚",
+      "hitzone": {
+        "cut": 0.55,
+        "blunt": 0.57,
+        "shot": 0.47
+      },
+      "elementZone": 0.1,
+      "breakDurability": null,
+      "material": "hide",
+      "flinch": {
+        "threshold": 60,
+        "growth": 110,
+        "ticks": 190,
+        "topple": true
+      },
+      "shapes": [
+        {
+          "a": [
+            0.95,
+            0.3,
+            -1.05
+          ],
+          "b": [
+            0.95,
+            1.05,
+            -1.05
+          ],
+          "r": 0.42
+        },
+        {
+          "a": [
+            -0.95,
+            0.3,
+            -1.05
+          ],
+          "b": [
+            -0.95,
+            1.05,
+            -1.05
+          ],
+          "r": 0.42
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "name": "胴",
+      "hitzone": {
+        "cut": 0.6,
+        "blunt": 0.6,
+        "shot": 0.55
+      },
+      "elementZone": 0.15,
+      "breakDurability": null,
+      "material": "hide",
+      "flinch": {
+        "threshold": 90,
+        "growth": 100,
+        "ticks": 46
+      },
+      "shapes": [
+        {
+          "a": [
+            0,
+            1.3,
+            1.1
+          ],
+          "b": [
+            0,
+            1.3,
+            -1.1
+          ],
+          "r": 0.82
+        }
+      ]
+    }
+  ],
+  "ai": {
+    "aggroRange": 200,
+    "cooldownTicks": [
+      70,
+      130
+    ],
+    "choices": [
+      {
+        "actionId": "monster.galdros_juv.slam_l",
+        "minDist": 0,
+        "maxDist": 4.8,
+        "maxAngleDeg": 40,
+        "side": "left",
+        "weight": 3
+      },
+      {
+        "actionId": "monster.galdros_juv.slam_r",
+        "minDist": 0,
+        "maxDist": 4.8,
+        "maxAngleDeg": 40,
+        "side": "right",
+        "weight": 3
+      },
+      {
+        "actionId": "monster.galdros_juv.tail_sweep",
+        "minDist": 0,
+        "maxDist": 4.4,
+        "minAngleDeg": 70,
+        "maxAngleDeg": 180,
+        "weight": 2,
+        "ifSevered": {
+          "partId": "tail",
+          "actionId": "monster.galdros_juv.tail_sweep_short"
+        }
+      },
+      {
+        "actionId": "monster.galdros_juv.bite",
+        "minDist": 0,
+        "maxDist": 4.6,
+        "maxAngleDeg": 30,
+        "weight": 2.5
+      },
+      {
+        "actionId": "monster.galdros_juv.head_swing",
+        "minDist": 0,
+        "maxDist": 4.4,
+        "maxAngleDeg": 55,
+        "weight": 2
+      },
+      {
+        "actionId": "monster.galdros_juv.charge_short",
+        "minDist": 4.5,
+        "maxDist": 10,
+        "maxAngleDeg": 30,
+        "weight": 1.5,
+        "cooldownTicks": 300,
+        "clearAhead": 6
+      },
+      {
+        "actionId": "monster.galdros_juv.retreat",
+        "minDist": 0,
+        "maxDist": 2.6,
+        "maxAngleDeg": 180,
+        "weight": 0.8,
+        "cooldownTicks": 500
+      },
+      {
+        "actionId": "monster.galdros_juv.threat",
+        "minDist": 8,
+        "maxDist": 22,
+        "maxAngleDeg": 60,
+        "weight": 0.6,
+        "cooldownTicks": 700
+      }
+    ]
+  },
+  "parentId": "monster.galdros",
+  "herd": {
+    "size": [
+      3,
+      4
+    ],
+    "spacing": 4.2,
+    "alertRange": 20,
+    "fleeRange": 10,
+    "fleeSpeedScale": 1.6,
+    "fleeTicks": 360,
+    "fightChance": 0.35,
+    "fightTicks": [
+      180,
+      420
+    ],
+    "scatter": false
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "tables": [
+    {
+      "id": "loot.galdros_juv",
+      "carve": {
+        "count": 1,
+        "table": [
+          {
+            "itemId": "mat.galdros.shell_shard",
+            "weight": 60
+          },
+          {
+            "itemId": "mat.galdros.hard_bone",
+            "weight": 40
+          }
+        ]
+      },
+      "capture": {
+        "count": 1,
+        "table": [
+          {
+            "itemId": "mat.galdros.shell_shard",
+            "weight": 60
+          },
+          {
+            "itemId": "mat.galdros.hard_bone",
+            "weight": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot.spinegale_juv",
+      "carve": {
+        "count": 1,
+        "table": [
+          {
+            "itemId": "mat.spinegale.scale.r1",
+            "weight": 60
+          },
+          {
+            "itemId": "mat.spinegale.claw.r1",
+            "weight": 40
+          }
+        ]
+      },
+      "capture": {
+        "count": 1,
+        "table": [
+          {
+            "itemId": "mat.spinegale.scale.r1",
+            "weight": 60
+          },
+          {
+            "itemId": "mat.spinegale.claw.r1",
+            "weight": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot.rimegale.r1",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.rimegale.scale.r1",
+            "weight": 40
+          },
+          {
+            "itemId": "mat.rimegale.claw.r1",
+            "weight": 25
+          },
+          {
+            "itemId": "mat.rimegale.spine.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.rimegale.dewlap.r1",
+            "weight": 10
+          },
+          {
+            "itemId": "mat.rimegale.tendon.r1",
+            "weight": 7
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.rimegale.scale.r1",
+            "weight": 30
+          },
+          {
+            "itemId": "mat.rimegale.claw.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.rimegale.spine.r1",
+            "weight": 14
+          },
+          {
+            "itemId": "mat.rimegale.dewlap.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.rimegale.tail_fan.r1",
+            "weight": 10
+          },
+          {
+            "itemId": "mat.rimegale.tendon.r1",
+            "weight": 10
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.spine.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.rimegale.scale.r1",
+              "weight": 30
+            }
+          ]
+        },
+        "dewlap": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.dewlap.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.rimegale.scale.r1",
+              "weight": 30
+            }
+          ]
+        },
+        "spine": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.spine.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.rimegale.scale.r1",
+              "weight": 30
+            }
+          ]
+        },
+        "legs": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.claw.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.rimegale.tendon.r1",
+              "weight": 30
+            }
+          ]
+        }
+      },
+      "severed": {
+        "tail": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.rimegale.tail_fan.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.rimegale.scale.r1",
+              "weight": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loot.aragnel.r1",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.aragnel.shell.r1",
+            "weight": 34
+          },
+          {
+            "itemId": "mat.aragnel.fang.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.aragnel.leg.r1",
+            "weight": 20
+          },
+          {
+            "itemId": "mat.aragnel.silk.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.aragnel.gland.r1",
+            "weight": 14
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.aragnel.shell.r1",
+            "weight": 24
+          },
+          {
+            "itemId": "mat.aragnel.fang.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.aragnel.leg.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.aragnel.silk.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.aragnel.cap.r1",
+            "weight": 12
+          },
+          {
+            "itemId": "mat.aragnel.gland.r1",
+            "weight": 14
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.aragnel.fang.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.aragnel.shell.r1",
+              "weight": 30
+            }
+          ]
+        },
+        "cap": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.aragnel.cap.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.aragnel.silk.r1",
+              "weight": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loot.narvarg.r1",
+      "carve": {
+        "count": 3,
+        "table": [
+          {
+            "itemId": "mat.narvarg.fur.r1",
+            "weight": 34
+          },
+          {
+            "itemId": "mat.narvarg.claw.r1",
+            "weight": 18
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r1",
+            "weight": 14
+          },
+          {
+            "itemId": "mat.narvarg.tail.r1",
+            "weight": 20
+          },
+          {
+            "itemId": "mat.narvarg.gland.r1",
+            "weight": 14
+          }
+        ]
+      },
+      "capture": {
+        "count": 4,
+        "table": [
+          {
+            "itemId": "mat.narvarg.fur.r1",
+            "weight": 24
+          },
+          {
+            "itemId": "mat.narvarg.claw.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.narvarg.whisker.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.narvarg.fluke.r1",
+            "weight": 14
+          },
+          {
+            "itemId": "mat.narvarg.tail.r1",
+            "weight": 16
+          },
+          {
+            "itemId": "mat.narvarg.gland.r1",
+            "weight": 14
+          }
+        ]
+      },
+      "breaks": {
+        "head": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.narvarg.whisker.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.narvarg.fur.r1",
+              "weight": 30
+            }
+          ]
+        },
+        "fluke": {
+          "count": 1,
+          "table": [
+            {
+              "itemId": "mat.narvarg.fluke.r1",
+              "weight": 70
+            },
+            {
+              "itemId": "mat.narvarg.tail.r1",
+              "weight": 30
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
