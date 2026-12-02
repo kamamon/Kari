@@ -1,0 +1,1926 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.organos.r1",
+      "name": "轟管断剣",
+      "family": "heavy_blade",
+      "attack": 92,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.guard_blade.organos.r1",
+      "name": "轟管護刃",
+      "family": "guard_blade",
+      "attack": 89,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.twin_blades.organos.r1",
+      "name": "双轟爪",
+      "family": "twin_blades",
+      "attack": 87,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_blade.organos.r1",
+      "name": "轟管流刀",
+      "family": "long_blade",
+      "attack": 91,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.war_maul.organos.r1",
+      "name": "轟管砕槌",
+      "family": "war_maul",
+      "attack": 93,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_lance.organos.r1",
+      "name": "轟管尖槍",
+      "family": "long_lance",
+      "attack": 92,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.ring_bow.organos.r1",
+      "name": "轟管環弓",
+      "family": "ring_bow",
+      "attack": 89,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.hunting_horn.organos.r1",
+      "name": "轟鳴響笛",
+      "family": "hunting_horn",
+      "attack": 92,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.gunlance.organos.r1",
+      "name": "轟管銃槍",
+      "family": "gunlance",
+      "attack": 92,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.light_bowgun.organos.r1",
+      "name": "轟管軽弩",
+      "family": "light_bowgun",
+      "attack": 88,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_bowgun.organos.r1",
+      "name": "轟管重弩",
+      "family": "heavy_bowgun",
+      "attack": 94,
+      "element": {
+        "type": "wind",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_blade.organos.r2",
+      "name": "響管断剣",
+      "family": "heavy_blade",
+      "attack": 104,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.organos.r2",
+      "name": "響管護刃",
+      "family": "guard_blade",
+      "attack": 101,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.organos.r2",
+      "name": "双響爪",
+      "family": "twin_blades",
+      "attack": 99,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.organos.r2",
+      "name": "響管流刀",
+      "family": "long_blade",
+      "attack": 103,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.organos.r2",
+      "name": "響管重槌",
+      "family": "war_maul",
+      "attack": 105,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.organos.r2",
+      "name": "響管穿槍",
+      "family": "long_lance",
+      "attack": 104,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.organos.r2",
+      "name": "響管環弓",
+      "family": "ring_bow",
+      "attack": 101,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.organos.r2",
+      "name": "響鳴奏笛",
+      "family": "hunting_horn",
+      "attack": 104,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.organos.r2",
+      "name": "響管砲槍",
+      "family": "gunlance",
+      "attack": 104,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.organos.r2",
+      "name": "響管速弩",
+      "family": "light_bowgun",
+      "attack": 100,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.organos.r2",
+      "name": "響管重砲",
+      "family": "heavy_bowgun",
+      "attack": 106,
+      "element": {
+        "type": "wind",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.organos.r3",
+      "name": "回廊絶断",
+      "family": "heavy_blade",
+      "attack": 120,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.organos.r3",
+      "name": "回廊護刃",
+      "family": "guard_blade",
+      "attack": 116,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.organos.r3",
+      "name": "回廊双牙",
+      "family": "twin_blades",
+      "attack": 114,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.organos.r3",
+      "name": "回廊閃刀",
+      "family": "long_blade",
+      "attack": 118,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.organos.r3",
+      "name": "回廊轟槌",
+      "family": "war_maul",
+      "attack": 121,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.organos.r3",
+      "name": "回廊天槍",
+      "family": "long_lance",
+      "attack": 120,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.organos.r3",
+      "name": "回廊天弓",
+      "family": "ring_bow",
+      "attack": 116,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.organos.r3",
+      "name": "回廊響奏",
+      "family": "hunting_horn",
+      "attack": 120,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.organos.r3",
+      "name": "回廊轟槍",
+      "family": "gunlance",
+      "attack": 120,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.organos.r3",
+      "name": "回廊閃弩",
+      "family": "light_bowgun",
+      "attack": 115,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.organos.r3",
+      "name": "回廊轟弩",
+      "family": "heavy_bowgun",
+      "attack": 122,
+      "element": {
+        "type": "wind",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.organos",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.organos.r1",
+      "slot": "head",
+      "name": "轟管兜",
+      "defense": 16,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "stun",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.organos.r1",
+      "slot": "chest",
+      "name": "轟管毛衣",
+      "defense": 17,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.organos.r1",
+      "slot": "arms",
+      "name": "轟管腕甲",
+      "defense": 16,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.organos.r1",
+      "slot": "waist",
+      "name": "轟管腰帯",
+      "defense": 15,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.organos.r1",
+      "slot": "legs",
+      "name": "轟管脚装",
+      "defense": 16,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.organos.r2",
+      "slot": "head",
+      "name": "響管兜",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "stun",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.organos.r2",
+      "slot": "chest",
+      "name": "響管毛鎧",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.organos.r2",
+      "slot": "arms",
+      "name": "響管腕甲",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.organos.r2",
+      "slot": "waist",
+      "name": "響管腰甲",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.organos.r2",
+      "slot": "legs",
+      "name": "響管脚装",
+      "defense": 26,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.organos.r3",
+      "slot": "head",
+      "name": "回廊管冠",
+      "defense": 43,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "stun",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.organos.r3",
+      "slot": "chest",
+      "name": "回廊毛鎧",
+      "defense": 43,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.organos.r3",
+      "slot": "arms",
+      "name": "回廊剛腕",
+      "defense": 43,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.organos.r3",
+      "slot": "waist",
+      "name": "回廊腰甲",
+      "defense": 43,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "wind",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.organos.r3",
+      "slot": "legs",
+      "name": "回廊踏脚",
+      "defense": 43,
+      "resist": {
+        "wind": 3,
+        "water": 1,
+        "fire": -2,
+        "ice": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.organos",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.organos.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.sac.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.organos.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.organos.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.sac.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.organos.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.organos.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.pipe.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.organos.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.organos.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.quill.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.organos.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.organos.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.organos.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.organos.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.organos.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.organos.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.quill.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.heavy_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.guard_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.twin_blades.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.long_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.war_maul.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.long_lance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.ring_bow.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.hunting_horn.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.gunlance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.sac.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.light_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.heavy_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.organos.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.sac.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.head.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.organos.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.pipe.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.chest.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.organos.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.quill.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.arms.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.organos.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.waist.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.organos.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.legs.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.organos.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.quill.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.organos.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.quill.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.pipe.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.sac.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.organos.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.organos.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.organos.sac.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.organos.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.pipe.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.organos.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.quill.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.organos.marrow.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.organos.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.organos.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.sac.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.organos.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.organos.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.organos.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.organos.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.organos.quill.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.organos.r2"
+    }
+  ]
+}

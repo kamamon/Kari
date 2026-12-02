@@ -19,7 +19,7 @@ import { questGoal } from './targets';
 import { fieldArtUrl } from './icons';
 import { renderStoryPanel } from './story';
 import { receptionGroups, questActivity, QUEST_ACTIVITY_LABELS, questIconStrip, deliveryIconStrip, planIconStrip, deliveryReceptionRank, type ReceptionEntry } from './questReception';
-import { hunterStars, nextPromotion } from '../data/progression';
+import { hunterStars, nextPromotion, requireName } from '../data/progression';
 import { DRAFT_KIND_NAMES, changedKinds, describeKind, draftOf, editableAppearance, emptyDraft } from '../data/appearance';
 import { computeGear } from '../game/gear';
 import { armorStat, gearSummary, weaponShortName, weaponStat } from './gearText';
@@ -1122,7 +1122,7 @@ export class BaseScreen {
     }
     const unlocked = questUnlocked(doc, q);
     if (!unlocked) {
-      const need = (q.requires ?? []).filter((id) => !(doc.progress.questClears[id] ?? 0)).map((id) => `「${c.quests.get(id)?.name ?? id}」`);
+      const need = (q.requires ?? []).filter((id) => !(doc.progress.questClears[id] ?? 0)).map((id) => `「${requireName(c, id)}」`);
       pane.appendChild(el('p', 'reception-locked-note', `${need.join('と')}を達成すると受けられます。`));
     }
     pane.appendChild(el('p','reception-detail-note','出発準備：'+prepText(lifeOf(doc).prep)+'｜装備 '+(c.weapons.get(doc.equippedWeaponId)?.name??'現在の武器')));
@@ -1371,7 +1371,7 @@ export class BaseScreen {
     let ready = 0;
     for (const [series, list] of groups) {
       const species = c.monsters.get(`monster.${series.split('.')[1] ?? ''}`)?.name ?? '';
-      const label = series === 'series.durgand' ? '轟嚢熊シリーズ' : series === 'series.nazrok' ? '噴鼻獣シリーズ' : series === 'series.skorva' ? '毒尾蜥シリーズ' : series === 'series.balkadon' ? '熾甲獣シリーズ' : series === 'series.murgant' ? '菌甲獣シリーズ' : series === 'series.aldoid' ? '渦鰭竜シリーズ' : series === 'series.narvarg' ? '氷鬚獣シリーズ' : series === 'series.aragnel' ? '紡嵐蛛シリーズ' : series === 'series.veilarn' ? '霧翼竜シリーズ' : series === 'series.ignavorg' ? '焔殻竜シリーズ' : series === 'series.grabog' ? '沼呑蛙シリーズ' : series === 'series.gravants' ? '石鎧獣シリーズ' : series === 'series.alvoda' ? '瀑鰭獣シリーズ' : series === 'series.delvas' ? '砂潜蛇シリーズ' : series === 'series.borgam' ? '雷腕獣シリーズ' : series === 'series.venolka' ? '毒羽竜シリーズ' : series === 'series.frostald' ? '氷冠獣シリーズ' : series === 'series.spinegale' ? '疾棘竜シリーズ' : (nameOf(recipeResult(list[0]!)).split('の')[0] ?? series);
+      const label = series === 'series.durgand' ? '轟嚢熊シリーズ' : series === 'series.nazrok' ? '噴鼻獣シリーズ' : series === 'series.skorva' ? '毒尾蜥シリーズ' : series === 'series.balkadon' ? '熾甲獣シリーズ' : series === 'series.murgant' ? '菌甲獣シリーズ' : series === 'series.lamelzard' ? '雷套竜シリーズ' : series === 'series.organos' ? '轟管獣シリーズ' : series === 'series.aldoid' ? '渦鰭竜シリーズ' : series === 'series.narvarg' ? '氷鬚獣シリーズ' : series === 'series.aragnel' ? '紡嵐蛛シリーズ' : series === 'series.veilarn' ? '霧翼竜シリーズ' : series === 'series.ignavorg' ? '焔殻竜シリーズ' : series === 'series.grabog' ? '沼呑蛙シリーズ' : series === 'series.gravants' ? '石鎧獣シリーズ' : series === 'series.alvoda' ? '瀑鰭獣シリーズ' : series === 'series.delvas' ? '砂潜蛇シリーズ' : series === 'series.borgam' ? '雷腕獣シリーズ' : series === 'series.venolka' ? '毒羽竜シリーズ' : series === 'series.frostald' ? '氷冠獣シリーズ' : series === 'series.spinegale' ? '疾棘竜シリーズ' : (nameOf(recipeResult(list[0]!)).split('の')[0] ?? series);
       const box = el('details', 'forge-series');
       box.dataset.series = series;
       const head = el('summary');

@@ -1,7 +1,7 @@
 {
   "name": "veilbound-hunters",
   "private": true,
-  "version": "0.123.0",
+  "version": "0.124.0",
   "description": "霧境の狩人 - VEILBOUND HUNTERS / 横画面・三人称3Dのオリジナル狩猟アクション",
   "type": "module",
   "engines": {
@@ -9,9 +9,9 @@
   },
   "scripts": {
     "spinegale:build": "node tools/spinegale/ensure.mjs && node tools/spinegale/hi3d_ensure.mjs",
-    "predev": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build && npm run gravants:build && npm run grabog:build && npm run veilarn:build && npm run ignavorg:build && npm run aragnel:build && npm run narvarg:build && npm run galdrosgear:build && npm run beast4:build",
-    "prebuild": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build && npm run gravants:build && npm run grabog:build && npm run veilarn:build && npm run ignavorg:build && npm run aragnel:build && npm run narvarg:build && npm run galdrosgear:build && npm run beast4:build",
-    "pretest": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build && npm run gravants:build && npm run grabog:build && npm run veilarn:build && npm run ignavorg:build && npm run aragnel:build && npm run narvarg:build && npm run galdrosgear:build && npm run beast4:build",
+    "predev": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build && npm run gravants:build && npm run grabog:build && npm run veilarn:build && npm run ignavorg:build && npm run aragnel:build && npm run narvarg:build && npm run lamelzard:build && npm run organos:build && npm run galdrosgear:build && npm run beast4:build",
+    "prebuild": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build && npm run gravants:build && npm run grabog:build && npm run veilarn:build && npm run ignavorg:build && npm run aragnel:build && npm run narvarg:build && npm run lamelzard:build && npm run organos:build && npm run galdrosgear:build && npm run beast4:build",
+    "pretest": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build && npm run gravants:build && npm run grabog:build && npm run veilarn:build && npm run ignavorg:build && npm run aragnel:build && npm run narvarg:build && npm run lamelzard:build && npm run organos:build && npm run galdrosgear:build && npm run beast4:build",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -34,7 +34,7 @@
     "hunter:masks": "python3 tools/hunter-masks.py",
     "design:doc": "python3 tools/design-doc/build.py tools/out/design-v2.html docs/design-v2/monsters && node tools/design-doc/pdf.mjs tools/out/design-v2.html docs/source/VEILBOUND_HUNTERS_design_v2.0.pdf",
     "publish:pages": "bash tools/publish-pages.sh",
-    "preassets:validate": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build && npm run gravants:build && npm run grabog:build && npm run veilarn:build && npm run ignavorg:build && npm run aragnel:build && npm run narvarg:build && npm run galdrosgear:build && npm run beast4:build",
+    "preassets:validate": "npm run spinegale:build && npm run frostald:build && npm run venolka:build && npm run borgam:build && npm run delvas:build && npm run alvoda:build && npm run galdros:build && npm run gravants:build && npm run grabog:build && npm run veilarn:build && npm run ignavorg:build && npm run aragnel:build && npm run narvarg:build && npm run lamelzard:build && npm run organos:build && npm run galdrosgear:build && npm run beast4:build",
     "frostald:build": "node tools/frostald/ensure.mjs",
     "frostald:master": "npm run frostald:build && node tools/frostald/ensure.mjs --master --install",
     "venolka:build": "node tools/venolka/ensure.mjs",
@@ -88,7 +88,13 @@
     "naval:hi3d": "node tools/naval/hi3d-shots.mjs && python3 tools/naval/hi3d-pack.py",
     "delvas:build": "node tools/delvas/ensure.mjs",
     "delvas:bake": "node tools/delvas/ensure.mjs --bake",
-    "rimegale:gen": "node tools/rimegale/gen.mjs"
+    "rimegale:gen": "node tools/rimegale/gen.mjs",
+    "lamelzard:build": "node tools/beast6/ensure.mjs lamelzard",
+    "lamelzard:bake": "node tools/beast6/ensure.mjs lamelzard --bake",
+    "lamelzard:equipment": "python3 tools/beast6/gen_equipment.py lamelzard",
+    "organos:build": "node tools/beast6/ensure.mjs organos",
+    "organos:bake": "node tools/beast6/ensure.mjs organos --bake",
+    "organos:equipment": "python3 tools/beast6/gen_equipment.py organos"
   },
   "dependencies": {
     "three": "0.187.0"

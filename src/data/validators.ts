@@ -444,6 +444,8 @@ export function crossCheck(c: Content, errors: string[]): void {
     if (!c.ranks.has(q.rankId)) errors.push(`quest ${q.id}: 段階 ${String(q.rankId)} が無い`);
     for (const need of q.requires ?? []) {
       const other = c.quests.get(need);
+      // 準備中の緊急（progression の plans）は、その星の依頼の条件に入る（v0.124.0。D-233。読み込みの後の検査で見える）
+      if (!other && c.board?.progression?.plans.some((p) => p.id === need)) continue;
       if (!other || need === q.id) errors.push(`quest ${q.id}: requires の依頼 ${need} が不正`);
       // 先に達成する依頼は、同じか下の段階（上の段階を条件にすると、どこからも入れなくなる）
       else if ((c.ranks.get(other.rankId)?.order ?? 0) > (c.ranks.get(q.rankId)?.order ?? 0)) errors.push(`quest ${q.id}: requires の依頼 ${need} の段階が上`);
@@ -1479,7 +1481,7 @@ export async function assembleContent(getRaw: JsonGetter, opts: LoadOptions = {}
     const eq = (await get(f)) as { schemaVersion: number; weapons?: WeaponDef[]; armor?: ArmorDef[]; recipes?: RecipeDef[]; armorTraits?: Record<string, Pick<ArmorDef, 'resist' | 'skill'>> };
     checkVersion(f, eq.schemaVersion, errors);
     // スパインゲイルの11系統を保存し、実装済みの系統だけを有効化する（保留モーションセットも対応）。
-    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json' || f === 'equipment_alvoda.json' || f === 'equipment_gravants.json' || f === 'equipment_grabog.json' || f === 'equipment_veilarn.json' || f === 'equipment_ignavorg.json' || f === 'equipment_aragnel.json' || f === 'equipment_narvarg.json' || f === 'equipment_aldoid.json' || f === 'equipment_durgand.json' || f === 'equipment_nazrok.json' || f === 'equipment_skorva.json' || f === 'equipment_balkadon.json' || f === 'equipment_murgant.json';
+    const deferred = f === 'equipment_spinegale.json' || f === 'equipment_frostald.json' || f === 'equipment_venolka.json' || f === 'equipment_borgam.json' || f === 'equipment_delvas.json' || f === 'equipment_alvoda.json' || f === 'equipment_gravants.json' || f === 'equipment_grabog.json' || f === 'equipment_veilarn.json' || f === 'equipment_ignavorg.json' || f === 'equipment_aragnel.json' || f === 'equipment_narvarg.json' || f === 'equipment_lamelzard.json' || f === 'equipment_organos.json' || f === 'equipment_aldoid.json' || f === 'equipment_durgand.json' || f === 'equipment_nazrok.json' || f === 'equipment_skorva.json' || f === 'equipment_balkadon.json' || f === 'equipment_murgant.json';
     const enabled = new Set((eq.weapons ?? []).filter(w => !deferred || content.families.has(w.family)).map(w => w.id));
     for (const w of eq.weapons ?? []) if (!deferred || enabled.has(w.id)) putUnique(content.weapons, w.id, w, 'weapon', errors);
     for (const a of eq.armor ?? []) putUnique(content.armor, a.id, a, 'armor', errors);

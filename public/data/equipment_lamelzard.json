@@ -1,0 +1,1926 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.lamelzard.r1",
+      "name": "雷套断剣",
+      "family": "heavy_blade",
+      "attack": 92,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.guard_blade.lamelzard.r1",
+      "name": "雷套護刃",
+      "family": "guard_blade",
+      "attack": 89,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.twin_blades.lamelzard.r1",
+      "name": "双雷爪",
+      "family": "twin_blades",
+      "attack": 87,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_blade.lamelzard.r1",
+      "name": "雷鱗流刀",
+      "family": "long_blade",
+      "attack": 91,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.war_maul.lamelzard.r1",
+      "name": "雷扇砕槌",
+      "family": "war_maul",
+      "attack": 93,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.long_lance.lamelzard.r1",
+      "name": "雷套尖槍",
+      "family": "long_lance",
+      "attack": 92,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.ring_bow.lamelzard.r1",
+      "name": "雷扇環弓",
+      "family": "ring_bow",
+      "attack": 89,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.hunting_horn.lamelzard.r1",
+      "name": "雷鳴響笛",
+      "family": "hunting_horn",
+      "attack": 92,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.gunlance.lamelzard.r1",
+      "name": "雷套銃槍",
+      "family": "gunlance",
+      "attack": 92,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.light_bowgun.lamelzard.r1",
+      "name": "雷鱗軽弩",
+      "family": "light_bowgun",
+      "attack": 88,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_bowgun.lamelzard.r1",
+      "name": "雷扇重弩",
+      "family": "heavy_bowgun",
+      "attack": 94,
+      "element": {
+        "type": "thunder",
+        "value": 26
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "weapon.heavy_blade.lamelzard.r2",
+      "name": "鳴套断剣",
+      "family": "heavy_blade",
+      "attack": 104,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.guard_blade.lamelzard.r2",
+      "name": "鳴套護刃",
+      "family": "guard_blade",
+      "attack": 101,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.twin_blades.lamelzard.r2",
+      "name": "双鳴爪",
+      "family": "twin_blades",
+      "attack": 99,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_blade.lamelzard.r2",
+      "name": "鳴鱗流刀",
+      "family": "long_blade",
+      "attack": 103,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.war_maul.lamelzard.r2",
+      "name": "鳴扇重槌",
+      "family": "war_maul",
+      "attack": 105,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.long_lance.lamelzard.r2",
+      "name": "鳴套穿槍",
+      "family": "long_lance",
+      "attack": 104,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.ring_bow.lamelzard.r2",
+      "name": "鳴扇環弓",
+      "family": "ring_bow",
+      "attack": 101,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.hunting_horn.lamelzard.r2",
+      "name": "鳴雷奏笛",
+      "family": "hunting_horn",
+      "attack": 104,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.gunlance.lamelzard.r2",
+      "name": "鳴套砲槍",
+      "family": "gunlance",
+      "attack": 104,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.light_bowgun.lamelzard.r2",
+      "name": "鳴鱗速弩",
+      "family": "light_bowgun",
+      "attack": 100,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_bowgun.lamelzard.r2",
+      "name": "鳴扇重砲",
+      "family": "heavy_bowgun",
+      "attack": 106,
+      "element": {
+        "type": "thunder",
+        "value": 35
+      },
+      "affinity": 0,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "weapon.heavy_blade.lamelzard.r3",
+      "name": "玻璃絶断",
+      "family": "heavy_blade",
+      "attack": 120,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.guard_blade.lamelzard.r3",
+      "name": "玻璃護刃",
+      "family": "guard_blade",
+      "attack": 116,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.twin_blades.lamelzard.r3",
+      "name": "玻璃双牙",
+      "family": "twin_blades",
+      "attack": 114,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_blade.lamelzard.r3",
+      "name": "玻璃閃刀",
+      "family": "long_blade",
+      "attack": 118,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.war_maul.lamelzard.r3",
+      "name": "玻璃轟槌",
+      "family": "war_maul",
+      "attack": 121,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.long_lance.lamelzard.r3",
+      "name": "玻璃天槍",
+      "family": "long_lance",
+      "attack": 120,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.ring_bow.lamelzard.r3",
+      "name": "玻璃天弓",
+      "family": "ring_bow",
+      "attack": 116,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.hunting_horn.lamelzard.r3",
+      "name": "玻璃響奏",
+      "family": "hunting_horn",
+      "attack": 120,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.gunlance.lamelzard.r3",
+      "name": "玻璃轟槍",
+      "family": "gunlance",
+      "attack": 120,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.light_bowgun.lamelzard.r3",
+      "name": "玻璃閃弩",
+      "family": "light_bowgun",
+      "attack": 115,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "weapon.heavy_bowgun.lamelzard.r3",
+      "name": "玻璃轟弩",
+      "family": "heavy_bowgun",
+      "attack": 122,
+      "element": {
+        "type": "thunder",
+        "value": 48
+      },
+      "affinity": 4,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.lamelzard.r1",
+      "slot": "head",
+      "name": "雷套兜",
+      "defense": 16,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.chest.lamelzard.r1",
+      "slot": "chest",
+      "name": "雷套胴衣",
+      "defense": 17,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.arms.lamelzard.r1",
+      "slot": "arms",
+      "name": "雷套腕甲",
+      "defense": 16,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.waist.lamelzard.r1",
+      "slot": "waist",
+      "name": "雷扇腰帯",
+      "defense": 15,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.legs.lamelzard.r1",
+      "slot": "legs",
+      "name": "雷套脚装",
+      "defense": 16,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.1"
+    },
+    {
+      "id": "armor.head.lamelzard.r2",
+      "slot": "head",
+      "name": "鳴套兜",
+      "defense": 26,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.lamelzard.r2",
+      "slot": "chest",
+      "name": "鳴套鱗鎧",
+      "defense": 26,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.lamelzard.r2",
+      "slot": "arms",
+      "name": "鳴套腕甲",
+      "defense": 26,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.lamelzard.r2",
+      "slot": "waist",
+      "name": "鳴扇腰甲",
+      "defense": 26,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.lamelzard.r2",
+      "slot": "legs",
+      "name": "鳴套脚装",
+      "defense": 26,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.lamelzard.r3",
+      "slot": "head",
+      "name": "玻璃雷冠",
+      "defense": 43,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.lamelzard.r3",
+      "slot": "chest",
+      "name": "玻璃鱗鎧",
+      "defense": 43,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.lamelzard.r3",
+      "slot": "arms",
+      "name": "玻璃剛腕",
+      "defense": 43,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_tuning",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.lamelzard.r3",
+      "slot": "waist",
+      "name": "玻璃扇甲",
+      "defense": 43,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "element_resistance",
+        "element": "thunder",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.lamelzard.r3",
+      "slot": "legs",
+      "name": "玻璃踏脚",
+      "defense": 43,
+      "resist": {
+        "thunder": 3,
+        "wind": 1,
+        "ice": -2,
+        "water": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.lamelzard",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.lamelzard.heavy_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.guard_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.twin_blades.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.long_blade.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.war_maul.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.long_lance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.ring_bow.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.hunting_horn.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.gunlance.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.light_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.lamelzard.heavy_bowgun.r1",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.lamelzard.r1",
+      "cost": {
+        "money": 1700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.lamelzard.head.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.lamelzard.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.lamelzard.chest.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.lamelzard.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r1",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.lamelzard.arms.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.lamelzard.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.lamelzard.waist.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.lamelzard.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.lamelzard.legs.r1",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.lamelzard.r1",
+      "cost": {
+        "money": 820,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r1",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.heavy_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.guard_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.twin_blades.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.long_blade.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.war_maul.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.long_lance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.ring_bow.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.hunting_horn.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.gunlance.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.light_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.heavy_bowgun.r2",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.lamelzard.r2",
+      "cost": {
+        "money": 2700,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.head.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.lamelzard.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.chest.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.lamelzard.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.arms.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.lamelzard.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.waist.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.lamelzard.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.legs.r2",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.lamelzard.r2",
+      "cost": {
+        "money": 1550,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r2",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.lamelzard.r1"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.lamelzard.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.lamelzard.r3",
+      "cost": {
+        "money": 4800,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.lamelzard.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.lamelzard.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.scale.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.lamelzard.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.lamelzard.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.claw.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.lamelzard.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.fan.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.lamelzard.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.lamelzard.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.lamelzard.r3",
+      "cost": {
+        "money": 2900,
+        "items": [
+          {
+            "itemId": "mat.lamelzard.hide.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.lamelzard.tail.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.lamelzard.r2"
+    }
+  ]
+}

@@ -1424,6 +1424,150 @@
     {
       "itemId": "mat.murgant.core.r3",
       "price": 352
+    },
+    {
+      "itemId": "mat.lamelzard.hide.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.lamelzard.claw.r1",
+      "price": 64
+    },
+    {
+      "itemId": "mat.lamelzard.scale.r1",
+      "price": 72
+    },
+    {
+      "itemId": "mat.lamelzard.fan.r1",
+      "price": 68
+    },
+    {
+      "itemId": "mat.lamelzard.tail.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.lamelzard.gland.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.lamelzard.hide.r2",
+      "price": 96
+    },
+    {
+      "itemId": "mat.lamelzard.claw.r2",
+      "price": 128
+    },
+    {
+      "itemId": "mat.lamelzard.scale.r2",
+      "price": 144
+    },
+    {
+      "itemId": "mat.lamelzard.fan.r2",
+      "price": 136
+    },
+    {
+      "itemId": "mat.lamelzard.tail.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.lamelzard.gland.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.lamelzard.hide.r3",
+      "price": 154
+    },
+    {
+      "itemId": "mat.lamelzard.claw.r3",
+      "price": 205
+    },
+    {
+      "itemId": "mat.lamelzard.scale.r3",
+      "price": 230
+    },
+    {
+      "itemId": "mat.lamelzard.fan.r3",
+      "price": 218
+    },
+    {
+      "itemId": "mat.lamelzard.tail.r3",
+      "price": 186
+    },
+    {
+      "itemId": "mat.lamelzard.gland.r3",
+      "price": 269
+    },
+    {
+      "itemId": "mat.organos.hide.r1",
+      "price": 48
+    },
+    {
+      "itemId": "mat.organos.claw.r1",
+      "price": 64
+    },
+    {
+      "itemId": "mat.organos.pipe.r1",
+      "price": 72
+    },
+    {
+      "itemId": "mat.organos.sac.r1",
+      "price": 68
+    },
+    {
+      "itemId": "mat.organos.quill.r1",
+      "price": 58
+    },
+    {
+      "itemId": "mat.organos.marrow.r1",
+      "price": 84
+    },
+    {
+      "itemId": "mat.organos.hide.r2",
+      "price": 96
+    },
+    {
+      "itemId": "mat.organos.claw.r2",
+      "price": 128
+    },
+    {
+      "itemId": "mat.organos.pipe.r2",
+      "price": 144
+    },
+    {
+      "itemId": "mat.organos.sac.r2",
+      "price": 136
+    },
+    {
+      "itemId": "mat.organos.quill.r2",
+      "price": 116
+    },
+    {
+      "itemId": "mat.organos.marrow.r2",
+      "price": 168
+    },
+    {
+      "itemId": "mat.organos.hide.r3",
+      "price": 154
+    },
+    {
+      "itemId": "mat.organos.claw.r3",
+      "price": 205
+    },
+    {
+      "itemId": "mat.organos.pipe.r3",
+      "price": 230
+    },
+    {
+      "itemId": "mat.organos.sac.r3",
+      "price": 218
+    },
+    {
+      "itemId": "mat.organos.quill.r3",
+      "price": 186
+    },
+    {
+      "itemId": "mat.organos.marrow.r3",
+      "price": 269
     }
   ]
 }

@@ -66,6 +66,19 @@
       "fire_breath",
       "rear_slam",
       "shoulder_ram"
+    ],
+    "monster.lamelzard": [
+      "bolt",
+      "bolt_triple",
+      "backstep_bolt",
+      "fan_slam",
+      "discharge"
+    ],
+    "monster.organos": [
+      "blast",
+      "blast_triple",
+      "backstep_blast",
+      "resonance"
     ]
   }
 }

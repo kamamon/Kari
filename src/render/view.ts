@@ -39,6 +39,7 @@ import { GrabogRig } from './grabogRig';
 import { WYVERN_IDS, WyvernRig } from './wyvernRig';
 import { NarvargRig } from './narvargRig';
 import { BEAST_IDS, BeastRig } from './beastRig';
+import { BEAST6_IDS, Beast6Rig } from './beast6Rig';
 import { DelvasRig } from './delvasRig';
 import { AlvodaRig } from './alvodaRig';
 import { GravantsRig } from './gravantsRig';
@@ -167,6 +168,8 @@ const CREATURE_VFX: Record<string, { count: number; speed: number; spread: numbe
   spark_rear: { count: 24, speed: 6, spread: 3, life: 0.5, color: [0.95, 0.95, 0.45], rear: true, y: 0.4, dirY: 0.1 },
   water_jet: { count: 40, speed: 13, spread: 1.0, life: 0.6, color: [0.6, 0.7, 0.8], bursts: 3, dirY: -0.08 },
   frost_breath: { count: 40, speed: 8, spread: 2.2, life: 1.0, color: [0.86, 0.95, 1.0], bursts: 3, dirY: -0.1 },
+  // 雷套竜ラメルザードの雷の吐き出し（v0.124.0）
+  spark_breath: { count: 36, speed: 10, spread: 1.6, life: 0.45, color: [0.95, 0.95, 0.55], bursts: 3, dirY: -0.12 },
   venom_spray: { count: 30, speed: 7, spread: 2.5, life: 0.9, color: [0.85, 0.85, 0.35], bursts: 2, dirY: -0.1 },
   web_spray: { count: 30, speed: 7, spread: 2.0, life: 1.0, color: [0.62, 0.42, 0.7], bursts: 2, dirY: 0.05 },
 };
@@ -435,11 +438,11 @@ export class GameView {
     const ids = m.def.parts.map((p) => p.id);
     // 幼体（群れ。v0.118.0。D-227）は、親の体（parentId）を、種の大きさの倍率 scale で小さくして描く
     const look = m.def.herd && m.def.parentId ? m.def.parentId : m.def.id;
-    const rig: MonsterRig = BEAST_IDS[look] ? new BeastRig(BEAST_IDS[look]!) : look === 'monster.narvarg' ? new NarvargRig() : WYVERN_IDS[look] ? new WyvernRig(WYVERN_IDS[look]!) : look === 'monster.grabog' ? new GrabogRig() : look === 'monster.gravants' ? new GravantsRig() : look === 'monster.alvoda' ? new AlvodaRig() : look === 'monster.delvas' ? new DelvasRig() : look === 'monster.borgam' ? new BorgamRig() : look === 'monster.venolka' ? new VenolkaRig() : look === 'monster.frostald' ? new FrostaldRig() : look === 'monster.spinegale' ? new SpinegaleRig() : look === 'monster.rimegale' ? new SpinegaleRig('rime') : look === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
+    const rig: MonsterRig = BEAST6_IDS[look] ? new Beast6Rig(BEAST6_IDS[look]!) : BEAST_IDS[look] ? new BeastRig(BEAST_IDS[look]!) : look === 'monster.narvarg' ? new NarvargRig() : WYVERN_IDS[look] ? new WyvernRig(WYVERN_IDS[look]!) : look === 'monster.grabog' ? new GrabogRig() : look === 'monster.gravants' ? new GravantsRig() : look === 'monster.alvoda' ? new AlvodaRig() : look === 'monster.delvas' ? new DelvasRig() : look === 'monster.borgam' ? new BorgamRig() : look === 'monster.venolka' ? new VenolkaRig() : look === 'monster.frostald' ? new FrostaldRig() : look === 'monster.spinegale' ? new SpinegaleRig() : look === 'monster.rimegale' ? new SpinegaleRig('rime') : look === 'monster.galdros' ? new GaldrosRig(ids) : new DummyRig(ids);
     const shadow = blobShadow(1.7);
     // 種の大きさ（v0.98.0。D-207）: 体は、倍率だけ大きくした入れ物の中に置く（mountMonsterRig）。影も同じ倍率
     const scale = m.def.scale ?? 1;
-    shadow.scale.setScalar((look === 'monster.galdros' ? 1.45 : WYVERN_IDS[look] ? 1.9 : look === 'monster.narvarg' || BEAST_IDS[look] ? 1.7 : 1) * scale);
+    shadow.scale.setScalar((look === 'monster.galdros' ? 1.45 : WYVERN_IDS[look] ? 1.9 : look === 'monster.narvarg' || BEAST_IDS[look] ? 1.7 : BEAST6_IDS[look] ? 2.0 : 1) * scale);
     this.scene.add(mountMonsterRig(rig, scale), shadow, ...(rig.extras ?? []));
     const e = { rig, shadow, scale };
     this.rigs.set(m.id, e);

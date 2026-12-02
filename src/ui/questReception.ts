@@ -59,7 +59,14 @@ export function receptionGroups(
   }
   const prog = content.board.progression;
   if (prog && prog.rankId === rankId) {
-    for (const plan of prog.plans) add({ kind: 'plan', id: plan.id, rankId, stars: validStars(planStars(prog, plan.id) ?? undefined), plan });
+    // 準備中の緊急は、その星の一覧の先頭（その星へ上がる入口。v0.124.0: ★6 には、緊急の後に開く依頼がある）
+    for (const plan of prog.plans) {
+      const stars = validStars(planStars(prog, plan.id) ?? undefined);
+      const entry: ReceptionEntry = { kind: 'plan', id: plan.id, rankId, stars, plan };
+      const list = groups.get(stars);
+      if (list) list.unshift(entry);
+      else groups.set(stars, [entry]);
+    }
   }
   return [...groups].sort(([a], [b]) => (a ?? Infinity) - (b ?? Infinity))
     .map(([stars, entries]) => ({ stars, entries }));

@@ -13,6 +13,14 @@ import type { PlayerState, SimCtx } from './player';
 import { headingTo, stepFlightGuard, stepRoam, wakeMonster, type RoamState } from './roam';
 import { sampleCurve } from './tracks';
 
+/** 壊すと出さなくなる技 → 部位（v0.124.0。tools/beast6/species/*.py の locks と同じ。tests/beast6.test.ts が照合する） */
+export const BREAK_LOCKS: Readonly<Record<string, string>> = {
+  'monster.lamelzard.discharge': 'mantle', // 鱗の外套を壊すと、外套の放電を出さない
+  'monster.lamelzard.fan_slam': 'fan', // 尾扇を壊すと、尾扇の叩きつけを出さない
+  'monster.organos.resonance': 'crest', // 頭の管を壊すと、共鳴の大轟きを出さない
+  'monster.organos.blast_triple': 'sac', // 喉袋を壊すと、轟きの三連を出さない
+};
+
 export type StaggerKind = 'break' | 'flinch' | 'topple' | 'sever';
 
 export interface MonsterPartState {
@@ -301,6 +309,8 @@ function chooseAction(m: MonsterState, player: PlayerState, ctx: SimCtx): Monste
       !(m.def.id === 'monster.gravants' && c.actionId.includes('.horn_') && borgamBroken(m, 'horn')) &&
       // 氷鬚獣ナルヴァーグ: 尾びれを壊すと、尾びれの叩きつけを出さない（v0.113.0）
       !(m.def.id === 'monster.narvarg' && c.actionId.endsWith('.fluke_slam') && borgamBroken(m, 'fluke')) &&
+      // ★6 の雷套竜・轟管獣（v0.124.0）: 壊した部位の技を出さない（BREAK_LOCKS。tools/beast6/species の locks と同じ）
+      !(BREAK_LOCKS[c.actionId] && borgamBroken(m, BREAK_LOCKS[c.actionId]!)) &&
       (!c.clearAhead || clearAhead(m, c.clearAhead, ctx)),
   );
   if (cands.length === 0) return null;

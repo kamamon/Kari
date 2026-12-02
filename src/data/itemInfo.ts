@@ -21,14 +21,14 @@ export const ITEM_PICTO_LABELS: Record<ItemPicto, string> = {
 
 /** 素材の id の最後のことば → 絵の種類（上から順に見る。crest_bone は骨、veined_shell・crystal_shell は甲殻、tail_crystal は晶、tail_plume は羽） */
 const ID_WORDS: readonly (readonly [RegExp, ItemPicto])[] = [
-  [/bone/, 'bone'],
+  [/bone|marrow|pipe/, 'bone'], // marrow・pipe = 響髄・管角（オルガノス。v0.124.0）
   [/scale/, 'scale'],
   [/shell|plate|^leg$/, 'shell'], // leg = 節脚（アラグネル。v0.112.0）
   [/claw|spine|sheath|tusk|whisker|stinger/, 'claw'], // stinger = 毒針（スコルヴァ。v0.118.0）。whisker = 氷鬚（ナルヴァーグ。v0.113.0）
   [/feather|plume/, 'feather'], // crest（冠）は、名前の字で決める: 冠羽（ヴェノルカ）は羽、頭甲（デルヴァス）は甲殻。v0.88.0
   [/sac|brine|gland/, 'sac'], // gland = 痺れ腺（グラボッグ。v0.109.0）
   [/core|crystal|vein|lump|crown/, 'gem'],
-  [/dewlap|membrane|tendon|mane|tail|wool|fur|sail|tongue|web|fluke|fin|snout/, 'hide'], // snout = 噴き鼻（ナズロク。v0.118.0）。sail = 背鰭の膜（アルヴォーダ。v0.89.0）。tongue・web = 舌・水かき（グラボッグ。v0.109.0）。fluke = 尾びれ（ナルヴァーグ。v0.113.0）。fin = 背鰭（アルドイド。v0.114.0）
+  [/dewlap|membrane|tendon|mane|tail|wool|fur|sail|tongue|web|fluke|fin|snout|quill|^fan$/, 'hide'], // quill・fan = 棘毛・尾扇（オルガノス・ラメルザード。v0.124.0） // snout = 噴き鼻（ナズロク。v0.118.0）。sail = 背鰭の膜（アルヴォーダ。v0.89.0）。tongue・web = 舌・水かき（グラボッグ。v0.109.0）。fluke = 尾びれ（ナルヴァーグ。v0.113.0）。fin = 背鰭（アルドイド。v0.114.0）
   [/fang/, 'claw'],
   [/pearl/, 'gem'],
   [/egg|fruit/, 'fruit'],

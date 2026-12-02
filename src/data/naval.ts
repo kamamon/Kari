@@ -85,7 +85,8 @@ type Progress = { progress: { questClears: Readonly<Record<string, number>> } };
  * 級に依頼を足しても（初級の ★6 の緊急など）、ここを直さずに「最後の関所」へ付いていく。
  */
 export function rankFinalQuests(content: Pick<Content, 'quests'>, rankId: string): QuestDef[] {
-  const quests = [...content.quests.values()].filter((q) => q.rankId === rankId && q.kind !== 'gather');
+  // 準備中の緊急（progression の plans）の後に置いた依頼は、まだ開けないので数えない（v0.124.0。D-233。★6 の依頼）
+  const quests = [...content.quests.values()].filter((q) => q.rankId === rankId && q.kind !== 'gather' && (q.requires ?? []).every((id) => content.quests.has(id)));
   if (quests.length === 0) return [];
   const top = Math.max(...quests.map((q) => q.board?.stars ?? 0));
   const atTop = quests.filter((q) => (q.board?.stars ?? 0) === top);

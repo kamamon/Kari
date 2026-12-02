@@ -35,8 +35,7 @@ export function applyProgression(content: Pick<Content, 'quests' | 'ranks' | 'bo
     if (s.stars !== i + 1) e.push(`${w}: 星は 1 から順に、抜けずに並べる（${s.stars}）`);
     if (s.stars === 1 && s.urgent.length) e.push(`${w}: ★1 に緊急は置かない`);
     if (s.stars > 1 && !s.urgent.length) e.push(`${w}: ★${s.stars} へ上がる緊急が無い`);
-    const hasPlan = s.urgent.some((id) => planIds.has(id));
-    if (hasPlan && s.quests.length) e.push(`${w}: ★${s.stars} は緊急が準備中なので、ほかの依頼は置けない（開かない）`);
+    // 緊急が準備中の星にも、ほかの依頼を置ける（v0.124.0。D-233）: 受けられる条件に準備中の id が入るので、緊急ができるまで開かない
     for (const id of [...s.urgent, ...s.quests]) {
       if (seen.has(id)) e.push(`${w}: ${id} が 2 か所にある`);
       seen.add(id);
@@ -71,7 +70,8 @@ export function applyProgression(content: Pick<Content, 'quests' | 'ranks' | 'bo
     }
     for (const id of s.quests) {
       const q = content.quests.get(id)!;
-      q.requires = realQuests(s.urgent);
+      // 準備中の緊急（plans の id）も条件に入れる = 達成の記録に無いので、緊急ができるまで開かない（v0.124.0。D-233）
+      q.requires = [...s.urgent];
       if (q.board) q.board = { ...q.board, stars: s.stars, lane: q.board.lane === 'urgent' ? 'free' : q.board.lane };
     }
   });
@@ -105,6 +105,14 @@ export function nextPromotion(content: Pick<Content, 'board' | 'quests'>, clears
       return { id, name: plan ? plan.name : content.quests.get(id)?.name ?? id, done: (clears[id] ?? 0) > 0, plan: !!plan };
     }),
   };
+}
+
+/** 受けられる条件の id の名前（依頼の名前。準備中の緊急なら、その名前に「（準備中）」）。v0.124.0 */
+export function requireName(content: Pick<Content, 'board' | 'quests'>, id: string): string {
+  const q = content.quests.get(id);
+  if (q) return q.name;
+  const plan = content.board.progression?.plans.find((x) => x.id === id);
+  return plan ? `${plan.name}（準備中）` : id;
 }
 
 /** 準備中の依頼が置かれた星 */

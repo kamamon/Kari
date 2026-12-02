@@ -6,10 +6,12 @@ import { ARMOR_SLOTS, type Content, type MonsterDef, type RankDef } from '../dat
 const BEAST4_HP: Record<string, readonly number[]> = {
   'monster.durgand': [4000, 6000, 9800], 'monster.nazrok': [3800, 5800, 9500], 'monster.skorva': [3600, 5400, 9000], 'monster.balkadon': [4000, 6000, 9800],
   'monster.murgant': [5000, 7200, 11000], // ★5 へ上がる緊急（v0.123.0。D-232）
+  'monster.lamelzard': [4600, 7400, 11200], 'monster.organos': [4900, 7800, 11800], // ★6 の 2 種（v0.124.0。D-233。tools/beast6/species）
 };
 const BEAST4_SPEED: Record<string, readonly number[]> = {
   'monster.durgand': [2.8, 3.0, 3.2], 'monster.nazrok': [2.6, 2.8, 3.0], 'monster.skorva': [3.2, 3.4, 3.6], 'monster.balkadon': [2.4, 2.6, 2.8],
   'monster.murgant': [2.8, 3.0, 3.2],
+  'monster.lamelzard': [2.5, 2.7, 2.9], 'monster.organos': [2.3, 2.5, 2.7],
 };
 
 /**

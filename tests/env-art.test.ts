@@ -252,8 +252,9 @@ describe('図鑑に出す原画', () => {
     // v0.113.0: ★4 のナルヴァーグも同じ（concepts/narvarg_model_v1.png）
     // v0.118.0: 幼体 2 種は、親の絵（galdros/galdros_left_v1.png・spinegale_concept_v1.webp）
     // v0.119.0: ★4 の 4 種（ドゥルガンド・ナズロク・スコルヴァ・バルカドン）は concepts/<種>_model_v1.png（tools/beast4/concept_art.py）
-    expect(withArt.length).toBe(21);
-    expect(content.bestiary.species.length).toBe(21);
+    // v0.124.0: ★6 の雷套竜・轟管獣も、Hi3D の体をゲームの描画で撮った絵（concepts/lamelzard_model_v1.png・organos_model_v1.png）
+    expect(withArt.length).toBe(23);
+    expect(content.bestiary.species.length).toBe(23);
     for (const s of withArt) {
       const src = s.art!.includes('/') ? join(ROOT, 'art-source/monster', s.art!) : join(ROOT, 'art-source/monster/concepts', s.art!);
       expect(existsSync(src), s.art).toBe(true);
