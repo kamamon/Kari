@@ -1,4 +1,4 @@
-"""★4 の 4 種の系列の装備（武器 22・防具 10・レシピ 32）を作る（npm run <種>:equipment。Kari（Claude）。v0.118.0）。
+"""★4 の 4 種と ★5 の緊急のムルガントの系列の装備（武器 22・防具 10・レシピ 32）を作る（npm run <種>:equipment。Kari（Claude）。v0.118.0）。
 
   python3 tools/beast4/gen_equipment.py --species durgand   → public/data/equipment_durgand.json（手で編集しない）
 
@@ -56,12 +56,20 @@ N = {
                                  ring_bow='tail', hunting_horn='plate', gunlance='plate', light_bowgun='bone', heavy_bowgun='plate'),
                      armor=dict(head='bone', chest='plate', arms='plate', waist='tail', legs='claw'), base='hide', third='bone',
                      resist={'fire': 3, 'water': -2, 'ice': -1}, head={'id': 'element_resistance', 'element': 'fire', 'points': 1}),
+    # 菌甲獣（★5 の緊急。v0.123.0）: 麻痺の武器（属性の代わりに status）
+    'murgant': dict(w2=['菌甲断剣', '菌甲護刃', '双菌爪', '菌傘流刀', '菌甲砕槌', '菌甲尖槍', '菌傘環弓', '胞鳴響笛', '菌甲銃槍', '菌甲軽弩', '菌甲重弩'],
+                    w3=['洞庭絶断', '洞庭護刃', '洞庭双牙', '洞庭閃刀', '洞庭轟槌', '洞庭天槍', '洞庭天弓', '洞庭響奏', '洞庭轟槍', '洞庭閃弩', '洞庭轟弩'],
+                    a2=['菌傘頭巾', '菌甲胴鎧', '菌甲腕甲', '長毛腰巻', '長毛脚装'], a3=['洞庭天冠', '洞庭甲鎧', '洞庭剛腕', '洞庭腰甲', '洞庭踏脚'],
+                    second=dict(heavy_blade='shell', guard_blade='shell', twin_blades='horn', long_blade='horn', war_maul='shell', long_lance='horn',
+                                ring_bow='horn', hunting_horn='shell', gunlance='shell', light_bowgun='horn', heavy_bowgun='shell'),
+                    armor=dict(head='horn', chest='shell', arms='shell', waist='bone', legs='bone'), base='fur', third='bone',
+                    resist={'water': 2, 'fire': -2, 'thunder': -1}, head={'id': 'status_resistance', 'status': 'para', 'points': 1}),
 }[KEY]
 # 毒尾蜥の防具の調律は、属性の代わりに状態調律
 SKILL = dict(head=N['head'],
              chest={'id': 'element_tuning', 'element': EL, 'points': 1} if EL else {'id': 'status_tuning', 'points': 1},
              arms={'id': 'element_tuning', 'element': EL, 'points': 1} if EL else {'id': 'status_tuning', 'points': 1},
-             waist={'id': 'element_resistance', 'element': EL, 'points': 1} if EL else {'id': 'status_resistance', 'status': 'poison', 'points': 1},
+             waist={'id': 'element_resistance', 'element': EL, 'points': 1} if EL else {'id': 'status_resistance', 'status': sp['status'], 'points': 1},
              legs={'id': 'stamina_recovery', 'points': 1})
 SLOTS = ['head', 'chest', 'arms', 'waist', 'legs']
 DEFENSE = {2: [26] * 5, 3: [42] * 5}
@@ -81,7 +89,7 @@ for r in (2, 3):
         w = dict(id=wid, name=names[i], family=fam, attack=ATTACK[r][i], affinity=AFFINITY[r], sharpnessModifier=1, assetId=f'model.weapon.{fam}.001',
                  series=f'series.{KEY}', rankId=f'rank.{r}')
         if EL: w['element'] = {'type': EL, 'value': ELEMENT[r]}
-        else: w.update(element={'type': 'none', 'value': 0}, status={'kind': 'poison', 'potency': STATUS[r]})
+        else: w.update(element={'type': 'none', 'value': 0}, status={'kind': sp['status'], 'potency': STATUS[r]})
         weapons.append(w)
         sec = N['second'][fam]
         items = [mat(N['base'], r, 3), mat(sec, r, 2), mat(N['third'] if sec != N['third'] else 'claw', r, 1)]

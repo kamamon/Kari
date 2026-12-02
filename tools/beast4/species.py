@@ -1,4 +1,4 @@
-"""★4 の 4 種の、種ごとの表（Kari（Claude）。v0.118.0）。
+"""★4 の 4 種と ★5 へ上がる緊急のムルガントの、種ごとの表（Kari（Claude）。v0.118.0）。
 
 体は、利用者が Hi3D で作った静止モデル（_4A1〜_4A4.glb。骨なし・四足）。build_beast.py・bake_beast.py・gen_equipment.py・
 field_setup.py は、この表だけを種ごとに読み替える（作りは 4 種で同じ）。
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 SPECIES = {
     # ---------------------------------------------------------------- 轟嚢熊ドゥルガンド（_4A1。茶色の熊・のどに大きな袋が 2 つ）
     'durgand': dict(
-        no=19, id='monster.durgand', title='轟嚢熊', name='ドゥルガンド', prefix='dg',
+        no=17, id='monster.durgand', title='轟嚢熊', name='ドゥルガンド', prefix='dg',
         source=ROOT / 'art-source/monster/durgand/hi3d/durgand_hi3d.glb', sourceName='_4A1.glb',
         sourceSha='6d0cd061077f48fc9ee01628182bafbb79fa92cbc410280069d7b4bb5345532f',
         yaw=10, dx=.03, S=4.4, ground=-.559,
@@ -37,7 +37,7 @@ SPECIES = {
     ),
     # ---------------------------------------------------------------- 噴鼻獣ナズロク（_4A2。橙色の皮・大きな鼻の穴・長い尾）
     'nazrok': dict(
-        no=20, id='monster.nazrok', title='噴鼻獣', name='ナズロク', prefix='nz',
+        no=18, id='monster.nazrok', title='噴鼻獣', name='ナズロク', prefix='nz',
         source=ROOT / 'art-source/monster/nazrok/hi3d/nazrok_hi3d.glb', sourceName='_4A2.glb',
         sourceSha='ead46160cab35cb243d2e065d630593b594461e875460504ff19f9ce4a9cd33a',
         yaw=15, dx=0., S=6.0, ground=-.323,
@@ -94,5 +94,25 @@ SPECIES = {
         field='buriedheat', fieldName='伏熱石原', route=dict(start='a7', roam=['a7', 'a4', 'a2', 'a3', 'a6'], nest='a10'),
         hp=[4000, 6000, 9800], speed=[2.4, 2.6, 2.8], money=[2100, 3100, 5000], attackScale=[1.0, 1.2, 1.38],
         color='#6a4a3e', turn=60,
+    ),
+    # ---------------------------------------------------------------- 菌甲獣ムルガント（ムルガント_5緊急.glb。白い長い毛・象のような脚の四足・背に段々の茸の甲・低く垂らした首と小さな角）
+    # ★4 から ★5 へ上がる緊急の標的（v0.123.0。D-232）。届いた姿は前が +Z、体の真ん中は x = -0.03
+    'murgant': dict(
+        no=21, id='monster.murgant', title='菌甲獣', name='ムルガント', prefix='mg',
+        source=ROOT / 'art-source/monster/murgant/hi3d/murgant_hi3d.glb', sourceName='ムルガント_5緊急.glb',
+        sourceSha='1a8a0a4eccb43cf62e07a261f793d6537830ca5f8a81a38046458a847238af64',
+        yaw=0, dx=-.03, S=5.2, ground=-.773,
+        trunk=dict(pelvis=(0, .02, -.36), body=(0, .05, -.05), chest=(0, .05, .25), neck_1=(0, .10, .42), neck_2=(0, .03, .52),
+                   head=(0, -.06, .60), snout=(0, -.25, .70), jaw=(0, -.17, .60), lip=(0, -.24, .66)),
+        tail=[(0, .0, -.55), (0, -.02, -.61)],
+        fore=[(.34, .05, .32), (.38, -.27, .25), (.38, -.57, .31), (.37, -.70, .34), (.37, -.765, .42)],
+        hind=[(.30, .05, -.36), (.20, -.30, -.30), (.19, -.60, -.34), (.19, -.70, -.27), (.19, -.765, -.20)],
+        feet=dict(fore_l=(.369, .317), fore_r=(-.376, .318), hind_l=(.185, -.291), hind_r=(-.192, -.289)),
+        girth=dict(pelvis=.40, body=.46, chest=.42, neck=.16, head=.11, tail=[.08, .06], leg=2.2),
+        mouth=dict(z0=.58, line=[(.58, -.17), (.64, -.21), (.70, -.26)], below=.05, width=.08),
+        element=None, weak=['fire', 'thunder'], resist=['water'], status='para',
+        field='coldcopper', fieldName='冷銅洞庭', route=dict(start='a4', roam=['a4', 'a5', 'a2', 'a3', 'a7'], nest='a8'),
+        hp=[5000, 7200, 11000], speed=[2.8, 3.0, 3.2], money=[3200, 4000, 6000], attackScale=[1.2, 1.3, 1.45],
+        color='#b4794a', turn=55, urgent=True,
     ),
 }

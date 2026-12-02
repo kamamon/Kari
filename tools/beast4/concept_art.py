@@ -1,6 +1,6 @@
 """図鑑の絵（art-source/monster/concepts/<種>_model_v1.png。1440×960）を、ゲームの描画で撮った斜め前の絵から作る（Kari（Claude）。v0.118.0）。
 
-  CHROME=<chrome> node tools/hi3d-shots.mjs --only=monsters --list=durgand,nazrok,skorva,balkadon --size=1400   （npm run build の後）
+  CHROME=<chrome> node tools/hi3d-shots.mjs --only=monsters --list=durgand,nazrok,skorva,balkadon,murgant --size=1400   （npm run build の後）
   python3 tools/beast4/concept_art.py      → art-source/monster/concepts/<種>_model_v1.png
   npm run bestiary:thumbs                  → public/assets/bestiary/<種>_model_v1.webp（図鑑に出す小さな絵）
 

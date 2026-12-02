@@ -5,9 +5,11 @@ import { ARMOR_SLOTS, type Content, type MonsterDef, type RankDef } from '../dat
 /** ★4 の 4 種の体力と歩く速さ（初級・中級・上級。v0.119.0。tools/beast4/species.py の hp・speed と同じ） */
 const BEAST4_HP: Record<string, readonly number[]> = {
   'monster.durgand': [4000, 6000, 9800], 'monster.nazrok': [3800, 5800, 9500], 'monster.skorva': [3600, 5400, 9000], 'monster.balkadon': [4000, 6000, 9800],
+  'monster.murgant': [5000, 7200, 11000], // ★5 へ上がる緊急（v0.123.0。D-232）
 };
 const BEAST4_SPEED: Record<string, readonly number[]> = {
   'monster.durgand': [2.8, 3.0, 3.2], 'monster.nazrok': [2.6, 2.8, 3.0], 'monster.skorva': [3.2, 3.4, 3.6], 'monster.balkadon': [2.4, 2.6, 2.8],
+  'monster.murgant': [2.8, 3.0, 3.2],
 };
 
 /**

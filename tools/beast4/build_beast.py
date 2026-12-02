@@ -1,7 +1,7 @@
-"""★4 の 4 種（四足）の体・骨・動きを作り、GLB へ書き出す（Kari（Claude）。v0.118.0）。
+"""★4 の 4 種と ★5 の緊急のムルガント（四足）の体・骨・動きを作り、GLB へ書き出す（Kari（Claude）。v0.118.0）。
 
   python3 tools/beast4/build_beast.py --species durgand --out tools/out/durgand    → durgand_game.glb と manifest_game.json
-  （nazrok・skorva・balkadon も同じ）
+  （nazrok・skorva・balkadon・murgant も同じ）
 
 体は、利用者が Hi3D で作ったモデル（species.py の source。骨なし・静止の姿）。ここで前を +Z へ回し（species.py の yaw・dx）、
 骨（Species.bones）を置き、皮の重み（weights）を付け、動き（pose）を 60Hz の鍵で書く。作りは tools/wyvern/build_wyvern.py と同じ
@@ -66,6 +66,17 @@ ATTACKS = {
         'fire_breath': ('breath', 180, [(78, 86)], {}),
         'tail_swing': ('tail_swing', 190, [(64, 100)], {}),
         'press': ('press', 230, [(110, 124)], {'height': 1.8}),
+    },
+    # 菌甲獣（★5 へ上がる緊急。v0.123.0）: 重い。立ち上がりは低く、のしかかりは低く跳ぶ。甲の胞子で麻痺
+    'murgant': {
+        'headbutt': ('bite', 140, [(46, 58)], {}),
+        'claw_l': ('claw', 150, [(50, 62)], {'side': 'l'}), 'claw_r': ('claw', 150, [(50, 62)], {'side': 'r'}),
+        'stomp_combo': ('combo', 210, [(50, 62), (94, 106)], {}),
+        'charge': ('charge', 270, [(56, 184)], {'ram': True}),
+        'rear_slam': ('rear_slam', 230, [(116, 128)], {'height': .75}),
+        'press': ('press', 240, [(116, 130)], {'height': 1.2}),
+        'spore_burst': ('blast', 240, [(140, 154)], {}),
+        'spore_breath': ('breath', 180, [(78, 86)], {}),
     },
 }
 BASE_CLIPS = {'idle': 180, 'walk': 110, 'trot': 66, 'sprint': 52, 'limp': 130, 'turn_l': 84, 'turn_r': 84, 'pivot_l': 108, 'pivot_r': 108,
@@ -498,6 +509,8 @@ def params(X, name, t, D):
             k['neck'] += .35 * v; k['head'] -= .25 * v; k['dz'] += u * .25 * v
             for s in 'lr':
                 legs[('fore', s)]['off'] = legs[('fore', s)]['off'] + u * np.array([0, .3, 0]) * env(t, 40, 60, s0 - 6, s0) + u * np.array([0, 0, .3]) * v
+            if 'sacs' not in X.sp:   # 菌甲獣: 袋が無いので、甲を揺すって胞子を振り落とす
+                k['roll'] += .07 * math.sin(t * .9) * (env(t, 40, 70, s0, s0 + 4) + v)
         elif kind == 'sting':
             for i, (s, e) in enumerate(wins):
                 lead = 40 if i == 0 else 30

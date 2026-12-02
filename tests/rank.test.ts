@@ -68,6 +68,8 @@ describe('段階のデータ', () => {
       'quest.ignavorg.r1': ['quest.borgam.r1', 'quest.delvas.r1', 'quest.alvoda.r1', 'quest.gravants.r1', 'quest.grabog.r1', 'quest.spinegale.r1.twin'],
       'quest.rimegale.r1': URGENT, 'quest.aragnel.r1': URGENT, 'quest.narvarg.r1': URGENT,
       'quest.durgand.r1': URGENT, 'quest.nazrok.r1': URGENT, 'quest.skorva.r1': URGENT, 'quest.balkadon.r1': URGENT,
+      // v0.123.0: ★5 へ上がる緊急のムルガントは、★4 の狩り 7 件と ★4 の緊急 2 件の後
+      'quest.murgant.r1': [...URGENT, 'quest.rimegale.r1', 'quest.aragnel.r1', 'quest.narvarg.r1', 'quest.durgand.r1', 'quest.nazrok.r1', 'quest.skorva.r1', 'quest.balkadon.r1'],
     };
     const hunts1 = [...content.quests.values()].filter((q) => q.kind !== 'gather' && q.rankId === 'rank.1');
     expect(hunts1.map((q) => q.id).sort()).toEqual(Object.keys(R1).sort());
@@ -82,14 +84,14 @@ describe('段階のデータ', () => {
     expect(content.quests.get('quest.rimegale.r2')!.requires).toEqual(['quest.spinegale.r2']);
     const upper = others.filter((q) => q.rankId !== 'rank.1' && q.targetMonsterId !== 'monster.rimegale');
     expect(upper.every((q) => q.hidden)).toBe(true);
-    expect(upper.map((q) => q.id).sort()).toEqual(['quest.alvoda.r2', 'quest.alvoda.r3', 'quest.aragnel.r2', 'quest.aragnel.r3', 'quest.balkadon.r2', 'quest.balkadon.r3', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.durgand.r2', 'quest.durgand.r3', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.ignavorg.r2', 'quest.ignavorg.r3', 'quest.narvarg.r2', 'quest.narvarg.r3', 'quest.nazrok.r2', 'quest.nazrok.r3', 'quest.skorva.r2', 'quest.skorva.r3', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.veilarn.r2', 'quest.veilarn.r3', 'quest.venolka.r2', 'quest.venolka.r3']);
+    expect(upper.map((q) => q.id).sort()).toEqual(['quest.alvoda.r2', 'quest.alvoda.r3', 'quest.aragnel.r2', 'quest.aragnel.r3', 'quest.balkadon.r2', 'quest.balkadon.r3', 'quest.borgam.r2', 'quest.borgam.r3', 'quest.delvas.r2', 'quest.delvas.r3', 'quest.durgand.r2', 'quest.durgand.r3', 'quest.frostald.r2', 'quest.frostald.r3', 'quest.grabog.r2', 'quest.grabog.r3', 'quest.gravants.r2', 'quest.gravants.r3', 'quest.ignavorg.r2', 'quest.ignavorg.r3', 'quest.murgant.r2', 'quest.murgant.r3', 'quest.narvarg.r2', 'quest.narvarg.r3', 'quest.nazrok.r2', 'quest.nazrok.r3', 'quest.skorva.r2', 'quest.skorva.r3', 'quest.spinegale.r2', 'quest.spinegale.r3', 'quest.veilarn.r2', 'quest.veilarn.r3', 'quest.venolka.r2', 'quest.venolka.r3']);
     const gate: Record<string, string> = { 'rank.2': 'quest.basin.003', 'rank.3': 'quest.basin.r2.001', 'rank.4': 'quest.basin.r3.001' };
     const wyvern = (q: { id: string; rankId: string }): string[] => ((q.id.startsWith('quest.veilarn.') || q.id.startsWith('quest.ignavorg.')) && q.rankId === 'rank.2' ? URGENT : []);
-    for (const q of upper) expect([...new Set(q.requires)].sort(), q.id).toEqual([gate[q.rankId], ...(q.id.startsWith('quest.veilarn.') || q.id.startsWith('quest.ignavorg.') || q.id.startsWith('quest.aragnel.') || q.id.startsWith('quest.narvarg.') || /^quest\.(durgand|nazrok|skorva|balkadon)\./.test(q.id)) && q.rankId === 'rank.2' ? [] : [`${q.id.slice(0, q.id.lastIndexOf('.r'))}.r${Number(q.rankId.split('.')[1]) - 1}`], ...wyvern(q)].filter((x, i, a) => a.indexOf(x) === i).sort());
+    for (const q of upper) expect([...new Set(q.requires)].sort(), q.id).toEqual([gate[q.rankId], ...(q.id.startsWith('quest.veilarn.') || q.id.startsWith('quest.ignavorg.') || q.id.startsWith('quest.aragnel.') || q.id.startsWith('quest.narvarg.') || /^quest\.(durgand|nazrok|skorva|balkadon|murgant)\./.test(q.id)) && q.rankId === 'rank.2' ? [] : [`${q.id.slice(0, q.id.lastIndexOf('.r'))}.r${Number(q.rankId.split('.')[1]) - 1}`], ...wyvern(q)].filter((x, i, a) => a.indexOf(x) === i).sort());
     // 狩らない依頼（盆地の 5 件は、初級・最初から受けられる。v0.27.0。ほかは地域の採取）
     const errands = [...content.quests.values()].filter((q) => q.kind === 'gather' && !q.gather?.fieldGathering);
     for (const q of errands) expect([q.rankId, q.requires ?? []]).toEqual(['rank.1', []]);
-    expect([content.quests.size, errands.length]).toEqual([146, 5]); // v0.119.0: ★4 の 4 種の 3 件ずつ。v0.112.0: ★4 のアラグネルの 2 件。v0.118.0: ナルヴァーグの 2 件。v0.118.0: 幼体 2・リムゲイルとアラグネルとナルヴァーグの初級
+    expect([content.quests.size, errands.length]).toEqual([149, 5]); // v0.123.0: ムルガントの 3 件。v0.119.0: ★4 の 4 種の 3 件ずつ。v0.112.0: ★4 のアラグネルの 2 件。v0.118.0: ナルヴァーグの 2 件。v0.118.0: 幼体 2・リムゲイルとアラグネルとナルヴァーグの初級
   });
 
   it('段階ごとに、その段階からしか出ない素材が 2 つずつある。初級の 4 種は初級から出る', () => {
@@ -98,7 +100,7 @@ describe('段階のデータ', () => {
     const from = (order: number): string[] => [...rankOf].filter(([id, o]) => o === order && id.startsWith('mat.galdros.')).map(([id]) => content.materials.get(id)!.name).sort();
     // ガルドロスのほかで、初級から出る素材: 127（採集と採掘・地域の採取・スパインゲイルとフロストアルドの初級の素材。
     // v0.75.0 で、白紙にした 19 種の素材 67（大型 11 種 44・幼体 23）を外した）
-    expect([...rankOf].filter(([id, o]) => !id.startsWith('mat.galdros.') && o === 1)).toHaveLength(15 + 19 * 5 + 6 + 11 + 6 + 6 + 6 + 6 + 5 + 6 + 6 + 6 + 6 + 6 + 6 + 6 * 4); // 最後の 6 * 4 は ★4 の 4 種の初級（v0.119.0）。その前の 6 + 6 + 6 は、初級の ★4 のリムゲイル・アラグネル・ナルヴァーグ（v0.118.0） // 最後の 6 + 6 は、★3 の緊急の 2 種（v0.110.0） // 最後の 6 は、ボルガム（v0.86.0）・デルヴァス（v0.88.0）・アルヴォーダ（v0.89.0）の初級の素材。5 はグラバンツ（v0.106.0）
+    expect([...rankOf].filter(([id, o]) => !id.startsWith('mat.galdros.') && o === 1)).toHaveLength(15 + 19 * 5 + 6 + 11 + 6 + 6 + 6 + 6 + 5 + 6 + 6 + 6 + 6 + 6 + 6 + 6 * 4 + 6); // 最後の 6 は ★5 の緊急のムルガントの初級（v0.123.0）。その前の 6 * 4 は ★4 の 4 種の初級（v0.119.0）。その前の 6 + 6 + 6 は、初級の ★4 のリムゲイル・アラグネル・ナルヴァーグ（v0.118.0） // 最後の 6 + 6 は、★3 の緊急の 2 種（v0.110.0） // 最後の 6 は、ボルガム（v0.86.0）・デルヴァス（v0.88.0）・アルヴォーダ（v0.89.0）の初級の素材。5 はグラバンツ（v0.106.0）
     expect([...content.materials.keys()].filter((id) => /^mat\.(selvark|numeradon|bornakel|ashreia|lumisca|orglass|tengaro|verito|razmer|kirisave|velgait|kordopil|palseit|numaporon|chilumicana|kohalgis|mitogaron|yurtepica|hinasalv)\./.test(id))).toEqual([]);
     expect(from(1)).toEqual(['前脚甲', '岩殻片', '硬骨', '青銅晶脈'].sort());
     expect(from(2)).toEqual(['尾端晶', '脈岩殻'].sort());

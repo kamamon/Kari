@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.122.0",
+  "contentVersion": "0.123.0",
   "motionSets": {
     "current": "2g",
     "held": {
@@ -42,7 +42,8 @@
       "actions/durgand.json",
       "actions/nazrok.json",
       "actions/skorva.json",
-      "actions/balkadon.json"
+      "actions/balkadon.json",
+      "actions/murgant.json"
     ],
     "tracks": [
       "tracks/heavy_blade.json",
@@ -74,7 +75,8 @@
       "tracks/durgand.json",
       "tracks/nazrok.json",
       "tracks/skorva.json",
-      "tracks/balkadon.json"
+      "tracks/balkadon.json",
+      "tracks/murgant.json"
     ],
     "curves": [
       "curves.json",
@@ -95,7 +97,8 @@
       "curves_durgand.json",
       "curves_nazrok.json",
       "curves_skorva.json",
-      "curves_balkadon.json"
+      "curves_balkadon.json",
+      "curves_murgant.json"
     ],
     "weapons": "weapons.json",
     "monsters": [
@@ -119,7 +122,8 @@
       "monsters/durgand.json",
       "monsters/nazrok.json",
       "monsters/skorva.json",
-      "monsters/balkadon.json"
+      "monsters/balkadon.json",
+      "monsters/murgant.json"
     ],
     "maps": [
       "maps/basin_training.json",
@@ -189,7 +193,8 @@
       "quests_durgand.json",
       "quests_nazrok.json",
       "quests_skorva.json",
-      "quests_balkadon.json"
+      "quests_balkadon.json",
+      "quests_murgant.json"
     ],
     "items": [
       "items.json",
@@ -211,7 +216,8 @@
       "items_durgand.json",
       "items_nazrok.json",
       "items_skorva.json",
-      "items_balkadon.json"
+      "items_balkadon.json",
+      "items_murgant.json"
     ],
     "loot": [
       "loot.json",
@@ -232,7 +238,8 @@
       "loot_durgand.json",
       "loot_nazrok.json",
       "loot_skorva.json",
-      "loot_balkadon.json"
+      "loot_balkadon.json",
+      "loot_murgant.json"
     ],
     "recipes": "recipes.json",
     "ranks": "ranks.json",
@@ -267,7 +274,8 @@
       "equipment_durgand.json",
       "equipment_nazrok.json",
       "equipment_skorva.json",
-      "equipment_balkadon.json"
+      "equipment_balkadon.json",
+      "equipment_murgant.json"
     ],
     "follow": [
       "follow/galdros.json",
@@ -289,7 +297,8 @@
       "follow/durgand.json",
       "follow/nazrok.json",
       "follow/skorva.json",
-      "follow/balkadon.json"
+      "follow/balkadon.json",
+      "follow/murgant.json"
     ],
     "fieldGathering": "field_gathering.json",
     "regionalGathering": "regional_gathering.json",

@@ -17,12 +17,14 @@ describe('海戦', () => {
     const c = await loadContent();
     expect(c.naval?.hunts.map((h) => h.id)).toEqual(['naval.aldoid.r2']);
     const finals = rankFinalQuests(c, 'rank.1').map((q) => q.id).sort();
-    expect(finals).toEqual(['quest.ignavorg.r1', 'quest.veilarn.r1']);
+    // v0.123.0: 初級の最後の緊急は、★5 へ上がる緊急のムルガント（★6 の看板の撃退は、まだ準備中なので数えない）
+    expect(finals).toEqual(['quest.murgant.r1']);
     const doc = { progress: { questClears: {} as Record<string, number> } };
     expect(navalOpen(doc, c)).toBe(false);
     doc.progress.questClears['quest.veilarn.r1'] = 1;
-    expect(navalOpen(doc, c)).toBe(false);
     doc.progress.questClears['quest.ignavorg.r1'] = 1;
+    expect(navalOpen(doc, c)).toBe(false);
+    doc.progress.questClears['quest.murgant.r1'] = 1;
     expect(navalOpen(doc, c)).toBe(true);
   });
 
@@ -54,7 +56,8 @@ describe('海戦', () => {
     expect(rollNavalRewards(h, [], 7)).toEqual(a);
     const blade = c.weapons.get('weapon.heavy_blade.aldoid.r2')!;
     const mid = [...c.weapons.values()].filter((w) => w.rankId === 'rank.2' && w.family === 'heavy_blade').map((w) => w.attack).sort((x, y) => x - y);
-    expect(blade.attack).toBeGreaterThanOrEqual(mid[Math.floor(mid.length * 0.4)]!);
+    // 中盤 = 下から 3 割より上（v0.123.0: ★4・★5 の系列（攻撃 102〜104）が増えたので、4 割から 3 割へ）
+    expect(blade.attack).toBeGreaterThanOrEqual(mid[Math.floor(mid.length * 0.3)]!);
     expect(blade.attack).toBeLessThanOrEqual(mid[mid.length - 1]!);
     const doc = newSave(c, { now: '2026-12-01T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
     doc.progress.questClears['quest.basin.003'] = 1;

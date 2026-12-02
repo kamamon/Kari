@@ -22,10 +22,14 @@ const SPECIES = [
     attacks: ['bite', 'claw_l', 'claw_r', 'sting', 'sting_combo', 'tail_swing', 'poison_spit', 'leap', 'venom_slam'], breaks: ['head'] },
   { key: 'balkadon', pre: 'bk', no: 20, field: 'buriedheat', element: 'fire', weak: ['water', 'ice'], resist: ['fire'], hp: [4000, 6000, 9800], speed: [2.4, 2.6, 2.8], start: 'a7', nest: 'a10', tris: 199890, joints: 35, clips: 28, money: [2100, 3100, 5000],
     attacks: ['bite', 'claw_l', 'claw_r', 'shoulder_ram', 'rear_slam', 'fire_breath', 'tail_swing', 'press'], breaks: ['head', 'shoulder_l', 'shoulder_r', 'tail'] },
+  // v0.123.0: ★5 へ上がる緊急の菌甲獣ムルガント（D-232。依頼の並びは下の「★5 へ上がる緊急」）
+  { key: 'murgant', pre: 'mg', no: 21, field: 'coldcopper', element: 'none', weak: ['fire', 'thunder'], resist: ['water'], hp: [5000, 7200, 11000], speed: [2.8, 3.0, 3.2], start: 'a4', nest: 'a8', tris: 199476, joints: 33, clips: 29, money: [3200, 4000, 6000],
+    attacks: ['headbutt', 'claw_l', 'claw_r', 'stomp_combo', 'charge', 'rear_slam', 'press', 'spore_burst', 'spore_breath'], breaks: ['head', 'shell', 'arm_l', 'arm_r'] },
 ] as const;
+const STAR4 = SPECIES.filter((S) => S.key !== 'murgant');
 
 describe('★4 の 4 種（登録簿と依頼の並び）', () => {
-  it('登録簿の No.17〜20。初級の原種で、遊べる。狩場は種ごとに別で、ほかの種と重ならない', () => {
+  it('登録簿の No.17〜21。初級の原種で、遊べる。狩場は種ごとに別で、ほかの種と重ならない', () => {
     for (const S of SPECIES) {
       const b = c.bestiary.species.find((s) => s.id === `monster.${S.key}`)!;
       expect([b.no, b.rank, b.variant, b.state, b.class], S.key).toEqual([S.no, 'rank.1', 'base', 'implemented', 'large']);
@@ -36,7 +40,7 @@ describe('★4 の 4 種（登録簿と依頼の並び）', () => {
   });
 
   it('初級の ★4 の依頼は ★4 の緊急 2 件の後（星の進め方）。中級 ★4・上級 ★6 の依頼はデータだけ残り、受付から隠れる', () => {
-    for (const S of SPECIES) {
+    for (const S of STAR4) {
       const one = c.quests.get(`quest.${S.key}.r1`)!;
       expect([one.board?.stars, one.board?.lane, one.rankId, one.hidden ?? false]).toEqual([4, 'free', 'rank.1', false]);
       expect([...new Set(one.requires)].sort()).toEqual([...URGENT].sort());
@@ -122,6 +126,7 @@ for (const S of SPECIES) {
       expect(new Set(w.map((x) => x.rankId))).toEqual(new Set(['rank.2', 'rank.3']));
       for (const x of w) expect(x.element.type, x.id).toBe(S.element);
       if (S.key === 'skorva') for (const x of w) expect(x.status?.kind, x.id).toBe('poison');
+      if (S.key === 'murgant') for (const x of w) expect(x.status?.kind, x.id).toBe('para');
     });
 
     it(`モデル（npm run ${S.key}:build の出力）: 関節・動きの数・三角形。技の動きは、どれもモデルにあって長さが同じ`, () => {
@@ -137,6 +142,34 @@ for (const S of SPECIES) {
     });
   });
 }
+
+describe('★5 へ上がる緊急（菌甲獣ムルガント。v0.123.0。D-232）', () => {
+  const STAR4_QUESTS = ['quest.rimegale.r1', 'quest.aragnel.r1', 'quest.narvarg.r1', ...STAR4.map((S) => `quest.${S.key}.r1`)];
+  it('初級の ★5 の緊急（掲示の lane = urgent）。★4 の狩り 7 件と ★4 の緊急 2 件を全部終えると開き、終えると狩人の星が 5 になる。準備中の行は看板の撃退だけ', () => {
+    const one = c.quests.get('quest.murgant.r1')!;
+    expect([one.board?.stars, one.board?.lane, one.rankId, one.hidden ?? false]).toEqual([5, 'urgent', 'rank.1', false]);
+    expect([...new Set(one.requires)].sort()).toEqual([...URGENT, ...STAR4_QUESTS].sort());
+    const doc = newSave(c, { now: '2026-12-02T00:00:00Z', appVersion: 'test', contentVersion: 'test' });
+    for (const id of [...URGENT, ...STAR4_QUESTS.slice(1)]) doc.progress.questClears[id] = 1;
+    expect(questUnlocked(doc, one)).toBe(false);
+    doc.progress.questClears[STAR4_QUESTS[0]!] = 1;
+    expect(questUnlocked(doc, one)).toBe(true);
+    expect(c.board.progression!.plans.map((p) => p.id)).toEqual(['plan.flagship.repel']);
+    for (const r of [2, 3]) expect(c.quests.get(`quest.murgant.r${r}`)!.hidden).toBe(true);
+  });
+
+  it('甲を揺すって降らす胞子・胞子の息・叩きつけで落ちる胞子は、どれも麻痺。茸の甲は硬く、壊すと肉が通る', () => {
+    const burst = c.actions.get('monster.murgant.spore_burst')!;
+    expect(burst.hitWindows[0]!.status?.kind).toBe('para');
+    expect(burst.hazards![0]).toMatchObject({ pattern: 'around', look: 'para', status: { kind: 'para' } });
+    expect(c.actions.get('monster.murgant.spore_breath')!.hazards![0]).toMatchObject({ pattern: 'line', look: 'para', status: { kind: 'para' } });
+    expect(c.actions.get('monster.murgant.rear_slam')!.hazards![0]).toMatchObject({ pattern: 'around', look: 'para' });
+    const shell = c.monsters.get('monster.murgant')!.parts.find((p) => p.id === 'shell')!;
+    expect(shell.hitzone.cut).toBeLessThan(0.35);
+    expect(shell.brokenHitzone!.cut).toBeGreaterThan(shell.hitzone.cut);
+    expect(c.bestiary.species.find((s) => s.id === 'monster.murgant')!.statuses).toEqual(['paralysis']);
+  });
+});
 
 describe('種ごとの仕組み', () => {
   it('轟嚢熊: 轟嚢の咆哮は、当たると気絶をためる。まわりにも衝撃（地面の判定）が広がる', () => {

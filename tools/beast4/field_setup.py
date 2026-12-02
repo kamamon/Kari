@@ -4,6 +4,7 @@
   python3 tools/beast4/field_setup.py --species nazrok     雨裂断崖（raincliff）
   python3 tools/beast4/field_setup.py --species skorva     枯響河床（dryriver）
   python3 tools/beast4/field_setup.py --species balkadon   伏熱石原（buriedheat）
+  python3 tools/beast4/field_setup.py --species murgant    冷銅洞庭（coldcopper）
   巡り方は species.py の route（始めのエリア・巡るエリア・巣）。
 
   ・大型の巡り方 routes

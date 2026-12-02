@@ -1,5 +1,5 @@
-// ★4 の 4 種のモデルを確かめ、無ければ作る（npm run durgand:build など）。--bake を付けると、続けて戦闘データを作り直す（npm run durgand:bake など）。
-//   node tools/beast4/ensure.mjs <durgand|nazrok|skorva|balkadon> [--bake]
+// ★4 の 4 種と ★5 の緊急のムルガントのモデルを確かめ、無ければ作る（npm run durgand:build など）。--bake を付けると、続けて戦闘データを作り直す（npm run durgand:bake など）。
+//   node tools/beast4/ensure.mjs <durgand|nazrok|skorva|balkadon|murgant> [--bake]
 // Python の環境は、ほかの種と同じ（tools/frostald/requirements.txt。合わなければ tools/out/spinegale-venv に入れる）。作りは tools/grabog/ensure.mjs と同じ。
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../..');
 const species = process.argv[2];
-if (!['durgand', 'nazrok', 'skorva', 'balkadon'].includes(species)) throw Error('種を指定する: durgand・nazrok・skorva・balkadon');
+if (!['durgand', 'nazrok', 'skorva', 'balkadon', 'murgant'].includes(species)) throw Error('種を指定する: durgand・nazrok・skorva・balkadon・murgant');
 const bake = process.argv.includes('--bake');
 const run = (exe, args, env = {}) => {
   const r = spawnSync(exe, args, { stdio: 'inherit', env: { ...process.env, OPENBLAS_NUM_THREADS: '1', ...env } });

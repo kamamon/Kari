@@ -1,4 +1,4 @@
-"""★4 の 4 種の戦闘データ・素材・依頼を、作ったモデル（GLB）の動きから作る（npm run <種>:bake。Kari（Claude）。v0.118.0）。
+"""★4 の 4 種と ★5 の緊急のムルガントの戦闘データ・素材・依頼を、作ったモデル（GLB）の動きから作る（npm run <種>:bake。Kari（Claude）。v0.118.0）。
 
   tools/out/<種>/<種>_game.glb（npm run <種>:build の出力）
     → public/data/monsters/<種>.json   部位・当たりの形・AI の表
@@ -141,6 +141,13 @@ elif KEY == 'skorva':
     shapes = [(B('tail_1'), B('tail_3'), R_TAIL), (B('tail_3'), B('tail_5'), R_TAIL * .9), (B('tail_5'), B('tail_tip'), R_TAIL * .8)]
     PARTS = [HEAD, *ARMS, BODY, HIND,
              ('tail', '毒針の尾', [.60, .40, .50], .24, None, 'hide', shapes, {'threshold': 220, 'staggerTicks': 100, 'after': [shapes[0]]})]
+elif KEY == 'murgant':
+    # 背の茸の甲（段々の大きな傘）。胴の上 1.5m ほどに大きく張り出す。壊すと肉が通る
+    UP = .30 * S
+    PARTS = [('head', '頭', [.70, .72, .62], .30, 300, 'hide', HEAD[6], None),
+             ('shell', '茸の甲', [.30, .36, .28], .16, 420, 'shell', [(B('pelvis', 0, UP, -.05 * S), B('chest', 0, UP, 0), .46 * S)], None),
+             *[(f'arm_{s}', f'{nm}前脚', [.46, .52, .42], .22, 240, 'hide', ARMS[i][6], None) for i, (s, nm) in enumerate(SIDES)],
+             ('body', '腹', [.50, .52, .46], .24, None, 'hide', [(B('pelvis', 0, -.05 * S, 0), B('chest', 0, -.05 * S, 0), R_BODY * .9)], None), HIND]
 else:  # balkadon
     PARTS = [HEAD, *[(f'shoulder_{s}', f'{nm}肩の熾甲', [.34, .40, .32], .16, 240, 'shell', [
         (B(f'fore_shoulder_{s}'), B(f'fore_elbow_{s}'), R_LEG * 1.55), (B(f'fore_elbow_{s}'), B(f'fore_tip_{s}'), R_LEG)], None) for s, nm in SIDES],
@@ -162,11 +169,11 @@ for pid, name, z, ez, bd, mat, shapes, sever in PARTS:
 # ---------------------------------------------------------------- 技
 SN = B('snout')
 CHEST = (B('pelvis'), B('chest'))
-STATUS = {'stun': 30, 'poison': 30}
+STATUS = {'stun': 30, 'poison': 30, 'para': 28}
 st = sp['status']
 # 種類ごとの威力・形（区間の何番目かで形を替える技は、形の列を返す）
 # 威力の倍率（狩人の自動の狩りで、同じ ★4 のアラグネル・ナルヴァーグと緊急の 2 種の中級の間くらいの手強さに合わせた。v0.118.0。属性の技と属性やられ（50 章）の後の値）
-DAMAGE_SCALE = {'durgand': .78, 'nazrok': .8, 'skorva': .76, 'balkadon': .64}[KEY]
+DAMAGE_SCALE = {'durgand': .78, 'nazrok': .8, 'skorva': .76, 'balkadon': .64, 'murgant': 1.05}[KEY]
 DOWN = 'down'   # 端 b の代わりに: 端 a から真下（地面まで）
 
 
@@ -180,8 +187,10 @@ def attack_shape(kind, name, opt, wi):
     if kind == 'rear_slam': return 28, 'blunt', B('fore_hand_l'), B('fore_hand_r'), R_LEG * 2.2, None
     if kind == 'press': return 30, 'blunt', *CHEST, R_BODY * 1.3, None
     if kind == 'leap': return 26, 'cut', B('chest'), B('snout'), R_BODY * 1.1, None
-    if kind == 'breath': return 14, 'blunt', SN, B('snout', 0, -.6, 2.0), .75, ({'kind': st, 'power': STATUS[st]} if st == 'poison' else None)
+    if kind == 'breath': return 14, 'blunt', SN, B('snout', 0, -.6, 2.0), .75, ({'kind': st, 'power': STATUS[st]} if st in ('poison', 'para') else None)
     if kind == 'tail_swing': return 22, 'blunt', B('tail_1'), B('tail_tip'), R_TAIL * 1.2, None
+    # 菌甲獣: 甲を揺すって胞子を振り落とす（背の上から、まわりへ。麻痺）
+    if kind == 'blast' and KEY == 'murgant': return 18, 'blunt', B('body', 0, .3 * S, 0), B('body', 0, .32 * S, .1), 4.6 * U, {'kind': 'para', 'power': 30}
     if kind == 'blast': return 20, 'blunt', B('head'), B('head', 0, 0, .3), 4.2 * U, {'kind': 'stun', 'power': 34}
     # 尾の針: 針の先から地面までの柱（針は背の上から体の真ん中へ振り下ろすので、体の横に立つ狩人へ届く太さ）
     if kind == 'sting': return 24, 'cut', B('tail_tip'), DOWN, 2.0 * U, {'kind': 'poison', 'power': 32}
@@ -189,19 +198,23 @@ def attack_shape(kind, name, opt, wi):
     raise KeyError(kind)
 
 
-LOOK = {'wind': 'ash', 'water': 'water', 'fire': 'fire', None: 'poison'}[EL]
-HSTATUS = {'status': {'kind': 'poison', 'power': 30}} if st == 'poison' else {}
+LOOK = 'para' if st == 'para' else {'wind': 'ash', 'water': 'water', 'fire': 'fire', None: 'poison'}[EL]
+HSTATUS = {'status': {'kind': st, 'power': 30 if st == 'poison' else 24}} if st in ('poison', 'para') else {}
 # 地面の判定: 名前 → [(区間の何番目, 威力, 数, 半径, 散らばり, 並べ方, 打ち出す所, 見た目, 状態異常)]
 HAZARDS = {}
 for name, (kind, D, wins, opt) in ATT.items():
     if kind == 'breath':
         HAZARDS[name] = [(i, 16, 4 if len(wins) == 1 else 3, 1.3, 1.5, 'line', SN, LOOK, HSTATUS) for i in range(len(wins))]
+    elif kind == 'blast' and KEY == 'murgant':
+        HAZARDS[name] = [(0, 20, 9, 1.7, 9.5, 'around', None, 'para', {'status': {'kind': 'para', 'power': 24}})]
     elif kind == 'blast':
         HAZARDS[name] = [(0, 16, 6, 1.6, 7.5, 'around', None, 'ash', {'status': {'kind': 'stun', 'power': 26}})]
     elif kind == 'sting_slam':
         HAZARDS[name] = [(0, 18, 5, 1.5, 6.5, 'around', None, 'poison', {'status': {'kind': 'poison', 'power': 30}})]
     elif kind == 'rear_slam' and KEY == 'balkadon':
         HAZARDS[name] = [(0, 17, 6, 1.6, 7.0, 'around', None, 'fire', {})]
+    elif kind == 'rear_slam' and KEY == 'murgant':   # 叩きつけで甲が揺れ、まわりに胞子が落ちる
+        HAZARDS[name] = [(0, 18, 5, 1.5, 6.5, 'around', None, 'para', {'status': {'kind': 'para', 'power': 20}})]
     elif kind == 'rear_slam' and KEY == 'nazrok':
         HAZARDS[name] = [(0, 12, 3, 1.4, 1.6, 'line', B('fore_hand_l'), 'water', {})]
 # 技の移動: 名前 → (距離 m, 向き °, 動き始める tick, 止まる tick)
@@ -215,7 +228,7 @@ for name, (kind, D, wins, opt) in ATT.items():
 ORDER = [*ATT, 'turn_l', 'turn_r', 'pivot_l', 'pivot_r', 'roar', 'threat', 'retreat']
 ROAR = 'galdros_roar'
 SOUND = {'bite': 'galdros_swing', 'claw': 'galdros_swing', 'combo': 'galdros_swing', 'tail_swing': 'galdros_swing', 'sting': 'galdros_swing',
-         'breath': 'water_jet', 'blast': 'beast_cry'}
+         'breath': 'water_jet' if KEY != 'murgant' else 'beast_cry', 'blast': 'beast_cry'}
 HEAVY = {'charge', 'rear_slam', 'press', 'leap', 'sting_slam'}
 
 acts, tracks, curves, follow, opening_report = [], [], [], {}, []
@@ -318,7 +331,10 @@ CHOICE_KIND = {
 CHOICES = []
 for name, (kind, D, wins, opt) in ATT.items():
     ck = name if name in ('claw_l', 'claw_r') else ('breath3' if kind == 'breath' and len(wins) > 1 else 'sting3' if kind == 'sting' and len(wins) > 1 else kind)
-    CHOICES.append((name, *CHOICE_KIND[ck]))
+    row = list(CHOICE_KIND[ck])
+    if KEY == 'murgant' and kind in ('blast', 'breath'):   # 菌甲獣: 胞子の技を多めに（遅い体の代わりに、離れた狩人へも届く）
+        row[3], row[4] = row[3] * 1.6, int(row[4] * .7)
+    CHOICES.append((name, *row))
 CHOICES += [('threat', 7, 16, 65, .5, 800, None, 0, 0), ('retreat', 0, 4.0, 60, .7, 480, None, 0, 0)]
 choices = []
 for nm, lo, hi, ang, w, cd, side, clear, lo_ang in CHOICES:
@@ -437,6 +453,24 @@ INFO = {
                           'nest': '温石の窪みに、体を伏せて眠る。', 'relations': '熱を求めて、ほかの獣と温脈を取り合う。',
                           'juvenile': '幼体の熾甲は薄く、まだ光らない。', 'signs': '焦げた石と、深く重い四つの足跡。'}),
         parts=['頭', '左肩の熾甲', '右肩の熾甲', '尾'], statuses=[]),
+    'murgant': dict(
+        keys=['fur', 'shell', 'horn', 'bone', 'gland', 'core'],
+        labels=[['長毛', '茸甲', '巻き角', '重骨', '胞子嚢', '菌核'], ['厚長毛', '大茸甲', '大巻き角', '堅重骨', '大胞子嚢', '極菌核']],
+        breaks={'head': ['horn', 'fur'], 'shell': ['shell', 'core'], 'arm_l': ['bone', 'fur'], 'arm_r': ['bone', 'fur']},
+        quests=['洞庭を覆う胞子', '菌甲獣、洞の奥に眠る'], client=['狩人組合', '受付ミナギ'],
+        summary=['冷銅洞庭に、背に茸の甲を負った菌甲獣が棲みついた。甲を揺すって落とす胞子を吸うと、体が痺れて動けなくなる。甲を壊して、狩猟せよ。',
+                 '菌甲獣の強個体が、洞庭の奥の平床を占めた。胞子の量が多く、立ち上がっての叩きつけでも胞子が落ちる。痺れに備えて挑め。'],
+        board=['冷銅洞庭の外光の洞床が、胞子で白く煙っています。甲を揺すり始めたら、まわりに胞子が降ります。離れるか、甲の下から抜けてください。',
+               '洞庭の奥に、甲の傘が何段も重なった菌甲獣が居ます。のしかかりと突進は重く、吐く胞子の息でも痺れます。'],
+        eco=dict(look='白い長い毛に覆われた、象のように太い脚の四足の獣。背に、段々に重なった赤茶の茸の傘（茸の甲）を負う。長い首を低く垂らし、羊のような顔に小さな角がある。',
+                 organ='背の茸の甲は、獣と共に生きる菌の塊。甲を揺すると、傘の裏から痺れる胞子が降る。のどの胞子嚢から、胞子を息で吐く。',
+                 moves=['首を振っての頭突き', '前脚の踏みつけ・左右の連打', '甲を前へ出した突進', '立ち上がって叩きつけ（胞子が落ちる）', 'のしかかり', '甲を揺すって胞子を降らす（麻痺）', '胞子の息（麻痺）'],
+                 gear='麻痺をためる武器と、麻痺への備えを持つ防具。', armorLook='長い毛皮を重ね、肩と背に段々の茸の傘の意匠。',
+                 ecology={'diet': '洞の湿った苔と根。胞子で痺れた小さな獣も食べる。', 'behavior': 'ゆっくり歩きながら甲の胞子を撒き、洞に菌の床を広げる。',
+                          'territory': '冷銅洞庭の、滴る岩盆と奥の平床。', 'rhythm': '湿った夜に動き、乾いた昼は奥の平床で甲を伏せて眠る。',
+                          'nest': '菌の床の上に、甲を伏せて眠る。眠ると甲だけが岩のように見える。', 'relations': '胞子を嫌う獣は洞へ近づかない。ほかの大型の通り道を、菌の床でふさぐ。',
+                          'juvenile': '幼体の甲は小さな茸の群れで、胞子はまだ落ちない。', 'signs': '白く煙る洞と、柱のような四つの足跡。'}),
+        parts=['頭', '茸の甲', '左前脚', '右前脚'], statuses=['paralysis']),  # 登録簿の書き方（戦闘データは para）
 }[KEY]
 # 初級（★4。v0.119.0。D-228）: 初級の星の進め方（52 章）で、4 種は初級の ★4 の依頼になった。中級・上級の依頼はデータだけ残す（受付から隠れる）
 R1INFO = {
@@ -452,8 +486,13 @@ R1INFO = {
     'balkadon': dict(labels=['薄黒皮', '小爪', '若い熾甲', '尾皮', '小骨', '熾片'], quest='石原の熱い肩', client='石原の見張り',
                      summary='伏熱石原に、肩に赤い甲殻を持つ黒い獣が現れた。肩を前へ出した突進と、立ち上がっての叩きつけで噴き出す火に備え、狩猟せよ。',
                      board='伏熱石原に、黒い大きな獣が来ています。肩の赤い甲殻が熱く、ぶつかられた荷車が焦げました。立ち上がった後に前脚を叩きつけると、まわりに火が噴き出します。'),
+    # ★4 から ★5 へ上がる緊急（v0.123.0。D-232）
+    'murgant': dict(labels=['毛', '茸の欠片', '小さな角', '骨', '胞子袋', '小菌核'], quest='胞子に煙る洞庭', client='狩人組合',
+                    summary='冷銅洞庭に、背に茸の甲を負った大きな獣が現れた。甲を揺すって降らす胞子を吸うと、体が痺れる。この獣を狩らなければ、★5 へは上がれない。',
+                    board='【緊急】冷銅洞庭の洞が、胞子で白く煙っています。背に茸の甲を負った菌甲獣ムルガントの仕業です。甲を揺すり始めたら離れ、胞子の息の正面に立たないでください。この獣を狩らなければ、★5 の依頼は出せません。'),
 }[KEY]
 KEYS = INFO['keys']
+URGENT = sp.get('urgent', False)   # 初級の依頼が、昇級の緊急（掲示の lane = urgent・星 5）
 LABELS = [[f'{T}の{x}' for x in L] for L in [R1INFO['labels']] + INFO['labels']]
 QNAME = [R1INFO['quest']] + INFO['quests']
 QSUM = [R1INFO['summary']] + INFO['summary']
@@ -475,7 +514,7 @@ for ri, rank in enumerate((1, 2, 3)):
              requires=[] if rank == 1 else ['quest.basin.003'] if rank == 2 else ['quest.basin.r2.001', f'quest.{KEY}.r2'],
              monsterSpawn={'x': 900, 'z': 16, 'yaw': math.pi}, timeLimitTicks=[126000, 126000, 162000][ri], fieldTimeLimitTicks=[126000, 126000, 162000][ri],
              maxFaints=3, returnTicks=3600,
-             supplies=[{'itemId': i, 'count': c} for i, c in [('item.heal_tonic', 8), ('item.bind_trap', 1), ('item.calm_orb', 3), ('item.whetstone', 4)] + ([('item.antidote', 3)] if KEY == 'skorva' else [])],
+             supplies=[{'itemId': i, 'count': c} for i, c in [('item.heal_tonic', 8 if not URGENT else 10), ('item.bind_trap', 1), ('item.calm_orb', 3), ('item.whetstone', 4)] + ([('item.antidote', 3)] if KEY == 'skorva' else [])],
              rewards={'money': sp['money'][rank - 1], 'items': [{'itemId': mid(KEYS[0]), 'count': 2 if rank == 2 else 1}]}, monsterAttackScale=sp['attackScale'][rank - 1])
     quests.append(q)
 write(f'items_{KEY}.json', {'schemaVersion': 1, 'items': [], 'materials': mats})
@@ -491,6 +530,7 @@ species = {'id': sp['id'], 'title': T, 'name': sp['name'], 'class': 'large', 'va
            'gear': eco['gear'], 'armorLook': eco['armorLook'], 'ecology': eco['ecology']}
 write(f'bestiary_{KEY}.json', {'species': [species]}, NOTES)
 write(f'{KEY}_opening_report.json', opening_report, NOTES)
-write(f'{KEY}_board.json', [{'questId': q['id'], 'stars': 6 if q['rankId'] == 'rank.3' else 4, 'lane': 'free', 'client': QCLIENT[i],
+write(f'{KEY}_board.json', [{'questId': q['id'], 'stars': 6 if q['rankId'] == 'rank.3' else 5 if URGENT and i == 0 else 4,
+                             'lane': 'urgent' if URGENT and i == 0 else 'free', 'client': QCLIENT[i],
                              'clearMinutes': [[16, 24], [18, 26], [24, 34]][i], 'text': QBOARD[i]} for i, q in enumerate(quests)], NOTES)
 print(KEY, 'baked', len(acts), 'actions', len(tracks), 'tracks', len(opening_report), 'openings', len(mats), 'materials', flush=True)

@@ -1,0 +1,1341 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "weapon.heavy_blade.murgant.r2",
+      "name": "菌甲断剣",
+      "family": "heavy_blade",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.guard_blade.murgant.r2",
+      "name": "菌甲護刃",
+      "family": "guard_blade",
+      "attack": 101,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.twin_blades.murgant.r2",
+      "name": "双菌爪",
+      "family": "twin_blades",
+      "attack": 99,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.long_blade.murgant.r2",
+      "name": "菌傘流刀",
+      "family": "long_blade",
+      "attack": 103,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.war_maul.murgant.r2",
+      "name": "菌甲砕槌",
+      "family": "war_maul",
+      "attack": 105,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.long_lance.murgant.r2",
+      "name": "菌甲尖槍",
+      "family": "long_lance",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.ring_bow.murgant.r2",
+      "name": "菌傘環弓",
+      "family": "ring_bow",
+      "attack": 101,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.murgant.r2",
+      "name": "胞鳴響笛",
+      "family": "hunting_horn",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.gunlance.murgant.r2",
+      "name": "菌甲銃槍",
+      "family": "gunlance",
+      "attack": 104,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.murgant.r2",
+      "name": "菌甲軽弩",
+      "family": "light_bowgun",
+      "attack": 100,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.murgant.r2",
+      "name": "菌甲重弩",
+      "family": "heavy_bowgun",
+      "attack": 106,
+      "affinity": 5,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.murgant",
+      "rankId": "rank.2",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 24
+      }
+    },
+    {
+      "id": "weapon.heavy_blade.murgant.r3",
+      "name": "洞庭絶断",
+      "family": "heavy_blade",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_blade.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.guard_blade.murgant.r3",
+      "name": "洞庭護刃",
+      "family": "guard_blade",
+      "attack": 116,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.guard_blade.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.twin_blades.murgant.r3",
+      "name": "洞庭双牙",
+      "family": "twin_blades",
+      "attack": 114,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.twin_blades.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.long_blade.murgant.r3",
+      "name": "洞庭閃刀",
+      "family": "long_blade",
+      "attack": 118,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_blade.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.war_maul.murgant.r3",
+      "name": "洞庭轟槌",
+      "family": "war_maul",
+      "attack": 121,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.war_maul.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.long_lance.murgant.r3",
+      "name": "洞庭天槍",
+      "family": "long_lance",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.long_lance.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.ring_bow.murgant.r3",
+      "name": "洞庭天弓",
+      "family": "ring_bow",
+      "attack": 116,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.ring_bow.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.hunting_horn.murgant.r3",
+      "name": "洞庭響奏",
+      "family": "hunting_horn",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.hunting_horn.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.gunlance.murgant.r3",
+      "name": "洞庭轟槍",
+      "family": "gunlance",
+      "attack": 120,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.gunlance.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.light_bowgun.murgant.r3",
+      "name": "洞庭閃弩",
+      "family": "light_bowgun",
+      "attack": 115,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.light_bowgun.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    },
+    {
+      "id": "weapon.heavy_bowgun.murgant.r3",
+      "name": "洞庭轟弩",
+      "family": "heavy_bowgun",
+      "attack": 122,
+      "affinity": 8,
+      "sharpnessModifier": 1,
+      "assetId": "model.weapon.heavy_bowgun.001",
+      "series": "series.murgant",
+      "rankId": "rank.3",
+      "element": {
+        "type": "none",
+        "value": 0
+      },
+      "status": {
+        "kind": "para",
+        "potency": 34
+      }
+    }
+  ],
+  "armor": [
+    {
+      "id": "armor.head.murgant.r2",
+      "slot": "head",
+      "name": "菌傘頭巾",
+      "defense": 26,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.chest.murgant.r2",
+      "slot": "chest",
+      "name": "菌甲胴鎧",
+      "defense": 26,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.arms.murgant.r2",
+      "slot": "arms",
+      "name": "菌甲腕甲",
+      "defense": 26,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.waist.murgant.r2",
+      "slot": "waist",
+      "name": "長毛腰巻",
+      "defense": 26,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.legs.murgant.r2",
+      "slot": "legs",
+      "name": "長毛脚装",
+      "defense": 26,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.2"
+    },
+    {
+      "id": "armor.head.murgant.r3",
+      "slot": "head",
+      "name": "洞庭天冠",
+      "defense": 42,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.chest.murgant.r3",
+      "slot": "chest",
+      "name": "洞庭甲鎧",
+      "defense": 42,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.arms.murgant.r3",
+      "slot": "arms",
+      "name": "洞庭剛腕",
+      "defense": 42,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_tuning",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.waist.murgant.r3",
+      "slot": "waist",
+      "name": "洞庭腰甲",
+      "defense": 42,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "status_resistance",
+        "status": "para",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.3"
+    },
+    {
+      "id": "armor.legs.murgant.r3",
+      "slot": "legs",
+      "name": "洞庭踏脚",
+      "defense": 42,
+      "resist": {
+        "water": 2,
+        "fire": -2,
+        "thunder": -1
+      },
+      "skill": {
+        "id": "stamina_recovery",
+        "points": 1
+      },
+      "series": "series.murgant",
+      "rankId": "rank.3"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.craft.weapon.murgant.heavy_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_blade.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.guard_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.guard_blade.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.twin_blades.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.twin_blades.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.long_blade.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_blade.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.war_maul.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.war_maul.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.long_lance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.long_lance.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.ring_bow.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.ring_bow.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.hunting_horn.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.hunting_horn.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.gunlance.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.gunlance.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.light_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.light_bowgun.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.weapon.murgant.heavy_bowgun.r2",
+      "kind": "craft",
+      "resultWeaponId": "weapon.heavy_bowgun.murgant.r2",
+      "cost": {
+        "money": 2600,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.murgant.head.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.head.murgant.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.horn.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.murgant.chest.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.chest.murgant.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.shell.r2",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.murgant.arms.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.arms.murgant.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.shell.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.murgant.waist.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.waist.murgant.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.craft.armor.murgant.legs.r2",
+      "kind": "armor_craft",
+      "resultArmorId": "armor.legs.murgant.r2",
+      "cost": {
+        "money": 1500,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r2",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.heavy_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_blade.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_blade.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.guard_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.guard_blade.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.guard_blade.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.twin_blades.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.twin_blades.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.twin_blades.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.long_blade.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_blade.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_blade.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.war_maul.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.war_maul.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.war_maul.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.long_lance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.long_lance.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.long_lance.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.ring_bow.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.ring_bow.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.ring_bow.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.hunting_horn.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.hunting_horn.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.hunting_horn.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.gunlance.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.gunlance.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.gunlance.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.light_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.light_bowgun.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.horn.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.light_bowgun.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.weapon.murgant.heavy_bowgun.r3",
+      "kind": "upgrade",
+      "resultWeaponId": "weapon.heavy_bowgun.murgant.r3",
+      "cost": {
+        "money": 4700,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 3
+          },
+          {
+            "itemId": "mat.murgant.shell.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromWeaponId": "weapon.heavy_bowgun.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.murgant.head.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.head.murgant.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.horn.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.head.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.murgant.chest.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.chest.murgant.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.shell.r3",
+            "count": 1
+          },
+          {
+            "itemId": "mat.murgant.gland.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.chest.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.murgant.arms.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.arms.murgant.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.shell.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.arms.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.murgant.waist.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.waist.murgant.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.waist.murgant.r2"
+    },
+    {
+      "id": "recipe.upgrade.armor.murgant.legs.r3",
+      "kind": "armor_upgrade",
+      "resultArmorId": "armor.legs.murgant.r3",
+      "cost": {
+        "money": 2800,
+        "items": [
+          {
+            "itemId": "mat.murgant.fur.r3",
+            "count": 2
+          },
+          {
+            "itemId": "mat.murgant.bone.r3",
+            "count": 1
+          }
+        ]
+      },
+      "fromArmorId": "armor.legs.murgant.r2"
+    }
+  ]
+}

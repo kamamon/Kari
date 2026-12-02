@@ -21,7 +21,7 @@ const STEPS: [number, string[], string[]][] = [
   [2, ['quest.basin.003'], ['quest.spinegale_juv.r1', 'quest.spinegale.r1', 'quest.frostald.r1', 'quest.venolka.r1']],
   [3, ['quest.borgam.r1'], ['quest.delvas.r1', 'quest.alvoda.r1', 'quest.gravants.r1', 'quest.grabog.r1', 'quest.spinegale.r1.twin']],
   [4, ['quest.veilarn.r1', 'quest.ignavorg.r1'], ['quest.rimegale.r1', 'quest.aragnel.r1', 'quest.narvarg.r1', 'quest.durgand.r1', 'quest.nazrok.r1', 'quest.skorva.r1', 'quest.balkadon.r1']], // v0.119.0: ★4 の 4 種（D-228）
-  [5, ['plan.murgant.urgent'], []],
+  [5, ['quest.murgant.r1'], []], // v0.123.0: ★5 へ上がる緊急 = 菌甲獣ムルガント（D-232）。★5 のほかの依頼は、これから
   [6, ['plan.flagship.repel'], []],
 ];
 
@@ -35,7 +35,7 @@ describe('初級の星の進め方', () => {
       for (const id of urgent) if (c.quests.has(id)) expect([c.quests.get(id)!.board!.stars, c.quests.get(id)!.board!.lane], id).toEqual([stars, 'urgent']);
       for (const id of quests) expect(c.quests.get(id)!.board!.stars, id).toBe(stars);
     }
-    expect(p.plans.map((x) => x.target)).toEqual(['ムルガント', '鳴天竜 オルゼリオン（看板モンスター）']);
+    expect(p.plans.map((x) => x.target)).toEqual(['鳴天竜 オルゼリオン（看板モンスター）']); // v0.123.0: ムルガントは準備中から外れた
   });
 
   it('新しい保存から順に達成すると、狩人の星が上がり、その星の依頼がまとめて開く。緊急は両方そろって初めて星が上がる', () => {
@@ -72,13 +72,19 @@ describe('初級の星の進め方', () => {
     clear('quest.ignavorg.r1');
     expect(hunterStars(c, doc.progress.questClears)).toBe(4);
     expect(STEPS[3]![2].every(open)).toBe(true);
-    // ★5 へ上がる緊急は準備中: 星は 4 のまま
+    // ★5 へ上がる緊急（v0.123.0 = ムルガント）は、★4 の依頼を全部終えると開く
+    expect(open('quest.murgant.r1')).toBe(false);
     for (const id of STEPS[3]![2]) clear(id);
     expect(hunterStars(c, doc.progress.questClears)).toBe(4);
-    expect(nextPromotion(c, doc.progress.questClears)).toEqual({ stars: 5, urgent: [{ id: 'plan.murgant.urgent', name: 'ムルガント', done: false, plan: true }] });
+    expect(open('quest.murgant.r1')).toBe(true);
+    expect(nextPromotion(c, doc.progress.questClears)).toEqual({ stars: 5, urgent: [{ id: 'quest.murgant.r1', name: '胞子に煙る洞庭', done: false, plan: false }] });
+    clear('quest.murgant.r1');
+    expect(hunterStars(c, doc.progress.questClears)).toBe(5);
+    // ★6 へ上がる緊急（看板の撃退）は準備中: 星は 5 のまま
+    expect(nextPromotion(c, doc.progress.questClears)).toEqual({ stars: 6, urgent: [{ id: 'plan.flagship.repel', name: '看板モンスターの撃退', done: false, plan: true }] });
   });
 
-  it('受付: 初級に星 1〜6、準備中の 2 件は「準備中」の行。中級・上級・極級の受付は空（データは残してある）', () => {
+  it('受付: 初級に星 1〜6、準備中の 1 件（v0.123.0 でムルガントが入った）は「準備中」の行。中級・上級・極級の受付は空（データは残してある）', () => {
     const g = receptionGroups(c, 'rank.1');
     expect(g.map((x) => x.stars)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(g.at(-1)!.entries.map((e) => [e.kind, e.id])).toEqual([['plan', 'plan.flagship.repel']]);
@@ -96,7 +102,7 @@ describe('初級の星の進め方', () => {
     expect(run(() => {})).toEqual([]);
     expect(run((b) => { b.progression!.steps[3]!.quests.pop(); }).join('\n')).toContain('quest.balkadon.r1 が、どの星にも無い');
     expect(run((b) => { b.progression!.steps[2]!.quests.push('quest.spinegale.r1'); }).join('\n')).toContain('quest.spinegale.r1 が 2 か所にある');
-    expect(run((b) => { b.progression!.steps[4]!.quests.push('quest.basin.r2.001'); }).join('\n')).toMatch(/準備中なので、ほかの依頼は置けない[\s\S]*級 rank.2 が、進め方の級と違う/);
+    expect(run((b) => { b.progression!.steps[5]!.quests.push('quest.basin.r2.001'); }).join('\n')).toMatch(/準備中なので、ほかの依頼は置けない[\s\S]*級 rank.2 が、進め方の級と違う/);
     expect(run((b) => { b.progression!.steps.splice(2, 1); }).join('\n')).toContain('星は 1 から順に');
     expect(run((b) => { b.progression!.steps[1]!.urgent = ['quest.gather.001']; }).join('\n')).toContain('緊急 quest.gather.001 は狩りの依頼にする');
   });

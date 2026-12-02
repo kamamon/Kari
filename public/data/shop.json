@@ -1352,6 +1352,78 @@
     {
       "itemId": "mat.balkadon.gland.r3",
       "price": 268
+    },
+    {
+      "itemId": "mat.murgant.fur.r1",
+      "price": 66
+    },
+    {
+      "itemId": "mat.murgant.shell.r1",
+      "price": 81
+    },
+    {
+      "itemId": "mat.murgant.horn.r1",
+      "price": 75
+    },
+    {
+      "itemId": "mat.murgant.bone.r1",
+      "price": 81
+    },
+    {
+      "itemId": "mat.murgant.gland.r1",
+      "price": 105
+    },
+    {
+      "itemId": "mat.murgant.core.r1",
+      "price": 132
+    },
+    {
+      "itemId": "mat.murgant.fur.r2",
+      "price": 110
+    },
+    {
+      "itemId": "mat.murgant.shell.r2",
+      "price": 135
+    },
+    {
+      "itemId": "mat.murgant.horn.r2",
+      "price": 125
+    },
+    {
+      "itemId": "mat.murgant.bone.r2",
+      "price": 135
+    },
+    {
+      "itemId": "mat.murgant.gland.r2",
+      "price": 175
+    },
+    {
+      "itemId": "mat.murgant.core.r2",
+      "price": 220
+    },
+    {
+      "itemId": "mat.murgant.fur.r3",
+      "price": 176
+    },
+    {
+      "itemId": "mat.murgant.shell.r3",
+      "price": 216
+    },
+    {
+      "itemId": "mat.murgant.horn.r3",
+      "price": 200
+    },
+    {
+      "itemId": "mat.murgant.bone.r3",
+      "price": 216
+    },
+    {
+      "itemId": "mat.murgant.gland.r3",
+      "price": 280
+    },
+    {
+      "itemId": "mat.murgant.core.r3",
+      "price": 352
     }
   ]
 }

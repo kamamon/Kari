@@ -36,19 +36,19 @@ function walkTo(sim: Simulation, x: number, z: number): boolean {
 }
 
 describe('級ごとの受付と、星ごとの依頼', () => {
-  it('初級の受付に、初級の依頼 47・里納品 1・準備中 2 が星ごとに届く。中級・上級・極級は、いま隠している（v0.118.0。D-227）。隠さなければ、147 件が 4 受付へ一度ずつ届く', () => {
+  it('初級の受付に、初級の依頼 48・里納品 1・準備中 1 が星ごとに届く。中級・上級・極級は、いま隠している（v0.118.0。D-227）。隠さなければ、150 件が 4 受付へ一度ずつ届く', () => {
     const groups = RANKS.map((rank) => receptionGroups(content, rank));
     expect(groups.map((list) => list.map((group) => [group.stars, group.entries.length]))).toEqual([
-      [[1, 28], [2, 5], [3, 6], [4, 9], [5, 1], [6, 1]], [], [], [],
+      [[1, 28], [2, 5], [3, 6], [4, 9], [5, 1], [6, 1]], [], [], [], // v0.123.0: ★5 は準備中からムルガントの緊急へ
     ]);
-    expect(groups[0]!.flatMap((g) => g.entries).filter((e) => e.kind === 'plan').map((e) => [e.id, e.stars])).toEqual([['plan.murgant.urgent', 5], ['plan.flagship.repel', 6]]);
+    expect(groups[0]!.flatMap((g) => g.entries).filter((e) => e.kind === 'plan').map((e) => [e.id, e.stars])).toEqual([['plan.flagship.repel', 6]]);
     expect(idsAt(content, 'rank.1')).toContain(DELIVERY);
     // 隠さなければ（データは残してある）
     const all = unhidden(content);
     const shown = RANKS.map((rank) => idsAt(all, rank));
     const expected = [...content.quests.keys(), ...content.deliveries.keys()];
-    expect(expected).toHaveLength(147);
-    expect(shown.flat()).toHaveLength(147);
+    expect(expected).toHaveLength(150);
+    expect(shown.flat()).toHaveLength(150);
     expect([...shown.flat()].sort()).toEqual([...expected].sort());
     expect(idsAt(all, 'rank.4')).toContain('quest.basin.r4.001');
     expect(RANKS.slice(1).flatMap((rank) => idsAt(all, rank))).not.toContain(DELIVERY);
@@ -61,9 +61,9 @@ describe('級ごとの受付と、星ごとの依頼', () => {
     const excluded = fieldIds.filter((id) => !arenaIds.includes(id)).sort();
     expect(excluded).toEqual([...content.quests.values()].filter(q=>q.kind==='gather').map(q=>q.id).sort());
     expect(excluded).toHaveLength(89);
-    expect(arenaIds).toHaveLength(58);
+    expect(arenaIds).toHaveLength(61);
     expect(arenaIds).toContain(DELIVERY);
-    expect(arenaIds.filter((id) => content.quests.get(id)?.kind !== 'gather')).toHaveLength(58);
+    expect(arenaIds.filter((id) => content.quests.get(id)?.kind !== 'gather')).toHaveLength(61);
   });
 
   it('上級の星が1でも上級に留まり、掲示が欠けても星未設定の末尾に残る。入力データは変わらない', () => {
@@ -86,7 +86,7 @@ describe('級ごとの受付と、星ごとの依頼', () => {
     const groups = receptionGroups(unposted, 'rank.3');
     expect(groups.at(-1)!.stars).toBeNull();
     expect(groups.at(-1)!.entries.map((entry) => entry.id)).toEqual([original.id]);
-    expect(groups.flatMap((group) => group.entries)).toHaveLength(38);
+    expect(groups.flatMap((group) => group.entries)).toHaveLength(39);
     expect(base.quests.get(original.id)).toBe(original);
     expect(content.board.quests.some((board) => board.questId === original.id)).toBe(true);
   });
@@ -95,7 +95,7 @@ describe('級ごとの受付と、星ごとの依頼', () => {
 describe('対象の小画像と、非狩猟の区別', () => {
   it('現行3標的種のURLが実在する図鑑WebPを指す。絵の無い種・知らない種は null', () => {
     const targetIds = new Set([...content.quests.values()].flatMap((quest) => questTargets(quest).map((target) => target.monsterId)));
-    expect([...targetIds].sort()).toEqual(['monster.alvoda', 'monster.aragnel', 'monster.balkadon', 'monster.borgam', 'monster.delvas', 'monster.durgand', 'monster.frostald', 'monster.galdros', 'monster.galdros_juv', 'monster.grabog', 'monster.gravants', 'monster.ignavorg', 'monster.narvarg', 'monster.nazrok', 'monster.rimegale', 'monster.skorva', 'monster.spinegale', 'monster.spinegale_juv', 'monster.veilarn', 'monster.venolka']);
+    expect([...targetIds].sort()).toEqual(['monster.alvoda', 'monster.aragnel', 'monster.balkadon', 'monster.borgam', 'monster.delvas', 'monster.durgand', 'monster.frostald', 'monster.galdros', 'monster.galdros_juv', 'monster.grabog', 'monster.gravants', 'monster.ignavorg', 'monster.murgant', 'monster.narvarg', 'monster.nazrok', 'monster.rimegale', 'monster.skorva', 'monster.spinegale', 'monster.spinegale_juv', 'monster.veilarn', 'monster.venolka']);
     for (const id of targetIds) {
       const species = content.bestiary.species.find((entry) => entry.id === id)!;
       const url = monsterQuestImageUrl(content, id);

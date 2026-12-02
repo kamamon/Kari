@@ -1,7 +1,7 @@
 {
   "name": "veilbound-hunters",
   "private": true,
-  "version": "0.122.0",
+  "version": "0.123.0",
   "description": "霧境の狩人 - VEILBOUND HUNTERS / 横画面・三人称3Dのオリジナル狩猟アクション",
   "type": "module",
   "engines": {
@@ -77,7 +77,10 @@
     "balkadon:build": "node tools/beast4/ensure.mjs balkadon",
     "balkadon:bake": "node tools/beast4/ensure.mjs balkadon --bake",
     "balkadon:equipment": "python3 tools/beast4/gen_equipment.py --species balkadon",
-    "beast4:build": "npm run durgand:build && npm run nazrok:build && npm run skorva:build && npm run balkadon:build",
+    "murgant:build": "node tools/beast4/ensure.mjs murgant",
+    "murgant:bake": "node tools/beast4/ensure.mjs murgant --bake",
+    "murgant:equipment": "python3 tools/beast4/gen_equipment.py --species murgant",
+    "beast4:build": "npm run durgand:build && npm run nazrok:build && npm run skorva:build && npm run balkadon:build && npm run murgant:build",
     "galdros:build": "node tools/galdros/ensure.mjs",
     "hi3d:images": "node tools/hi3d-shots.mjs && python3 tools/hi3d-pack.py",
     "hi3d:env": "python3 tools/hi3d-env.py",

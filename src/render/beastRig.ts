@@ -1,4 +1,4 @@
-// ★4 の 4 種（轟嚢熊ドゥルガンド・噴鼻獣ナズロク・毒尾蜥スコルヴァ・熾甲獣バルカドン）の体（v0.118.0 に作り、v0.119.0 から初級の ★4。docs/spec.md の 53 章）。
+// ★4 の 4 種（轟嚢熊ドゥルガンド・噴鼻獣ナズロク・毒尾蜥スコルヴァ・熾甲獣バルカドン）と、★5 へ上がる緊急の菌甲獣ムルガント（v0.123.0）の体（v0.118.0 に作り、v0.119.0 から初級の ★4。docs/spec.md の 53 章）。
 // 体は、利用者が Hi3D で作ったモデルに、Claude が骨と動きを付けたもの（tools/beast4。npm run durgand:build などが作る GLB）。
 // 作りは wyvernRig.ts と同じで、simulation の状態を読んで、動き（clip）と時刻を選ぶだけ（値を書き戻さない）。
 // 足したもの: 轟嚢を壊すと、袋がしぼむ（骨を縮める）。毒尾蜥の尾を切ると、切った所から先が無くなる。熾甲獣は、怒ると体が赤く光る。命中の光。
@@ -10,15 +10,16 @@ import { activeControl } from '../game/ailment';
 import type { MonsterState } from '../game/monster';
 import type { MonsterRig, MonsterRigCtx } from './monsterRig';
 
-export type BeastKind = 'durgand' | 'nazrok' | 'skorva' | 'balkadon';
+export type BeastKind = 'durgand' | 'nazrok' | 'skorva' | 'balkadon' | 'murgant';
 /** 種ごとの、モデルの場所・動きの名前の頭・怒りの光・切れる尾の付け根（この骨から先を消す） */
 const KINDS: Record<BeastKind, { model: string; prefix: string; rageGlow: boolean; cutTail?: string }> = {
   durgand: { model: 'assets/models/monsters/durgand_game.glb', prefix: 'dg_', rageGlow: false },
   nazrok: { model: 'assets/models/monsters/nazrok_game.glb', prefix: 'nz_', rageGlow: false },
   skorva: { model: 'assets/models/monsters/skorva_game.glb', prefix: 'sk_', rageGlow: false, cutTail: 'tail_4' },
   balkadon: { model: 'assets/models/monsters/balkadon_game.glb', prefix: 'bk_', rageGlow: true },
+  murgant: { model: 'assets/models/monsters/murgant_game.glb', prefix: 'mg_', rageGlow: false },
 };
-export const BEAST_IDS: Record<string, BeastKind> = { 'monster.durgand': 'durgand', 'monster.nazrok': 'nazrok', 'monster.skorva': 'skorva', 'monster.balkadon': 'balkadon' };
+export const BEAST_IDS: Record<string, BeastKind> = { 'monster.durgand': 'durgand', 'monster.nazrok': 'nazrok', 'monster.skorva': 'skorva', 'monster.balkadon': 'balkadon', 'monster.murgant': 'murgant' };
 /** 歩き・走りの 1 周で進む距離 (m)。足が滑らないように、進んだ距離で動きを送る。
  *  種ごとの値は、モデルの extras.stride（tools/beast4/build_beast.py の stride_of。v0.118.0 から足が地面で止まる歩み = tools/gaitkit.py）を使う。下は読めない時の値 */
 const STRIDE: Record<string, number> = { limp: 1.765, walk: 2.5, trot: 4.038, sprint: 5.75 };

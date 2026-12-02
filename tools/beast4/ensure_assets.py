@@ -17,7 +17,7 @@ from build_beast import digest, clips  # noqa: E402
 from species import SPECIES  # noqa: E402
 
 SPEC = sys.argv[1]
-TRIANGLES = {'durgand': 199852, 'nazrok': 199858, 'skorva': 199834, 'balkadon': 199890}[SPEC]
+TRIANGLES = {'durgand': 199852, 'nazrok': 199858, 'skorva': 199834, 'balkadon': 199890, 'murgant': 199476}[SPEC]
 CACHE = ROOT / 'tools/out' / SPEC
 KEY = digest(SPEC)
 
